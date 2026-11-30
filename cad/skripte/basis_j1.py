@@ -188,6 +188,24 @@ def haelften(k, fuge=0.2):
     return a, b
 
 
+def konsole(x, y, z, r, dx, dy, dz, n=24):
+    """Schräger Zylinder (45°): Kreis bei z, versetzt um (dx, dy, dz) - wächst ohne Stützen aus der Wand."""
+    r += 0.15                                                                          # deckt das runde Dom-Ende ganz ab
+    return huellkoerper([(x + r * math.cos(2 * math.pi * i / n) + u, y + r * math.sin(2 * math.pi * i / n) + v, z + w)
+                         for i in range(n) for (u, v, w) in ((0, 0, 0), (dx, dy, dz))])
+
+
+def tropfen(achse, a0, a1, q, z, r, oben=1, flach=None, n=24):
+    """Waagrechtes Loch als Tropfen (Spitze 45° in Druckrichtung oben = oben*z), optional flach gekappt."""
+    pk = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)] + [(0, oben * r * math.sqrt(2))]
+    pts = [((a, q + u, z + v) if achse == "x" else (q + u, a, z + v)) for a in (a0, a1) for u, v in pk]
+    k = huellkoerper(pts)
+    if flach is not None:
+        zf = z + oben * flach
+        schnitt(k, quader(-400, 400, -400, 400, zf - oben * 100, zf))
+    return k
+
+
 def polar(r, w):
     return r * math.cos(math.radians(w)), r * math.sin(math.radians(w))
 
@@ -414,17 +432,18 @@ ablegen(fest, "Schalterhalter", ha, "Grau")
 kas = prisma(kp, 0, ka["h"])
 minus(kas, prisma(einziehen2(kp, WAND), ka["boden"], ka["h"] + 1),
       quader(ka["xb"] - 10, ka["xb"] + 1, -50, 50, ka["boden"], ka["h"] + 1),
-      zyl_x(ka["xa"] - 2, ka["xa"] + 6, 30, 20, 8),                                # Kabelaustritt (Verschraubung M16)
+      tropfen("x", ka["xa"] - 2, ka["xa"] + 6, 30, 20, 8.0, 1, 8.5),             # Kabelaustritt M16, Tropfen gekappt: stützfrei
       prisma(okt(SO_R), -1, ka["h"] + 1),
       quader(la["x0"] - 0.3, la["x1"], la["y0"] - 0.3, la["y1"] + 0.3, -1, BODEN + 0.3))
 for sy in (-1, 1):                                                                 # Auflagen mit 45°-Stütze
     y_in, y_aus = sy * (ka["b"] / 2 - WAND - 8), sy * (ka["b"] / 2 - WAND)
     xa_, xb_ = ka["xa"] + ka["fase"] + 2, MP_X[1] + 2
     plus(kas, quader(xa_, xb_, y_in, y_aus, m["face"] - 4, m["face"]))
-    plus(kas, huellkoerper([(x, y, z) for x in (xa_, xb_) for (y, z) in ((y_in, m["face"] - 4), (y_aus, m["face"] - 4),
-                                                                          (y_aus, m["face"] - 12))]))
+    plus(kas, huellkoerper([(x, y, z) for x in (xa_, xb_) for (y, z) in ((y_in - sy * 0.5, m["face"] - 3.5), (y_aus, m["face"] - 3.5),
+                                                                          (y_aus, m["face"] - 12))]))   # greift 0,5 in die Auflage
 for x, y in MAG_KASTEN:
-    plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), zyl(x, y, ka["h"] - 16, ka["h"] - 10, 0.5, 6))
+    sy_ = 1 if y > 0 else -1                                                       # 45°-Konsole aus der Seitenwand
+    plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), konsole(x, y, ka["h"] - 10, 6, 0, sy_ * 10, -10))
     minus(kas, zyl(x, y, ka["h"] - MAG[1], ka["h"] + 1, MAG[0]))
 for x, y in AUFLAGE:
     minus(kas, zyl(x, y, m["face"] - 6, m["face"] + 1, INS))
@@ -432,6 +451,7 @@ for x, y in AUFLAGE:
 KASTEN_SCHR = [(-180.0, 35.0), (-180.0, -35.0), (-125.0, -45.0)]
 for x, y in KASTEN_SCHR:
     minus(kas, zyl(x, y, -1, ka["boden"] + 1, 2.25))
+schnitt(kas, prisma(kp, 0, ka["h"]))                                               # Konsolen aussen bündig
 ablegen(fest, "Motorkasten", kas, "Anthrazit")
 ablegen(fest, "Steckerfeld_Platzhalter", quader(-174, -122, 51, 54, ka["boden"], 30), "Grau")
 
@@ -442,7 +462,8 @@ minus(geh, prisma(okt(SO_R - WAND / math.cos(math.pi / 8)), BODEN - 1, DECK[0]),
       quader(-100, -55, -56, 56, BODEN - 1, 80.5))
 for w in (22.5, 67.5, 112.5, 247.5, 292.5, 337.5):
     x, y = polar(82, w)
-    plus(geh, zyl(x, y, BODEN, BODEN + 10, 7), zyl(x, y, BODEN + 10, BODEN + 17, 7, 0.5))   # Kegel: druckbar
+    ux, uy = math.cos(math.radians(w)), math.sin(math.radians(w))                 # 45°-Konsole in die Ecke (Deckel unten gedruckt)
+    plus(geh, zyl(x, y, BODEN, BODEN + 10, 7), konsole(x, y, BODEN + 10, 7, 16 * ux, 16 * uy, 16))
     if w in (67.5, 292.5):
         minus(geh, zyl(x, y, BODEN - 1, BODEN + 8, 1.55))
     else:
@@ -453,8 +474,9 @@ for w in WINKEL_RING:
     minus(geh, zyl(x, y, DECK[1] - MAG[1], DECK[1] + 1, MAG[0]))
 for zf in (30.0, 60.0):                                                            # Fuge vorne: 2 Magnete quer
     plus(geh, quader(74, 83, -8, 8, zf - 7, zf + 7),
-         huellkoerper([(x, y, z) for y in (-8, 8) for (x, z) in ((74, zf + 7), (83, zf + 7), (83, zf + 16))]))
-    minus(geh, zyl_y(78.5, -MAG[1] - 0.1, MAG[1] + 0.1, zf, MAG[0]))
+         huellkoerper([(x, y, z) for y in (-8, 8) for (x, z) in ((73.5, zf + 6.5), (83, zf + 6.5), (83, zf + 16))]))   # greift 0,5 in den Block
+    minus(geh, tropfen("y", -MAG[1] - 0.1, MAG[1] + 0.1, 78.5, zf, MAG[0], -1))   # Tropfen: Spitze zum Deckel (Druck oben)
+schnitt(geh, prisma(okt(SO_R), BODEN, DECK[1]))                                    # Konsolen aussen bündig
 g_l, g_r = haelften(geh)
 ablegen(schale, "Sockelgehaeuse_links", g_l, "Anthrazit")
 ablegen(schale, "Sockelgehaeuse_rechts", g_r, "Anthrazit")
