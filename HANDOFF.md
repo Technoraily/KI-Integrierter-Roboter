@@ -5,7 +5,7 @@
 - Gestaltung V4 (Low-Poly-Schalen, beidseitige Gabeln) vom Nutzer so akzeptiert: cad/skripte/arm_gestaltung_v4.py (FUSS = "B"), Renders cad/renders/arm_gestaltung_v4*.png.
 - J2-Endstufe geändert (Entscheid Nutzer): 5M 18:72 mit **25-mm-Riemen**, Stufe 2 3M 16:80 (72:1 bleibt), Scheibe Ø 115 statt 143; parameter.md, konzept.md. Erklärbild cad/renders/j2_antrieb_variante_b.png.
 - **Basis mit J1 V2.2 konstruiert:** cad/skripte/basis_j1.py (Fusion-Komponente Basis_J1), Montageprüfung montage_basis.py (Endzustand, Drehung ±170°, Einschiebewege, Werkzeugzugang, Wand um Einsätze) ohne Meldung. Gutachten 5 → 6 → 7/10, Nachprüfung Claude 8/10 (docs/reviews/2026-11-26-basis-j1.md). Beschreibung docs/basis-j1.md, Stückliste docs/stuecklisten/basis-j1.md, Schnittstelle Säule in parameter.md.
-- 30.11.: Motorkasten + Sockelgehäuse L/R stützfrei überarbeitet (Magnet-Buckel auf 45°-Konsolen, Tropfenlöcher), Überhang- und Montageprüfung ok, STL neu.
+- 30.11.: Motorkasten + Sockelgehäuse L/R stützfrei überarbeitet (Magnet-Buckel auf 60°-Konsolen, Tropfenlöcher), Überhang- und Montageprüfung ok, STL neu.
 - STL exportiert (cad/export/stl/Basis_J1/, Druckeinstellungen.md): Passproben + alle Teile ausser Grundplatte, Nabe, Spannring (nach Passprobe 6810) und Schalterhalter (nach Ausmessen KW11).
 ## Entscheidungen
 - J1 ±170° (340°), kein Schleifring. Anschlag ±173°, Referenz an der Halbmond-Flanke bei 0°. Motorstrom J1 1,0 A.

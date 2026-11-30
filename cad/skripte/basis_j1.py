@@ -195,9 +195,9 @@ def konsole(x, y, z, r, dx, dy, dz, n=24):
                          for i in range(n) for (u, v, w) in ((0, 0, 0), (dx, dy, dz))])
 
 
-def tropfen(achse, a0, a1, q, z, r, oben=1, flach=None, n=24):
+def tropfen(achse, a0, a1, q, z, r, oben=1, flach=None, n=24, steil=60):
     """Waagrechtes Loch als Tropfen (Spitze 45° in Druckrichtung oben = oben*z), optional flach gekappt."""
-    pk = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)] + [(0, oben * r * math.sqrt(2))]
+    pk = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)] + [(0, oben * r / math.cos(math.radians(steil)))]   # Flanken 60°
     pts = [((a, q + u, z + v) if achse == "x" else (q + u, a, z + v)) for a in (a0, a1) for u, v in pk]
     k = huellkoerper(pts)
     if flach is not None:
@@ -440,10 +440,10 @@ for sy in (-1, 1):                                                              
     xa_, xb_ = ka["xa"] + ka["fase"] + 2, MP_X[1] + 2
     plus(kas, quader(xa_, xb_, y_in, y_aus, m["face"] - 4, m["face"]))
     plus(kas, huellkoerper([(x, y, z) for x in (xa_, xb_) for (y, z) in ((y_in - sy * 0.5, m["face"] - 3.5), (y_aus, m["face"] - 3.5),
-                                                                          (y_aus, m["face"] - 12))]))   # greift 0,5 in die Auflage
+                                                                          (y_aus, m["face"] - 3.5 - 14.7))]))   # 60°, greift 0,5 in die Auflage
 for x, y in MAG_KASTEN:
     sy_ = 1 if y > 0 else -1                                                       # 45°-Konsole aus der Seitenwand
-    plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), konsole(x, y, ka["h"] - 10, 6, 0, sy_ * 10, -10))
+    plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), konsole(x, y, ka["h"] - 10, 6, 0, sy_ * 10, -17.3))   # 60°
     minus(kas, zyl(x, y, ka["h"] - MAG[1], ka["h"] + 1, MAG[0]))
 for x, y in AUFLAGE:
     minus(kas, zyl(x, y, m["face"] - 6, m["face"] + 1, INS))
@@ -463,7 +463,7 @@ minus(geh, prisma(okt(SO_R - WAND / math.cos(math.pi / 8)), BODEN - 1, DECK[0]),
 for w in (22.5, 67.5, 112.5, 247.5, 292.5, 337.5):
     x, y = polar(82, w)
     ux, uy = math.cos(math.radians(w)), math.sin(math.radians(w))                 # 45°-Konsole in die Ecke (Deckel unten gedruckt)
-    plus(geh, zyl(x, y, BODEN, BODEN + 10, 7), konsole(x, y, BODEN + 10, 7, 16 * ux, 16 * uy, 16))
+    plus(geh, zyl(x, y, BODEN, BODEN + 10, 7), konsole(x, y, BODEN + 10, 7, 16 * ux, 16 * uy, 27.7))   # 60°
     if w in (67.5, 292.5):
         minus(geh, zyl(x, y, BODEN - 1, BODEN + 8, 1.55))
     else:
@@ -474,7 +474,7 @@ for w in WINKEL_RING:
     minus(geh, zyl(x, y, DECK[1] - MAG[1], DECK[1] + 1, MAG[0]))
 for zf in (30.0, 60.0):                                                            # Fuge vorne: 2 Magnete quer
     plus(geh, quader(74, 83, -8, 8, zf - 7, zf + 7),
-         huellkoerper([(x, y, z) for y in (-8, 8) for (x, z) in ((73.5, zf + 6.5), (83, zf + 6.5), (83, zf + 16))]))   # greift 0,5 in den Block
+         huellkoerper([(x, y, z) for y in (-8, 8) for (x, z) in ((73.5, zf + 6.5), (83, zf + 6.5), (83, zf + 6.5 + 16.5))]))   # greift 0,5 in den Block
     minus(geh, tropfen("y", -MAG[1] - 0.1, MAG[1] + 0.1, 78.5, zf, MAG[0], -1))   # Tropfen: Spitze zum Deckel (Druck oben)
 schnitt(geh, prisma(okt(SO_R), BODEN, DECK[1]))                                    # Konsolen aussen bündig
 g_l, g_r = haelften(geh)

@@ -61,7 +61,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - Halt mit Magneten an der Grundplatte und an der vorderen Fuge, 2 Zylinderstifte richten aus.
   - Die **Kastenkappe** (weiss, massiv modelliert, mit 15 % Füllung gedruckt) sitzt mit 4 Magneten.
   - Die Zylinderstifte werden **im Gehäuse festgeklebt**, nicht in der Grundplatte.
-  - Alle Magnete 6 × 3 (28 Stück). Magnet-Buckel sitzen auf 45°-Konsolen, die aus der Wand bzw. Ecke wachsen (30.11.: vorher frei beginnende Kegel = Insel, brauchten Stützen). Waagrechte Löcher (Kabelaustritt, Quermagnet) als Tropfen. Motorkasten und Sockelgehäuse drucken ohne Stützen; übrig sind nur Brücken (Kabelloch-Deckel 6,6 mm, Magnettaschen-Böden Ø 6,2 mm).
+  - Alle Magnete 6 × 3 (28 Stück). Magnet-Buckel sitzen auf 60°-Konsolen, die aus der Wand bzw. Ecke wachsen (30.11.: vorher frei beginnende Kegel = Insel, brauchten Stützen). Waagrechte Löcher (Kabelaustritt, Quermagnet) als Tropfen mit 60°-Flanken. Motorkasten und Sockelgehäuse drucken ohne Stützen; übrig sind nur Brücken (Kabelloch-Deckel 8,7 mm, Magnettaschen-Böden Ø 6,2 mm).
 
 ## Rechnung
 

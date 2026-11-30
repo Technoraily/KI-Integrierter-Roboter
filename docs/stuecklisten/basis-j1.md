@@ -35,7 +35,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.9 | Scheibe_GT2_80Z | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **obere Bordscheibe unten**, Nabe oben | 2 Einsätze radial |
 | 1.10 | Motorplatte | 1 | **PETG weiss** | 4 | 5/5 | 40 % Gyroid | keine | flach | – |
 | 1.11 | Motorkasten | 1 | PLA grau | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel mit 45°-Stütze) | Boden unten | 4 Einsätze, 4 Magnete |
-| 1.12 | Sockelgehaeuse_links / _rechts | je 1 | PLA grau | 3 | 4/4 | 15 % Gyroid | keine (Buckel auf 45°-Konsolen, Tropfenlöcher) | **Deckel unten** (umgedreht) | Magnete |
+| 1.12 | Sockelgehaeuse_links / _rechts | je 1 | PLA grau | 3 | 4/4 | 15 % Gyroid | keine (Buckel auf 60°-Konsolen, Tropfenlöcher) | **Deckel unten** (umgedreht) | Magnete |
 | 1.13 | Farbring_J1_links / _rechts | je 1 | PLA rot | 3 | 4/4 | 15 % Gyroid | keine | Taschen unten | Magnete |
 | 1.15 | Schalterhalter | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **Schalterauflage unten**, Lasche zeigt nach oben (Muttertaschen oben offen) | 2 M2-Muttern einlegen |
 | 1.14 | Kastenkappe (massiv) | 1 | PLA weiss | 3 | 4/4 | 15 % Gyroid | keine | Rand unten | Magnete |
