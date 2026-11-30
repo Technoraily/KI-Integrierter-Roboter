@@ -15,7 +15,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 27. November 2026
+## Stand: 30. November 2026
+
+Motorkasten und Sockelgehäuse der Basis sind überarbeitet und drucken jetzt ohne Stützen: Die Magnet-Buckel sitzen auf 45°-Konsolen, die aus der Wand wachsen, waagrechte Löcher sind tropfenförmig. Die STL-Dateien sind neu exportiert.
+
+### Stand: 27. November 2026
 
 Die Kaufteile für die Basis mit J1 sind bestellt. Der erste Gelenktest läuft mit dem vorhandenen ESP32 (FluidNC) vom J2-Prüfstand; das Steuerboard (vorgemerkt: BTT Octopus Pro mit F446) und ein Bedienpult mit Tastern folgen später.
 
