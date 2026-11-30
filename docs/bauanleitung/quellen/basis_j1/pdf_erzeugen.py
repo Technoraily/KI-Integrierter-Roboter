@@ -11,6 +11,7 @@ Braucht: pip install reportlab pillow
 from pathlib import Path
 
 from PIL import Image as PILImage
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -21,6 +22,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (Image, KeepTogether, ListFlowable, ListItem, PageBreak, Paragraph,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
+rl_config.useA85 = 0   # Bilder binär statt als ASCII-Text einbetten (kleiner, schneller)
 HIER = Path(__file__).parent
 BILDER = HIER / "bilder"
 ZIEL = HIER.parents[1] / "Bauanleitung_Basis_J1.pdf"
@@ -51,7 +53,28 @@ BILDTEXT = ParagraphStyle("Bildtext", parent=KLEIN, alignment=TA_CENTER, spaceAf
 BREITE = A4[0] - 40 * mm
 
 
+JPG = HIER / "jpg"   # Zwischenablage (nicht im Repo): Fusion-PNGs sind RGBA, als PNG mit Maske macht das
+JPG.mkdir(exist_ok=True)  # Acrobat extrem träge -> vorher in RGB-JPEG (weisser Grund, 1400 px) umwandeln
+
+
+def als_jpeg(datei):
+    ziel = JPG / (Path(datei).stem + ".jpg")
+    im = PILImage.open(datei)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        grund = PILImage.new("RGB", im.size, (255, 255, 255))
+        grund.paste(im, mask=im.split()[3])
+        im = grund
+    else:
+        im = im.convert("RGB")
+    if im.width > 1400:
+        im = im.resize((1400, round(im.height * 1400 / im.width)), PILImage.LANCZOS)
+    im.save(ziel, "JPEG", quality=85, optimize=True)
+    return ziel
+
+
 def bild(datei, max_hoehe=100 * mm, text=None):
+    datei = als_jpeg(datei)
     w, h = PILImage.open(datei).size
     b = BREITE
     hoehe = b * h / w
