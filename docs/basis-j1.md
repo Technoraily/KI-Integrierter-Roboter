@@ -82,6 +82,9 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
 
 ## Montage (Reihenfolge einhalten, sonst passen die geschlossenen Riemen nicht)
 
+Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pdf), Bilder aus `cad/skripte/anleitung_basis_bilder.py`, PDF aus `bauanleitung/quellen/basis_j1/pdf_erzeugen.py`.
+
+
 1. **Einsätze und Muttern vor dem Anschrauben:**
    - Einschmelzgewinde: Zapfen 3, Bock 3 (2 oben im Rücken, 1 hinten im Rücken für die Spannschraube), Kasten 4, GT2-80-Scheibe 2.
    - Absatz vorne: 1 Einschmelzgewinde waagrecht für den Schalterhalter.

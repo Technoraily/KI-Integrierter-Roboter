@@ -17,7 +17,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 30. November 2026
 
-Motorkasten und Sockelgehäuse der Basis sind überarbeitet und drucken jetzt ohne Stützen: Die Magnet-Buckel sitzen auf 60°-Konsolen, die aus der Wand wachsen, waagrechte Löcher sind tropfenförmig. Die STL-Dateien sind neu exportiert.
+Motorkasten und Sockelgehäuse der Basis sind überarbeitet und drucken jetzt ohne Stützen: Die Magnet-Buckel sitzen auf 60°-Konsolen, die aus der Wand wachsen, waagrechte Löcher sind tropfenförmig. Die STL-Dateien sind neu exportiert. Am Abend kam ein Fehler im Motorkasten ans Licht: Die Motorauflagen hatten 0,5 bis 0,8 mm Luft zur Wand und fielen beim ersten Druck ab. Sie sind jetzt mit der Wand verschmolzen, mit Bambu Studio nachgeslict und neu exportiert.
+
+Neu ist die **[Bauanleitung der Basis J1 (PDF)](docs/bauanleitung/Bauanleitung_Basis_J1.pdf)**: 14 Schritte mit Bildern aus dem CAD (grau = schon verbaut, orange = neu), in der Reihenfolge, die die Montageprüfung vorgibt.
+
+![Bauanleitung Basis J1, Schritt 5](docs/bauanleitung/quellen/basis_j1/bilder/05_nabe_riemen_3m.png)
 
 ### Stand: 27. November 2026
 
@@ -116,6 +120,7 @@ Netzteil (Mean Well LRS-350-24) → Kfz-Sicherung 3 A → CNC-Shield mit TMC2209
 - [Konzept und Projektplan](docs/konzept.md)
 - [Anforderungen](docs/anforderungen.md) und [Parameterliste](docs/parameter.md)
 - [Lastrechnung](docs/lastrechnung.md)
+- [Basis mit J1](docs/basis-j1.md) mit [Stückliste](docs/stuecklisten/basis-j1.md) und [Bauanleitung (PDF)](docs/bauanleitung/Bauanleitung_Basis_J1.pdf)
 - [Stückliste der Kaufteile](docs/bom.md)
 - [Prüfstand Schultergelenk J2](docs/pruefstand-j2.md) mit [vollständiger Stückliste](docs/stuecklisten/pruefstand-j2.md) und [Bauanleitung (PDF)](docs/bauanleitung/Bauanleitung_J2_Pruefstand.pdf)
 - [Motorvermessung](docs/motorvermessung.md) mit [Bauanleitung des Motorprüfstands (PDF)](docs/bauanleitung/Bauanleitung_Motorpruefstand.pdf) und [Stückliste](docs/stuecklisten/motorpruefstand.md)
