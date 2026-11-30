@@ -435,12 +435,16 @@ minus(kas, prisma(einziehen2(kp, WAND), ka["boden"], ka["h"] + 1),
       tropfen("x", ka["xa"] - 2, ka["xa"] + 6, 30, 20, 8.0, 1, 8.5),             # Kabelaustritt M16, Tropfen gekappt: stützfrei
       prisma(okt(SO_R), -1, ka["h"] + 1),
       quader(la["x0"] - 0.3, la["x1"], la["y0"] - 0.3, la["y1"] + 0.3, -1, BODEN + 0.3))
-for sy in (-1, 1):                                                                 # Auflagen mit 45°-Stütze
-    y_in, y_aus = sy * (ka["b"] / 2 - WAND - 8), sy * (ka["b"] / 2 - WAND)
-    xa_, xb_ = ka["xa"] + ka["fase"] + 2, MP_X[1] + 2
+for sy in (-1, 1):                                                                 # Auflagen mit 60°-Keil
+    # 30.11.: Die Innenwand liegt NICHT bei b/2 - WAND (einziehen2 zieht sternförmig zur Mitte, Wand innen
+    # bei |y| 56,5-56,8). Auflage und Keil endeten bei 56,0 -> 0,5-0,8 mm Luftspalt, schwebende Insel,
+    # Slicer stützte, Auflagen fielen beim Druck ab. Jetzt bis |y| 58 in die Wand (>= 1,2 mm Überlappung).
+    y_in, y_aus = sy * (ka["b"] / 2 - WAND - 8), sy * (ka["b"] / 2 - 1.0)
+    xa_, xb_ = ka["xa"] + ka["fase"] - 2, MP_X[1] + 2                               # hinten bis in die Fasenwand (sonst Stützbaum an der Ecke)
     plus(kas, quader(xa_, xb_, y_in, y_aus, m["face"] - 4, m["face"]))
+    h_keil = abs(y_aus - (y_in - sy * 0.5)) * math.tan(math.radians(60))           # gleiche 60°-Ebene, bis in die Wand
     plus(kas, huellkoerper([(x, y, z) for x in (xa_, xb_) for (y, z) in ((y_in - sy * 0.5, m["face"] - 3.5), (y_aus, m["face"] - 3.5),
-                                                                          (y_aus, m["face"] - 3.5 - 14.7))]))   # 60°, greift 0,5 in die Auflage
+                                                                          (y_aus, m["face"] - 3.5 - h_keil))]))   # 60°, greift 0,5 in die Auflage
 for x, y in MAG_KASTEN:
     sy_ = 1 if y > 0 else -1                                                       # 45°-Konsole aus der Seitenwand
     plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), konsole(x, y, ka["h"] - 10, 6, 0, sy_ * 10, -17.3))   # 60°

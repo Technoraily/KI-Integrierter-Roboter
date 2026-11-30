@@ -2,7 +2,7 @@
 
 Stand 26.11.2026, Bauraummodell V2.2 (`cad/skripte/basis_j1.py`). Die STL-Dateien liegen **so, wie das Teil im Arm sitzt**. Wo «umdrehen» steht, das Teil im Slicer um 180° kippen («Auf Fläche legen»).
 
-Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, kein Brim, **keine Stützen** (ausser wo angegeben). Brücken (Ø 6,2-Taschenböden, 8,7-mm-Deckel Kabelloch) brauchen keine: in Bambu Studio «Brücken nicht stützen» eingeschaltet lassen (Standard). Stand STL Motorkasten und Sockelgehäuse: 30.11.2026.
+Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, kein Brim, **keine Stützen** (ausser wo angegeben). Brücken (Ø 6,2-Taschenböden, 8,7-mm-Deckel Kabelloch) brauchen keine. **In Bambu Studio «Stützen aktivieren» AUS lassen.** Ist es an (Baum auto), stützt Bambu auch diese kurzen Brücken, weil «Brücken nicht stützen» im Profil aus ist; dünne Bäume im Kasteninneren können umfallen und den Druck verderben. Stand STL Sockelgehäuse: 30.11.2026, Motorkasten: 30.11.2026 abends (Fix: Motorauflagen hatten 0,5–0,8 mm Luft zur Seitenwand und hingen frei, Slicer stützte sie, sie fielen beim Druck ab; jetzt 1,2 mm in die Wand verschmolzen, mit Bambu Studio nachgeslict: keine Stützen mehr unter den Auflagen).
 
 ## Jetzt druckbar (hängt nicht von der 6810-Passprobe ab)
 
