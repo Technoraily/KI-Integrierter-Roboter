@@ -1,4 +1,4 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 02.12.2026; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 02.12.2026 Feierabend; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Optik in der Formsprache des Arctos-Arms (eigenes Design, keine Arctos-Dateien/Masse). Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
@@ -9,6 +9,7 @@
 - STL exportiert (cad/export/stl/Basis_J1/, Druckeinstellungen.md), ausser Grundplatte, Nabe, Spannring (nach Passprobe 6810) und Schalterhalter (nach Ausmessen KW11).
 ## Entscheidungen
 - J1 ±170°, kein Schleifring, Anschlag ±173°, Referenz Halbmond-Flanke bei 0°, Motorstrom J1 1,0 A. Lager 6810ZZ/608ZZ, O-Ring OD 52 × 1,5, 3M 318 mm, GT2 240 mm.
+- GT2 (Stufe 1) wird über den Motor in Langlöchern gespannt, Motorplatte fest (02.12.).
 - Schalen mit Magneten 6×3; Holzplatte mit Schraubzwingen am Regal (sonst kippt der Arm).
 - Bambu-Profil des Nutzers stützt freie Keile ab 55° nicht (getestet); Nutzer hatte Stützen (Baum auto) an, «Brücken nicht stützen» ist bei ihm aus.
 - Bestand Nutzer: PLA grau/rot/weiss, PETG weiss nur Notfall, 120 Magnete, M3-Einsätze, M5 8–20 mm, Schraubzwingen.

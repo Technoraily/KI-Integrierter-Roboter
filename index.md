@@ -15,7 +15,13 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 30. November 2026
+## Stand: 2. Dezember 2026
+
+Die Motorplatte der Basis war fehlerhaft: Ihre Langlöcher schnitten zusammen mit der Magnet-Aussparung und der Fase zwei schmale Streifen ganz ab, beim Druck hingen sie lose. Jetzt ist die Platte fest verschraubt, und der GT2-Riemen wird wie bei 3D-Druckern über den Motor in seinen Langlöchern gespannt. Alle Stege sind mindestens 3,6 mm breit, der Motorkasten hat passende Böcke für die Einschmelzgewinde. Neu wird vor jedem STL-Export geprüft, dass jedes Druckteil aus genau einem Körper besteht. Bauanleitung, Bilder und Stückliste sind nachgeführt.
+
+![Bauanleitung Basis J1, Schritt 10: Motor und feste Motorplatte](docs/bauanleitung/quellen/basis_j1/bilder/10_motor_gt2.png)
+
+### Stand: 30. November 2026
 
 Motorkasten und Sockelgehäuse der Basis sind überarbeitet und drucken jetzt ohne Stützen: Die Magnet-Buckel sitzen auf 60°-Konsolen, die aus der Wand wachsen, waagrechte Löcher sind tropfenförmig. Die STL-Dateien sind neu exportiert. Am Abend kam ein Fehler im Motorkasten ans Licht: Die Motorauflagen hatten 0,5 bis 0,8 mm Luft zur Wand und fielen beim ersten Druck ab. Sie sind jetzt mit der Wand verschmolzen, mit Bambu Studio nachgeslict und neu exportiert.
 
