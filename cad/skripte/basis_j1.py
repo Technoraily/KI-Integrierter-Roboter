@@ -195,6 +195,13 @@ def konsole(x, y, z, r, dx, dy, dz, n=24):
                          for i in range(n) for (u, v, w) in ((0, 0, 0), (dx, dy, dz))])
 
 
+def langloch_z(x0, x1, y, z0, z1, r):
+    """Senkrechtes Langloch in x-Richtung (Mitten x0..x1), Breite 2r."""
+    k = zyl(x0, y, z0, z1, r)
+    plus(k, zyl(x1, y, z0, z1, r), quader(x0, x1, y - r, y + r, z0, z1))
+    return k
+
+
 def tropfen(achse, a0, a1, q, z, r, oben=1, flach=None, n=24, steil=60):
     """Waagrechtes Loch als Tropfen (Spitze 45° in Druckrichtung oben = oben*z), optional flach gekappt."""
     pk = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)] + [(0, oben * r / math.cos(math.radians(steil)))]   # Flanken 60°
@@ -398,20 +405,24 @@ ka = KASTEN_P
 kp = [(ka["xb"], -ka["b"] / 2), (ka["xb"], ka["b"] / 2), (ka["xa"] + ka["fase"], ka["b"] / 2),
       (ka["xa"], ka["b"] / 2 - ka["fase"]), (ka["xa"], -ka["b"] / 2 + ka["fase"]), (ka["xa"] + ka["fase"], -ka["b"] / 2)]
 MAG_KASTEN = [(x, sy * 53) for x in (-150.0, -100.0) for sy in (-1, 1)]
-MP_X = (XM - 31.0, XM + 30.0)                                                      # Motorplatte, Spannweg nach hinten
-SPANNWEG_M = 7.0
+# 02.12.: Spannen jetzt über den MOTOR in Langlöchern der festen Platte (wie bei 3D-Druckern).
+# Vorher wanderte die Platte 7 mm nach hinten, und ihre Langlöcher bei y ±52 trafen hinten die Magnet-
+# Aussparung und die Fase. Das STL bestand aus 3 Körpern (zwei lose Streifen 2,3 × 8,5 mm).
+# Jetzt: Platte fest mit 4 runden Löchern, ringsum >= 3,8 mm Material; vor jedem Export Körper zählen.
+MP_X = (XM - 31.0, XM + 30.0)                                                      # Motorplatte, fest
+MOT_VOR, MOT_ZURUECK = 3.5, 5.5                                                    # Motorweg: vor = Riemen locker, zurück = Spannen; mehr Weg -> Steg zum Mittelloch < 3,5 mm
 mp = schnitt(prisma(einziehen2(kp, WAND + 0.5), m["face"], m["face"] + 5), quader(MP_X[0], MP_X[1], -80, 80, 0, 60))
-schnitt(mp, prisma([(x + SPANNWEG_M, y) for x, y in einziehen2(kp, WAND + 0.5)], m["face"] - 1, m["face"] + 6))
-minus(mp, zyl(XM, 0, 0, 60, 11.5))
+minus(mp, langloch_z(XM - MOT_ZURUECK, XM + MOT_VOR, 0, 0, 60, 11.5))               # Zentrierbund Ø 22 wandert mit
+MAG_FREI_HI, MAG_FREI_VO = 6.15 + 1.5, 13.0                                        # Buckel r 6 + Konsole 0,15, 1,5 Luft
 for x, y in MAG_KASTEN:
     sy_ = 1 if y > 0 else -1
-    minus(mp, quader(x - 13, x + 13, y - 7 * sy_, y + 10 * sy_, 40, 55))
+    minus(mp, quader(x - MAG_FREI_HI, x + MAG_FREI_VO, y - 7 * sy_, y + 10 * sy_, 40, 55))
 for sx in (-15.5, 15.5):
     for sy in (-15.5, 15.5):
-        minus(mp, quader(XM + sx - 6, XM + sx + 6, sy - 1.7, sy + 1.7, 40, 55))
-AUFLAGE = [(x, sy * 52) for x in (MP_X[0] + 8, MP_X[1] - 10) for sy in (-1, 1)]
+        minus(mp, langloch_z(XM + sx - MOT_ZURUECK, XM + sx + MOT_VOR, sy, 40, 55, 1.7))
+AUFLAGE = [(x, sy * 50.5) for x in (-164.8, -128.0) for sy in (-1, 1)]
 for x, y in AUFLAGE:
-    minus(mp, quader(x - 1.7, x + SPANNWEG_M + 3.4, y - 1.7, y + 1.7, 40, 55))     # Langloch: Platte wandert nach hinten
+    minus(mp, zyl(x, y, 40, 55, 1.7))                                              # Platte fest: rundes Loch Ø 3,4
 ablegen(fest, "Motorplatte", mp, "PETG")
 
 ablegen(kauf, "Riemen_3M_318_15", riemen(0, d3_80 / 2, XZ, d3_16 / 2, Z3[0] + 0.5, Z3[1] - 0.5), "Riemen")
@@ -449,6 +460,13 @@ for x, y in MAG_KASTEN:
     sy_ = 1 if y > 0 else -1                                                       # 45°-Konsole aus der Seitenwand
     plus(kas, zyl(x, y, ka["h"] - 10, ka["h"], 6), konsole(x, y, ka["h"] - 10, 6, 0, sy_ * 10, -17.3))   # 60°
     minus(kas, zyl(x, y, ka["h"] - MAG[1], ka["h"] + 1, MAG[0]))
+for x, y in AUFLAGE:                                                               # 02.12.: kleiner Bock je Einsatz (2 mm Wand innen)
+    sy = 1 if y > 0 else -1
+    y_b, y_aus = sy * 46.5, sy * (ka["b"] / 2 - 1.0)                                 # Keil endet bei y 54 auf z 26,6 (Steckerfeld)
+    plus(kas, quader(x - 5, x + 5, y_b, sy * 49.0, m["face"] - 4, m["face"]))
+    h_b = abs(y_aus - (y_b - sy * 0.5)) * math.tan(math.radians(60))
+    plus(kas, huellkoerper([(xx, yy, zz) for xx in (x - 5, x + 5) for (yy, zz) in ((y_b - sy * 0.5, m["face"] - 3.5), (y_aus, m["face"] - 3.5),
+                                                                                (y_aus, m["face"] - 3.5 - h_b))]))   # 60°, wie die Auflage
 for x, y in AUFLAGE:
     minus(kas, zyl(x, y, m["face"] - 6, m["face"] + 1, INS))
     EINSAETZE.append(("Motorkasten", x, y, m["face"] - 5, x, y, m["face"]))

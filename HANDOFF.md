@@ -1,10 +1,10 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 30.11.2026 abends; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 02.12.2026; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Optik in der Formsprache des Arctos-Arms (eigenes Design, keine Arctos-Dateien/Masse). Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
 - Gestaltung V4 akzeptiert (cad/skripte/arm_gestaltung_v4.py, FUSS = "B"). J2-Endstufe 5M 18:72 mit 25-mm-Riemen, Scheibe Ø 115.
 - **Basis mit J1 V2.2** (cad/skripte/basis_j1.py, Montageprüfung montage_basis.py, Gutachten 8/10: docs/reviews/2026-11-26-basis-j1.md; docs/basis-j1.md; Stückliste docs/stuecklisten/basis-j1.md). Masse dem Nutzer erklärt: Reichweite 450 mm ab J1-Achse, Teller ca. Ø 144, Gehäuseloch Ø 88 nur für das Nabenrohr.
-- 30.11. **Motorkasten-Fix:** Motorauflagen hatten 0,5–0,8 mm Luft zur Wand (einziehen2 zieht sternförmig ein), hingen frei, Slicer stützte, Auflagen fielen ab (Nutzer: Winkel liess sich abnehmen). Jetzt bis |y| 58 und hinten bis in die Fase verschmolzen, mit Bambu-CLI auf dem Nutzerprojekt nachgeslict, Montageprüfung ok, STL neu. Nutzer druckt neu, **Stützen AUS**.
+- 02.12. **Motorplatte-Fix:** STL hatte 3 Körper (Langlöcher y ±52 schnitten mit Magnet-Aussparung und Fase 2 Streifen ab). Neu: Platte fest (4 runde Löcher y ±50,5), Spannen über den Motor in Langlöchern (3,5 vor / 5,5 zurück), alle Stege >= 3,6 mm, Kasten mit kleinen Böcken (60°-Keil) für die Einsätze. Platte + Kasten je 1 Körper, Montageprüfung ok. Nutzer druckt beide neu, **Stützen AUS**. Neue Regel in CLAUDE.md: vor jedem Export Körper zählen.
 - **Bauanleitung Basis J1:** Klick-Anleitung als privates Claude-Artefakt (Link im Claude-Gedächtnis), dazu PDF docs/bauanleitung/Bauanleitung_Basis_J1.pdf. Bilder: cad/skripte/anleitung_basis_bilder.py (Fusion), Text/PDF: docs/bauanleitung/quellen/basis_j1/pdf_erzeugen.py. Nutzer will Anleitungen als Artefakt zum Klicken, **ohne Animationen**, nicht als PDF.
 - STL exportiert (cad/export/stl/Basis_J1/, Druckeinstellungen.md), ausser Grundplatte, Nabe, Spannring (nach Passprobe 6810) und Schalterhalter (nach Ausmessen KW11).
 ## Entscheidungen
@@ -13,7 +13,7 @@
 - Bambu-Profil des Nutzers stützt freie Keile ab 55° nicht (getestet); Nutzer hatte Stützen (Baum auto) an, «Brücken nicht stützen» ist bei ihm aus.
 - Bestand Nutzer: PLA grau/rot/weiss, PETG weiss nur Notfall, 120 Magnete, M3-Einsätze, M5 8–20 mm, Schraubzwingen.
 ## Offen
-- Rückmeldung zum neu gedruckten Motorkasten (Winkel wachsen ca. Schicht 110–220 aus der Wand).
+- Rückmeldung zu neu gedruckter Motorplatte und Motorkasten. Anleitungsbild 10 zeigt noch die alte Platte (Bild neu rendern, anleitung_basis_bilder.py).
 - Frage an Nutzer: alte PDF-Anleitung behalten oder löschen? Acrobat hing (RGBA-Bilder); Prozesse auf Wunsch beendet, Ursache in Acrobat unklar.
 - Basis-Teile bestellt 27.11., Lieferung offen. Passprobe 6810 drucken/melden → Grundplatte/Nabe/Spannring exportieren; KW11 ausmessen → Schalterhalter; danach Bilder, PDF, Artefakt nachführen.
 - Steckerfeld mit der Säule (Platzhalter ragt 0,4 mm in den +y-Auflagekeil, Montageprüfung meldet 9 mm³); Kabelschlaufe ±170° in der Säule.

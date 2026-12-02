@@ -315,15 +315,17 @@ s += schritt(
     10, "Motor, Motorplatte und GT2-Riemen", "10_motor_gt2.png",
     "Motorplatte (PETG) mit Motor darunter liegt auf den beiden Auflagen im Kasten. Der GT2-Riemen geht vom "
     "20er-Ritzel zur 80er-Scheibe.",
-    "Motor 17CS04A, Motorplatte, Ritzel GT2 20 Z, 4 × M3 × 10 mit Scheibe DIN 125 (Motor), 4 × M3 × 10 mit "
-    "grosser Scheibe DIN 9021 (Platte), Inbus 2,5 und 1,5.",
-    ["Motor von unten an die Motorplatte schrauben: 4 × M3 × 10 mit Scheibe.",
+    "Motor 17CS04A, Motorplatte, Ritzel GT2 20 Z, 4 × M3 × 10 mit grosser Scheibe DIN 9021 (Motor, "
+    "Langlöcher), 4 × M3 × 10 mit Scheibe DIN 125 (Platte), Inbus 2,5 und 1,5.",
+    ["Motor von unten an die Motorplatte halten und die 4 × M3 × 10 mit grosser Scheibe von oben "
+     "<b>nur leicht</b> eindrehen: Der Motor muss in den Langlöchern noch gleiten.",
      "GT2-20-Ritzel auf die Motorwelle stecken, auf gleiche Höhe wie die 80er-Scheibe bringen, Madenschraube "
      "auf die flache Stelle der Motorwelle anziehen.",
-     "Platte mit Motor von oben in den Kasten setzen, sie liegt auf den beiden Auflagen.",
-     "GT2-Riemen vom Schritt 8 auf das Ritzel legen.",
-     "Platte nach hinten schieben, bis der Riemen gespannt ist: ca. <b>300 Hz</b> auf 64,5 mm freier Länge "
-     "(ca. 20 N). Dann die 4 × M3 × 10 mit grosser Scheibe in die Auflagen festziehen."],
+     "Platte mit Motor von oben in den Kasten setzen und mit 4 × M3 × 10 mit Scheibe in die Auflagen "
+     "festschrauben. Die Platte bewegt sich danach nicht mehr.",
+     "Motor ganz nach vorne schieben, GT2-Riemen vom Schritt 8 auf das Ritzel legen.",
+     "Motor nach hinten ziehen, bis der Riemen gespannt ist: ca. <b>300 Hz</b> auf 64,5 mm freier Länge "
+     "(ca. 20 N). Dann die 4 Motorschrauben festziehen."],
     "Im Steuergerät den Motorstrom für J1 auf <b>1,0 A</b> begrenzen. Mit vollem Strom wären beide Riemen "
     "überlastet. So verliert der Motor bei einem Zusammenstoss Schritte, bevor ein Riemen Schaden nimmt.")
 
@@ -374,7 +376,7 @@ s += [PageBreak(),
       Paragraph("Wartung: Schalen abnehmen und Riemen wechseln", H1),
       liste(["Zuerst die Kastenkappe abheben, dann den Farbring.",
              "Jede Gehäusehälfte 4 mm anheben (von den Stiften), 3 mm nach vorne und seitlich wegziehen.",
-             "<b>GT2-Riemen wechseln:</b> 4 Schrauben der Motorplatte lösen, Platte nach vorne, Riemen tauschen, "
+             "<b>GT2-Riemen wechseln:</b> 4 Motorschrauben lösen, Motor nach vorne, Riemen tauschen, "
              "neu spannen (Schritt 10).",
              "<b>3M-Riemen wechseln:</b> Der Riemen umschliesst den Zapfen. Dafür müssen Arm, Spannring und Nabe "
              "herunter (Schritte 11 bis 5 rückwärts). Das ist bei dieser Bauart normal."])]

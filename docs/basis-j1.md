@@ -33,7 +33,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - Befestigt mit 4 Langlöchern und M3-Muttern unten in der Lasche.
 - **Spannen:**
   - **Stufe 2:** Bock **nach hinten (−x)** ziehen, mit der Spannschraube M3 × 16 aus dem festen Klotz hinter dem Bockrücken (bei y 35). Die Spannung bleibt so stehen und kriecht nicht zurück.
-  - **Stufe 1:** Motorplatte nach hinten schieben (7 mm Weg, Langlöcher 12 mm).
+  - **Stufe 1:** Motor in den Langlöchern der festen Motorplatte nach hinten ziehen (Weg 4 mm vor bis 6 mm zurück, wie bei 3D-Druckern). Die Platte ist seit 02.12. mit 4 runden Löchern fest verschraubt (vorher wanderte sie 7 mm, ihre Langlöcher schnitten zwei Streifen ab).
   - Sollspannung (Richtwert, gerechnet mit geschätzter Riemenmasse, nicht geprüft):
     - 3M ca. **70 N**: freie Länge 75 mm schwingt mit ca. **270 Hz**. Bei 50 N könnte der Riemen überspringen, bevor der Motor Schritte verliert (Gutachten Runde 2).
     - GT2 ca. **20 N**: freie Länge 64,5 mm schwingt mit ca. **300 Hz**.
@@ -105,7 +105,7 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
 
    Danach die Madenschrauben auf die D-Flächen anziehen.
 9. Stufe 2 spannen: Spannschraube anziehen, bis die Sollspannung erreicht ist, dann die 4 Bockschrauben festziehen.
-10. Motor unter die Motorplatte (4 × M3 × 10 mit Scheibe), GT2-20-Ritzel auf die Welle, Platte mit Motor in den Kasten. GT2-Riemen auflegen, nach hinten spannen, 4 × M3 × 10 festziehen.
+10. Motor unter die Motorplatte (4 × M3 × 10 mit grosser Scheibe, nur leicht), GT2-20-Ritzel auf die Welle, Platte mit Motor in den Kasten und mit 4 × M3 × 10 festschrauben. Motor nach vorne, GT2-Riemen auflegen, Motor nach hinten spannen, Motorschrauben festziehen.
 11. Endschalter am Tisch auf den Halter schrauben (2 × M2 × 12, Muttern unten). Den Halter mit der Rolle voran von vorne auf den Absatz schieben und mit M3 × 10 festschrauben. Kabel anstecken.
 12. Gehäusehälften aufsetzen (Stifte, Magnete), Farbring aufsetzen, Kappe aufsetzen.
 

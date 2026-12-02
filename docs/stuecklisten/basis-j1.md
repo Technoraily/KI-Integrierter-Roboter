@@ -70,8 +70,8 @@ Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). 
 | 3.4 | Senkschraube M3 × 16, ISO 10642 | 2 | Bockdeckel | 1 (Set) | klären |
 | 3.5 | Zylinderschraube M3 × 16, ISO 4762 | 1 | Spannschraube Bock | (Set) | klären |
 | 3.6 | Mutter M3, ISO 4032 | 4 | unten in der Lasche (Bock) | – | klären |
-| 3.7 | Unterlegscheibe M3, DIN 125 | 7 | Motor 4, Spannschraube 1, Einstellscheiben Schalterhalter 2 | 1 | klären |
-| 3.7a | Unterlegscheibe M3 gross, **DIN 9021** (Langlöcher) | 8 | Bock 4, Motorplatte 4 | 1 | offen |
+| 3.7 | Unterlegscheibe M3, DIN 125 | 7 | Motorplatte 4, Spannschraube 1, Einstellscheiben Schalterhalter 2 | 1 | klären |
+| 3.7a | Unterlegscheibe M3 gross, **DIN 9021** (Langlöcher) | 8 | Bock 4, Motor 4 | 1 | offen |
 | 3.8 | Madenschraube M3 × 6, ISO 4029 | 2 | GT2-80 auf der Welle (die Kaufritzel bringen eigene mit) | 1 (Set) | klären |
 | 3.9 | Zylinderschraube M2 × 12 (und M2 × 10 als Reserve) | 2 | Endschalter auf dem Halter (Schalter 6,4 + Halter 4) | 1 (Set) | klären |
 | 3.10 | Mutter M2 | 2 | Endschalter, unten im Halter | (Set) | klären |
