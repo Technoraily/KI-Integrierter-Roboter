@@ -13,7 +13,7 @@
 - Bambu-Profil des Nutzers stützt freie Keile ab 55° nicht (getestet); Nutzer hatte Stützen (Baum auto) an, «Brücken nicht stützen» ist bei ihm aus.
 - Bestand Nutzer: PLA grau/rot/weiss, PETG weiss nur Notfall, 120 Magnete, M3-Einsätze, M5 8–20 mm, Schraubzwingen.
 ## Offen
-- Rückmeldung zu neu gedruckter Motorplatte und Motorkasten. Anleitungsbild 10 zeigt noch die alte Platte (Bild neu rendern, anleitung_basis_bilder.py).
+- Rückmeldung zu neu gedruckter Motorplatte und Motorkasten.
 - Frage an Nutzer: alte PDF-Anleitung behalten oder löschen? Acrobat hing (RGBA-Bilder); Prozesse auf Wunsch beendet, Ursache in Acrobat unklar.
 - Basis-Teile bestellt 27.11., Lieferung offen. Passprobe 6810 drucken/melden → Grundplatte/Nabe/Spannring exportieren; KW11 ausmessen → Schalterhalter; danach Bilder, PDF, Artefakt nachführen.
 - Steckerfeld mit der Säule (Platzhalter ragt 0,4 mm in den +y-Auflagekeil, Montageprüfung meldet 9 mm³); Kabelschlaufe ±170° in der Säule.
