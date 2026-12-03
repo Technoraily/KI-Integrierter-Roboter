@@ -115,6 +115,10 @@ def netz(comp, name, punkte, f="Weiss"):
         if any(_skalar(nn, e[0]) > 0.995 and abs(dd - e[1]) < 1.5 for e in ebenen):
             continue
         mitte_f = tuple((P[a][k] + P[b][k] + P[c][k]) / 3.0 for k in range(3))
+        # einzelne Ebene gezielt nach aussen schieben (z.B. Schulter V6: Schräge über Z80, Entscheid Nutzer 05.12.)
+        for n0, sch in globals().get("EBENE_SCHIEBEN", {}).get(name, []):
+            if _skalar(nn, n0) > 0.99:
+                mitte_f = tuple(mitte_f[k] + nn[k] * sch for k in range(3))
         ebenen.append((nn, dd, mitte_f, l))
     ebenen.sort(key=lambda e: -e[3])
     xs = [p[0] for p in P]; ys = [p[1] for p in P]; zs = [p[2] for p in P]

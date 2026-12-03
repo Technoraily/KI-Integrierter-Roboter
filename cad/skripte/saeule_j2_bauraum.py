@@ -199,7 +199,11 @@ ablegen(S, "Riemen_GT2_%d_10" % LGT2, riemen(MO, R2K, VW, R2G, *Y_GT2), "RiemenG
 
 # ---------------------------------------------------------------- Motor 60 mm, Bremse (Annahme)
 h = K_MOTOR / 2
-ablegen(S, "Motor_J2_60", quader(MO[0] - h, MO[0] + h, Y_MOTOR[0], Y_MOTOR[1], MO[1] - h, MO[1] + h), "Motor")
+# Gehäuse mit Eckfasen 3 mm (typisch NEMA 17, am echten Motor nachmessen; die Schale Rücken braucht >= 3 mm)
+_f3 = 3.0
+ablegen(S, "Motor_J2_60", prisma_xz([(MO[0] + sx * h, MO[1] + sz * (h - _f3)) for sx in (-1, 1) for sz in (-1, 1)] +
+                                    [(MO[0] + sx * (h - _f3), MO[1] + sz * h) for sx in (-1, 1) for sz in (-1, 1)],
+                                    Y_MOTOR[0], Y_MOTOR[1]), "Motor")
 ablegen(S, "Bremse_Annahme_D40x30", zyl_y(*MO, Y_BREMSE[0], Y_BREMSE[1], R_BREMSE), "Bremse")
 
 einfuegen()

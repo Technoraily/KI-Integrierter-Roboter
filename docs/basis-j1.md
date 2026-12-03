@@ -21,7 +21,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - Das untere Lager wird **von unten** eingepresst (Bohrung darunter Ø 66), das obere von oben.
   - Dazu der **Halbmond** (halber Ring r 37–44) für den Endschalter und ein **Mitnehmer** für den festen Anschlag.
 - **Schnittstelle zur Säule** (gleich bei jeder späteren Basis):
-  - Lochbild 4 × M5 bei (45, ±20) und (−50, ±20) (geändert 04.12.2026, vorher Ø 120), die Muttern sitzen unten im Teller.
+  - Lochbild 4 × M5 bei (45, ±20), (−50, 20) und (−60, −8) (geändert 04.12. und 05.12.2026, vorher Ø 120; hinten links wegen der Kabelrinne verschoben), die Muttern sitzen unten im Teller.
   - Zentrierzapfen der Säule **Ø 65,0 in der Nabenbohrung Ø 65,2, höchstens 8 mm tief, innen ≥ Ø 58 frei**. Darunter steht der feste Spannring (Schraubenköpfe bis z 94), und die drehende Säule darf ihn nicht berühren.
 - **Antrieb 20:1:**
   - Stufe 1: **GT2 20:80**, Riemen 240 mm, Achsabstand 67,3.

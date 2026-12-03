@@ -23,6 +23,12 @@ Die Schulter J2 hat ihre Form gefunden (**Schulter V6**). Der Motor liegt quer i
 
 ![Riemenschutz an J2](cad/renders/schulter_v6_riemenschutz.png)
 
+**Abends:** Das Gerüst der Säule ist komplett (Lagerschieber zum Spannen von Welle Z, Motorhalter, Parkanschlag mit Gummipuffer bei −48°, Räder und Wellen). Die Kabel laufen durch eine **Kabel-Uhrfeder** (flaches Kabelband als Spirale in einer Dose, wie im Lenkrad eines Autos) statt sich im Hohlzapfen zu verdrillen, danach in einer offenen Rinne mit Klipsdeckel hoch in die linke Wange. Dazu die **echten Schalen**: zwei Wangen, Fuss und Rücken aus PLA, 2 mm Wand, mit Magneten 6 × 3 mm ohne Werkzeug abnehmbar.
+
+![Echte Schalen der Säule J2](cad/renders/saeule_j2_schalen_uebersicht.png)
+
+![Kabel-Uhrfeder von oben](cad/renders/saeule_j2_uhrfeder_oben.png)
+
 ### Stand: 2. Dezember 2026
 
 Die Motorplatte der Basis war fehlerhaft: Ihre Langlöcher schnitten zusammen mit der Magnet-Aussparung und der Fase zwei schmale Streifen ganz ab, beim Druck hingen sie lose. Jetzt ist die Platte fest verschraubt, und der GT2-Riemen wird wie bei 3D-Druckern über den Motor in seinen Langlöchern gespannt. Alle Stege sind mindestens 3,6 mm breit, der Motorkasten hat passende Böcke für die Einschmelzgewinde. Neu wird vor jedem STL-Export geprüft, dass jedes Druckteil aus genau einem Körper besteht. Bauanleitung, Bilder und Stückliste sind nachgeführt.

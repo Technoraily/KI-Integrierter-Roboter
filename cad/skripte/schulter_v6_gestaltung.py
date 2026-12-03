@@ -45,7 +45,8 @@ K = komponente(root, NAME_SCHULTER)
 # ---------------------------------------------------------------- Säule zwischen den Wangen (2 konvexe Teile)
 # Hinten: über Motor (x -125..-83, z 128..170) und Ritzel Z18; Unterseite hinten schräg (schwebt über dem
 # J1-Kasten, lehnt sich nicht daran an). Oben ausserhalb r 64 um J2 (Oberarm-Fuss).
-um_hinten = [(-104.0, Z_TELLER + 0.5), (-131.0, 134.0), (-131.0, 170.0), (-121.0, 179.0), (-84.0, 179.0),
+# Variante B 04.12.: Rücken über Querjoch erhöht (-92/191, -70/190); vorher (-84/179)
+um_hinten = [(-104.0, Z_TELLER + 0.5), (-131.0, 134.0), (-131.0, 170.0), (-121.0, 179.0), (-92.0, 191.0), (-70.0, 190.0),
              (-52.0, 162.0), (-40.0, 130.0), (-40.0, Z_TELLER + 0.5)]
 um_vorn = [(-40.5, Z_TELLER + 0.5), (-40.5, 130.0), (30.0, 127.0), (55.0, 118.0), (60.0, Z_TELLER + 0.5)]
 edelstein_beide(K, "Saeule_Ruecken", um_hinten, Y_IN, 8.0, 2.5)
@@ -53,6 +54,10 @@ edelstein_beide(K, "Saeule_Fuss", um_vorn, Y_IN, 8.0, 2.5)
 
 # ---------------------------------------------------------------- Wangen: gleicher Umriss beidseitig
 um_w = kreis2(*J2, 42.0, 12, 0.0) + ring(*ZW, R3G + 1.0 + 1.3 + WAND + 3.0) + ring(*MO, R_BREMSE + 1.5 + WAND)
+# 05.12. (Entscheid Nutzer): schräge Fläche oben hinten an beiden Wangen 2 mm nach aussen (weniger abgeschrägt),
+# sonst liegen Z80 und 3M-Riemen nur 0,6..0,7 mm unter der Haut und eine 2-mm-Schale passt nicht.
+EBENE_SCHIEBEN = {"Wange_Schale_R": [((-0.5737, 0.4914, 0.6553), 2.0)],
+                  "Wange_Schale_L": [((-0.5737, -0.4914, 0.6553), 2.0)]}
 for sgn, s_ in ((1, "R"), (-1, "L")):
     kern = [(x, sgn * (Y_IN - T_KERN), z) for x, z in einziehen2(um_w, -1.5)]
     kern += [(x, sgn * Y_IN, z) for x, z in einziehen2(um_w, -1.5)]
@@ -64,13 +69,30 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
 # Riemenschutz (dunkel, fest): Band r 60,3..62 zwischen den Scheiben (y ±13), über der Umschlingung des Riemens,
 # gehalten unten vorn auf dem Säulenfuss und oben hinten über eine Leiste aussen am oberen Riementrum.
 # Der Oberarm greift wie eine Gabel an die Scheiben (in der Mitte erst ab r 63).
-R_FUSS, R_BAND = (62.0, 62.5), (60.3, 62.0)
+R_FUSS, R_BAND = (62.0, 62.5), (61.3, 62.8)   # Band 1,5 dick, ca. 1,9 mm Luft zum Riemen (04.12.)
+# Parkanschlag: Stift fest in den Platten bei Polarwinkel phi (Grad, atan2(z - z_J2, x)), Radius r um J2.
+# Anschläge (Stiftmitte am Nutende): hinten J2 = -47° (Parkplatz, Software-Grenze -45°), vorn +92° (Grenze +90°).
+PARK = dict(r=46.0, phi=210.0, hinten=-47.0, vorn=92.0, tiefe=6.5)
+_oa = [o for o in root.allOccurrences if o.component.name == "Oberarm_J2"][0]
+_m = _oa.transform2
+AKT_J2 = math.degrees(math.atan2(_m.getCell(0, 2), _m.getCell(2, 2)))     # Lage des Arms im Modell
+_a0, _a1 = PARK["phi"] + PARK["hinten"] - AKT_J2, PARK["phi"] + PARK["vorn"] - AKT_J2
+_PARK_W = [_a0 + (_a1 - _a0) * i / 28 for i in range(29)]
 for sgn, s_ in ((1, "R"), (-1, "L")):
     um = [(J2[0] + R_FUSS[1] * math.cos(math.pi / 24 + i * math.pi / 12),
            J2[1] + R_FUSS[1] * math.sin(math.pi / 24 + i * math.pi / 12)) for i in range(24)]
     pts = [(x, sgn * 14.0, z) for x, z in um] + [(x, sgn * 31.0, z) for x, z in um]
     pts += [(x, sgn * 33.0, z) for x, z in einziehen2(um, 3.0)]
-    netz(K, "Oberarm_Fuss_Scheibe_" + s_, pts, "Anthrazit")
+    _sch = netz(K, "Oberarm_Fuss_Scheibe_" + s_, pts, "Anthrazit")
+    # Parkanschlag (04.12.): Bogennut aussen in der Scheibe, Stift M5 mit Gummiring in der Platte (saeule_j2.py)
+    for _i in range(len(_PARK_W) - 1):
+        _w0, _w1 = math.radians(_PARK_W[_i]), math.radians(_PARK_W[_i + 1])
+        _q = [(J2[0] + rr * math.cos(w), J2[1] + rr * math.sin(w)) for rr in (PARK["r"] - 5, PARK["r"] + 5) for w in (_w0, _w1)]
+        tbm.booleanOperation(_sch, prisma_xz(_q, sgn * (33.0 - PARK["tiefe"]) if sgn > 0 else -34.0,
+                                             34.0 if sgn > 0 else -(33.0 - PARK["tiefe"])), adsk.fusion.BooleanTypes.DifferenceBooleanType)
+    for _w in (_PARK_W[0], _PARK_W[-1]):
+        _c = (J2[0] + PARK["r"] * math.cos(math.radians(_w)), J2[1] + PARK["r"] * math.sin(math.radians(_w)))
+        tbm.booleanOperation(_sch, zyl_y(*_c, sgn * (33.0 - PARK["tiefe"]), sgn * 34.0, 5.0), adsk.fusion.BooleanTypes.DifferenceBooleanType)
 
 _th = math.atan2(ZW[1] - J2[1], ZW[0] - J2[0])
 _a = math.acos((R5G + 2.0 - (R5K + 2.0)) / C3)

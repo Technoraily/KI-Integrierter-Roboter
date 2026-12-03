@@ -8,7 +8,7 @@ Antrieb 20:1: GT2 20:80 (Riemen 240) und 3M 16:80 (Riemen 318, damit die Zwische
 ausserhalb des Tellers liegt). Bock zweiteilig (oberer Arm flach gedruckt), 4 Langlöcher
 mit Muttern in der Grundplatten-Lasche, Spannschraube M3 × 25.
 Schalen: Sockelgehäuse und Farbring zweiteilig, Kappe auf dem Kasten, Magnete 6 × 3.
-Schnittstelle zur Säule: 4 × M5 bei (45, ±20) und (-50, ±20) (Muttern im Teller, Stand 04.12.), Zentrierzapfen der
+Schnittstelle zur Säule: 4 × M5 bei (45, ±20), (-50, 20) und (-60, -8) (Muttern im Teller, Stand 05.12.), Zentrierzapfen der
 Säule Ø 65,0 in der Nabenbohrung Ø 65,2, höchstens 8 mm tief, innen ≥ Ø 58 frei.
 V1 (vor dem Gutachten) liegt in basis_j1_v1.py.
 
@@ -345,7 +345,7 @@ minus(nabe, zyl(0, 0, n["z0"] - 1, LU, 33.0),                                   
       zyl(0, 0, LO, fz1 + 1, L6810["sitz"] / 2))
 # 04.12.2026 (Entscheid Nutzer): Lochbild unter die Schale der Säule V6 verschoben, von oben erreichbar.
 # Unsymmetrisch (vorn x 45, hinten x -50): die Säule passt nur in einer Richtung.
-M5_POS = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-50.0, -20.0)]
+M5_POS = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-60.0, -8.0)]   # 05.12.: hinten links verschoben (Kabelrinne)
 for x, y in M5_POS:
     minus(nabe, zyl(x, y, fz0 - 1, fz1 + 1, 2.75), prisma([(x + u, y + v) for u, v in vieleck(4.7, 6)], fz0 - 1, fz0 + 4.5))
 ablegen(dreh, "Nabe_Drehteller", nabe, "Anthrazit")

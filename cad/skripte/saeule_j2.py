@@ -14,7 +14,7 @@ exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\schulter_v6_gestaltung
 NAME_GERUEST = "Saeule_J2"
 Z_BODEN = (Z_TELLER, Z_TELLER + 8.0)
 D_LAGER = 22.2                       # 608, liegend gedruckt (Toleranztest 18.10.)
-M5_SAEULE = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-50.0, -20.0)]   # wie basis_j1.py M5_POS (04.12.)
+M5_SAEULE = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-60.0, -8.0)]   # wie basis_j1.py M5_POS (05.12.)
 HUB = 3.0                            # Spannweg ±
 SPALT_SCHALE = 3.0                   # Platte bleibt 3 mm innerhalb der Schalenkontur (Haut 2 + 1 Luft)
 
@@ -40,6 +40,15 @@ def prisma_xy(pts, z0, z1):
     return k
 
 
+def prisma_yz_x(pts, x0, x1):
+    """Konvexes Prisma: Umriss in (y, z), Dicke in x (prisma_xz mit (-y, z), dann um z um -90° gedreht)."""
+    k = prisma_xz([(-y, z) for y, z in pts], x0, x1)
+    m = adsk.core.Matrix3D.create()
+    m.setToRotation(math.radians(-90), V(0, 0, 1), P(0, 0, 0))   # (x, y, z) -> (y, -x, z)
+    tbm.transform(k, m)
+    return k
+
+
 DIFF = adsk.fusion.BooleanTypes.DifferenceBooleanType
 UNION = adsk.fusion.BooleanTypes.UnionBooleanType
 
@@ -48,36 +57,534 @@ for i in range(root.occurrences.count - 1, -1, -1):
         root.occurrences.item(i).deleteMe()
 G = komponente(root, NAME_GERUEST)
 
-U_ZW = einheit(ZW, J2)               # Spannrichtung Welle Z (zur J2-Achse hin)
-U_MO = einheit(MO, J2)               # Spannrichtung Motor
+U_MO = einheit(MO, J2)               # Spannrichtung Motor (GT2)
+HUB_MOTOR = 1.5                      # Motor ±1,5 (Riemen werden beim Einschieben der Wellen aufgelegt)
 um_platte = [(x, max(z, Z_BODEN[1])) for x, z in einziehen2(um_w, SPALT_SCHALE)]
 
+
+def konvex(pts):
+    """Konvexer Hilfskörper (wie netz, aber nicht abgelegt)."""
+    k = netz(G, "_tmp", pts)
+    _wartend[G.entityToken][1].pop()
+    return k
+
+
+def tropfen_z(x, y, z0, z1, r, oben):
+    """Loch entlang z, im Druck waagrecht: Tropfenspitze zur Druck-Oberseite (oben = +1/-1 in y)."""
+    pts = [(x + r * math.cos(2 * math.pi * i / 24), y + r * math.sin(2 * math.pi * i / 24)) for i in range(24)]
+    pts.append((x, y + oben * r * math.sqrt(2)))
+    return prisma_xy(pts, z0, z1)
+
+
+# ---------------------------------------------------------------- 1. Lagerschieber Welle Z (beide Seiten gleich)
+# Welle Z läuft in 608 in einem Schieber, der in einem Fenster der Platte SENKRECHT gleitet (nach unten = beide
+# Riemen 3M und 5M straffer; Abstand zum GT2-Riemen wird dabei grösser). vordere Flanke 60° (Schieber kann nicht nach
+# innen durchfallen; hinten gerade, weil dort die Bremse dicht vorbeigeht). Gespannt von unten: Sechskantschraube M3x16 durch Bock an der
+# Platten-Aussenseite in Einschmelzgewinde der Lasche am Schieber; Gabelschlüssel 5,5 von hinten.
+SB_B, SB_K = 14.6, 18.0              # halbe Breite innen / aussen (Flanke 60°)
+SB_Z = (ZW[1] - 19.3, ZW[1] + 14.6)  # Schieber z (nominal)
+SB_HOCH, SB_TIEF = 0.7, 3.2          # Spannweg auf / ab
+LA = (ZW[1] - 19.3, ZW[1] - 9.5)     # Lasche z
+BOCK = (LA[0] - 3.9 - 6.5, LA[0] - 3.9)  # Bock z (Schraube M3x16, Kopf darunter)
+y_i, y_c, y_a = Y_PLATTE, Y_PLATTE + 2.1, Y_PLATTE + T_PLATTE   # 35 / 37,1 / 43
+
+
+def schieber_form(sgn, sp, b, k, z0, z1, y_aus):
+    pts = []
+    for yy, hw in ((y_i - 1 if sp else y_i, b), (y_c, b), (y_aus, k)):
+        for xx in (ZW[0] - b, ZW[0] + hw):           # nur die vordere Flanke 60° (hinten liegt die Bremse)
+            for zz in (z0, z1):
+                pts.append((xx, sgn * yy, zz))
+    return konvex(pts)
+
+
+# 5. Querverbindung: Suche im CAD (04.12.) ergab zwischen den Platten innerhalb der Schale nur direkt über dem Boden
+# freien Platz (sonst Motor, Riemen, Lagerschieber oder Oberarm -50..+90°). Darum: unten Boden mit 2 Füssen je Platte,
+# oben die J2-Achse als Zuganker (Distanzhülsen innen bis zu den Armlagern, Klemmringe aussen).
+QUER = []
+# Querjoch hinten oben (04.12.): einziger Platz für eine Verbindung oben liegt hinter dem roten Riemen über dem
+# Säulenkörper; trägt zugleich den Riemenschutz. Sichtbar (dunkel) zwischen den Wangen.
+JOCH = (-86.0, -75.0, 177.0, 188.0)                  # x0, x1, z0, z1
+JOCH_M = ((JOCH[0] + JOCH[1]) / 2, (JOCH[2] + JOCH[3]) / 2)
+JOCH = (JOCH[0], JOCH[1], JOCH[2], 187.0)            # 05.12.: oben 1 mm tiefer, aussen gefast (Schale Rücken)
+JOCH_LA = (-81.0, -74.0, 170.0, 181.0)                # Laschen an den Platten (x0, x1, z0, z1), |y| 29..35
+JOCH_S = ((JOCH_LA[0] + JOCH_LA[1]) / 2, 175.5)       # Schraube M3 von aussen durch die Platte in die Lasche
+# Doppelrad (GT2 Z72 + 3M Z16, ein Druckteil) läuft auf 2 x 688ZZ (8x16x5) auf der festen J2-Achse
+Y_DR = (Y_GT2[0] - BORD - 0.2 + 0.0, Y_3M[1] + 1.0)        # 44,3 .. 75,5
+# Kabelweg (04.12.): J1-Hohlzapfen (Mitte) -> über den Boden nach hinten links -> vor dem vorderen Fuss durch die
+# Platte L -> in der linken Wange hoch zur Übergabe an J2 (Übergabe in den Oberarm: mit dem Oberarm festlegen)
+KW_X = (-39.0, -20.0)
+# 04.12. abends: J1-Kabel als Uhrfeder (Spirale) in einer Dose im Säulenboden statt verdrillt (Entscheid Nutzer, Variante C)
+# 05.12.: Dose bis auf den Teller abgesenkt (Boden der Dose = Unterseite Säulenboden), sonst ragt sie aus dem Säulenfuss
+UF = dict(r_kern=15.5, r_kern_i=12.75, r_dose=29.0, wand=2.0, band_h=17.0, band_t=3.6, w_aus=-160.0, w_ein=20.0)
+UF["z_band"] = Z_TELLER + 3.0                       # Unterkante Band (Dosenboden 2 mm + 1 mm Luft)
+UF["z_oben"] = UF["z_band"] + UF["band_h"] + 1.0    # 124,5
+_wa = math.radians(UF["w_aus"])
+_aus = ((UF["r_dose"] + UF["wand"] + 3.0) * math.cos(_wa), (UF["r_dose"] + UF["wand"] + 3.0) * math.sin(_wa))
+# 9. Kabelweg (05.12., Rinne mit Klipsdeckel): Band aus dem Dosenschlitz -> Rinne auf dem Boden (Bogen R 20) -> durch die
+# Kerbe der Platte L -> Kanalbogen R 20 in der linken Wange (eigenes Druckteil) -> senkrecht hoch bis z 178.
+# Übergabe in den Oberarm wird mit dem Oberarm festgelegt.
+KW_RI, KW_W = 5.5, 1.6                 # Rinne innen halbe Breite (Bündel Ø 10 + Luft), Wand
+KW_Z = Z_BODEN[1] + 5.0                # Kabelmitte 116,5 (liegt auf dem Boden)
+KW_X = -46.5                           # Kreuzung der Platte L (Kanalebene in der Wange)
+KW_R = 20.0                            # Biegeradius der Bögen
+KW_ZE = 178.0                          # Ende oben in der Wange
+_d = (math.cos(_wa), math.sin(_wa))
+_E = ((UF["r_dose"] + UF["wand"]) * _d[0], (UF["r_dose"] + UF["wand"]) * _d[1])
+
+
+def _bahn_boden(n=24):
+    """Mittellinie der Bodenrinne (x, y): gerade aus dem Schlitz, Linksbogen R 20 auf Richtung -y, gerade bis zur Platte."""
+    nl = (-_d[1], _d[0])                                  # linke Normale
+    if nl[1] > 0:
+        nl = (_d[1], -_d[0])
+    # Startpunkt des Bogens so, dass er bei x = KW_X auf -y endet
+    L = (KW_X + KW_R - KW_R * nl[0] - _E[0]) / _d[0]
+    pa = (_E[0] + L * _d[0], _E[1] + L * _d[1])
+    c = (pa[0] + KW_R * nl[0], pa[1] + KW_R * nl[1])
+    w0 = math.atan2(pa[1] - c[1], pa[0] - c[0])
+    w1 = math.pi                                          # Ende links vom Zentrum -> Richtung -y
+    pts = [_E] + [(c[0] + KW_R * math.cos(w0 + (w1 - w0) * i / n), c[1] + KW_R * math.sin(w0 + (w1 - w0) * i / n)) for i in range(n + 1)]
+    pts.append((KW_X, -Y_PLATTE + 0.4))
+    return pts
+
+
+def _bahn_wange(n=24):
+    """Mittellinie des Wangenkanals (y, z) in der Ebene x = KW_X."""
+    y0 = -(Y_PLATTE + T_PLATTE + 3.0)                     # Bogen beginnt 3 mm vor der Platte (Bodenkante y -46)
+    c = (y0, KW_Z + KW_R)
+    pts = [(c[0] - KW_R * math.sin(math.pi / 2 * i / n), c[1] - KW_R * math.cos(math.pi / 2 * i / n)) for i in range(n + 1)]
+    pts.append((c[0] - KW_R, KW_ZE))
+    return pts
+
+
+KABEL = [(x, y, KW_Z) for x, y in _bahn_boden()] + [(KW_X, y, z) for y, z in _bahn_wange()]
+# Füsse der Platten (x, Richtung): +1 aussen, -1 innen. Links vorne innen, weil aussen die Kabelkerbe liegt (05.12.)
+FUESSE = {"R": [(-77.0, 1), (-47.0, 1)], "L": [(-77.0, 1), (-60.0, -1)]}
+SCHIEBER = {}
 for sgn, s_ in ((1, "R"), (-1, "L")):
     y0, y1 = sorted((sgn * Y_PLATTE, sgn * (Y_PLATTE + T_PLATTE)))
     k = prisma_xz(um_platte, y0, y1)
-    tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, y1 + 1, 4.0 + 0.05), DIFF)          # J2-Achse, Presssitz
-    tbm.booleanOperation(k, langloch_y(ZW, U_ZW, 14.0, y0 - 1, y1 + 1), DIFF)       # Fenster Lagerschieber Z
-    if sgn > 0:
-        tbm.booleanOperation(k, langloch_y(MO, U_MO, 12.0, y0 - 1, y1 + 1), DIFF)   # Motorbund Ø 22 + Ritzel
+    tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, y1 + 1, 4.0 + 0.05), DIFF)          # J2-Achse
+    # Fenster Lagerschieber (0,2 Spiel, Flanken 60°, oben/unten Spannweg)
+    fen = schieber_form(sgn, True, SB_B + 0.2, SB_K + 0.2 + 0.6, SB_Z[0] - SB_TIEF - 0.2, SB_Z[1] + SB_HOCH + 0.2, y_a + 1)
+    tbm.booleanOperation(k, fen, DIFF)
+    # Bock für die Spannschraube (Aussenseite)
+    bock = quader(ZW[0] - 7, ZW[0] + 7, sgn * (y_a - 1), sgn * (y_a + 11.2), *BOCK)
+    tbm.booleanOperation(bock, tropfen_z(ZW[0], sgn * (y_a + 5.6), BOCK[0] - 1, BOCK[1] + 1, 1.7, sgn), DIFF)
+    tbm.booleanOperation(k, bock, UNION)
+    # 6. Füsse (je 2, innen und aussen 1,5 mm über die Platte hinaus nicht nötig: 11 mm dick nach aussen)
+    for xf, ym in FUESSE[s_]:
+        fuss = quader(xf - 5.5, xf + 5.5, *sorted((sgn * Y_PLATTE, sgn * (Y_PLATTE + 11.0 * ym))), Z_BODEN[1], Z_BODEN[1] + 10.0)
+        tbm.booleanOperation(fuss, tropfen_z(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_BODEN[1] - 1, Z_BODEN[1] + 6.0, 2.0, sgn), DIFF)
+        tbm.booleanOperation(k, fuss, UNION)
+    if sgn > 0:   # 3. Motorhalter: Bund Ø 22 + 4 x M3 in Langlöchern ±1,5
+        HUB = HUB_MOTOR
+        tbm.booleanOperation(k, langloch_y(MO, U_MO, 12.0, y0 - 1, y1 + 1), DIFF)
         for dx in (-15.5, 15.5):
             for dz in (-15.5, 15.5):
                 tbm.booleanOperation(k, langloch_y((MO[0] + dx, MO[1] + dz), U_MO, 1.7, y0 - 1, y1 + 1), DIFF)
-    else:
-        tbm.booleanOperation(k, langloch_y(MO, U_MO, R_BREMSE + 1.5, y0 - 1, y1 + 1), DIFF)   # Bremse
+    else:         # 4. Bremse: Durchgang ±1,5 wie der Motor; 2. J2-Achse links mit langem Sitz (Nabe 12 mm aussen)
+        HUB = HUB_MOTOR
+        tbm.booleanOperation(k, langloch_y(MO, U_MO, R_BREMSE + 1.5, y0 - 1, y1 + 1), DIFF)
+        # der Plattenrand um den Motor ist schmaler als das Bremsloch: hinten offen lassen (sonst loser Splitter)
+        tbm.booleanOperation(k, quader(-150, MO[0], y0 - 1, y1 + 1, MO[1] - R_BREMSE - 3, MO[1] + R_BREMSE + 3), DIFF)
+        nabe = zyl_y(*J2, -(y_a + 12.0), -y_a + 1.0, 11.0)
+        tbm.booleanOperation(nabe, zyl_y(*J2, -(y_a + 13.0), -y_a + 1, 4.05), DIFF)
+        tbm.booleanOperation(k, nabe, UNION)
+    if sgn > 0:   # Anlaufbund aussen für den Innenring des Doppelrad-Lagers (Doppelrad läuft nicht an der Platte)
+        tbm.booleanOperation(k, zyl_y(*J2, y_a - 1.0, Y_DR[0], 5.5), UNION)
+        tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, Y_DR[0] + 1, 4.05), DIFF)
+    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x6 radial von oben in der Nabe (Einsatz M3)
+        _yg = -(y_a + 6.0)
+        tbm.booleanOperation(k, zyl_y(J2[0], J2[1] + 11.0 - 5.7, J2[1] + 11.5, 0, 0, 0) if False else
+                             tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 5.3), 2.0 * MM, P(J2[0], _yg, J2[1] + 11.5), 2.0 * MM), DIFF)
+        tbm.booleanOperation(k, tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 3.0), 1.7 * MM, P(J2[0], _yg, J2[1] + 6.0), 1.7 * MM), DIFF)
+    _pk = (J2[0] + PARK["r"] * math.cos(math.radians(PARK["phi"])), J2[1] + PARK["r"] * math.sin(math.radians(PARK["phi"])))
+    tbm.booleanOperation(k, zyl_y(*_pk, y0 - 1, y1 + 1, 3.2), DIFF)                 # Einschmelzmutter M5 (Ø 6,4)
+    tbm.booleanOperation(k, zyl_y(*JOCH_S, y0 - 1, y1 + 1, 1.7), DIFF)              # Querjoch, M3 von aussen
+    for qx, qz in QUER:                                 # 5. Querrohre: M3 von aussen
+        tbm.booleanOperation(k, zyl_y(qx, qz, y0 - 1, y1 + 1, 1.7), DIFF)
+    if sgn < 0:   # Einsätze M3 (Ø 4, 6 tief) für die Laschen des Kabelkanals, von aussen
+        for sx, sz in ((-50.3, 172.0), (-36.0, 149.0)):
+            tbm.booleanOperation(k, zyl_y(sx, sz, -(y_a + 1.0), -(y_a - 6.0), 2.0), DIFF)
+    if sgn < 0:   # 9. Kabelweg: Kerbe unten (32 breit, Stecker passen flach durch); 3,5 mm Steg unter dem Schieberfenster
+        tbm.booleanOperation(k, quader(KW_X - 6.5, KW_X + 8.0, y0 - 1, y1 + 1, Z_BODEN[1] - 1, SB_Z[0] - SB_TIEF - 0.2 - 3.5), DIFF)
+    # Kragen (05.12.): Innenseite y ±35..37 bis zur Kontur V6 + 1,5 = der dunkle Streifen zwischen Säule und Wange (V6
+    # "Wange_Kern"); darauf sitzt der Rand der Wangenschale. Erst über dem Boden; links mit der Kabelkerbe.
+    kr = prisma_xz(einziehen2(um_w, -1.5), y0, y0 + 2.0) if sgn > 0 else prisma_xz(einziehen2(um_w, -1.5), y1 - 2.0, y1)
+    tbm.booleanOperation(kr, quader(-200, 200, -100, 100, Z_TELLER - 50, Z_BODEN[1]), DIFF)
+    tbm.booleanOperation(kr, prisma_xz(um_platte, -100, 100), DIFF)
+    if sgn < 0:
+        tbm.booleanOperation(kr, quader(KW_X - 6.5, KW_X + 8.0, -100, 100, Z_BODEN[1] - 1, SB_Z[0] - SB_TIEF - 0.2 - 3.5), DIFF)
+    tbm.booleanOperation(k, kr, UNION)
     ablegen(G, "Platte_" + s_, k, "Anthrazit")
 
-# Boden: auf dem Teller, ganz unter der Schale (Fasen der V6-Schalen lassen unten nur |y| <= 24 vorn frei).
-# Mittelteil vorn/hinten |y| <= 24, hinten unter den Plattenfüssen breiter bis |y| 43 (dort liegt die Wange).
+    # Schieber
+    sch = schieber_form(sgn, False, SB_B, SB_K, SB_Z[0], SB_Z[1], y_a)
+    tbm.booleanOperation(sch, zyl_y(*ZW, sgn * (y_i - 1), sgn * (y_i + 7.0), 11.1), DIFF)     # Sitz 608 von innen
+    tbm.booleanOperation(sch, zyl_y(*ZW, sgn * (y_i + 6.5), sgn * (y_a + 1), 8.5), DIFF)     # Bord Ø 17
+    lasche = quader(ZW[0] - 7, ZW[0] + 7, sgn * (y_a - 1), sgn * (y_a + 11.2), *LA)
+    tbm.booleanOperation(sch, lasche, UNION)
+    tbm.booleanOperation(sch, tropfen_z(ZW[0], sgn * (y_a + 5.6), LA[0] - 1, LA[0] + 5.7, 2.0, sgn), DIFF)   # Einsatz M3
+    tbm.booleanOperation(sch, tropfen_z(ZW[0], sgn * (y_a + 5.6), LA[0], LA[1] + 1, 1.7, sgn), DIFF)
+    SCHIEBER[s_] = sch
+    ablegen(G, "Lagerschieber_" + s_, sch, "Anthrazit")
+
+for i, (qx, qz) in enumerate(QUER):
+    rohr = zyl_y(qx, qz, -Y_PLATTE, Y_PLATTE, 6.0)
+    for sg in (1, -1):
+        tbm.booleanOperation(rohr, zyl_y(qx, qz, sg * (Y_PLATTE + 1), sg * (Y_PLATTE - 6.0), 2.0), DIFF)   # Einsatz M3
+    ablegen(G, "Querrohr_" + ("oben" if i == 0 else "vorn"), rohr, "Anthrazit")
+
+# Parkanschlag: Zylinderschraube M5x16 von aussen, ragt 8 mm nach innen in die Bogennut der Armscheibe, Gummiring
+# 5 x 2 (aussen Ø 9) als Puffer. Kaufteile, hier nur zur Prüfung dargestellt.
+for sgn, s_ in ((1, "R"), (-1, "L")):
+    _pk = (J2[0] + PARK["r"] * math.cos(math.radians(PARK["phi"])), J2[1] + PARK["r"] * math.sin(math.radians(PARK["phi"])))
+    st = zyl_y(*_pk, sgn * (Y_PLATTE - 8.0), sgn * (Y_PLATTE + T_PLATTE), 2.5)
+    tbm.booleanOperation(st, zyl_y(*_pk, sgn * (Y_PLATTE + T_PLATTE), sgn * (Y_PLATTE + T_PLATTE + 5.0), 4.25), UNION)
+    ablegen(G, "Anschlagschraube_M5_" + s_, st, "Stahl")
+    ablegen(G, "Gummiring_" + s_, zyl_y(*_pk, sgn * (Y_PLATTE - 7.5), sgn * (Y_PLATTE - 2.5), 4.5), "Riemen5M")
+
+# ---------------------------------------------------------------- 7. Riemenschutz (echte Teile)
+# Band r 60,3..62 zwischen den Armscheiben (|y| <= 13), oben hinten Leiste entlang dem Riemen auf das Querjoch,
+# vorne Lasche mit Fuss auf dem Boden. Ein Druckteil (Profil in x/z, 26 mm hoch gedruckt), dazu das Querjoch.
+_bw = [W_BAND[0] + (W_BAND[1] - W_BAND[0]) * i / 32 for i in range(33)]
+band = None
+for i in range(32):
+    q = [(J2[0] + rr * math.cos(math.radians(w)), J2[1] + rr * math.sin(math.radians(w))) for rr in R_BAND for w in (_bw[i], _bw[i + 1])]
+    seg = prisma_xz(q, -13.0, 13.0)
+    if band is None:
+        band = seg
+    else:
+        tbm.booleanOperation(band, seg, UNION)
+_e = [(J2[0] + rr * math.cos(math.radians(W_BAND[1])), J2[1] + rr * math.sin(math.radians(W_BAND[1]))) for rr in R_BAND]
+tbm.booleanOperation(band, prisma_xz(_e + [(JOCH[0], JOCH[3]), (JOCH[1], JOCH[3])], -13.0, 13.0), UNION)   # Leiste
+_a = [(J2[0] + rr * math.cos(math.radians(W_BAND[0])), J2[1] + rr * math.sin(math.radians(W_BAND[0]))) for rr in R_BAND]
+FUSS_RS = (33.0, 45.0, Z_BODEN[1], Z_BODEN[1] + 7.5)
+# 05.12.: unten nur eine kurze Strebe, die mit einem Magneten 6 x 3 auf der Oberseite des Säulenfusses sitzt (kein Bein auf
+# dem Boden): so lässt sich die Fuss-Schale zum Warten nach vorn abziehen. Oben verschraubt (M3 ins Querjoch).
+RS_AUF = (31.0, 41.0)        # Auflage auf dem Fuss (x von..bis); Magnet bei x 36 (Gegenmagnet unter der Haut neben der Kabeldose)
+_zf = lambda x: 127.0 + (118.0 - 127.0) * (x - 30.0) / 25.0               # Oberseite Säulenfuss V6 (Mitte), x 30..55
+tbm.booleanOperation(band, prisma_xz(_a + [(RS_AUF[0], _zf(RS_AUF[0]) + 0.3), (RS_AUF[1], _zf(RS_AUF[1]) + 0.3),
+                                           (RS_AUF[1], _zf(RS_AUF[1]) + 6.0)], -9.0, 9.0), UNION)
+_mx = (RS_AUF[0] + RS_AUF[1]) / 2
+tbm.booleanOperation(band, tbm.createCylinderOrCone(P(_mx, 0, _zf(_mx) - 1.0), 3.1 * MM, P(_mx, 0, _zf(_mx) + 3.5), 3.1 * MM), DIFF)   # Magnet
+for (hx, z0, z1) in ((JOCH_M[0], JOCH[3], JOCH[3] + 3.0),):
+    tbm.booleanOperation(band, tropfen_z(hx, 0.0, z0 - 1, z1, 1.7, 1), DIFF)                 # M3
+    tbm.booleanOperation(band, tropfen_z(hx, 0.0, z1, z1 + 40, 3.3, 1), DIFF)                # Senkung für den Kopf
+ablegen(G, "Riemenschutz", band, "Anthrazit")
+
+joch = quader(JOCH[0], JOCH[1], -Y_PLATTE, Y_PLATTE, JOCH[2], JOCH[3])
+for sg in (1, -1):
+    _f = [(JOCH[0] - 1, sg * 29.0, JOCH[3] + 0.01), (JOCH[0] - 1, sg * 36.0, JOCH[3] - 7.0), (JOCH[0] - 1, sg * 36.0, JOCH[3] + 5)]
+    tbm.booleanOperation(joch, prisma_yz_x([(y, z) for _, y, z in _f], JOCH[0] - 1, JOCH[1] + 1), DIFF)    # Fase 6 x 6
+    la = quader(JOCH_LA[0], JOCH_LA[1], *sorted((sg * 29.0, sg * Y_PLATTE)), JOCH_LA[2], JOCH[2] + 1.0)
+    tbm.booleanOperation(joch, la, UNION)
+    tbm.booleanOperation(joch, zyl_y(*JOCH_S, sg * (Y_PLATTE + 1), sg * (Y_PLATTE - 6.0), 2.0), DIFF)     # Einsätze M3
+tbm.booleanOperation(joch, tbm.createCylinderOrCone(P(JOCH_M[0], 0, JOCH[3] + 1), 2.0 * MM, P(JOCH_M[0], 0, JOCH[3] - 6), 2.0 * MM), DIFF)
+ablegen(G, "Querjoch", joch, "Anthrazit")
+
+# ---------------------------------------------------------------- 8. Räder und Wellen
+INTER = adsk.fusion.BooleanTypes.IntersectionBooleanType
+def kegel_y(x, z, y0, r0, y1, r1):
+    return tbm.createCylinderOrCone(P(x, y0, z), r0 * MM, P(x, y1, z), r1 * MM)
+
+def zahnkranz_y(c, y0, y1, zz, teil, pld, tiefe, rg):
+    """Gedruckter Zahnkranz (wie basis_j1.zahnscheibe), Achse in y."""
+    ra = zz * teil / math.pi / 2 - pld
+    k = zyl_y(*c, y0, y1, ra)
+    rc = ra - tiefe + rg
+    for i in range(zz):
+        a = 2 * math.pi * i / zz
+        tbm.booleanOperation(k, zyl_y(c[0] + rc * math.cos(a), c[1] + rc * math.sin(a), y0 - 1, y1 + 1, rg), DIFF)
+    return k, ra
+
+# Doppelrad: unten (Druckbett) Bord GT2, Zahnkranz GT2 Z72, Kegelbord 45°, Bord 3M, Zahnkranz 3M Z16, Kegelbord 45°
+dr, ra72 = zahnkranz_y(J2, Y_GT2[0], Y_GT2[1], 72, 2.0, 0.254, 0.75, 0.6)
+tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0], Y_GT2[0] + 0.01, ra72 + 1.5), UNION)
+tbm.booleanOperation(dr, kegel_y(*J2, Y_GT2[1] - 0.01, ra72, Y_GT2[1] + 1.5, ra72 + 1.5), UNION)
+z16, ra16 = zahnkranz_y(J2, Y_3M[0], Y_3M[1], 16, 3.0, 0.381, 1.17, 0.95)
+tbm.booleanOperation(dr, z16, UNION)
+tbm.booleanOperation(dr, zyl_y(*J2, Y_GT2[1] + 1.0, Y_3M[0] + 0.01, ra16 + 1.5), UNION)
+tbm.booleanOperation(dr, kegel_y(*J2, Y_3M[1] - 0.01, ra16, Y_DR[1], ra16 + (Y_DR[1] - Y_3M[1])), UNION)
+tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0] - 1, Y_DR[0] + 10.0, 8.1), DIFF)                    # 2 x 688 von unten
+tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0] + 9.99, Y_DR[0] + 10.5, 6.6), DIFF)                 # Schulter Aussenring
+tbm.booleanOperation(dr, kegel_y(*J2, Y_DR[0] + 10.49, 6.6, Y_DR[0] + 12.9, 4.2), DIFF)          # Kegel statt Decke
+tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0], Y_DR[1] + 1, 4.2), DIFF)                           # Spiel zur Achse
+ablegen(G, "Doppelrad_GT2Z72_3MZ16", dr, "Grau")
+for i in range(2):
+    l = zyl_y(*J2, Y_DR[0] + 5.0 * i, Y_DR[0] + 5.0 * i + 5.0, 8.0)
+    tbm.booleanOperation(l, zyl_y(*J2, Y_DR[0] - 1, Y_DR[1], 4.0), DIFF)
+    ablegen(G, "Lager_688ZZ_%d" % (i + 1), l, "Stahl")
+
+# Achse J2: Silberstahl Ø 8 h6, von der linken Nabe bis hinter das Doppelrad
+ablegen(G, "Achse_J2_8x133", zyl_y(*J2, -(Y_PLATTE + T_PLATTE + 12.0), Y_DR[1] + 1.8, 4.0), "Stahl")
+for nm, yy in (("Klemmscheibe_J2", Y_DR[1] + 0.1), ):
+    ks = zyl_y(*J2, yy, yy + 1.0, 8.0)
+    tbm.booleanOperation(ks, zyl_y(*J2, yy - 1, yy + 2, 4.0), DIFF)
+    ablegen(G, nm, ks, "Stahl")
+
+# Welle Z: D-Welle Ø 8 (Abflachung 0,5), trägt Ritzel 5M Z18 (gekauft) und Scheibe 3M Z80 (gedruckt, D-Bohrung)
+def d_bohrung(c, y0, y1, r=4.1, flach=3.6):
+    b = zyl_y(*c, y0, y1, r)
+    tbm.booleanOperation(b, quader(c[0] - 6, c[0] + 6, y0 - 1, y1 + 1, c[1] - 6, c[1] + flach), INTER)
+    return b
+Y_Z80 = (Y_3M[0] - BORD, Y_3M[1] + 1.4)
+z80, ra80 = zahnkranz_y(ZW, Y_3M[0], Y_3M[1], 80, 3.0, 0.381, 1.17, 0.95)
+tbm.booleanOperation(z80, zyl_y(*ZW, Y_Z80[0], Y_3M[0] + 0.01, R3G + 1.0), UNION)
+tbm.booleanOperation(z80, kegel_y(*ZW, Y_3M[1] - 0.01, ra80, Y_Z80[1], ra80 + 1.4), UNION)
+tbm.booleanOperation(z80, d_bohrung(ZW, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
+for i in range(6):        # Gewicht sparen: 6 Fenster (senkrecht gedruckt, kein Überhang)
+    a = 2 * math.pi * (i + 0.5) / 6
+    q = [(ZW[0] + rr * math.cos(a + d), ZW[1] + rr * math.sin(a + d)) for rr in (14.0, 28.0) for d in (-0.32, 0.32)]
+    tbm.booleanOperation(z80, prisma_xz(q, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
+ablegen(G, "Scheibe_3M_Z80", z80, "Grau")
+Y_WZ = (-(Y_PLATTE + T_PLATTE + 1.5), Y_Z80[1] + 1.5)
+wz = zyl_y(*ZW, *Y_WZ, 4.0)
+ablegen(G, "Welle_Z_D8x%d" % round(Y_WZ[1] - Y_WZ[0] + 0.5), wz, "Stahl")
+for nm, yy in (("Klemmscheibe_Z80_innen", Y_Z80[0] - 1.1), ("Klemmscheibe_Z80_aussen", Y_Z80[1] + 0.1),
+               ("Klemmscheibe_WZ_links", -(Y_PLATTE + T_PLATTE) - 1.2)):
+    ks = zyl_y(*ZW, yy, yy + 1.0, 8.0)
+    tbm.booleanOperation(ks, zyl_y(*ZW, yy - 1, yy + 2, 4.0), DIFF)
+    ablegen(G, nm, ks, "Stahl")
+# Ritzel 5M Z18 (Kaufteil, Bohrung 8, 2 Gewindestifte auf die Abflachung): Zähne |y| <= 12.5 + Borde, Nabe Ø 20 x 8 links
+rz = zyl_y(*ZW, Y_5M[0] - BORD, Y_5M[1] + BORD, R5K + 2.0)
+tbm.booleanOperation(rz, zyl_y(*ZW, Y_5M[0] - BORD - 8.0, Y_5M[0] - BORD + 0.01, 10.0), UNION)
+tbm.booleanOperation(rz, zyl_y(*ZW, -30, 30, 4.0), DIFF)
+ablegen(G, "Ritzel_5M_Z18_Kauf", rz, "Stahl")
+# Distanzhülsen zwischen Ritzel und Lager-Innenring (gedruckt, Ø 8,3 / 12)
+for nm, ya, yb in (("Huelse_WZ_links", -Y_PLATTE, Y_5M[0] - BORD - 8.0), ("Huelse_WZ_rechts", Y_5M[1] + BORD, Y_PLATTE)):
+    h = zyl_y(*ZW, ya + 0.1, yb - 0.1, 6.0)
+    tbm.booleanOperation(h, zyl_y(*ZW, ya - 1, yb + 1, 4.15), DIFF)
+    ablegen(G, nm, h, "Grau")
+
+# ---------------------------------------------------------------- 9. Kabelweg (Platzhalter Bündel Ø 10)
+def stab(a, b, r):
+    return tbm.createCylinderOrCone(P(*a), r * MM, P(*b), r * MM)
+kab = None
+for i in range(len(KABEL) - 1):
+    t = stab(KABEL[i], KABEL[i + 1], 5.0)
+    if kab is None:
+        kab = t
+    else:
+        tbm.booleanOperation(kab, t, UNION)
+    if i > 0:
+        tbm.booleanOperation(kab, tbm.createSphere(P(*KABEL[i]), 5.0 * MM), UNION)
+ablegen(G, "Kabelbuendel_Platzhalter", kab, "Riemen5M")
+# Zugentlastung auf dem Boden: 2 Kabelbinder-Böcke (Schlitz 5 x 2 quer zum Bündel), direkt hinter dem Zapfen
+KB_SOCKEL = [(-22.0, -26.4)]
+
+# Fester Kern der Uhrfeder (gehört zur BASIS, steht still): Rohr auf dem Spannring, mit den 3 Spannring-Schrauben
+# (M3 x 12 statt x 10) festgeschraubt; Einlaufschlitz für das innere Bandende, Kabel laufen innen nach unten.
+_zs = 91.0                                     # Oberkante Spannring (basis_j1: ZAPFEN oben 87 + SPANN h 4)
+kern = tbm.createCylinderOrCone(P(0, 0, _zs), 23.5 * MM, P(0, 0, _zs + 2.0), 23.5 * MM)
+tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(0, 0, _zs + 1.9), UF["r_kern"] * MM, P(0, 0, UF["z_oben"]), UF["r_kern"] * MM), UNION)
+tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(0, 0, _zs - 1), UF["r_kern_i"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_kern_i"] * MM), DIFF)
+for k in range(3):
+    w = math.radians(90 + 120 * k)
+    tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(19.5 * math.cos(w), 19.5 * math.sin(w), _zs - 1), 1.7 * MM,
+                                                        P(19.5 * math.cos(w), 19.5 * math.sin(w), _zs + 3), 1.7 * MM), DIFF)
+_we = math.radians(UF["w_ein"])
+_sl = [(math.cos(_we) * rr - math.sin(_we) * t, math.sin(_we) * rr + math.cos(_we) * t) for rr in (UF["r_kern_i"] - 1, UF["r_kern"] + 1) for t in (-2.5, 2.5)]
+tbm.booleanOperation(kern, prisma_xy(_sl, UF["z_band"] - 0.5, UF["z_band"] + UF["band_h"] + 0.5), DIFF)
+ablegen(G, "Uhrfeder_Kern_Basis", kern, "Grau")
+# Platzhalter Kabelband (Mittelstellung, 2 Windungen, archimedische Spirale)
+_n, _pts_i, _pts_a = 2.5, [], []         # 2½ Windungen: aussen endet das Band am Austrittsschlitz
+for i in range(161):
+    t = i / 160
+    w = _we + 2 * math.pi * _n * t
+    r = UF["r_kern"] + 0.8 + (UF["r_dose"] - UF["r_kern"] - 1.6 - UF["band_t"]) * t
+    _pts_i.append((r * math.cos(w), r * math.sin(w))); _pts_a.append(((r + UF["band_t"]) * math.cos(w), (r + UF["band_t"]) * math.sin(w)))
+band_k = None
+for i in range(160):
+    q = prisma_xy([_pts_i[i], _pts_i[i + 1], _pts_a[i + 1], _pts_a[i]], UF["z_band"], UF["z_band"] + UF["band_h"])
+    if band_k is None:
+        band_k = q
+    else:
+        tbm.booleanOperation(band_k, q, UNION)
+ablegen(G, "Kabelband_Uhrfeder_Platzhalter", band_k, "Riemen5M")
+
+# Boden: Mittelteil |y| <= 24, hinten unter den Füssen breiter (nur oben 4 mm wegen der Schalenkerbe)
 kb = prisma_xy([(-95.0, -24.0), (55.0, -24.0), (55.0, 24.0), (-95.0, 24.0)], *Z_BODEN)
-# breiter Teil nur oben (4 mm), weil die Schalen unten zwischen Säulenkörper und Wange eine Kerbe haben
-tbm.booleanOperation(kb, prisma_xy([(-88.0, -(Y_PLATTE + T_PLATTE)), (-46.0, -(Y_PLATTE + T_PLATTE)),
-                                    (-46.0, Y_PLATTE + T_PLATTE), (-88.0, Y_PLATTE + T_PLATTE)],
+tbm.booleanOperation(kb, prisma_xy([(-83.0, -(Y_PLATTE + 11.0)), (-41.0, -(Y_PLATTE + 11.0)),
+                                    (-41.0, Y_PLATTE + 11.0), (-83.0, Y_PLATTE + 11.0)],
                                    Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)
 zapfen = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 6.0), 32.5 * MM, P(0, 0, Z_TELLER), 32.5 * MM)
 tbm.booleanOperation(kb, zapfen, UNION)
 tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 7), 29.0 * MM, P(0, 0, Z_BODEN[1] + 1), 29.0 * MM), DIFF)
 for x, y in M5_SAEULE:
     tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(x, y, Z_TELLER - 1), 2.75 * MM, P(x, y, Z_BODEN[1] + 1), 2.75 * MM), DIFF)
+for sgn, s_ in ((1, "R"), (-1, "L")):   # Schrauben M3x10 von unten in die Füsse der Platten
+    for xf, ym in FUESSE[s_]:
+        tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_TELLER - 1), 1.7 * MM,
+                                                          P(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_BODEN[1] + 1), 1.7 * MM), DIFF)
+# in der Schalenkerbe nichts sichtbar lassen: Boden über z 104 auf das Innere der Schalen V6 beschneiden
+_v6 = [o for o in root.allOccurrences if o.component.name == "Schulter_V6"][0]
+_H = None
+for _b in _v6.bRepBodies:
+    if _H is None:
+        _H = tbm.copy(_b)
+    else:
+        tbm.booleanOperation(_H, tbm.copy(_b), UNION)
+tbm.booleanOperation(_H, quader(-200, 200, -200, 200, Z_TELLER - 10, Z_TELLER + 0.5), UNION)
+tbm.booleanOperation(kb, _H, adsk.fusion.BooleanTypes.IntersectionBooleanType)
+
+# Kabeldose (Uhrfeder) am Boden: Ring aussen + Boden innen bis an den Kern
+_zb = UF["z_band"] - 1.0
+tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), UF["r_dose"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_dose"] * MM), DIFF)
+dose = tbm.createCylinderOrCone(P(0, 0, Z_TELLER), (UF["r_dose"] + UF["wand"]) * MM, P(0, 0, UF["z_oben"]), (UF["r_dose"] + UF["wand"]) * MM)
+tbm.booleanOperation(dose, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), UF["r_dose"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_dose"] * MM), DIFF)
+_db = tbm.createCylinderOrCone(P(0, 0, Z_TELLER), (UF["r_dose"] + 0.5) * MM, P(0, 0, _zb), (UF["r_dose"] + 0.5) * MM)
+tbm.booleanOperation(_db, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (UF["r_kern"] + 1.0) * MM, P(0, 0, _zb + 1), (UF["r_kern"] + 1.0) * MM), DIFF)
+tbm.booleanOperation(dose, _db, UNION)
+# Austrittsschlitz in der Wand (Band 3,6 dick, 17 hoch) + 2 Kabelbinderlöcher daneben
+_sl = [(math.cos(_wa) * rr - math.sin(_wa) * t, math.sin(_wa) * rr + math.cos(_wa) * t) for rr in (UF["r_dose"] - 1, UF["r_dose"] + UF["wand"] + 1) for t in (-2.5, 2.5)]
+tbm.booleanOperation(dose, prisma_xy(_sl, UF["z_band"] - 0.5, UF["z_oben"] + 1.0), DIFF)
+tbm.booleanOperation(kb, dose, UNION)
+
+
+# ---------------------------------------------------------------- 9b. Kabelrinne mit Klipsdeckel (05.12.)
+def _normalen(pts):
+    nn = []
+    for i in range(len(pts)):
+        p0, p1 = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        tx, ty = p1[0] - p0[0], p1[1] - p0[1]
+        l = math.hypot(tx, ty)
+        nn.append((-ty / l, tx / l))
+    return nn
+
+
+def _streifen(pts, a, b):
+    """Vierecke zwischen den Abständen a..b links der Bahn (pts in einer Ebene, 2D)."""
+    nn = _normalen(pts)
+    q = lambda i, d: (pts[i][0] + d * nn[i][0], pts[i][1] + d * nn[i][1])
+    return [[q(i, a), q(i + 1, a), q(i + 1, b), q(i, b)] for i in range(len(pts) - 1)]
+
+
+def _koerper(quads, f, u0, u1):
+    k = None
+    for qd in quads:
+        t = f(qd, u0, u1)
+        if k is None:
+            k = t
+        else:
+            tbm.booleanOperation(k, t, UNION)
+    return k
+
+
+RA = KW_RI + KW_W                       # Aussenkante Wand 7,1
+Z_RW = KW_Z + KW_RI + 0.5               # Oberkante Rinnenwand 122
+_bb = _bahn_boden()
+for sd in (1, -1):
+    tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * KW_RI, sd * RA), prisma_xy, Z_BODEN[1] - 0.5, Z_RW), UNION)
+    tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * (RA - 0.6), sd * (RA + 1)), prisma_xy, Z_RW - 3.0, Z_RW - 2.0), DIFF)   # Rastrille
+tbm.booleanOperation(kb, _koerper(_streifen(_bb, -RA, RA), prisma_xy, Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)    # Boden unter der Rinne
 ablegen(G, "Boden", kb, "Anthrazit")
+
+# Deckel Bodenrinne: Platte 1,6 über den Wänden, Schürzen aussen mit Rastnase (0,5) in die Rille; an der Dose gekürzt
+dk = _koerper(_streifen(_bb, -(RA + 1.4), RA + 1.4), prisma_xy, Z_RW + 0.2, Z_RW + 1.8)
+for sd in (1, -1):
+    tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_xy, Z_RW - 3.0, Z_RW + 0.3), UNION)
+    tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA - 0.4), sd * (RA + 0.3)), prisma_xy, Z_RW - 2.9, Z_RW - 2.1), UNION)
+tbm.booleanOperation(dk, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1]), (UF["r_dose"] + UF["wand"] + 0.5) * MM,
+                                                  P(0, 0, Z_RW + 3), (UF["r_dose"] + UF["wand"] + 0.5) * MM), DIFF)
+ablegen(G, "Deckel_Rinne_Boden", dk, "Grau")
+
+
+def tropfen_y(x, z, y0, y1, r, dx):
+    """Loch entlang y, im Druck waagrecht (Kanal liegt mit der x-Seite auf dem Bett): Spitze nach dx."""
+    pts = [(x + r * math.cos(2 * math.pi * i / 24), z + r * math.sin(2 * math.pi * i / 24)) for i in range(24)]
+    return prisma_xz(pts + [(x + dx * r * 1.414, z)], y0, y1)
+
+
+# Kanal in der linken Wange (eigenes Druckteil, liegt mit der Seite x = XA auf dem Bett): Ebene x = KW_X, Bogen R 20,
+# Seite -x geschlossen, Seite +x offen mit Klipsdeckel; Steg zur Platte mit 2 Laschen M3 (Einsätze in der Platte L)
+_bw2 = _bahn_wange()
+XA, XB = KW_X - RA, KW_X + KW_RI
+kw = _koerper(_streifen(_bw2, -RA, RA), prisma_yz_x, XA, XB)
+tbm.booleanOperation(kw, _koerper(_streifen(_bw2, -KW_RI, KW_RI), prisma_yz_x, XA + KW_W, XB + 1), DIFF)
+for sd in (1, -1):        # Rastrillen aussen an den Wänden (y/z-Seiten), 1 mm unter der Deckelfläche
+    tbm.booleanOperation(kw, _koerper(_streifen(_bw2, sd * (RA - 0.6), sd * (RA + 1)), prisma_yz_x, XB - 3.0, XB - 2.0), DIFF)
+_y0 = -(Y_PLATTE + T_PLATTE)
+tbm.booleanOperation(kw, prisma_yz_x([(_y0 - 0.2, 124.0), (_y0 - 0.2, 176.0), (-60.0, 176.0), (-60.0, 140.0)], XA, XA + KW_W), UNION)   # Steg
+KW_LA = [(-50.3, 172.0, (XA, -47.0, 168.0, 176.0)), (-36.0, 149.0, (XA, -33.0, 145.0, 153.0))]   # Schraube (x, z), Lasche
+for sx, sz, (lx0, lx1, lz0, lz1) in KW_LA:
+    tbm.booleanOperation(kw, quader(lx0, lx1, _y0 - 6.0, _y0 - 0.2, lz0, lz1), UNION)
+    tbm.booleanOperation(kw, tropfen_y(sx, sz, _y0 - 7.0, _y0 + 1.0, 1.7, 1), DIFF)
+ablegen(G, "Kabelkanal_Wange", kw, "Grau")
+dkw = _koerper(_streifen(_bw2, -(RA + 1.4), RA + 1.4), prisma_yz_x, XB + 0.2, XB + 1.8)
+for sd in (1, -1):
+    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_yz_x, XB - 3.0, XB + 0.3), UNION)
+    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA - 0.4), sd * (RA + 0.3)), prisma_yz_x, XB - 2.9, XB - 2.1), UNION)
+def _normale(f):
+    ok, n = f.evaluator.getNormalAtPoint(f.pointOnFace)
+    l = math.sqrt(n.x ** 2 + n.y ** 2 + n.z ** 2)
+    return (n.x / l, n.y / l, n.z / l), f.pointOnFace
+
+
+def hohl(body, t, offen):
+    """Innenkörper einer konvexen Hülle: jede ebene Fläche um t nach innen; Flächen mit offen(n) bleiben offen."""
+    bb = body.boundingBox
+    c = adsk.core.Point3D.create((bb.minPoint.x + bb.maxPoint.x) / 2, (bb.minPoint.y + bb.maxPoint.y) / 2, (bb.minPoint.z + bb.maxPoint.z) / 2)
+    inner = tbm.createBox(adsk.core.OrientedBoundingBox3D.create(
+        c, V(1, 0, 0), V(0, 1, 0), bb.maxPoint.x - bb.minPoint.x + 2, bb.maxPoint.y - bb.minPoint.y + 2, bb.maxPoint.z - bb.minPoint.z + 2))
+    S = 100.0                                                       # cm
+    for f in body.faces:
+        n, p = _normale(f)
+        if offen(n):
+            continue
+        hilf = (1.0, 0.0, 0.0) if abs(n[0]) < 0.9 else (0.0, 1.0, 0.0)
+        u = (n[1] * hilf[2] - n[2] * hilf[1], n[2] * hilf[0] - n[0] * hilf[2], n[0] * hilf[1] - n[1] * hilf[0])
+        lu = math.sqrt(sum(a * a for a in u)); u = tuple(a / lu for a in u)
+        v = (n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0])
+        q = adsk.core.Point3D.create(p.x - n[0] * t * MM + n[0] * S / 2, p.y - n[1] * t * MM + n[1] * S / 2, p.z - n[2] * t * MM + n[2] * S / 2)
+        for zug in (0.0, 0.002, 0.01):
+            try:
+                versuch = tbm.copy(inner)
+                q2 = adsk.core.Point3D.create(q.x + n[0] * zug, q.y + n[1] * zug, q.z + n[2] * zug)
+                tbm.booleanOperation(versuch, tbm.createBox(adsk.core.OrientedBoundingBox3D.create(q2, V(*u), V(*v), S, S, S)), DIFF)
+                inner = versuch
+                break
+            except Exception:
+                continue
+    return inner
+
+
+
+# Deckel unten in die Wangenschale L einpassen (Schale 2 mm + 0,4 mm Luft); sonst ragt er durch die Haut
+_v6o = [o for o in root.allOccurrences if o.component.name == "Schulter_V6"][0]
+_innen = hohl([b for b in _v6o.bRepBodies if b.name == "Wange_Schale_L"][0], 2.4, lambda n: n[1] > 0.99)
+tbm.booleanOperation(_innen, quader(-200, 200, -37.5, 50, 0, 400), UNION)
+tbm.booleanOperation(dkw, _innen, adsk.fusion.BooleanTypes.IntersectionBooleanType)
+ablegen(G, "Deckel_Kabelkanal_Wange", dkw, "Grau")
+BODEN_K = kb
+# ---------------------------------------------------------------- Magnete 6 x 3 für die Schalen (05.12.)
+# Stellen im CAD gesucht (Zapfen Ø 10 + 1 mm Luft frei von Riemen, Rädern, Motor, Bremse, Kabel, Armscheiben).
+# Taschen Ø 6,2, je ein Magnet im Gerüst und einer in der Schale (Polung beim Einkleben prüfen!).
+MAG_R, MAG_T = 3.1, 3.2
+MAG_WANGE = {"R": [(-71.0, 194.0), (-29.0, 224.0), (31.0, 194.0), (1.0, 158.0)],
+             "L": [(-71.0, 194.0), (-29.0, 224.0), (31.0, 194.0), (1.0, 158.0)]}   # (x, z) auf Plattenaussenseite
+MAG_FUSS = [(48.0, 0.0), (36.0, 16.0), (36.0, -16.0), (-36.0, 16.0)]                                    # (x, y) auf dem Boden
+MAG_RUECKEN_BODEN = [(-44.0, 0.0), (-40.0, 20.0)]
+MAG_JOCH = [(-80.5, 22.0), (-80.5, -22.0)]                       # (x, y) auf dem Querjoch; Tasche 4,6 tief (Schalenmagnet ragt 1,4 hinein)
+_q = {nm: (lst, i) for lst in [l for _, l in _wartend.values()] for i, (nm, _k, _f) in enumerate(lst)}
+
+
+def _tasche(name, werkzeug):
+    lst, i = _q[name]
+    nm, k, f = lst[i]
+    tbm.booleanOperation(k, werkzeug, DIFF)
+
+
+for s_, sgn in (("R", 1), ("L", -1)):
+    for x, z in MAG_WANGE[s_]:
+        y0 = sgn * (Y_PLATTE + T_PLATTE)
+        _tasche("Platte_" + s_, tbm.createCylinderOrCone(P(x, y0 - sgn * MAG_T, z), MAG_R * MM, P(x, y0 + sgn * 1.0, z), MAG_R * MM))
+for x, y in MAG_FUSS + MAG_RUECKEN_BODEN:
+    _tasche("Boden", tbm.createCylinderOrCone(P(x, y, Z_BODEN[1] - MAG_T), MAG_R * MM, P(x, y, Z_BODEN[1] + 1.0), MAG_R * MM))
+for x, y in MAG_JOCH:
+    _tasche("Querjoch", tbm.createCylinderOrCone(P(x, y, JOCH[3] - 4.6), 3.3 * MM, P(x, y, JOCH[3] + 1.0), 3.3 * MM))
+
 einfuegen()
-print("Platte y %.1f..%.1f, Boden z %.1f..%.1f" % (Y_PLATTE, Y_PLATTE + T_PLATTE, Z_BODEN[0], Z_BODEN[1]))
+print("Schieber z %.1f..%.1f, Lasche %.1f..%.1f, Bock %.1f..%.1f, Fenster unten %.1f" % (SB_Z + LA + BOCK + (SB_Z[0] - SB_TIEF,)))
