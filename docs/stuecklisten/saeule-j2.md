@@ -1,0 +1,103 @@
+# Vollständige Stückliste: Säule J2 (Schulter V6)
+
+Stand 03.12.2026, passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
+
+**Nicht in dieser Liste** (kommen mit dem Oberarm): Scheibe 5M Z72 mit Armlagern, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Endschalter J2, Kabelübergabe in den Arm.
+
+**Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen. Preise sind Schätzungen, keine geprüften Angebote.
+
+## Übersicht
+
+| Gruppe | Positionen | noch offen, ca. CHF |
+|---|---|---|
+| 1 Druckteile | 20 STL | Filament (PLA vorhanden, PETG weiss ca. 210 g vom Vorrat) |
+| 2 Lager, Wellen, Räder, Riemen | 12 | ca. 45 |
+| 3 Schrauben, Einsätze, Magnete | 16 | ca. 8 |
+| 4 Antrieb und Elektrik | 3 | ca. 25 + Bremse |
+| 5 Werkzeug | – | je nach Bestand |
+| 6 Verbrauchsmaterial | 3 | 0 |
+| **Summe noch offen** | | **rund 80 CHF ohne Bremse**, dazu was unter *klären* fehlt |
+
+## 1 Druckteile
+
+Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, kein Brim. STL **in Drucklage** in `cad/export/stl/Saeule_J2/` mit eigener `Druckeinstellungen.md`. Gramm geschätzt (Volumen aus dem CAD × Füllung).
+
+| Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.1 | Platte_R | 1 | PETG weiss | 68 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
+| 1.2 | Platte_L | 1 | PETG weiss | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 5 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
+| 1.3 | Lagerschieber_R / _L | je 1 | PETG weiss | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
+| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | PETG weiss | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
+| 1.5 | Scheibe_3M_Z80 | 1 | PETG weiss | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | – |
+| 1.6 | Huelse_WZ_links / _rechts | je 1 | PETG weiss | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
+| 1.7 | Boden | 1 | PLA grau | 40 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
+| 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
+| 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
+| 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4/4 | 20 % Gyroid | keine | flach | 1 Magnet |
+| 1.11 | Uhrfeder_Kern_Basis (gehört zur Basis, steht still) | 1 | PLA grau | 9 | 3 | 4/4 | 20 % Gyroid | keine | Flansch unten | – |
+| 1.12 | Deckel_Rinne_Boden | 1 | PLA grau | 2 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
+| 1.13 | Kabelkanal_Wange | 1 | PLA grau | 6 | 3 | 4/4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
+| 1.14 | Deckel_Kabelkanal_Wange | 1 | PLA grau | 3 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
+| 1.15 | Schale_Wange_R / _L | je 1 | PLA weiss | 70 | 3 | 4/4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Innenseite unten | je 4 Magnete |
+| 1.16 | Schale_Fuss | 1 | PLA weiss | 32 | 3 | 4/4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Rückseite unten | 5 Magnete |
+| 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4/4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
+
+Filament gesamt ca. **PETG weiss 210 g**, **PLA grau 90 g**, **PLA weiss 210 g** (+ ca. 40 g Stützen).
+
+## 2 Lager, Wellen, Räder, Riemen
+
+| Pos. | Teil | Menge | Verwendung | Suchbegriff | ca. CHF | Status |
+|---|---|---|---|---|---|---|
+| 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 2 | Welle Z in den Lagerschiebern | `608ZZ bearing` | 2 | klären (Bestand fast leer) |
+| 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J2-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
+| 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10, PTFE-beschichtet) | 1 | Doppelrad aussen, im 3M-Teil | `SF-1 0810 bushing 8x10x10` | 2 (10 Stk.) | offen |
+| 2.4 | Silberstahl Ø 8 h9, **133 mm** | 1 | J2-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
+| 2.5 | D-Welle Ø 8 (Abflachung 0,5 mm), **122 mm** | 1 | Welle Z | `D shaft 8mm` oder Silberstahl Ø 8 + Fläche 0,5 mm feilen | 5 | offen |
+| 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8 | 4 | J2-Achse aussen 1, Welle Z 3 | `Klemmscheibe 8 mm Starlock` | 2 | offen |
+| 2.7 | Ritzel HTD-5M, 18 Zähne, **Bohrung 8, für 25-mm-Riemen**, mit Nabe und 2 Gewindestiften | 1 | Welle Z, Mitte | `HTD 5M pulley 18 teeth bore 8 width 25` | 8 | offen. **Nach Lieferung messen** (Gesamtlänge, Nabe, Borde): das CAD nimmt Nabe Ø 20 × 8 und Borde 1,5 an. Die Hülsen 1.6 werden danach angepasst. |
+| 2.8 | Ritzel GT2, 20 Zähne, Bohrung 5, für 10-mm-Riemen, mit Borden | 1 | Motor J2 | `GT2 pulley 20 teeth bore 5mm width 10mm` | 3 | klären (das vom Prüfstand weiterverwenden?) |
+| 2.9 | Zahnriemen GT2, **geschlossen 326 mm**, 10 mm breit | 1 | Stufe 1 | `GT2 closed loop belt 326mm 10mm` | 3 | **klären: Länge beim Händler prüfen.** Der Motor spannt nur ±1,5 mm, das gleicht ca. ±3 mm Riemenlänge aus. Gibt es 326 nicht, passe ich den Motorort an die nächste Standardlänge an. |
+| 2.10 | Zahnriemen HTD-3M, **318 mm (106 Zähne)**, 15 mm breit | 1 | Stufe 2 | `HTD 3M 318 15mm` | 4 | offen (gleiches Teil wie bei J1) |
+| 2.11 | Zahnriemen HTD-5M, **410 mm (82 Zähne)**, 25 mm breit | 1 | Stufe 3 zum Oberarm | `HTD 5M 410 25mm` | 8 | offen (Länge beim Händler prüfen) |
+| 2.12 | O-Ring 5 × 2 (NBR, aussen Ø 9) | 2 (+2 Reserve) | Puffer Parkanschlag | `O-Ring 5x2 NBR` | 1 | offen |
+
+## 3 Schrauben, Einsätze, Magnete
+
+| Pos. | Teil | Menge | Verwendung | Status |
+|---|---|---|---|---|
+| 3.1 | M5 × 20, Zylinderkopf ISO 4762 | 4 | Säule auf den Teller (Muttern im Teller, Basis Pos. 3.11). **Gleiche Schrauben wie Basis Pos. 3.12**, nicht doppelt zählen | da |
+| 3.2 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Parkanschlag (ragt 8 mm nach innen) | da |
+| 3.3 | M5-Einschmelzmutter (Ø 6,4-Loch, ca. 8 mm lang) | 2 | Parkanschlag in den Platten | offen (ca. CHF 2) |
+| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 12 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3 | da |
+| 3.5 | M3 × 8, Zylinderkopf | 5 | Füsse von unten durch die Leiste 4, Riemenschutz oben ins Querjoch 1 | da (Sortiment) |
+| 3.6 | M3 × 10, Zylinderkopf | 2 | Kabelkanal an Platte L | da (Sortiment) |
+| 3.7 | M3 × 12, Zylinderkopf | 9 | Motor an Platte R 4, Querjoch durch die Platten 2, **Uhrfederkern mit den Spannring-Schrauben der Basis 3** (ersetzen dort die M3 × 10) | da (Sortiment) |
+| 3.8 | M3 × 16, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5) | klären |
+| 3.9 | Gewindestift M3 × 8 mit Spitze (ISO 4027) | 1 | hält die J2-Achse in der Nabe der Platte L | klären |
+| 3.10 | Unterlegscheibe M3 | 4 | Motorschrauben in den Langlöchern | da |
+| 3.11 | Magnet Neodym 6 × 3 mm | **34** | Platten 8, Wangenschalen 8, Boden 6, Fuss-Schale 5, Riemenschutz 1, Querjoch 2, Rücken-Schale 4 | da (ca. 120 Stk.) |
+
+## 4 Antrieb und Elektrik
+
+| Pos. | Teil | Menge | Verwendung | ca. CHF | Status |
+|---|---|---|---|---|---|
+| 4.1 | Schrittmotor NEMA 17, 60 mm, **Doppelwelle**, OMC 17HS24-2104D | 1 | J2 | 20–25 | offen. Bitte nachmessen: Eckfase des Gehäuses (CAD: 3 mm), Länge der hinteren Welle |
+| 4.2 | Haltebremse für die hintere Motorwelle | 1 | J2 | ? | **klären: kein Datenblatt.** Im CAD ist nur ein Platzhalter Ø 40 × 30. Halter folgt mit dem Datenblatt. |
+| 4.3 | Silikonlitzen für das Kabelband der Uhrfeder (dünn, weich) | nach Kabelkonzept | Motor, Bremse, Endschalter, Arm | – | klären (folgt mit `docs/kabelkonzept.md`) |
+
+## 5 Werkzeug
+
+Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 2,5 / 3 / 4, Gabelschlüssel 5,5, Messschieber, Feile (D-Fläche, falls nötig), Säge für Silberstahl (oder auf Länge bestellen).
+
+## 6 Verbrauchsmaterial
+
+| Pos. | Teil | Verwendung | Status |
+|---|---|---|---|
+| 6.1 | Sekundenkleber | Magnete, Zentrierring, Gleitbuchse | da |
+| 6.2 | Lagerfett (wenig) | Gleitbuchse, J2-Achse | klären |
+| 6.3 | PETG grau oder schwarz (optional, statt weiss) | damit der Plattenrand dunkel aussieht wie im Entwurf | Entscheid Nutzer |
+
+## Was noch zu bestellen ist
+
+- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (122 mm), Klemmscheiben Ø 8 (4), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D.
+- **Klären, bevor bestellt wird:** 608ZZ (Bestand), GT2-Ritzel Z20 (Prüfstand?), GT2-Riemen 326 (Länge erhältlich?), Sechskantschrauben M3 × 16, Gewindestift M3 × 8, Bremse (Datenblatt), PETG-Farbe.

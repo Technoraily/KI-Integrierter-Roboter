@@ -1,0 +1,98 @@
+# Säule J2 (Schulter V6, Stand 03.12.2026)
+
+CAD: `cad/skripte/saeule_j2.py` (Gerüst, Räder, Wellen, Kabelweg, Magnete; Komponente `Saeule_J2`), `saeule_j2_schalen.py` (Schalen; `Saeule_J2_Schalen`), Form `schulter_v6_gestaltung.py`, Bauraum `saeule_j2_bauraum.py`. Prüfungen: `saeule_j2_ueberhang.py` (Überhang je Teil und Lage), `saeule_j2_stl.py` (Export in Drucklage, Körper gezählt). Stückliste: [stuecklisten/saeule-j2.md](stuecklisten/saeule-j2.md). STL: `cad/export/stl/Saeule_J2/` mit `Druckeinstellungen.md`. Renders: `cad/renders/saeule_j2_*.png`.
+
+Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeule_j2.py`, `saeule_j2_schalen.py`, `saeule_j2_ueberhang.py`, `saeule_j2_stl.py`.
+
+## Aufbau
+
+- **Antrieb 72:1** in drei Riemenstufen, nur zwei Achsen (J2 und Welle Z):
+  - GT2 20:72 (Riemen 326 mm, 10 mm breit) vom Motor auf das **Doppelrad**.
+  - 3M 16:80 (318 mm, 15 mm) vom Doppelrad auf die **Scheibe Z80** auf Welle Z.
+  - 5M 18:72 (410 mm, 25 mm) vom **Ritzel auf Welle Z** zur Scheibe im Oberarm.
+- **Doppelrad** (GT2 Z72 + 3M Z16, ein Druckteil) läuft lose auf der festen J2-Achse:
+  - innen auf 2 × 688ZZ unter dem GT2-Kranz,
+  - aussen auf einer Gleitbuchse SF-1 0810 im 3M-Teil.
+- **Motor** 60 mm, Doppelwelle: liegt quer in der Mitte, innen an die rechte Platte geschraubt, in Langlöchern ±1,5 mm (spannt GT2). Die **Bremse** sitzt auf der hinteren Welle, im Durchgang der linken Platte (Platzhalter, Datenblatt fehlt).
+- **Gerüst:**
+  - Zwei Platten (8 mm, PETG). Ihr Kragen bildet den dunklen Streifen zwischen Säule und Wange.
+  - Der Boden (8 mm, PLA) steht mit dem eingeklebten **Zentrierring Ø 65** im Teller und ist mit **4 × M5** angeschraubt. Die Platten stehen auf je 2 Füssen und sind von unten mit M3 verschraubt.
+  - Oben hinten verbindet das **Querjoch** die Platten. Es trägt auch den Riemenschutz.
+  - Zwischen den Platten gibt es sonst keinen freien Platz für Querverbindungen (Motor, Riemen, Schieber, Arm). Darum zieht die J2-Achse die Platten oben zusammen.
+- **Welle Z** (D-Welle Ø 8):
+  - Sie läuft in 2 × 608 in **Lagerschiebern**. Nach unten gezogen, spannen sie 3M und 5M zusammen, mit je einer Sechskantschraube M3 × 16 von unten (Gabelschlüssel 5,5).
+  - Das Ritzel 5M (gekauft) sitzt in der Mitte, die Z80 (gedruckt, D-Bohrung) aussen rechts.
+- **Parkanschlag:** M5 × 16 mit O-Ring 5 × 2 in jeder Platte. Er greift in eine Bogennut der Oberarmscheiben, der Arm schwenkt so von −47,5° bis +92°.
+- **Riemenschutz:** Band 1,5 mm über dem 5M-Riemen zwischen den Armscheiben (1,9 mm Luft). Oben ist er mit M3 ins Querjoch geschraubt, unten hält ihn ein Magnet auf der Fuss-Schale.
+- **Kabel:**
+  - **Kabel-Uhrfeder:** Das flache Band liegt in 2½ Windungen in der Dose im Boden. Der feste Kern steht auf dem Spannring der Basis.
+  - Danach läuft das Band in einer **offenen Rinne mit Klipsdeckel** über den Boden, durch die Kerbe der linken Platte und im **Kanal in der linken Wange** hoch bis z 178. Alle Bögen haben R 20.
+- **Schalen** (PLA weiss, 2 mm Wand, Magnete 6 × 3): Wange R und L (seitlich ab), Fuss (nach vorn ab), Rücken (nach oben ab). Aussen genau die freigegebene Form V6, ausser der 2 mm flacheren Schräge oben hinten an beiden Wangen (Entscheid Nutzer).
+
+## Montage (Reihenfolge im CAD geprüft)
+
+Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit Motor senkrecht, Platte L seitlich, Welle Z von rechts, J2-Achse von links. Ebenso der Werkzeugweg für die 4 M5 von oben und die Fussschrauben von unten. Nirgends stösst etwas an.
+
+1. **Vorbereiten:** alle Einsätze einschmelzen, Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
+2. **Uhrfeder-Kern auf die Basis:** mit den 3 Spannring-Schrauben, jetzt **M3 × 12** statt × 10. Das Kabelband durch den Kern führen.
+3. **Boden auf dem Tisch:** Platte R mit angeschraubtem Motor (4 × M3 × 12 mit Scheiben, noch locker) **senkrecht von oben** auf die Füsse setzen und von unten mit 2 × M3 × 8 verschrauben.
+4. **Platte L seitlich von aussen** einschieben. Die hintere Motorwelle geht dabei durch den grossen Durchgang. Dann von unten 2 × M3 × 8. Erst danach die Bremse von aussen auf die hintere Welle (Halter folgt).
+5. **Querjoch** von oben zwischen die Platten, je 1 × M3 × 12 von aussen durch die Platten.
+6. **Säule auf den Teller:** Den Zentrierring in die Nabe setzen, dabei das Kabelband in die Dose legen (2½ Windungen). Dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
+7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 16 von unten nur ansetzen.
+8. **Oberarm-Teil 1** (folgt mit dem Oberarm): Scheibe 5M Z72 mit dem 5M-Riemen zwischen die Platten. **Den Riemenschutz über Scheibe und Riemen schieben, bevor die Seitenscheiben des Oberarms angeschraubt werden.** Das Band umschliesst die Scheibe auf 232°, deshalb geht er nachher nicht mehr darüber. Daraus folgt eine Vorgabe für den Oberarm: Die Seitenscheiben müssen einzeln anschraubbar sein.
+9. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L. Vorher den 3M-Riemen über die Z80 legen. Aussen die Z80 aufschieben, Klemmscheiben setzen. Gewindestifte des Ritzels auf die Fläche.
+10. **J2-Achse von links** durch Nabe L, Platte L, Oberarm, Platte R. Dann das Doppelrad mit aufgelegtem GT2- und 3M-Riemen aussen aufschieben und die Klemmscheibe setzen. Gewindestift M3 × 8 in der Nabe L anziehen.
+11. **Spannen:**
+    - Lagerschieber mit den Spannschrauben nach unten ziehen. Das spannt 3M und 5M gleichzeitig.
+    - Motor in den Langlöchern schieben, das spannt GT2. Danach die Motorschrauben anziehen.
+12. **Riemenschutz** oben mit M3 × 8 ins Querjoch schrauben. Kabel in Rinne und Wangenkanal legen, Deckel aufklipsen. Parkanschlag-Schrauben mit O-Ring eindrehen.
+13. **Schalen** aufsetzen: Fuss nach hinten aufschieben, Rücken von oben, Wangen seitlich. Alle halten mit Magneten.
+
+## Prüfungen (03.12.2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Körper je Teil | jeder Körper der Säule und der Schalen = 1 (lumps), alle 20 STL = 1 zusammenhängender Körper |
+| Kollision | nichts überschneidet sich. Erwartet sind nur: Riemen, die an ihren Rädern anliegen, Achsen in ihren Bohrungen, Schalenrand bündig auf dem Kragen (0 mm dick) und Platzhalter des Bauraummodells. |
+| In der Form V6 | ja. Fuss und Wangen ganz; Rücken mit gewollter Kerbenfüllung. Sichtbar offen nur der Riemendurchgang zum Arm. |
+| Schwenkbereich | −47,5° bis +92° frei (Parkanschlag), nicht verändert |
+| Überhang | Druckteile ohne Stützen ausser den Schalen (innen) und den 4 Bodenleisten, begründet in `Druckeinstellungen.md`. Kleine Rest-Überhänge: Tropfenlöcher, 45°-Kegel, Rastnasen, Ring 2,6 mm am Lagerbord der Schieber. |
+| Montage | siehe oben, alle Wege frei |
+
+**Im Zuge der Prüfung geändert (03.12. abends):**
+- **Platte L:** Der vordere Fuss sitzt jetzt aussen. Vorher lag er innen, und die Platte lag nicht flach auf dem Bett.
+- **Zentrierring:** jetzt ein eigenes Teil (eingeklebt), sonst lag der Boden nicht flach.
+- **Riemenschutz-Strebe:** so breit wie das Band (±13), vorher hing sie im Druck 4 mm frei.
+- **Boden:** Es gab innere Flächen aus dem Zuschnitt, diese sind behoben.
+- **Gleitbuchse im Doppelrad:** siehe Lastrechnung.
+
+## Lastrechnung (grob, Handrechnung)
+
+Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvorspannung angenommen je Trum: GT2 20 N, 3M 50 N, 5M 60 N.
+
+| Stelle | Rechnung | Ergebnis |
+|---|---|---|
+| **Doppelrad-Lager (vorher)** | Moment am Doppelrad 11,8 / 20 = 0,59 Nm. 3M-Zug 0,59 / 7,64 mm = 77 N + 2 × 50 = 177 N, 17 mm neben dem Lagerpaar (Abstand 5 mm). | äusseres 688: **ca. 740 N > C0 ≈ 570 N**, zu viel |
+| **Doppelrad mit Gleitbuchse (jetzt)** | gleiche Kräfte, abgestützt bei y 47 (688) und y 70,5 (Buchse) | Buchse ca. 160 N (Flächenpressung 2 MPa, zulässig ca. 80), 688 ca. 80 N |
+| J2-Achse Ø 8 | 5M-Zug 206 + 120 N + Arm 30 N mittig zwischen den Platten (78 mm): M = 6,8 Nm; W = 50 mm³ | **σ ≈ 135 MPa** (Silberstahl, Streckgrenze ≥ 400 MPa) |
+| J2-Achse aussen | Doppelrad 240 N, ca. 20 mm neben Platte R | σ ≈ 95 MPa, Durchbiegung < 0,03 mm |
+| Platte, Achsloch | ca. 420 N auf Ø 8 × 9 mm (Platte + Bund) | 5,6 MPa (PETG, weit unter der Grenze) |
+| Welle Z, Lager 608 | Z80 aussen 25 mm über dem rechten Lager, 3M 177 N + 5M 330 N | rechter Schieber ca. 400 N (608 C0 1,37 kN) |
+| Spannschraube Schieber | senkrechter Anteil der Riemenzüge auf den rechten Schieber | ca. 260 N auf M3-Einsatz (Ausreissen ca. 500–1000 N) |
+| Gleitbuchse, Wand | 1,0 mm PETG zwischen Buchse und Zahngrund | **Testteil** (Doppelrad zuerst drucken) |
+| Parkanschlag | ca. 100 N auf M5, 6 mm Hebel | 87 MPa (8.8: 640 MPa) |
+
+## Offen
+
+- **Bremse:** Datenblatt fehlt, darum gibt es noch keinen Halter. Lösen von Hand und Strom bei 24 V sind ebenfalls offen.
+- **Kaufteile messen:**
+  - 5M-Ritzel: Nabe und Borde, danach evtl. die Hülsen anpassen.
+  - Motor: Eckfase und Länge der hinteren Welle.
+  - GT2-Riemen 326: Ist die Länge erhältlich?
+- **Mit dem Oberarm festlegen:**
+  - Seitenscheiben einzeln anschraubbar (wegen des Riemenschutzes).
+  - Gabel-Fuss innen bis 76 mm um J2 offen.
+  - Bogennut für den Parkanschlag.
+  - Kabelübergabe in den Arm und Endschalter J2.
+- **Optik:** Platten in PETG weiss machen den dunklen Streifen weiss. Entscheid über die PETG-Farbe.

@@ -76,7 +76,7 @@ Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). 
 | 3.9 | Zylinderschraube M2 × 12 (und M2 × 10 als Reserve) | 2 | Endschalter auf dem Halter (Schalter 6,4 + Halter 4) | 1 (Set) | klären |
 | 3.10 | Mutter M2 | 2 | Endschalter, unten im Halter | (Set) | klären |
 | 3.11 | Mutter M5, ISO 4032 | 4 | Schnittstelle Säule, im Teller | – | klären |
-| 3.12 | M5-Schrauben zur Säule | 4 | Länge folgt mit der Säule (voraussichtlich M5 × 20) | – | da |
+| 3.12 | M5 × 20 Zylinderkopf zur Säule | 4 | Säulenboden 8 mm + Teller 12 mm, Mutter unten im Teller (03.12.: Lochbild (45, ±20), (−50, 20), (−60, −8)); gleiche Schrauben wie Säule J2 Pos. 3.1, nicht doppelt kaufen | – | da |
 | 3.13 | Neodym-Magnet 6 × 3 mm | 31 | Grundplatte 4, Gehäuse 4 + Fuge 4, Deckel 4, Ring 4, Kasten 4, Kappe 4, Passprobe 3 | – | da (ca. 120) |
 | 3.14 | Kabelverschraubung M16 (Kabel ca. 5–10 mm) mit Mutter | 1 | Kabelaustritt hinten | 1 | klären |
 | 3.16 | Kabelbinder 2,5 mm | 2 | Niederhalter Kabel auf der Grundplatte | – | klären |
@@ -160,3 +160,5 @@ Geprüft in Chrome und anhand von Bildschirmaufnahmen. Abweichungen zum Abgleich
 - Kabel: Silikon 2-adrig 26 AWG (Endschalter), JST-XH-Set 2 bis 5 Pole. 24 AWG entfällt, der Motor hat 1 m Kabel mit Stecker.
 - Nicht in der Bestellung: Octopus, Pult-Teile, Not-Aus, Lüfter (Octopus und Pult ab 16.12. vorgesehen).
 - J1-Test mit ESP32, CNC-Shield und TMC2209 vom J2-Prüfstand; Vref ca. 1,41 V für 1,0 A (aus dem J2-Wert umgerechnet, am Gerät messen).
+
+**Nachtrag 03.12.2026 (Säule J2):** Auf den Spannring kommt später der feste Kern der Kabel-Uhrfeder (`Uhrfeder_Kern_Basis`, siehe [saeule-j2.md](../saeule-j2.md)). Dann werden die 3 Spannring-Schrauben M3 × 10 durch **M3 × 12** ersetzt (in der Stückliste der Säule J2, Pos. 3.7).

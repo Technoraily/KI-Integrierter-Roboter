@@ -118,6 +118,7 @@ ab("Schale_Wange_R", dick(_b(_bau, "Riemen_3M_318_15"), 0.5))
 # Fuss: hinten unter z 126 offen (dort liegt die Kerbenfüllung des Rückens davor), Boden frei
 ab("Schale_Fuss", quader(-60, -30, -50, 50, Z_TELLER - 1, 126.0))
 ab("Schale_Fuss", dick(_b(NAME_GERUEST, "Boden"), 0.4))
+ab("Schale_Fuss", dick(_b(NAME_GERUEST, "Zentrierring_D65"), 0.4))
 # Rücken: Riemenschutz-Leiste, 5M-Ritzel und -Riemen (läuft), Boden, Motor, Bremse frei
 ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Riemenschutz"), 0.6))
 ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Ritzel_5M_Z18_Kauf"), 1.5))

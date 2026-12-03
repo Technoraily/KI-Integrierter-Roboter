@@ -142,7 +142,7 @@ s += [Paragraph("Bauanleitung Basis J1", TITEL),
       Paragraph("Drehgelenk J1 des Roboterarms: Grundplatte, zwei Dünnringlager, Riemenantrieb 20:1, "
                 "Endschalter und Schalen", UNTERTITEL),
       bild(BILDER / "00_alles.png", max_hoehe=95 * mm, text="So sieht die fertige Basis aus. Oben auf den Teller "
-           "kommt später die Säule mit der Schulter (4 × M5 auf Ø 120 mm)."),
+           "kommt später die Säule mit der Schulter (4 × M5, Lochbild siehe Schritt 1)."),
       Paragraph("<b>So liest du die Bilder:</b> Grau ist schon eingebaut, "
                 "<font color='#ff7000'><b>orange</b></font> ist das, was in diesem Schritt neu dazukommt. "
                 "Riemen sind schwarz. Wo etwas im Weg wäre, ist es durchsichtig gezeichnet. "
@@ -206,7 +206,8 @@ s += schritt(
      "Motorkasten 4 (in den beiden Auflagen), Scheibe_GT2_80Z 2 (radial), Absatz vorne an der Grundplatte "
      "1 (waagrecht, für den Schalterhalter).",
      "<b>4 Muttern M3</b> von unten in die Lasche der Grundplatte stecken, je einen Tropfen Sekundenkleber.",
-     "<b>4 Muttern M5</b> von unten in den Teller der Nabe stecken (dort wird später die Säule angeschraubt).",
+     "<b>4 Muttern M5</b> von unten in den Teller der Nabe stecken (dort wird später die Säule angeschraubt). "
+     "Die 4 Löcher liegen nicht auf einem Kreis (2 vorne, 2 hinten versetzt), so passt die Säule nur in einer Richtung.",
      "<b>608 einpressen:</b> eines unten in Bock_unten, eines in Bock_Deckel.",
      "<b>Welle</b> auf 72 mm kürzen, Kanten entgraten. An den Stellen der GT2-Scheibe und des 3M-Ritzels je eine "
      "<b>D-Fläche 0,5 mm tief</b> anfeilen (dort drücken die Madenschrauben).",
@@ -275,7 +276,9 @@ s += schritt(
      "Nabe von Hand drehen: Sie soll leicht laufen, aber <b>ohne Spiel</b>, also nicht wackeln, wenn du am "
      "Tellerrand kippst."],
     "Die Vorspannung kommt allein vom O-Ring. «Bis auf Block» heisst: Die Kraft ist durch die Masse festgelegt, "
-    "nicht durch Gefühl. Nicht weiterdrehen, wenn der Ring aufliegt, sonst reisst das Gewinde aus.")
+    "nicht durch Gefühl. Nicht weiterdrehen, wenn der Ring aufliegt, sonst reisst das Gewinde aus. "
+    "<b>Später, beim Aufbau der Säule J2:</b> Auf den Spannring kommt der Kern der Kabel-Uhrfeder. Dann werden "
+    "die 3 Schrauben durch <b>M3 × 12</b> ersetzt (2 mm länger, weil der Flansch des Kerns dazwischen liegt).")
 
 s += schritt(
     7, "Bock-Deckel von hinten einschieben", "07_bock_deckel.png",

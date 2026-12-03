@@ -95,7 +95,7 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
 3. Unteren Bockteil mit 608 auf die Lasche setzen (4 × M3 × 10 mit Scheibe, locker), Spannschraube M3 × 16 mit Scheibe durch den Klotz in den Rücken drehen.
 4. Unteres 6810 **von unten** in die Nabe drücken.
 5. **3M-Riemen um die Nabenscheibe legen**, Nabe mit dem Mitnehmer nach hinten (−x) von oben auf den Zapfen setzen. Den Riemen dabei nach hinten zum Bock führen.
-6. Oberes 6810 von oben in die Nabe und auf den Zapfen drücken. O-Ring in den Spannring legen, Spannring mit 3 × M3 × 10 **bis auf Block** anziehen.
+6. Oberes 6810 von oben in die Nabe und auf den Zapfen drücken. O-Ring in den Spannring legen, Spannring mit 3 × M3 × 10 **bis auf Block** anziehen. (Später mit der Säule J2: Kern der Kabel-Uhrfeder darauf, dann 3 × **M3 × 12**.)
 7. Den oberen Bockarm (mit 608) **ca. 11 mm über dem Bock von hinten einschieben** und dann auf die 2 Stifte absenken. Von oben geht es nicht, weil der Teller darüber liegt. Mit 2 × M3 × 16 Senkkopf festschrauben.
 8. Die Welle von oben durch das obere 608 schieben und dabei der Reihe nach aufreihen:
    - Distanzring oben.

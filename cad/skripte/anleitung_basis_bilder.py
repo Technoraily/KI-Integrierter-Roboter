@@ -31,7 +31,8 @@ for i in range(basis_occ.childOccurrences.count):
     for j in range(c.bRepBodies.count):
         KOERPER[c.bRepBodies.item(j).name] = c.bRepBodies.item(j)
 EINS = [n for n in KOERPER if n.startswith("Einsatz_")]
-arm = [o for o in root.occurrences if o.component.name.startswith("Arm_Gestaltung")]
+arm = [o for o in root.occurrences if o.component.name != "Basis_J1"]   # alles andere (Arm, Säule, Schalen) ausblenden
+_arm_vorher = [o.isLightBulbOn for o in arm]
 for o in arm:
     o.isLightBulbOn = False
 
@@ -143,6 +144,6 @@ for i in range(basis_occ.childOccurrences.count):
     if c.component.name == "Anleitung_Einsaetze":
         c.deleteMe()
         break
-for o in arm:
-    o.isLightBulbOn = True
+for o, v in zip(arm, _arm_vorher):
+    o.isLightBulbOn = v
 "\n".join(log)

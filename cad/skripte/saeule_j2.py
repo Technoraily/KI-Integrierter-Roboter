@@ -160,7 +160,7 @@ def _bahn_wange(n=24):
 
 KABEL = [(x, y, KW_Z) for x, y in _bahn_boden()] + [(KW_X, y, z) for y, z in _bahn_wange()]
 # Füsse der Platten (x, Richtung): +1 aussen, -1 innen. Links vorne innen, weil aussen die Kabelkerbe liegt (05.12.)
-FUESSE = {"R": [(-77.0, 1), (-47.0, 1)], "L": [(-77.0, 1), (-60.0, -1)]}
+FUESSE = {"R": [(-77.0, 1), (-47.0, 1)], "L": [(-77.0, 1), (-62.0, 1)]}   # 03.12. abends: L vorne auch aussen (Platte liegt flach auf dem Bett)
 SCHIEBER = {}
 for sgn, s_ in ((1, "R"), (-1, "L")):
     y0, y1 = sorted((sgn * Y_PLATTE, sgn * (Y_PLATTE + T_PLATTE)))
@@ -195,7 +195,7 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
     if sgn > 0:   # Anlaufbund aussen für den Innenring des Doppelrad-Lagers (Doppelrad läuft nicht an der Platte)
         tbm.booleanOperation(k, zyl_y(*J2, y_a - 1.0, Y_DR[0], 5.5), UNION)
         tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, Y_DR[0] + 1, 4.05), DIFF)
-    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x6 radial von oben in der Nabe (Einsatz M3)
+    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x8 radial von oben in der Nabe (Einsatz M3)
         _yg = -(y_a + 6.0)
         tbm.booleanOperation(k, zyl_y(J2[0], J2[1] + 11.0 - 5.7, J2[1] + 11.5, 0, 0, 0) if False else
                              tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 5.3), 2.0 * MM, P(J2[0], _yg, J2[1] + 11.5), 2.0 * MM), DIFF)
@@ -267,7 +267,7 @@ FUSS_RS = (33.0, 45.0, Z_BODEN[1], Z_BODEN[1] + 7.5)
 RS_AUF = (31.0, 41.0)        # Auflage auf dem Fuss (x von..bis); Magnet bei x 36 (Gegenmagnet unter der Haut neben der Kabeldose)
 _zf = lambda x: 127.0 + (118.0 - 127.0) * (x - 30.0) / 25.0               # Oberseite Säulenfuss V6 (Mitte), x 30..55
 tbm.booleanOperation(band, prisma_xz(_a + [(RS_AUF[0], _zf(RS_AUF[0]) + 0.3), (RS_AUF[1], _zf(RS_AUF[1]) + 0.3),
-                                           (RS_AUF[1], _zf(RS_AUF[1]) + 6.0)], -9.0, 9.0), UNION)
+                                           (RS_AUF[1], _zf(RS_AUF[1]) + 6.0)], -13.0, 13.0), UNION)   # 03.12. abends: so breit wie das Band (sonst hängt die Strebe im Druck 4 mm frei)
 _mx = (RS_AUF[0] + RS_AUF[1]) / 2
 tbm.booleanOperation(band, tbm.createCylinderOrCone(P(_mx, 0, _zf(_mx) - 1.0), 3.1 * MM, P(_mx, 0, _zf(_mx) + 3.5), 3.1 * MM), DIFF)   # Magnet
 for (hx, z0, z1) in ((JOCH_M[0], JOCH[3], JOCH[3] + 3.0),):
@@ -312,7 +312,15 @@ tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0] - 1, Y_DR[0] + 10.0, 8.1), DIFF)    
 tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0] + 9.99, Y_DR[0] + 10.5, 6.6), DIFF)                 # Schulter Aussenring
 tbm.booleanOperation(dr, kegel_y(*J2, Y_DR[0] + 10.49, 6.6, Y_DR[0] + 12.9, 4.2), DIFF)          # Kegel statt Decke
 tbm.booleanOperation(dr, zyl_y(*J2, Y_DR[0], Y_DR[1] + 1, 4.2), DIFF)                           # Spiel zur Achse
+# 03.12. abends (Lastrechnung): die beiden 688 liegen dicht nebeneinander unter dem GT2-Kranz, der 3M-Riemen zieht 17 mm daneben
+# -> Kippmoment, äusseres Lager ca. 740 N > C0 570 N. Darum aussen im 3M-Teil eine Gleitbuchse SF-1 0810 (8 x 10 x 10,
+# eingeklebt, Bohrung 10,1): Abstützung an beiden Enden. Wand bis zum Zahngrund 3M ca. 1,0 mm (Testteil Z16!).
+GLB = (Y_DR[1] - 10.0, Y_DR[1])
+tbm.booleanOperation(dr, zyl_y(*J2, GLB[0], Y_DR[1] + 1, 5.05), DIFF)
 ablegen(G, "Doppelrad_GT2Z72_3MZ16", dr, "Grau")
+_gl = zyl_y(*J2, GLB[0], GLB[1], 5.0)
+tbm.booleanOperation(_gl, zyl_y(*J2, GLB[0] - 1, GLB[1] + 1, 4.0), DIFF)
+ablegen(G, "Gleitbuchse_SF1_0810", _gl, "Stahl")
 for i in range(2):
     l = zyl_y(*J2, Y_DR[0] + 5.0 * i, Y_DR[0] + 5.0 * i + 5.0, 8.0)
     tbm.booleanOperation(l, zyl_y(*J2, Y_DR[0] - 1, Y_DR[1], 4.0), DIFF)
@@ -372,8 +380,8 @@ for i in range(len(KABEL) - 1):
     if i > 0:
         tbm.booleanOperation(kab, tbm.createSphere(P(*KABEL[i]), 5.0 * MM), UNION)
 ablegen(G, "Kabelbuendel_Platzhalter", kab, "Riemen5M")
-# Zugentlastung auf dem Boden: 2 Kabelbinder-Böcke (Schlitz 5 x 2 quer zum Bündel), direkt hinter dem Zapfen
-KB_SOCKEL = [(-22.0, -26.4)]
+# Zugentlastung: das Kabelband ist im Schlitz des Kerns (innen) und im Austrittsschlitz der Dose (aussen) gefasst,
+# danach liegen die Litzen unter dem Klipsdeckel der Rinne (keine eigenen Kabelbinder-Böcke mehr seit der Uhrfeder)
 
 # Fester Kern der Uhrfeder (gehört zur BASIS, steht still): Rohr auf dem Spannring, mit den 3 Spannring-Schrauben
 # (M3 x 12 statt x 10) festgeschraubt; Einlaufschlitz für das innere Bandende, Kabel laufen innen nach unten.
@@ -410,9 +418,12 @@ kb = prisma_xy([(-95.0, -24.0), (55.0, -24.0), (55.0, 24.0), (-95.0, 24.0)], *Z_
 tbm.booleanOperation(kb, prisma_xy([(-83.0, -(Y_PLATTE + 11.0)), (-41.0, -(Y_PLATTE + 11.0)),
                                     (-41.0, Y_PLATTE + 11.0), (-83.0, Y_PLATTE + 11.0)],
                                    Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)
-zapfen = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 6.0), 32.5 * MM, P(0, 0, Z_TELLER), 32.5 * MM)
-tbm.booleanOperation(kb, zapfen, UNION)
+# 03.12. abends: Zentrierzapfen Ø 65 als eigener Ring (Boden liegt sonst nicht flach auf dem Bett), 2 mm tief in einer Nut
+# des Bodens, eingeklebt; Nut 0,05 mm radial grösser (Haltesitz Toleranztest)
+ZR = dict(r_i=29.5, r_a=32.5, nut=2.0)
 tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 7), 29.0 * MM, P(0, 0, Z_BODEN[1] + 1), 29.0 * MM), DIFF)
+_nut = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (ZR["r_a"] + 0.05) * MM, P(0, 0, Z_TELLER + ZR["nut"]), (ZR["r_a"] + 0.05) * MM)
+tbm.booleanOperation(_nut, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 2), (ZR["r_i"] - 0.05) * MM, P(0, 0, Z_TELLER + ZR["nut"] + 1), (ZR["r_i"] - 0.05) * MM), DIFF)
 for x, y in M5_SAEULE:
     tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(x, y, Z_TELLER - 1), 2.75 * MM, P(x, y, Z_BODEN[1] + 1), 2.75 * MM), DIFF)
 for sgn, s_ in ((1, "R"), (-1, "L")):   # Schrauben M3x10 von unten in die Füsse der Platten
@@ -427,7 +438,7 @@ for _b in _v6.bRepBodies:
         _H = tbm.copy(_b)
     else:
         tbm.booleanOperation(_H, tbm.copy(_b), UNION)
-tbm.booleanOperation(_H, quader(-200, 200, -200, 200, Z_TELLER - 10, Z_TELLER + 0.5), UNION)
+tbm.booleanOperation(_H, quader(-200, 200, -200, 200, Z_TELLER - 10, Z_TELLER + 1.0), UNION)   # 03.12. abends: +1,0 statt +0,5 (deckungsgleich mit der Unterkante V6 gab innere Flächen)
 tbm.booleanOperation(kb, _H, adsk.fusion.BooleanTypes.IntersectionBooleanType)
 
 # Kabeldose (Uhrfeder) am Boden: Ring aussen + Boden innen bis an den Kern
@@ -438,7 +449,7 @@ tbm.booleanOperation(dose, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), UF["r
 _db = tbm.createCylinderOrCone(P(0, 0, Z_TELLER), (UF["r_dose"] + 0.5) * MM, P(0, 0, _zb), (UF["r_dose"] + 0.5) * MM)
 tbm.booleanOperation(_db, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (UF["r_kern"] + 1.0) * MM, P(0, 0, _zb + 1), (UF["r_kern"] + 1.0) * MM), DIFF)
 tbm.booleanOperation(dose, _db, UNION)
-# Austrittsschlitz in der Wand (Band 3,6 dick, 17 hoch) + 2 Kabelbinderlöcher daneben
+# Austrittsschlitz in der Wand (Band 3,6 dick, 17 hoch)
 _sl = [(math.cos(_wa) * rr - math.sin(_wa) * t, math.sin(_wa) * rr + math.cos(_wa) * t) for rr in (UF["r_dose"] - 1, UF["r_dose"] + UF["wand"] + 1) for t in (-2.5, 2.5)]
 tbm.booleanOperation(dose, prisma_xy(_sl, UF["z_band"] - 0.5, UF["z_oben"] + 1.0), DIFF)
 tbm.booleanOperation(kb, dose, UNION)
@@ -480,7 +491,17 @@ for sd in (1, -1):
     tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * KW_RI, sd * RA), prisma_xy, Z_BODEN[1] - 0.5, Z_RW), UNION)
     tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * (RA - 0.6), sd * (RA + 1)), prisma_xy, Z_RW - 3.0, Z_RW - 2.0), DIFF)   # Rastrille
 tbm.booleanOperation(kb, _koerper(_streifen(_bb, -RA, RA), prisma_xy, Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)    # Boden unter der Rinne
+INTER = adsk.fusion.BooleanTypes.IntersectionBooleanType
+_kb0 = tbm.copy(kb)
+tbm.booleanOperation(kb, _nut, DIFF)
 ablegen(G, "Boden", kb, "Anthrazit")
+# Ring: unten voller Kreis (in den Teller), oben nur dort in der Nut, wo Boden ist (sonst ragt er in die Fuss-Schale)
+zr = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 6.0), ZR["r_a"] * MM, P(0, 0, Z_TELLER), ZR["r_a"] * MM)
+_zo = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 0.01), ZR["r_a"] * MM, P(0, 0, Z_TELLER + ZR["nut"] - 0.2), ZR["r_a"] * MM)
+tbm.booleanOperation(_zo, _kb0, INTER)
+tbm.booleanOperation(zr, _zo, UNION)
+tbm.booleanOperation(zr, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 7), ZR["r_i"] * MM, P(0, 0, Z_TELLER + 3), ZR["r_i"] * MM), DIFF)
+ablegen(G, "Zentrierring_D65", zr, "Anthrazit")
 
 # Deckel Bodenrinne: Platte 1,6 über den Wänden, Schürzen aussen mit Rastnase (0,5) in die Rille; an der Dose gekürzt
 dk = _koerper(_streifen(_bb, -(RA + 1.4), RA + 1.4), prisma_xy, Z_RW + 0.2, Z_RW + 1.8)
