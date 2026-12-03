@@ -11,12 +11,12 @@
 - PETG grau/schwarz (neue Rolle) für Platten, Schieber, Räder, Hülsen, Boden, Testteil (~290 g). Vorhanden: 608, GT2 Z20 (Prüfstand), Gewindestift M3×6, M3×16 Sechskant (zu kurz, M3×20 nötig).
 - W2 (3M/5M auf einer Welle) ohne Spannrolle: Feinabgleich über die 2 Schieber.
 ## Offen
-- Nutzer sucht **Schleifring**: Kapsel, Körper ≤ Ø26 × 100 (im Hohlzapfen Ø30, Fenster unten z 5,5–16, Zapfen oben z 87), Flansch ≤ Ø55, ≥36 Kreise à 2 A, möglichst USB 2.0 → dann Halterung + Dose umbauen.
+- Nutzer sucht **Schleifring**: Kapsel, Körper ≤ Ø26 × 100 (im Hohlzapfen Ø30, Fenster unten z 5,5–16, Zapfen oben z 87), Flansch ≤ Ø55, ≥36 Kreise à 2 A, möglichst USB 2.0 → dann Halterung + Dose umbauen. **Vor dem Kauf mit Nutzer besprechen:** Variante Treiber auf der Drehseite (nur 8–12 Kreise, günstiger, aber Elektronik-Umbau). Nutzer notiert Litzenquerschnitt/-länge des Rings.
 - GT2 326 im Handel?; Bremse ohne Datenblatt; 5M-Ritzel messen; Motor Eckfase/hintere Welle, vordere Welle ≤21 mm kürzen.
 - Hintere Motor-Flanschecke: Plattenmaterial knapp (Rand x ≈ −117…−122) – Gutachter R2 bewertet.
 - Vorgaben Oberarm: Seitenscheiben einzeln anschraubbar, Riemenschutz als Paket, Gabel innen bis r 76 frei, Bogennut Parkanschlag, Kabelübergabe, Endschalter J2 vor Anschlag (Referenzfahrt reduziert).
 - Basis: Passprobe 6810; KW11 ausmessen. Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene.
 ## Nächster Schritt
-Gutachten R2 einarbeiten, dann Runde 3 (letzte); Schleifring-Modell vom Nutzer → Halterung. Erst danach drucken (zuerst Toleranzstreifen PETG + Doppelrad) und bestellen.
+**Gutachten R2 einarbeiten** (K4 GT2-Länge/Motorweg, K5 lose Bordscheibe Z80, Bogenkeil Motor, Senkung Ø7,8, Toleranzstreifen-Löcher, Z80-Gewindestift, Doku-Widersprüche, Uhrfeder_Kern.stl aus Druckordner), dann Runde 3 (letzte); Schleifring-Modell vom Nutzer → Halterung. Erst danach drucken (zuerst Toleranzstreifen PETG + Doppelrad) und bestellen.
 ## Dateien
 cad/skripte/saeule_j2.py → saeule_j2_schalen.py → saeule_j2_ueberhang.py → saeule_j2_stl.py; saeule_j2_testteile.py; schulter_v6_gestaltung.py, saeule_j2_bauraum.py; docs/saeule-j2.md, stuecklisten/saeule-j2.md, reviews/2026-12-03-saeule-j2.md. Fusion: Basis_J1, Schulter_V6, Saeule_J2, Saeule_J2_Schalen, Testteil_PETG (per Skript erzeugbar).
