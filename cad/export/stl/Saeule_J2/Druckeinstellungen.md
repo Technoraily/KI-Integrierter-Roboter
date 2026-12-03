@@ -4,21 +4,21 @@ Stand 03.12.2026, CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Expor
 
 Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. **Stützen AUS**, ausser in der Tabelle steht etwas anderes. Brücken (Magnettaschen Ø 6,2, Nut des Zentrierrings 3 mm, Einsatzlöcher) brauchen keine Stützen.
 
-**Warum PETG:** Nur wo es nötig ist (PETG weiss, Vorrat 1 kg, ca. 210 g gebraucht).
+**Warum PETG:** Nur wo es nötig ist (ca. 210 g PETG grau oder schwarz, neue Rolle).
 - Die rechte Platte trägt den Motor. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich.
 - Die linke Platte trägt die Bremse, deren Spule im Betrieb dauernd Strom hat.
 - Lagerschieber, Doppelrad, Z80 und Hülsen stehen dauernd unter Riemenzug, PLA würde dort kriechen.
 
-Hinweis zur Farbe: Im Entwurf sind die Platten dunkel, ihr Rand ist zwischen Säule und Wange als Streifen sichtbar. Mit PETG weiss wird dieser Streifen weiss. Wer es wie im Entwurf will, nimmt PETG grau oder schwarz (Rolle ca. CHF 20, siehe Stückliste).
+Farbe: PETG grau oder schwarz (Entscheid 03.12.), damit der Plattenrand zwischen Säule und Wange dunkel ist wie im Entwurf. Weisses PETG ginge technisch auch, dann wird dieser Streifen weiss.
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Stützen | Lage (so exportiert) | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|
-| `Platte_R.stl` | 1 | PETG weiss | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze (Füsse, von unten), 1 M5-Einschmelzmutter (Parkanschlag), 4 Magnete aussen |
-| `Platte_L.stl` | 1 | PETG weiss | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 Nabe (Gewindestift), 1 M5-Einschmelzmutter, 4 Magnete |
-| `Lagerschieber_R.stl`, `_L.stl` | je 1 | PETG weiss | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (Ø 22,20 liegend), 1 M3-Einsatz in der Lasche |
-| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | PETG weiss | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
-| `Scheibe_3M_Z80.stl` | 1 | PETG weiss | 4 | 5 / 5 | 40 % Gyroid | keine | Seite zur Platte unten | D-Bohrung mit der Welle probieren |
-| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | PETG weiss | 3 | – | 100 % | keine | stehend | – |
+| `Platte_R.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze (Füsse, von unten), 1 M5-Einschmelzmutter (Parkanschlag), 4 Magnete aussen |
+| `Platte_L.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 Nabe (Gewindestift), 1 M5-Einschmelzmutter, 4 Magnete |
+| `Lagerschieber_R.stl`, `_L.stl` | je 1 | PETG dunkel | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (Ø 22,20 liegend), 1 M3-Einsatz in der Lasche |
+| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
+| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | Seite zur Platte unten | D-Bohrung mit der Welle probieren |
+| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | PETG dunkel | 3 | – | 100 % | keine | stehend | – |
 | `Boden.stl` | 1 | PLA grau | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
 | `Zentrierring_D65.stl` | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
 | `Querjoch.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |

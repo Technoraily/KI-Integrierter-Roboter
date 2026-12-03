@@ -95,4 +95,4 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
   - Gabel-Fuss innen bis 76 mm um J2 offen.
   - Bogennut für den Parkanschlag.
   - Kabelübergabe in den Arm und Endschalter J2.
-- **Optik:** Platten in PETG weiss machen den dunklen Streifen weiss. Entscheid über die PETG-Farbe.
+- **Optik:** entschieden 03.12.: PETG grau oder schwarz (neue Rolle), damit der Plattenrand dunkel bleibt.

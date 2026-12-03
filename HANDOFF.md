@@ -9,10 +9,10 @@
 - Echte Teile müssen in die V6-Hülle passen, sonst Nutzer FRAGEN. Gestaltung nur aus Drehteil (CLAUDE.md). Mechanik zuerst, dann Schale.
 - Wangen +2,5 mm (8-mm-Platte); Schräge oben hinten 2 mm flacher; Achsen durch beide Platten; Kabel J1 als Uhrfeder; Kabelweg offene Rinne mit Klipsdeckel.
 - Riemen bleibt (Planeten/Harmonic zu schwach), kein zweiter Motor, Arm nicht länger.
-- PETG weiss nur wo nötig (Motorwärme, Bremse, Dauerzug): Platten, Schieber, Räder, Hülsen (~210 g).
+- PETG (grau/schwarz, neue Rolle) nur wo nötig (Motorwärme, Bremse, Dauerzug): Platten, Schieber, Räder, Hülsen (~210 g).
 ## Offen
 - **Gutachten Säule J2 Runde 1 abgebrochen (Limit)**: neu starten → docs/reviews/2026-12-03-saeule-j2.md, Befunde einarbeiten (max. 3 Runden). Vorher nicht drucken ausser Testteil Doppelrad.
-- Fragen an Nutzer: PETG-Farbe Platten (weiss = heller Streifen), GT2-Ritzel Z20 vom Prüfstand?, 608 Bestand, M3×16 Sechskant + Gewindestift M3×8 da?
+- Entscheide 03.12.: PETG grau/schwarz kaufen (alle PETG-Teile); da: GT2 Z20 (vom Prüfstand), 608 (2), M3×16 Sechskant, Gewindestift M3×8.
 - Bremse ohne Datenblatt (kein Halter); GT2 326 im Handel?; 5M-Ritzel nach Lieferung messen (Hülsen); Motor Eckfase/hintere Welle messen.
 - Vorgaben Oberarm: Seitenscheiben einzeln anschraubbar (Riemenschutz vorher über Scheibe Z72), Gabel innen bis r 76 frei, Bogennut Parkanschlag, Kabelübergabe, Endschalter J2.
 - Basis: Passprobe 6810 → Grundplatte/Nabe/Spannring exportieren; KW11 ausmessen. Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene (docs/offene-ideen.md).
