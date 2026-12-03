@@ -27,7 +27,7 @@ Die Schulter J2 hat ihre Form gefunden (**Schulter V6**). Der Motor liegt quer i
 
 ![Echte Schalen der Säule J2](cad/renders/saeule_j2_schalen_uebersicht.png)
 
-**Später am Abend:** Die Säule J2 ist durchgeprüft: Montagewege im CAD, Überhänge (Stützen nur innen in den Schalen und unter 4 kurzen Bodenleisten), jedes Teil genau 1 Körper, Lastrechnung. Dabei gefunden und behoben: Das Doppelrad wurde vom Riemen über seine Lager gekippt (ca. 740 N am äusseren Lager), eine Gleitbuchse am anderen Ende senkt das auf ca. 160 N. Fertig sind 20 STL-Dateien in Drucklage mit Druckeinstellungen und die [Stückliste](docs/stuecklisten/saeule-j2.md). Die Bauanleitung der Basis J1 zeigt das neue Lochbild für die Säule. Das unabhängige Gutachten der Säule steht noch aus.
+**Später am Abend:** Die Säule J2 ist durchgeprüft: Montagewege im CAD, Überhänge (Stützen nur innen in den Schalen und unter 4 kurzen Bodenleisten), jedes Teil genau 1 Körper, Lastrechnung. Dabei gefunden und behoben: Das Doppelrad wurde vom Riemen über seine Lager gekippt (ca. 740 N am äusseren Lager), eine Gleitbuchse am anderen Ende senkt das auf ca. 160 N. Fertig sind 20 STL-Dateien in Drucklage mit Druckeinstellungen und die [Stückliste](docs/stuecklisten/saeule-j2.md). Die Bauanleitung der Basis J1 zeigt das neue Lochbild für die Säule. Das unabhängige Gutachten (Runde 1: 5/10) fand u. a., dass die Kabel-Uhrfeder nur ca. ±97° schafft, zwei Schraubenköpfe im Riemen lagen und sich zwei geschlossene Riemen nicht auflegen liessen. Alles ist eingearbeitet; für die Kabel durch J1 kommt nun ein **Schleifring**. Runde 2 läuft.
 
 ![Kabel-Uhrfeder von oben](cad/renders/saeule_j2_uhrfeder_oben.png)
 
@@ -73,7 +73,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Säule/Schulter J2 konstruiert, geprüft, STL + Stückliste (Gutachten ausstehend); Oberarm offen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten R1 5/10 eingearbeitet, R2 läuft; Oberarm offen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |

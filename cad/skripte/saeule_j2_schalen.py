@@ -124,8 +124,8 @@ ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Riemenschutz"), 0.6))
 ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Ritzel_5M_Z18_Kauf"), 1.5))
 ab("Schale_Ruecken", dick(_b(_bau, "Riemen_5M_410_25"), 1.5))
 ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Boden"), 0.4))
-ab("Schale_Ruecken", dick(_b(_bau, "Motor_J2_60"), 0.5))
-ab("Schale_Ruecken", dick(_b(_bau, "Bremse_Annahme_D40x30"), 0.5))
+ab("Schale_Ruecken", dick(_b(_bau, "Motor_J2_60"), 3.0))              # Gutachten R1 W7: 3 mm Luft um den warmen Motor
+ab("Schale_Ruecken", dick(_b(_bau, "Bremse_Annahme_D40x30"), 3.0))
 
 # Fugen zwischen den Schalen (0,3 mm): Säulenschalen enden an der Wange, Fuss endet vor dem Rücken
 for nm in ("Schale_Fuss", "Schale_Ruecken"):
