@@ -42,7 +42,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 16 von unten nur ansetzen.
 8. **Oberarm-Teil 1** (folgt mit dem Oberarm): Scheibe 5M Z72 mit dem 5M-Riemen zwischen die Platten. **Den Riemenschutz über Scheibe und Riemen schieben, bevor die Seitenscheiben des Oberarms angeschraubt werden.** Das Band umschliesst die Scheibe auf 232°, deshalb geht er nachher nicht mehr darüber. Daraus folgt eine Vorgabe für den Oberarm: Die Seitenscheiben müssen einzeln anschraubbar sein.
 9. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L. Vorher den 3M-Riemen über die Z80 legen. Aussen die Z80 aufschieben, Klemmscheiben setzen. Gewindestifte des Ritzels auf die Fläche.
-10. **J2-Achse von links** durch Nabe L, Platte L, Oberarm, Platte R. Dann das Doppelrad mit aufgelegtem GT2- und 3M-Riemen aussen aufschieben und die Klemmscheibe setzen. Gewindestift M3 × 8 in der Nabe L anziehen.
+10. **J2-Achse von links** durch Nabe L, Platte L, Oberarm, Platte R. Dann das Doppelrad mit aufgelegtem GT2- und 3M-Riemen aussen aufschieben und die Klemmscheibe setzen. Gewindestift M3 × 6 in der Nabe L eindrehen, bis er auf der Achse ansteht (er sitzt dann ca. 1 mm unter der Oberfläche, das ist richtig).
 11. **Spannen:**
     - Lagerschieber mit den Spannschrauben nach unten ziehen. Das spannt 3M und 5M gleichzeitig.
     - Motor in den Langlöchern schieben, das spannt GT2. Danach die Motorschrauben anziehen.

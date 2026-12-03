@@ -73,7 +73,7 @@ Filament gesamt ca. **PETG dunkel 210 g**, **PLA grau 90 g**, **PLA weiss 210 g*
 | 3.6 | M3 × 10, Zylinderkopf | 2 | Kabelkanal an Platte L | da (Sortiment) |
 | 3.7 | M3 × 12, Zylinderkopf | 9 | Motor an Platte R 4, Querjoch durch die Platten 2, **Uhrfederkern mit den Spannring-Schrauben der Basis 3** (ersetzen dort die M3 × 10) | da (Sortiment) |
 | 3.8 | M3 × 16, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5) | da |
-| 3.9 | Gewindestift M3 × 8 mit Spitze (ISO 4027) | 1 | hält die J2-Achse in der Nabe der Platte L | da |
+| 3.9 | Gewindestift M3 × 6 (vorhanden; M3 × 8 ginge auch) | 1 | hält die J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
 | 3.10 | Unterlegscheibe M3 | 4 | Motorschrauben in den Langlöchern | da |
 | 3.11 | Magnet Neodym 6 × 3 mm | **34** | Platten 8, Wangenschalen 8, Boden 6, Fuss-Schale 5, Riemenschutz 1, Querjoch 2, Rücken-Schale 4 | da (ca. 120 Stk.) |
 
@@ -101,4 +101,4 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 2,5 / 3 / 4, Gabelschlüssel 
 
 - **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (122 mm), Klemmscheiben Ø 8 (4), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
 - **Klären, bevor bestellt wird:** GT2-Riemen 326 (Länge erhältlich?), Bremse (Datenblatt).
-- **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Sechskantschrauben M3 × 16, Gewindestift M3 × 8.
+- **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Sechskantschrauben M3 × 16, Gewindestift M3 × 6.

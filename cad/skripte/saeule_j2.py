@@ -195,7 +195,7 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
     if sgn > 0:   # Anlaufbund aussen für den Innenring des Doppelrad-Lagers (Doppelrad läuft nicht an der Platte)
         tbm.booleanOperation(k, zyl_y(*J2, y_a - 1.0, Y_DR[0], 5.5), UNION)
         tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, Y_DR[0] + 1, 4.05), DIFF)
-    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x8 radial von oben in der Nabe (Einsatz M3)
+    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x6 radial von oben in der Nabe (Einsatz M3; Oberfläche r 11 -> Achse r 4 = 7 mm, Stift sitzt ca. 1 mm versenkt, greift ca. 4 mm im Einsatz)
         _yg = -(y_a + 6.0)
         tbm.booleanOperation(k, zyl_y(J2[0], J2[1] + 11.0 - 5.7, J2[1] + 11.5, 0, 0, 0) if False else
                              tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 5.3), 2.0 * MM, P(J2[0], _yg, J2[1] + 11.5), 2.0 * MM), DIFF)
