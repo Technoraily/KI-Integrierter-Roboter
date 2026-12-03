@@ -15,7 +15,15 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 2. Dezember 2026
+## Stand: 3. Dezember 2026
+
+Die Schulter J2 hat ihre Form gefunden (**Schulter V6**). Der Motor liegt quer in der Mitte der Säule unter dem Riemen, die Bremse in der linken Wange, die Riemen in der rechten; beide Wangen sind gleich breit, und alles dreht mit J1 mit, nichts lehnt sich an den Kasten darunter. Der Antrieb ist «gefaltet»: Ein Doppelrad läuft lose auf der J2-Achse, darum gibt es nur noch zwei Achsen (J2 und Welle Z). Gleiche Kraft wie am Prüfstand (72:1), J2 schwenkt von −50° bis +90°. Die grosse Riemenscheibe ist hinter dunklen Seitenscheiben und einem festen Riemenschutz verborgen. Das tragende Gerüst ist begonnen (Seitenplatten 8 mm, Boden), dafür wurden die vier Schrauben zwischen Säule und Teller unter die Schale verlegt. Zuvor verglichen: Planeten- und Wellgetriebe sind an J2 zu schwach (11,8 Nm nötig).
+
+![Schulter V6 aus sieben Blickwinkeln, auch mit J1 gedreht](cad/renders/schulter_v6_gestaltung.png)
+
+![Riemenschutz an J2](cad/renders/schulter_v6_riemenschutz.png)
+
+### Stand: 2. Dezember 2026
 
 Die Motorplatte der Basis war fehlerhaft: Ihre Langlöcher schnitten zusammen mit der Magnet-Aussparung und der Fase zwei schmale Streifen ganz ab, beim Druck hingen sie lose. Jetzt ist die Platte fest verschraubt, und der GT2-Riemen wird wie bei 3D-Druckern über den Motor in seinen Langlöchern gespannt. Alle Stege sind mindestens 3,6 mm breit, der Motorkasten hat passende Böcke für die Einschmelzgewinde. Neu wird vor jedem STL-Export geprüft, dass jedes Druckteil aus genau einem Körper besteht. Bauanleitung, Bilder und Stückliste sind nachgeführt.
 
@@ -57,10 +65,10 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | offen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Schulter J2: Form V6 freigegeben, Gerüst in Arbeit; Oberarm offen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | offen |
-| 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
+| 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
 
 ## Motorprüfstand
 

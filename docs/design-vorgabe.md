@@ -32,7 +32,7 @@ Vorgabe des Nutzers: Der Arm wird **von unten nach oben** nach einer Bildvorlage
 
 ## Basis austauschbar (Anforderung des Nutzers, 26.11.2026)
 
-Die 7. Achse (Schiene J0) kommt erst später. Die Basis muss darum **gegen eine andere getauscht** werden können, ohne den Arm umzubauen: gleiches Lochbild (120 mm, 4× M5, Zentrierring) und ein Steckerfeld an fester Stelle für alle Leitungen (Einzelheiten in `docs/kabelkonzept.md`). Die Basis ist die untere Teilbaugruppe: Dunkler Sockel mit Antrieb J1, darüber die Säule als eigene Baugruppe.
+Die 7. Achse (Schiene J0) kommt erst später. Die Basis muss darum **gegen eine andere getauscht** werden können, ohne den Arm umzubauen: gleiches Lochbild zur Säule (4× M5 nach `parameter.md`, Schnittstelle Basis ↔ Säule, Zentrierring) und ein Steckerfeld an fester Stelle für alle Leitungen (Einzelheiten in `docs/kabelkonzept.md`). Die Basis ist die untere Teilbaugruppe: Dunkler Sockel mit Antrieb J1, darüber die Säule als eigene Baugruppe.
 
 ## Steuerung (Entscheid 26.11.2026)
 
@@ -53,6 +53,13 @@ Der Greifer wird automatisch gewechselt, ohne dass ein Kabel mitgerissen werden 
 - **Strom erst nach Erkennung und Verriegelung:** Die Versorgung des Greifer-Servos wird erst eingeschaltet, wenn ein gültiges Werkzeug erkannt und der Riegel zu ist (MOSFET), damit ein falsch sitzendes Werkzeug keinen Kurzschluss auf den Kontakten macht.
 - Kamera hat ein eigenes Kabel am Handgelenk und läuft nicht über den Wechsler. Werkzeugablage am Schienenende (im Rohbau gezeichnet).
 - Konstruktion: wird mit dem Handgelenk konstruiert (oberstes Teil der Reihenfolge). Claude konstruiert, der Nutzer druckt und baut.
+
+## Schulter J2 (Entscheid 04.12.2026, Schulter V6)
+
+- Form: `cad/skripte/schulter_v6_gestaltung.py`, Mechanik `saeule_j2_bauraum.py` Variante `gefaltet_mitte50` (Motor quer in der Mitte, Bremse in der linken Wange, Riemen rechts). Echte Teile müssen in diese Hülle passen; sonst wird der Nutzer gefragt.
+- Wangen y ±79 (freigegeben 76,5 + 2,5 mm für die tragende Platte 8 mm).
+- **Riemenschutz J2:** Die 5M-Scheibe Ø 115 im Oberarm-Fuss ist von zwei dunklen runden Seitenscheiben (24-Eck, Ecken r 62,5, drehen mit dem Arm) und einem festen dunklen Band (r 60,3–62, zwischen den Scheiben) über dem Riemen verdeckt; Halter unten vorn auf dem Säulenfuss und oben hinten am oberen Riementrum.
+- **Vorgabe Oberarm:** Der Fuss ist eine Gabel: Mitte (|y| < 14,5) bis r 76 um J2 frei, Verbindung über die Seitenscheiben. Nur so bleibt J2 −50° bis +90° (geprüft 04.12.).
 
 ## Offene Punkte
 

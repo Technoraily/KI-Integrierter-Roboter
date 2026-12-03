@@ -1,26 +1,25 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 02.12.2026 Feierabend; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 03.12.2026 abends; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
-6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Optik in der Formsprache des Arctos-Arms (eigenes Design, keine Arctos-Dateien/Masse). Claude konstruiert alles, Nutzer druckt/baut/misst.
+6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Low-Poly-Optik (Gestaltung V4, eigenes Design). Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
-- Gestaltung V4 akzeptiert (cad/skripte/arm_gestaltung_v4.py, FUSS = "B"). J2-Endstufe 5M 18:72 mit 25-mm-Riemen, Scheibe Ø 115.
-- **Basis mit J1 V2.2** (cad/skripte/basis_j1.py, Montageprüfung montage_basis.py, Gutachten 8/10: docs/reviews/2026-11-26-basis-j1.md; docs/basis-j1.md; Stückliste docs/stuecklisten/basis-j1.md). Masse dem Nutzer erklärt: Reichweite 450 mm ab J1-Achse, Teller ca. Ø 144, Gehäuseloch Ø 88 nur für das Nabenrohr.
-- 02.12. **Motorplatte-Fix:** STL hatte 3 Körper (Langlöcher y ±52 schnitten mit Magnet-Aussparung und Fase 2 Streifen ab). Neu: Platte fest (4 runde Löcher y ±50,5), Spannen über den Motor in Langlöchern (3,5 vor / 5,5 zurück), alle Stege >= 3,6 mm, Kasten mit kleinen Böcken (60°-Keil) für die Einsätze. Platte + Kasten je 1 Körper, Montageprüfung ok. Nutzer druckt beide neu, **Stützen AUS**. Neue Regel in CLAUDE.md: vor jedem Export Körper zählen.
-- **Bauanleitung Basis J1:** Klick-Anleitung als privates Claude-Artefakt (Link im Claude-Gedächtnis), dazu PDF docs/bauanleitung/Bauanleitung_Basis_J1.pdf. Bilder: cad/skripte/anleitung_basis_bilder.py (Fusion), Text/PDF: docs/bauanleitung/quellen/basis_j1/pdf_erzeugen.py. Nutzer will Anleitungen als Artefakt zum Klicken, **ohne Animationen**, nicht als PDF.
-- STL exportiert (cad/export/stl/Basis_J1/, Druckeinstellungen.md), ausser Grundplatte, Nabe, Spannring (nach Passprobe 6810) und Schalterhalter (nach Ausmessen KW11).
+- **Basis mit J1 V2.2** fertig (basis_j1.py, Gutachten 8/10, docs/basis-j1.md, Stückliste, STL ausser Grundplatte/Nabe/Spannring/Schalterhalter). Motorplatte fest, Spannen über Motor (02.12.). Bauanleitung als Artefakt + PDF.
+- **Schulter V6 freigegeben** (`schulter_v6_gestaltung.py`, Mechanik `saeule_j2_bauraum.py` VARIANTE `gefaltet_mitte50`): Motor quer in der Mitte (−104/149), Bremse in linker Wange (Platzhalter Ø 40 × 30), Riemen rechts; Doppelrad GT2 Z72 + 3M Z16 lose auf J2-Achse, Welle Z (−62,1/147,9) spannt 3M + 5M; GT2 326 / 3M 318 / 5M 410 (25 mm); 72:1, J2 −50°/+90°. Wangen y ±79.
+- **Riemenschutz J2** freigegeben: dunkle Seitenscheiben (24-Eck, r 62,5, drehen mit Arm) + festes Band r 60,3–62 mit 2 Haltern. Vorgabe Oberarm: Fuss als Gabel, Mitte bis r 76 frei (sonst nur bis −42°). Steht in docs/design-vorgabe.md.
+- **Gerüst begonnen** (`saeule_j2.py`, Prüfung `saeule_j2_pruefung_huelle.py`): Platten 8 mm (y ±35..43) mit J2-Achse Ø 8 durch beide Platten, Fenster Welle Z, Motor-Langlöcher, Bremsdurchgang; Boden mit Zapfen Ø 65. Nur 0,5-mm-Rand unten + 2 × 17 mm³ in der Schalenkerbe ausserhalb der Hülle.
+- **Lochbild Säule↔Teller neu:** 4 × M5 bei (45, ±20) / (−50, ±20) (basis_j1.py + Docs nachgeführt; Bauanleitung Basis J1 noch NICHT).
 ## Entscheidungen
-- J1 ±170°, kein Schleifring, Anschlag ±173°, Referenz Halbmond-Flanke bei 0°, Motorstrom J1 1,0 A. Lager 6810ZZ/608ZZ, O-Ring OD 52 × 1,5, 3M 318 mm, GT2 240 mm.
-- GT2 (Stufe 1) wird über den Motor in Langlöchern gespannt, Motorplatte fest (02.12.).
-- Schalen mit Magneten 6×3; Holzplatte mit Schraubzwingen am Regal (sonst kippt der Arm).
-- Bambu-Profil des Nutzers stützt freie Keile ab 55° nicht (getestet); Nutzer hatte Stützen (Baum auto) an, «Brücken nicht stützen» ist bei ihm aus.
-- Bestand Nutzer: PLA grau/rot/weiss, PETG weiss nur Notfall, 120 Magnete, M3-Einsätze, M5 8–20 mm, Schraubzwingen.
+- Echte Teile müssen in die V6-Hülle passen, sonst Nutzer FRAGEN. Gestaltung nur aus Drehteil, nie an festen Unterbau (CLAUDE.md). Mechanik zuerst lösen, dann Schale.
+- Wangen +2,5 mm für 8-mm-Platte; Achsen gehen durch beide Platten, Räder sitzen kurz daneben (Nutzer einverstanden).
+- Planeten-/Harmonic-Getriebe an J2 zu schwach → Riemen bleibt. Zwei Motoren abgelehnt (zu teuer). Längerer Arm keine Lösung.
+- J1 ±170°, Lager 6810ZZ/608ZZ, 3M 318, GT2 240 (Basis). Schalen mit Magneten 6×3.
+- Bestand Nutzer: PLA grau/rot/weiss, PETG weiss nur Notfall, Magnete, M3-Einsätze, M5 8–20 mm.
 ## Offen
-- Rückmeldung zu neu gedruckter Motorplatte und Motorkasten.
-- Frage an Nutzer: alte PDF-Anleitung behalten oder löschen? Acrobat hing (RGBA-Bilder); Prozesse auf Wunsch beendet, Ursache in Acrobat unklar.
-- Basis-Teile bestellt 27.11., Lieferung offen. Passprobe 6810 drucken/melden → Grundplatte/Nabe/Spannring exportieren; KW11 ausmessen → Schalterhalter; danach Bilder, PDF, Artefakt nachführen.
-- Steckerfeld mit der Säule (Platzhalter ragt 0,4 mm in den +y-Auflagekeil, Montageprüfung meldet 9 mm³); Kabelschlaufe ±170° in der Säule.
-- J1-Test mit ESP32 + Shield (FluidNC, Vref ca. 1,41 V, Endschalter NC an GPIO). Ab 16.12.: Octopus Pro F446 und Pult-Teile, Relais-Schaltung Not-Aus.
-- Früher offen: Gutachten 3.9 Runde 3, Rücklauf ohne Netzteil, Rücklauf J3, Aufprallenergie, 70er-GT2-Scheibe J3.
+- Enge Stellen V6: Welle Z – GT2-Riemen 1,6 mm, Z80 – GT2-Ritzel Z20 1,0 mm (beim Gerüst grosszügiger machen).
+- Riemenlängen GT2 326, 3M 318, 5M 410 im Handel prüfen; Bremse ohne Datenblatt.
+- Basis: Teile bestellt 27.11.; Passprobe 6810 → Grundplatte/Nabe/Spannring exportieren; KW11 ausmessen → Schalterhalter; Rückmeldung neu gedruckte Motorplatte/Kasten.
+- Steckerfeld/Kabelschlaufe ±170° in der Säule. Ab 16.12.: Octopus Pro F446, Pult, Not-Aus-Relais.
+- Stufe C Schiene: Idee Nutzer Stromschiene mit Schleifkontakten statt Schleppkette (docs/offene-ideen.md).
 ## Nächster Schritt
-Säule mit Schulter J2 konstruieren (Antrieb Variante B, Bremse hinter Motor, Feder-Bauraum, Parkanschlag), auf die Schnittstelle 120 mm / Ø 65 der Basis.
+Gerüst Säule J2, Punkte 1–6 zusammen (Nutzer: «Mach alles das was zusammen gehört»): Lagerschieber Welle Z (608, Stellschraube je Seite), Sitz J2-Achse (lang, evtl. Ø 10), Motorhalter, Bremshalter, Querverbindungen, Platten↔Boden verschrauben. Danach Riemenschutz als echtes Teil, Parkanschlag −45° (TPU), Doppelrad/Räder, echte Schalen mit Magneten, Kabelweg; dann Montage, Körper zählen, Überhang, Gutachten, Stückliste; Bauanleitung Basis J1 aufs neue Lochbild.
 ## Dateien
-cad/skripte/basis_j1.py, montage_basis.py, anleitung_basis_bilder.py, arm_gestaltung_v4.py; docs/basis-j1.md, docs/stuecklisten/basis-j1.md, cad/export/stl/Basis_J1/Druckeinstellungen.md; Fusion: aktives Dokument mit Komponenten Basis_J1 und Arm_Gestaltung_V4 (per Skript neu erzeugbar)
+cad/skripte/saeule_j2.py, schulter_v6_gestaltung.py, saeule_j2_bauraum.py, saeule_j2_pruefung_huelle.py, schulter_v5_pruefung.py (Prüfung, NAME_SCHULTER), basis_j1.py, arm_gestaltung_v4.py; docs/design-vorgabe.md, parameter.md; Fusion: gespeichertes Dokument mit Basis_J1, Arm_Gestaltung_V4, Schulter_V6, Saeule_J2, Bauraum (alles per Skript neu erzeugbar)

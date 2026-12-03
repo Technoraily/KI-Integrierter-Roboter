@@ -38,7 +38,7 @@ Summe Adern ohne Kamera: 5×4 + 5×2 + 2×2 + 3 + 4 = **41 Adern**. Rechnung zum
 ## Basis austauschbar (Anforderung des Nutzers, 7. Achse später)
 
 Die Basis wird später auf den Schlitten der Schiene (J0) gesetzt oder gegen eine andere Basis getauscht. Darum gilt:
-- **Mechanische Schnittstelle:** Lochbild 120 mm, 4× M5 im Quadrat, dazu ein Zentrierring (`parameter.md`, `a_lochbild_basis`). Jede Basis hat dasselbe Lochbild.
+- **Mechanische Schnittstelle:** Säule auf Teller 4× M5 (Lage in `parameter.md`, Schnittstelle Basis ↔ Säule), dazu ein Zentrierring. Jede Basis hat dasselbe Lochbild. (Das Lochbild 120 mm der Basis nach unten zum Schlitten, `a_lochbild_basis`, bleibt.)
 - **Elektrische Schnittstelle:** Alle Leitungen von der Basis zum Rest laufen über ein **Steckerfeld an einer festgelegten Stelle** (gleiche Lage und Belegung bei jeder Basis). Wird die Basis getauscht, werden nur diese Stecker gezogen und wieder gesteckt, nichts im Arm.
 - **Zur Steuerung:** Ein Kabelbaum von der Basis zum Octopus; bei der Schiene führt er über die Schleppkette (J0). Länge und Stecker sind für beide Fälle gleich.
 

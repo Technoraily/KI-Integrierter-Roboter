@@ -21,6 +21,7 @@ Erledigt: Punkt 4 der ersten Liste (Ritzel-Nabe parametrisiert, 28.10.).
 | Motorkabel-Zugentlastung | gebaut (Klemme am Motor); die Zugentlastung an der Gehäuserückwand bleibt offen |
 | Ritzel-Test | als Nabenlehre gebaut, im Gutachten gestrichen (die Schieblehre reicht); stattdessen Sollwerte-Tabelle in `docs/zubehoer-j2.md` |
 | Schiene: Kabelführung | Entwurf der Kettenklemme für Stufe C, `docs/schiene-kabelfuehrung.md` |
+| Schiene: Stromschiene (Idee 03.12.) | Statt Schleppkette Strom über Stromschiene mit Schleifkontakten wie bei der U-Bahn. Bei Stufe C prüfen: nur 24 V, Steuerboard fährt mit, Daten per USB/WLAN, Not-Aus sicher übertragen, je Pol zwei Schleifer + Pufferkondensator |
 | Kamerahalter, Greiferwechsler | Entwurf, `docs/werkzeugwechsler.md` |
 
 Neu offen aus dieser Runde:
