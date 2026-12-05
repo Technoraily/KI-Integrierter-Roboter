@@ -1,4 +1,4 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 03.12.2026 Feierabend spät; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 05.12.2026 Feierabend; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Low-Poly-Optik (Gestaltung V4, eigenes Design). Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
@@ -15,7 +15,7 @@
 - GT2 326 im Handel?; Bremse ohne Datenblatt; 5M-Ritzel messen; Motor Eckfase/hintere Welle, vordere Welle ≤21 mm kürzen.
 - Hintere Motor-Flanschecke: Plattenmaterial knapp (Rand x ≈ −117…−122) – Gutachter R2 bewertet.
 - Vorgaben Oberarm: Seitenscheiben einzeln anschraubbar, Riemenschutz als Paket, Gabel innen bis r 76 frei, Bogennut Parkanschlag, Kabelübergabe, Endschalter J2 vor Anschlag (Referenzfahrt reduziert).
-- Basis: Passprobe 6810; KW11 ausmessen. Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene.
+- Basis: Passprobe 6810; KW11 ausmessen. Werkzeug: Prism-Downloadmanager als MCP global eingerichtet (05.12.); Octopus-Pro-Handbuch liegt lokal in Downloads/Documents (nicht im Repo). Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene.
 ## Nächster Schritt
 **Gutachten R2 einarbeiten** (K4 GT2-Länge/Motorweg, K5 lose Bordscheibe Z80, Bogenkeil Motor, Senkung Ø7,8, Toleranzstreifen-Löcher, Z80-Gewindestift, Doku-Widersprüche, Uhrfeder_Kern.stl aus Druckordner), dann Runde 3 (letzte); Schleifring-Modell vom Nutzer → Halterung. Erst danach drucken (zuerst Toleranzstreifen PETG + Doppelrad) und bestellen.
 ## Dateien
