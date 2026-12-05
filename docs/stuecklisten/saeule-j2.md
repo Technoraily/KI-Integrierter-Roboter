@@ -79,9 +79,9 @@ Filament gesamt ca. **PETG dunkel 255 g** jetzt (mit Toleranzstreifen, ohne Bode
 | 3.6a | M3 × 8 **oder** M3 × 10, Zylinderkopf | 2 | **Motor an Platte R** (versenkt Ø 7,8, mit Scheibe). **Standard M3 × 8** (3 mm im Motor, passt bei jeder Gewindetiefe ab 4,5 mm; vergleichbare Datenblätter: «M3 Tiefe 4,5 min»). Hat der gekaufte 17HS24-2104D 6 mm oder mehr, M3 × 10 nehmen (5 mm Eingriff). Gemessen 05.12. am vorhandenen 17CS04A-170E: ca. 7 mm (anderer Motor) | da (Sortiment) |
 | 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (Schleifring statt Uhrfeder) | – |
 | 3.8 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5). R1 W3: Bock jetzt 10 mm hoch, darum 20 statt 16 mm | offen (ca. CHF 1; die vorhandenen M3 × 16 sind zu kurz) |
-| 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (in der Mutter, Inbus 1,5 mit dem langen Schenkel durch das Fenster) | klären (Bestand?) |
+| 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (in der Mutter, Inbus 1,5 mit dem langen Schenkel durch das Fenster). Suchbegriff `Gewindestift M3x8 Innensechskant ISO 4026` | offen (Nutzer 05.12.: nicht vorhanden, kaufen, ca. CHF 0.50) |
 | 3.9 | Gewindestift M3 × 6 | 1 | J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
-| 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5) | klären (sonst ca. CHF 1) |
+| 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5). Suchbegriff `Blechschraube 2,2x6,5 Linsenkopf` (2,2–2,5 × 6–8 geht auch) | offen (Nutzer 05.12.: nicht vorhanden, kaufen, ca. CHF 1) |
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |
 | 3.11 | Magnet Neodym 6 × 3 mm | **34** | Platten 8, Wangenschalen 8, Boden 6, Fuss-Schale 5, Riemenschutz 1, Querjoch 2, Rücken-Schale 4 | da (ca. 120 Stk.) |
 
@@ -108,6 +108,6 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 1,5 (Gewindestifte) / 2,5 / 3
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
-- **Gutachten Runde 3: 7/10, Gerüst baubar** (Auflagen eingearbeitet). Bestellen, sobald GT2-Länge und Gewindetiefe geklärt sind. **Klären:** GT2-Riemen 326 oder 328 in 10 mm Breite, Gewindetiefe Motorflansch, Blechschrauben 2,2 × 6,5 und Gewindestift M3 × 8 im Bestand?, Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
+- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Gewindestift M3 × 8 (1), Blechschrauben 2,2 × 6,5 (3), GT2-Riemen 326 oder 328 × 10 mm (vorhandene 320/330 passen nicht), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
+- **Gutachten Runde 3: 7/10, Gerüst baubar** (Auflagen eingearbeitet). Bestellen, sobald GT2-Länge und Gewindetiefe geklärt sind. **Klären:** welche GT2-Länge (326 oder 328) in 10 mm Breite erhältlich ist, Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
 - **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Gewindestift M3 × 6. (Sechskant M3 × 16 vorhanden, werden aber zu kurz, siehe 3.8.)

@@ -12,7 +12,7 @@
 - Echte Teile müssen in die V6-Hülle passen, sonst Nutzer FRAGEN. Gestaltung nur aus Drehteil. Mechanik zuerst.
 - Kabel J1: Schleifring statt Uhrfeder (03.12.). PETG grau/schwarz für tragende Teile. Prüfverfahren Säule J2 abgeschlossen (3 Runden + Ausnahme R4 auf Wunsch Nutzer).
 ## Offen (Nutzer)
-- GT2-Riemen **326 oder 328 mm in 10 mm Breite** beim Händler finden; **Gewindetiefe Motorflansch** messen (M3×8 oder ×10); Bestand Blechschrauben 2,2×6,5, Gewindestift M3×8? (Mutter M3 da, SW 5,3)
+- GT2-Riemen **326 oder 328 mm in 10 mm Breite** beim Händler finden; **Gewindetiefe Motorflansch** messen (M3×8 oder ×10); Blechschrauben 2,2×6,5 und Gewindestift M3×8 kaufen (nicht vorhanden); Mutter M3 da; Motorschrauben M3×8 Standard; GT2 320/330 vorhanden passen nicht
 - Schleifring wählen (Anforderungen in docs/saeule-j2.md «Offen»: Flansch an Säule, Verdrehsicherung mit Spiel, AWG 26, USB nur mit Spezifikation; Variante Treiber auf Drehseite vor Kauf besprechen).
 - Bremse ohne Datenblatt (Platzhalter Ø 40×30); 5M-Ritzel messen; Motor Eckfase/hintere Welle.
 - Oberarm-Vorgaben (Seitenscheiben einzeln, Riemenschutz-Paket, Gabel innen bis r 76 frei, Bogennut, Kabelübergabe, Endschalter). Basis: Passprobe 6810, KW11. Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene.
