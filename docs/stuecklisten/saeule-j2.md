@@ -73,7 +73,7 @@ Filament gesamt ca. **PETG dunkel 255 g** jetzt (mit Toleranzstreifen, ohne Bode
 | 3.2 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Parkanschlag (ragt 8 mm nach innen) | da |
 | 3.3 | M5-Einschmelzmutter (Ø 6,4-Loch, ca. 8 mm lang) | 2 | Parkanschlag in den Platten | offen (ca. CHF 2) |
 | 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 12 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3 | da |
-| 3.4a | Sechskantmutter M3 (DIN 934, SW 5,5) | 1 | Z80, im Mutterschlitz für den Gewindestift (R4 K7) | da (Nutzer 05.12.: SW gemessen 5,3 mm, passt in den Schlitz 5,9) |
+| 3.4a | Sechskantmutter M3 (DIN 934, SW 5,5) | 1 | Z80, im Mutterschlitz für den Gewindestift (R4 K7) | da (Nutzer 05.12.: SW 5,3 mm, Dicke 2,4 mm gemessen, passt in den Schlitz 5,9 × 2,6) |
 | 3.5 | M3 × 8, Zylinderkopf | 1 | Riemenschutz oben ins Querjoch | da (Sortiment) |
 | 3.6 | M3 × 10, Zylinderkopf | 8 | Kabelkanal an Platte L 2, **Querjoch durch die Platten 2** (versenkt), **Füsse von unten 4** (mit Scheibe; R2: 5,5 mm im Einsatz statt 3,5) | da (Sortiment) |
 | 3.6a | M3 × 8 **oder** M3 × 10, Zylinderkopf | 2 | **Motor an Platte R** (versenkt Ø 7,8, mit Scheibe). **Klären: Gewindetiefe im Motorflansch messen.** Bei 4,5 mm Tiefe M3 × 8 (3 mm Eingriff), bei ≥ 6 mm M3 × 10 (R2 W-neu 3) | da (Sortiment) |
