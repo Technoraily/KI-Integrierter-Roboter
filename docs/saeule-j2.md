@@ -4,7 +4,7 @@ CAD: `cad/skripte/saeule_j2.py` (Gerüst, Räder, Wellen, Kabelweg, Magnete; Kom
 
 Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeule_j2.py`, `saeule_j2_schalen.py`, `saeule_j2_ueberhang.py`, `saeule_j2_stl.py`; Testteil `saeule_j2_testteile.py` (PETG-Toleranzstreifen).
 
-**Gutachten:** Runde 1 (03.12.) 5/10, Runde 2 (03.12.) 6/10, **Runde 3 (05.12., letzte) 7/10: Gerüst baubar mit 4 Auflagen**, alle eingearbeitet (siehe unten «Änderungen nach Gutachten Runde 1 / 2 / 3»).
+**Gutachten:** Runde 1 (03.12.) 5/10, Runde 2 (03.12.) 6/10, Runde 3 (05.12.) 7/10, **Runde 4 (05.12., ausnahmsweise Schlussrunde) 7/10 mit der Aussage «nach K7 und W-neu 11: 8/10 ohne weitere Runde»**. Alles eingearbeitet (siehe unten «Änderungen nach Gutachten Runde 1 / 2 / 3 / 4»).
 
 ## Aufbau
 
@@ -35,7 +35,7 @@ Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeul
 
 Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit Motor senkrecht, Platte L seitlich, Welle Z von rechts, J2-Achse von links. Ebenso der Werkzeugweg für die 4 M5 von oben und die Fussschrauben von unten. Nirgends stösst etwas an. Motor und Bremse sind in den Lagen +1, 0, −1 und −2 mm frei (05.12.).
 
-1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (608, 688, Buchse, D-Welle, Einsätze). Dann alle Einsätze einschmelzen (auch der in der Z80), Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
+1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (608, 688, Buchse, D-Welle, Einsätze). Dann alle Einsätze einschmelzen, Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
 2. **Motor vorbereiten:**
    - **Gewindetiefe** in den Flanschlöchern messen (Messschieber-Tiefenmass). Bei 4,5 mm M3 × 8 nehmen, bei 6 mm oder mehr M3 × 10.
    - Die vordere Welle auf **höchstens 21 mm** ab Flansch kürzen (Trennscheibe, entgraten).
@@ -50,8 +50,8 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 10. **Doppelrad** (ohne Riemen) aussen auf die Achse. **Anlaufscheibe und Klemmscheibe noch nicht** (der 3M-Riemen muss darüber).
 11. **GT2-Riemen:** um das Motorritzel legen und von aussen axial auf die Z72 schieben (das Doppelrad hat aussen keinen Bord). Motor steht dabei ganz vorn (+1): mit 326 bleiben 2 mm Riemenlänge Luft, mit 328 4 mm.
     - **Gleich jetzt spannen** (Gutachten R3 K6: ab Schritt 12 deckt die Z80 die Motorschrauben und den Keil zu): Motor nach hinten (weg von J2) schieben, die 2 Motorschrauben anziehen.
-    - **Motorkeil:** Auf der Seite zu J2 bleibt zwischen dem runden Bund des Motors (Ø 22) und dem Langloch eine Lücke (1 bis 4 mm). Den dicksten Keil aus dem Satz nehmen, der mit leichtem Druck hineingeht (3 Quetschrippen innen nehmen bis 0,4 mm Spiel auf), mit dem Kragen voran von aussen einstecken, einen Tropfen Sekundenkleber an den Kragen. So kann der Motor nicht mehr zu J2 wandern, auch wenn die Schrauben nachlassen.
-12. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L; Klemmscheibe links. **Z80 ohne Riemen** aufschieben (Innenbord zur Platte), Gewindestift **M3 × 8** durch das obere Fenster auf die D-Fläche (Inbus 1,5). Gewindestifte des 5M-Ritzels auf die Fläche.
+    - **Motorkeil:** Auf der Seite zu J2 bleibt zwischen dem runden Bund des Motors (Ø 22) und dem Langloch eine Lücke (1 bis 4 mm). Den dicksten Keil aus dem Satz nehmen, der mit leichtem Druck hineingeht (3 Quetschrippen innen nehmen bis 0,4 mm Spiel auf), mit der Spitze voran von aussen einstecken, bis der Kragen auf der Platte aufliegt, einen Tropfen Sekundenkleber an den Kragen. So kann der Motor nicht mehr zu J2 wandern, auch wenn die Schrauben nachlassen.
+12. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L; Klemmscheibe links. Vorher an der Z80 eine **Mutter M3** von aussen in den Mutterschlitz schieben (über der D-Fläche). **Z80 ohne Riemen** aufschieben (Innenbord zur Platte), so drehen, dass das Fenster mit dem Gewindeloch oben ist, und den Gewindestift **M3 × 8** durch dieses Fenster in die Mutter auf die D-Fläche drehen. Inbus 1,5: kurzer Schenkel im Loch, der lange Schenkel zeigt durch das Fenster nach aussen (die Bordscheibe ist noch nicht drauf), so stört die Länge des kurzen Schenkels nicht. Gewindestifte des 5M-Ritzels auf die Fläche.
 13. **3M-Riemen** (Schieber ganz oben): **gleichzeitig und parallel** von aussen auf Z16 und Z80 schieben (keine Bordscheibe im Weg, kein Schrägzug). Dann die **Bordscheibe** auf die Z80 setzen, 3 × Blechschraube 2,2 × 6,5. Danach an der J2-Achse **Anlaufscheibe und Klemmscheibe** aufsetzen.
 14. **Spannen:**
     - Lagerschieber mit den Spannschrauben nach unten ziehen. Das spannt 3M und 5M. **Feinabgleich:** Der rechte Schieber sitzt direkt neben der Z80 und bestimmt vor allem die 3M-Spannung, beide zusammen die 5M-Spannung. **Grenze: Höhenunterschied der beiden Schieber höchstens 0,3 mm** (= ⅔ Umdrehung M3; schräg stehende Welle Z ca. 0,4°). Reicht das nicht, passen die Riemenlängen schlecht zusammen: anderen 3M-Riemen nehmen. Sollwerte nach Frequenz des freien Trums (Handy-App) wie bei J1, Werte folgen mit dem ersten Aufbau.
@@ -103,11 +103,17 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 **Änderungen nach Gutachten Runde 3 (05.12., 7/10, letzte Runde):**
 - **K6 Reihenfolge:** GT2 spannen, Motorschrauben anziehen und Keil setzen direkt nach dem Auflegen (Schritt 11), weil die Z80 danach Schrauben und Keil verdeckt. Wartungshinweis in Schritt 14.
 - **W-neu 7 Keil hält nicht spielfrei:** 3 **Quetschrippen** (0,4 mm) innen auf Höhe des Bundes, dazu ein Tropfen Sekundenkleber. Quetschrippen sind bei gedruckten Presssitzen üblich und nehmen das Spiel der 0,5-mm-Stufen auf.
-- **W-neu 8 Keil streift die GT2-Trums:** Bogen ±22° statt ±30°. Im CAD in Lage 0: 2,7 mm zum Ritzel, 3,3 mm zum Riemen.
+- **W-neu 8 Keil streift die GT2-Trums:** Bogen ±22° statt ±30°. Im CAD in Lage 0: Keilkörper 2,7 mm zum Ritzel, 3,3 mm zum Riemen; beim Einstecken zählt der Kragen: mindestens 1,4 mm zu den Zahnspitzen (Gutachten R4 gerechnet).
 - **W-neu 9 Gewindestift Z80 greift zu wenig:** Einsatz sitzt tiefer (bis r 7), Gewindestift **M3 × 8** (ca. 4,5 mm im Einsatz).
 - **W-neu 10 Riemen ohne Spiel zwischen den Borden:** Bordscheibe mit 0,5-mm-Distanzring auf den Speichen (jetzt 15,55 mm Platz für 15 mm). Bordscheibe wird mit der Aussenseite auf dem Bett gedruckt. Die Wangenschale R ist im ganzen Drehbereich von Bordscheibe und Schraubenköpfen 1 mm frei, Restwand der Schale dort mindestens 1,4 mm (geprüft).
 - **Klein:** Anlaufscheibe zusammen mit der Klemmscheibe (Schritt 13); Blechschrauben auf r 22,5 (3,6 mm Wand); Einsatzloch der Nabe L als Tropfen; Brim-Angabe in den Druckeinstellungen; Achslänge überall 133 mm; Prüftabelle; Rippe 7–10 MPa; Abstand Senkung–Fenster 6,7 mm.
 - **Geprüft nach dem Einarbeiten (Fusion):** alle Körper 1 Lump, alle 29 STL je 1 Körper, Motor/Bremse/Ritzel in Lage +1 / 0 / −1 / −2 ohne Berührung, neue Teile ohne Kollision, Überhänge neu nur 45°-Tropfen.
+
+**Änderungen nach Gutachten Runde 4 (05.12., ausnahmsweise Schlussrunde, 7/10, «nach K7/W-neu 11: 8/10»):**
+- **K7 Einsatz in der Z80 nicht einschmelzbar** (Loch zeigt ins Fenster, Lötkolben hat nur 13 mm Platz): jetzt **Sechskantmutter M3 im Mutterschlitz**, axial von aussen eingeschoben (wie bei vielen gedruckten Riemenscheiben). Schlitz z 7,2 … 9,8 über der Welle: 3,6 mm Wand zur D-Fläche, 3,5 mm zur Fensterkante. Die Bordscheibe deckt den Schlitz ab. Gewindestift M3 × 8 greift über die ganze Mutter (2,4 mm). Ein Einsatz weniger.
+- **W-neu 11 Inbus passt nicht durch das Fenster:** Der Schlüssel wird umgekehrt gehalten: kurzer Schenkel im Loch, langer Schenkel axial durch das Fenster nach aussen (vor der Bordscheibe). Der Knick liegt dann bei r ca. 25, innerhalb des Fensters (r 14 … 28).
+- **Klein:** «Spitze voran» beim Keil; Keil-Lastrechnung ±22° (ca. 7 MPa); Kragenabstand beim Einstecken genannt; Distanzring 0,6 mm (3 Schichten statt 0,48); Kommentare im Skript; Kopfzeilen und PETG-Absatz in Stückliste/Druckeinstellungen.
+- **Geprüft (Fusion):** alle Körper 1 Lump, alle STL je 1 Körper, Schale 1,0 mm frei zur Bordscheibe.
 
 **Im Zuge der Prüfung geändert (03.12. abends):**
 - **Platte L:** Der vordere Fuss sitzt jetzt aussen. Vorher lag er innen, und die Platte lag nicht flach auf dem Bett.
@@ -134,7 +140,7 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
 | Anschlag mit vollem Strom (Fehlerfall, Gutachten R1 W5) | 0,64 Nm × 72 × 0,65…0,9 = 30–41 Nm, zwei Stifte r 46 | 330–450 N je Stift, 370–500 MPa: hält 8.8 knapp. **Darum Referenzfahrt nur mit reduziertem Strom**, Endschalter vor dem Anschlag |
 | Bock Spannschraube (R1 W3) | 260 N, 5,6 mm Hebel, Querschnitt 14 × 10 | ca. 6 MPa (PETG, Schichtfuge) |
 | Boden-Leiste mit Rippe (R2 W-neu 5) | Zug hintere Fussschraube ca. 195 N; Leiste 4 mm + Rippe 10 mm (T-Querschnitt, |y| 24 … 35) statt 4-mm-Platte | Widerstandsmoment ca. 4- bis 10-mal grösser, Spannung grob 7–10 MPa statt 20–30 (Gutachten R3 nachgerechnet; PETG vertretbar, volle Last nur gestreckt mit Nutzlast) |
-| Motorkeil (R2 W-neu 3) | Riemenzug im Fehlerfall ca. 120 N auf den Bund Ø 22 × 2 mm, Bogen ±30° (ca. 11 mm Anlage) | ca. 5–6 MPa Flächenpressung (PETG) |
+| Motorkeil (R2 W-neu 3) | Riemenzug im Fehlerfall ca. 120 N auf den Bund Ø 22 × 2 mm, Bogen ±22° (ca. 8,5 mm Anlage) | ca. 7 MPa Flächenpressung (PETG) |
 
 ## Offen
 

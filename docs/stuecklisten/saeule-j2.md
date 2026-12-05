@@ -1,6 +1,6 @@
 # Vollständige Stückliste: Säule J2 (Schulter V6)
 
-Stand 05.12.2026 (Gutachten R2 eingearbeitet), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
+Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
 
 **Nicht in dieser Liste** (kommen mit dem Oberarm): Scheibe 5M Z72 mit Armlagern, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Endschalter J2, Kabelübergabe in den Arm.
 
@@ -28,8 +28,8 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 5 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
 | 1.3 | Lagerschieber_R / _L | je 1 | PETG dunkel | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
 | 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | PETG dunkel | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
-| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | 1 M3-Einsatz (Gewindestift) |
-| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3: 0,5-mm-Distanzring) | 1 | PETG dunkel | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
+| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
+| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | PETG dunkel | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
 | 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4/4 | 100 % | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
 | 1.6 | Huelse_WZ_links / _rechts | je 1 | PETG dunkel | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
 | 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **erst nach der Schleifring-Halterung drucken**, liegt in `_nicht_drucken/`) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
@@ -72,13 +72,14 @@ Filament gesamt ca. **PETG dunkel 255 g** jetzt (mit Toleranzstreifen, ohne Bode
 | 3.1 | M5 × 20, Zylinderkopf ISO 4762 | 4 | Säule auf den Teller (Muttern im Teller, Basis Pos. 3.11). **Gleiche Schrauben wie Basis Pos. 3.12**, nicht doppelt zählen | da |
 | 3.2 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Parkanschlag (ragt 8 mm nach innen) | da |
 | 3.3 | M5-Einschmelzmutter (Ø 6,4-Loch, ca. 8 mm lang) | 2 | Parkanschlag in den Platten | offen (ca. CHF 2) |
-| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 13 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3, Z80 1 | da |
+| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 12 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3 | da |
+| 3.4a | Sechskantmutter M3 (DIN 934, SW 5,5) | 1 | Z80, im Mutterschlitz für den Gewindestift (R4 K7) | da (Sortiment, klären) |
 | 3.5 | M3 × 8, Zylinderkopf | 1 | Riemenschutz oben ins Querjoch | da (Sortiment) |
 | 3.6 | M3 × 10, Zylinderkopf | 8 | Kabelkanal an Platte L 2, **Querjoch durch die Platten 2** (versenkt), **Füsse von unten 4** (mit Scheibe; R2: 5,5 mm im Einsatz statt 3,5) | da (Sortiment) |
 | 3.6a | M3 × 8 **oder** M3 × 10, Zylinderkopf | 2 | **Motor an Platte R** (versenkt Ø 7,8, mit Scheibe). **Klären: Gewindetiefe im Motorflansch messen.** Bei 4,5 mm Tiefe M3 × 8 (3 mm Eingriff), bei ≥ 6 mm M3 × 10 (R2 W-neu 3) | da (Sortiment) |
 | 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (Schleifring statt Uhrfeder) | – |
 | 3.8 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5). R1 W3: Bock jetzt 10 mm hoch, darum 20 statt 16 mm | offen (ca. CHF 1; die vorhandenen M3 × 16 sind zu kurz) |
-| 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (R3 W-neu 9: greift ca. 4,5 mm; Inbus 1,5 durch das obere Fenster) | klären (Bestand?) |
+| 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (in der Mutter, Inbus 1,5 mit dem langen Schenkel durch das Fenster) | klären (Bestand?) |
 | 3.9 | Gewindestift M3 × 6 | 1 | J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
 | 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5) | klären (sonst ca. CHF 1) |
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |

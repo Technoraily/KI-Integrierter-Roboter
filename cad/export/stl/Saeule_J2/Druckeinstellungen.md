@@ -1,12 +1,12 @@
 # Druckeinstellungen Säule J2
 
-Stand 05.12.2026 (Gutachten R2 eingearbeitet), CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
+Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
 
 Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. **Stützen AUS**, ausser in der Tabelle steht etwas anderes. **Kein Brim**, ausser bei den Motorkeilen (Brim 3 mm, kleine Auflage). Brücken (Magnettaschen Ø 6,2, Nut des Zentrierrings 3 mm, Einsatzlöcher) brauchen keine Stützen.
 
-**Warum PETG:** Nur wo es nötig ist (ca. 255 g PETG grau oder schwarz, neue Rolle; mit Toleranzstreifen, ohne Boden. Der Boden kommt später mit ca. 50 g dazu).
-
 **Ordner `_nicht_drucken/`:** `Boden.stl` (enthält noch die Uhrfeder-Dose, **erst nach der Schleifring-Halterung drucken**, Gutachten R2 W-neu 2) und `Uhrfeder_Kern_Basis.stl` (entfällt, Schleifring statt Uhrfeder).
+
+**Warum PETG:** Nur wo es nötig ist (ca. 255 g PETG grau oder schwarz, neue Rolle; mit Toleranzstreifen, ohne Boden. Der Boden kommt später mit ca. 50 g dazu).
 - Die rechte Platte trägt den Motor. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich.
 - Die linke Platte trägt die Bremse, deren Spule im Betrieb dauernd Strom hat.
 - Lagerschieber, Doppelrad, Z80 und Hülsen stehen dauernd unter Riemenzug, PLA würde dort kriechen.
@@ -20,8 +20,8 @@ Farbe: PETG grau oder schwarz (Entscheid 03.12.), damit der Plattenrand zwischen
 | `Platte_L.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 Nabe (Gewindestift), 1 M5-Einschmelzmutter, 4 Magnete |
 | `Lagerschieber_R.stl`, `_L.stl` | je 1 | PETG dunkel | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (Mass aus dem Toleranzstreifen), 1 M3-Einsatz in der Lasche |
 | `Doppelrad_GT2Z72_3MZ16.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
-| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, 1 M3-Einsatz ganz bis zum Grund einschmelzen (Gewindestift M3 × 8, durch das obere Fenster) |
-| `Bordscheibe_Z80.stl` | 1 | PETG dunkel | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,5 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
+| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, Mutter M3 von aussen in den Mutterschlitz schieben (für den Gewindestift M3 × 8) |
+| `Bordscheibe_Z80.stl` | 1 | PETG dunkel | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
 | `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 100 % | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
 | `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | PETG dunkel | 3 | – | 100 % | keine | stehend | – |
 | `_nicht_drucken/Boden.stl` (**erst nach Schleifring-Halterung**) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |

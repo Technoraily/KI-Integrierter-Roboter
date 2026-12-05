@@ -3,15 +3,16 @@
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Low-Poly-Optik (Gestaltung V4, eigenes Design). Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
 - **Basis mit J1 V2.2** fertig (basis_j1.py, Gutachten 8/10, docs/basis-j1.md, Stückliste, Bauanleitung Artefakt claude.ai/artifact/R6DP6RakSRVKR3qNoXM8Qs + PDF).
-- **Säule J2: Gutachten R2 (6/10) und R3 (7/10, letzte Runde) eingearbeitet, Gerüst baubar** (docs/saeule-j2.md «Änderungen nach Runde 2/3», Montage 16 Schritte; Stückliste und Druckeinstellungen nachgeführt). Neu: Motorweg +1…−2 (GT2 326 ODER 328), Motorkeil-Satz 1,0–4,0 mit Quetschrippen (Schritt 11, vor der Z80), Z80 ohne Aussenbord + Bordscheibe mit 0,5-Ring und 3 Blechschrauben 2,2×6,5, Gewindestift M3×8 in der Z80, Senkung Ø 7,8, Rippen am Boden, Achse J2 133 mm + Schalentasche, Joch-Konsole, Toleranzstreifen-Löcher verschoben, Überhangprüfung auch 60°. Selbst gefunden: Bremse streifte bei −1…−2 Kragen Platte L und Wangenschale L → freigeschnitten.
+- **Säule J2: Gutachten R2 6, R3 7, R4 (Ausnahme, Schlussrunde) 7 → «nach K7/W-neu 11: 8/10», alles eingearbeitet (8 nicht nochmals begutachtet), Gerüst baubar** (docs/saeule-j2.md «Änderungen nach Runde 2/3», Montage 16 Schritte; Stückliste und Druckeinstellungen nachgeführt). Neu: Motorweg +1…−2 (GT2 326 ODER 328), Motorkeil-Satz 1,0–4,0 mit Quetschrippen (Schritt 11, vor der Z80), Z80 ohne Aussenbord + Bordscheibe mit 0,5-Ring und 3 Blechschrauben 2,2×6,5, Gewindestift M3×8 in Mutter M3 im Mutterschlitz der Z80 (R4, Inbus langer Schenkel durchs Fenster), Senkung Ø 7,8, Rippen am Boden, Achse J2 133 mm + Schalentasche, Joch-Konsole, Toleranzstreifen-Löcher verschoben, Überhangprüfung auch 60°. Selbst gefunden: Bremse streifte bei −1…−2 Kragen Platte L und Wangenschale L → freigeschnitten.
 - Geprüft in Fusion: alle Körper 1 Lump, 29 STL je 1 Körper (nachgezählt), Motorlagen +1/0/−1/−2 kollisionsfrei, Schalen-Restwand ≥ 0,9 (J2-Tasche) / ≥ 1,4 (Bordscheibe).
 - STL in cad/export/stl/Saeule_J2/; **_nicht_drucken/**: Boden (Uhrfeder-Dose noch drin) und Uhrfeder_Kern.
+- Artefakt «Grösse des Roboterarms» (Massstabsbild mit Alltagsgegenständen): claude.ai/artifact/6EVDH3W5QjSDbEShYwxzbk
 - Werkzeug: Prism-Downloadmanager als MCP global eingerichtet (05.12.); Octopus-Pro-Handbuch lokal in Downloads/Documents (nicht im Repo).
 ## Entscheidungen
 - Echte Teile müssen in die V6-Hülle passen, sonst Nutzer FRAGEN. Gestaltung nur aus Drehteil. Mechanik zuerst.
-- Kabel J1: Schleifring statt Uhrfeder (03.12.). PETG grau/schwarz für tragende Teile. Prüfverfahren Säule J2 abgeschlossen (3 Runden).
+- Kabel J1: Schleifring statt Uhrfeder (03.12.). PETG grau/schwarz für tragende Teile. Prüfverfahren Säule J2 abgeschlossen (3 Runden + Ausnahme R4 auf Wunsch Nutzer).
 ## Offen (Nutzer)
-- GT2-Riemen **326 oder 328 mm in 10 mm Breite** beim Händler finden; **Gewindetiefe Motorflansch** messen (M3×8 oder ×10); Bestand Blechschrauben 2,2×6,5 und Gewindestift M3×8?
+- GT2-Riemen **326 oder 328 mm in 10 mm Breite** beim Händler finden; **Gewindetiefe Motorflansch** messen (M3×8 oder ×10); Bestand Blechschrauben 2,2×6,5, Gewindestift M3×8, Mutter M3?
 - Schleifring wählen (Anforderungen in docs/saeule-j2.md «Offen»: Flansch an Säule, Verdrehsicherung mit Spiel, AWG 26, USB nur mit Spezifikation; Variante Treiber auf Drehseite vor Kauf besprechen).
 - Bremse ohne Datenblatt (Platzhalter Ø 40×30); 5M-Ritzel messen; Motor Eckfase/hintere Welle.
 - Oberarm-Vorgaben (Seitenscheiben einzeln, Riemenschutz-Paket, Gabel innen bis r 76 frei, Bogennut, Kabelübergabe, Endschalter). Basis: Passprobe 6810, KW11. Ab 16.12.: Octopus Pro F446, Pult. Stufe C: Stromschiene.

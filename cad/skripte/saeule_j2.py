@@ -364,10 +364,11 @@ def d_bohrung(c, y0, y1, r=4.1, flach=3.6):
     return b
 # Gutachten R2 K5: kein äusserer Kegelbord mehr; der Bord ist eine lose Bordscheibe (wie bei gekauften Zahnscheiben),
 # die nach dem 3M-Riemen mit 3 Blechschrauben 2,2 x 6,5 in den Speichen aufgesetzt wird. 3M wird parallel auf Z16 und
-# Z80 geschoben. Axial hält ein Gewindestift M3 x 6 radial auf die D-Fläche (Einsatz in der Nabe, durch Fenster oben).
+# Z80 geschoben. Axial hält ein Gewindestift M3 x 8 radial auf die D-Fläche, Gewinde in einer Sechskantmutter M3 im
+# Mutterschlitz (R4 K7: ein Einsatz liess sich im Fenster nicht einschmelzen). Schlitz axial von aussen, die Bordscheibe deckt ihn.
 Y_Z80 = (Y_3M[0] - BORD, Y_3M[1])
 Y_WZ_ENDE = Y_3M[1] + 2.9                                  # Wellenende wie bisher (77,4)
-BS = dict(t=1.2, r=39.25, r_s=22.5, w=(0.0, 120.0, 240.0), ring=0.5)   # Bordscheibe Ø 78,5 x 1,2, Schrauben r 22,5 in den Speichen (R3: 3,6 mm Wand); Ring 0,5 innen = Riemenspiel (R3 W-neu 10)
+BS = dict(t=1.2, r=39.25, r_s=22.5, w=(0.0, 120.0, 240.0), ring=0.6)   # Bordscheibe Ø 78,5 x 1,2, Schrauben r 22,5 in den Speichen (R3: 3,6 mm Wand); Ring 0,6 innen (3 Schichten) = Riemenspiel (R3 W-neu 10, R4)
 z80, ra80 = zahnkranz_y(ZW, Y_3M[0], Y_3M[1], 80, 3.0, 0.381, 1.17, 0.95)
 tbm.booleanOperation(z80, zyl_y(*ZW, Y_Z80[0], Y_3M[0] + 0.01, R3G + 1.0), UNION)
 tbm.booleanOperation(z80, d_bohrung(ZW, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
@@ -376,8 +377,9 @@ for i in range(6):        # Gewicht sparen: 6 Fenster (senkrecht gedruckt, kein 
     q = [(ZW[0] + rr * math.cos(a + d), ZW[1] + rr * math.sin(a + d)) for rr in (14.0, 28.0) for d in (-0.32, 0.32)]
     tbm.booleanOperation(z80, prisma_xz(q, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
 _yg80 = (Y_Z80[0] + Y_Z80[1]) / 2
-tbm.booleanOperation(z80, tropfen_z(ZW[0], _yg80, ZW[1] + 7.0, ZW[1] + 14.5, 2.0, 1), DIFF)   # Einsatz M3 bis r 7 einsinken (R3 W-neu 9), Tropfen nach +y
-tbm.booleanOperation(z80, tropfen_z(ZW[0], _yg80, ZW[1] + 3.0, ZW[1] + 7.5, 1.7, 1), DIFF)     # Gewindestift M3 x 8: greift ca. 4,5 mm
+MS = dict(z0=7.2, z1=9.8, b=2.95, y0=_yg80 - 3.35)        # Mutterschlitz M3 (SW 5,5 x 2,4): Wand 3,6 zur D-Fläche (z 3,6), 3,5 zur Fensterkante (z 13,3)
+tbm.booleanOperation(z80, quader(ZW[0] - MS["b"], ZW[0] + MS["b"], MS["y0"], Y_Z80[1] + 1, ZW[1] + MS["z0"], ZW[1] + MS["z1"]), DIFF)
+tbm.booleanOperation(z80, tropfen_z(ZW[0], _yg80, ZW[1] + 3.0, ZW[1] + 14.5, 1.7, 1), DIFF)    # Gewindestift M3 x 8 bis ins Fenster (Inbus)
 _bs_pos = [(ZW[0] + BS["r_s"] * math.cos(math.radians(w)), ZW[1] + BS["r_s"] * math.sin(math.radians(w))) for w in BS["w"]]
 for bx, bz in _bs_pos:
     tbm.booleanOperation(z80, zyl_y(bx, bz, Y_Z80[1] - 7.0, Y_Z80[1] + 1, 0.9), DIFF)        # Kernloch Blechschraube 2,2
@@ -658,7 +660,7 @@ for x, y in MAG_JOCH:
 # ---------------------------------------------------------------- Motorkeil (Gutachten R2 W-neu 3)
 # Hält die GT2-Spannung formschlüssig: nach dem Spannen von aussen in die Lücke zwischen Zentrierbund Ø 22 und Langloch
 # Ø 24 auf der Seite zu J2 stecken. Lücke = 2 - p (p = Motorlage +1 .. -2) -> Satz 1,0 .. 4,0 in 0,5-Schritten.
-# Bogen ±30° um die Richtung zu J2 (Schrauben-Senkungen liegen bei ±45°), Kragen 1 mm aussen auf der Platte.
+# Bogen ±22° um die Richtung zu J2 (R3; Schrauben-Senkungen liegen bei ±45°), Kragen 1 mm aussen auf der Platte.
 def motorkeil(g, p=None):
     p = 2.0 - g if p is None else p
     c = (MO[0] + U_MO[0] * p, MO[1] + U_MO[1] * p)
