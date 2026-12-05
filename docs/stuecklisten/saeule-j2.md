@@ -1,6 +1,6 @@
 # Vollständige Stückliste: Säule J2 (Schulter V6)
 
-Stand 03.12.2026, passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
+Stand 05.12.2026 (Gutachten R2 eingearbeitet), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
 
 **Nicht in dieser Liste** (kommen mit dem Oberarm): Scheibe 5M Z72 mit Armlagern, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Endschalter J2, Kabelübergabe in den Arm.
 
@@ -10,9 +10,9 @@ Stand 03.12.2026, passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, K
 
 | Gruppe | Positionen | noch offen, ca. CHF |
 |---|---|---|
-| 1 Druckteile | 20 STL | Filament (PLA vorhanden, PETG grau oder schwarz ca. 210 g, neue Rolle (Entscheid Nutzer 03.12.)) |
+| 1 Druckteile | 21 STL + 7 Motorkeile (Boden erst später) | Filament (PLA vorhanden, PETG grau oder schwarz ca. 255 g jetzt + 50 g Boden später, neue Rolle (Entscheid Nutzer 03.12.)) |
 | 2 Lager, Wellen, Räder, Riemen | 12 | ca. 45 |
-| 3 Schrauben, Einsätze, Magnete | 16 | ca. 8 |
+| 3 Schrauben, Einsätze, Magnete | 18 | ca. 9 |
 | 4 Antrieb und Elektrik | 3 | ca. 25 + Bremse |
 | 5 Werkzeug | – | je nach Bestand |
 | 6 Verbrauchsmaterial | 3 | 0 |
@@ -28,9 +28,11 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 5 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
 | 1.3 | Lagerschieber_R / _L | je 1 | PETG dunkel | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
 | 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | PETG dunkel | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
-| 1.5 | Scheibe_3M_Z80 | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | – |
+| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | 1 M3-Einsatz (Gewindestift) |
+| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3: 0,5-mm-Distanzring) | 1 | PETG dunkel | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
+| 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4/4 | 100 % | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
 | 1.6 | Huelse_WZ_links / _rechts | je 1 | PETG dunkel | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
-| 1.7 | Boden (R1 W4: **PETG**, trägt das ganze Schultermoment, nahe am Motor) | 1 | PETG dunkel | 45 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
+| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **erst nach der Schleifring-Halterung drucken**, liegt in `_nicht_drucken/`) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
 | 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
 | 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
 | 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4/4 | 20 % Gyroid | keine | flach | 1 Magnet |
@@ -43,7 +45,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4/4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
 | 1.18 | **Toleranzstreifen_PETG (Testteil, zuerst drucken)** | 1 | PETG dunkel | 38 | 3 | 4/4 | 100 % | keine | flach | 608, 688, Gleitbuchse, Welle Z (D) und 2 Einsätze probieren, beste Masse melden |
 
-Filament gesamt ca. **PETG dunkel 290 g** (inkl. Boden und Toleranzstreifen), **PLA grau 50 g**, **PLA weiss 210 g** (+ ca. 40 g Stützen).
+Filament gesamt ca. **PETG dunkel 255 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 50 g Boden später**, **PLA grau 50 g**, **PLA weiss 210 g** (+ ca. 40 g Stützen).
 
 ## 2 Lager, Wellen, Räder, Riemen
 
@@ -52,13 +54,13 @@ Filament gesamt ca. **PETG dunkel 290 g** (inkl. Boden und Toleranzstreifen), **
 | 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 2 | Welle Z in den Lagerschiebern | `608ZZ bearing` | 2 | da |
 | 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J2-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
 | 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10, PTFE-beschichtet) | 1 | Doppelrad aussen, im 3M-Teil | `SF-1 0810 bushing 8x10x10` | 2 (10 Stk.) | offen |
-| 2.4 | Silberstahl Ø 8 h9, **132 mm** | 1 | J2-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
+| 2.4 | Silberstahl Ø 8 h9, **133 mm** (R2: +1,2 mm, Schale innen getascht) | 1 | J2-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
 | 2.5 | D-Welle Ø 8 (Abflachung 0,5 mm), **124 mm** (links 2 mm Überstand für die Klemmscheibe) | 1 | Welle Z | `D shaft 8mm` oder Silberstahl Ø 8 + Fläche 0,5 mm feilen | 5 | offen |
-| 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8, möglichst flach | 4 (+2 Reserve, nur einmal verwendbar) | J2-Achse aussen 1, Welle Z 3. Aussen an J2 und an der Z80 steht die Welle nur 0,9 bzw. 0,4 mm über (mehr verhindert die Schale): flache Ausführung wählen | `Klemmscheibe 8 mm Starlock` | 2 | offen |
+| 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8 | 2 (+2 Reserve, nur einmal verwendbar) | J2-Achse aussen 1 (jetzt 2,1 mm Welle dahinter), Welle Z links 1. **An der Z80 keine mehr** (R2 W-neu 6: Gewindestift) | `Klemmscheibe 8 mm Starlock` | 2 | offen |
 | 2.6a | Anlaufscheibe 8 × 14 × 0,5 (Messing oder PTFE) | 1 | zwischen Doppelrad und Klemmscheibe (Klemmscheibe steht still, Rad dreht) | `Passscheibe 8x14x0,5` | 1 | offen |
 | 2.7 | Ritzel HTD-5M, 18 Zähne, **Bohrung 8, für 25-mm-Riemen**, mit Nabe und 2 Gewindestiften | 1 | Welle Z, Mitte | `HTD 5M pulley 18 teeth bore 8 width 25` | 8 | offen. **Nach Lieferung messen** (Gesamtlänge, Nabe, Borde): das CAD nimmt Nabe Ø 20 × 8 und Borde 1,5 an. Die Hülsen 1.6 werden danach angepasst. |
 | 2.8 | Ritzel GT2, 20 Zähne, Bohrung 5, für 10-mm-Riemen, mit Borden | 1 | Motor J2 | `GT2 pulley 20 teeth bore 5mm width 10mm` | 3 | da (vom Prüfstand J2, Entscheid Nutzer 03.12.) |
-| 2.9 | Zahnriemen GT2, **geschlossen 326 mm**, 10 mm breit | 1 | Stufe 1 | `GT2 closed loop belt 326mm 10mm` | 3 | **klären: Länge beim Händler prüfen.** Der Motor spannt nur 2 mm (nur weg von J2), das gleicht ca. 4 mm Riemenlänge aus. Gibt es 326 nicht, passe ich den Motorort an die nächste Standardlänge an. |
+| 2.9 | Zahnriemen GT2, geschlossen **326 oder 328 mm** (163 / 164 Zähne), 10 mm breit | 1 | Stufe 1 | `GT2 closed loop belt 326mm 10mm` / `328mm` | 3 | **klären: welche der zwei Längen es in 10 mm Breite gibt** (05.12. gesucht: 328 nur in 6 mm sicher gefunden, Händler mit Längenauswahl 202–396 mm vorhanden). R2 K4: Motorweg jetzt +1 … −2 mm. 326 ist straff bei 0 und wird bei +1 aufgelegt, 328 ist straff bei −1. **Andere Längen nicht nehmen.** |
 | 2.10 | Zahnriemen HTD-3M, **318 mm (106 Zähne)**, 15 mm breit | 1 | Stufe 2 | `HTD 3M 318 15mm` | 4 | offen (gleiches Teil wie bei J1) |
 | 2.11 | Zahnriemen HTD-5M, **410 mm (82 Zähne)**, 25 mm breit | 1 | Stufe 3 zum Oberarm | `HTD 5M 410 25mm` | 8 | offen (Länge beim Händler prüfen) |
 | 2.12 | O-Ring 5 × 2 (NBR, aussen Ø 9) | 2 (+2 Reserve) | Puffer Parkanschlag | `O-Ring 5x2 NBR` | 1 | offen |
@@ -70,12 +72,15 @@ Filament gesamt ca. **PETG dunkel 290 g** (inkl. Boden und Toleranzstreifen), **
 | 3.1 | M5 × 20, Zylinderkopf ISO 4762 | 4 | Säule auf den Teller (Muttern im Teller, Basis Pos. 3.11). **Gleiche Schrauben wie Basis Pos. 3.12**, nicht doppelt zählen | da |
 | 3.2 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Parkanschlag (ragt 8 mm nach innen) | da |
 | 3.3 | M5-Einschmelzmutter (Ø 6,4-Loch, ca. 8 mm lang) | 2 | Parkanschlag in den Platten | offen (ca. CHF 2) |
-| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 12 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3 | da |
-| 3.5 | M3 × 8, Zylinderkopf | 5 | Füsse von unten durch die Leiste 4 (**mit Scheibe**, R1 W4), Riemenschutz oben ins Querjoch 1 | da (Sortiment) |
-| 3.6 | M3 × 10, Zylinderkopf | 6 | Kabelkanal an Platte L 2, **Motor an Platte R 2** (versenkt, mit Scheibe), **Querjoch durch die Platten 2** (versenkt) | da (Sortiment) |
-| 3.7 | M3 × 12, Zylinderkopf | 3 | **Uhrfederkern mit den Spannring-Schrauben der Basis** (ersetzen dort die M3 × 10; entfällt, falls der Schleifring kommt) | da (Sortiment) |
+| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 13 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3, Z80 1 | da |
+| 3.5 | M3 × 8, Zylinderkopf | 1 | Riemenschutz oben ins Querjoch | da (Sortiment) |
+| 3.6 | M3 × 10, Zylinderkopf | 8 | Kabelkanal an Platte L 2, **Querjoch durch die Platten 2** (versenkt), **Füsse von unten 4** (mit Scheibe; R2: 5,5 mm im Einsatz statt 3,5) | da (Sortiment) |
+| 3.6a | M3 × 8 **oder** M3 × 10, Zylinderkopf | 2 | **Motor an Platte R** (versenkt Ø 7,8, mit Scheibe). **Klären: Gewindetiefe im Motorflansch messen.** Bei 4,5 mm Tiefe M3 × 8 (3 mm Eingriff), bei ≥ 6 mm M3 × 10 (R2 W-neu 3) | da (Sortiment) |
+| 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (Schleifring statt Uhrfeder) | – |
 | 3.8 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5). R1 W3: Bock jetzt 10 mm hoch, darum 20 statt 16 mm | offen (ca. CHF 1; die vorhandenen M3 × 16 sind zu kurz) |
-| 3.9 | Gewindestift M3 × 6 (vorhanden; M3 × 8 ginge auch) | 1 | hält die J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
+| 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (R3 W-neu 9: greift ca. 4,5 mm; Inbus 1,5 durch das obere Fenster) | klären (Bestand?) |
+| 3.9 | Gewindestift M3 × 6 | 1 | J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
+| 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5) | klären (sonst ca. CHF 1) |
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |
 | 3.11 | Magnet Neodym 6 × 3 mm | **34** | Platten 8, Wangenschalen 8, Boden 6, Fuss-Schale 5, Riemenschutz 1, Querjoch 2, Rücken-Schale 4 | da (ca. 120 Stk.) |
 
@@ -90,7 +95,7 @@ Filament gesamt ca. **PETG dunkel 290 g** (inkl. Boden und Toleranzstreifen), **
 
 ## 5 Werkzeug
 
-Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 2,5 / 3 / 4, Gabelschlüssel 5,5, Messschieber, Feile (D-Fläche, falls nötig), Säge für Silberstahl (oder auf Länge bestellen).
+Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 1,5 (Gewindestifte) / 2,5 / 3 / 4, kleiner Kreuzschlitz (Blechschrauben), Gabelschlüssel 5,5, Messschieber, Feile (D-Fläche, falls nötig), Säge für Silberstahl (oder auf Länge bestellen).
 
 ## 6 Verbrauchsmaterial
 
@@ -102,6 +107,6 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 2,5 / 3 / 4, Gabelschlüssel 
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (132 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (4 + 2 Reserve), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
-- **Noch nicht bestellen (Gutachten Runde 2 abwarten):** alles oben. **Klären:** GT2-Riemen 326 (Länge erhältlich?), Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
+- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
+- **Gutachten Runde 3: 7/10, Gerüst baubar** (Auflagen eingearbeitet). Bestellen, sobald GT2-Länge und Gewindetiefe geklärt sind. **Klären:** GT2-Riemen 326 oder 328 in 10 mm Breite, Gewindetiefe Motorflansch, Blechschrauben 2,2 × 6,5 und Gewindestift M3 × 8 im Bestand?, Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
 - **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Gewindestift M3 × 6. (Sechskant M3 × 16 vorhanden, werden aber zu kurz, siehe 3.8.)

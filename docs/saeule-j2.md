@@ -1,21 +1,21 @@
-# Säule J2 (Schulter V6, Stand 03.12.2026)
+# Säule J2 (Schulter V6, Stand 05.12.2026)
 
 CAD: `cad/skripte/saeule_j2.py` (Gerüst, Räder, Wellen, Kabelweg, Magnete; Komponente `Saeule_J2`), `saeule_j2_schalen.py` (Schalen; `Saeule_J2_Schalen`), Form `schulter_v6_gestaltung.py`, Bauraum `saeule_j2_bauraum.py`. Prüfungen: `saeule_j2_ueberhang.py` (Überhang je Teil und Lage), `saeule_j2_stl.py` (Export in Drucklage, Körper gezählt). Stückliste: [stuecklisten/saeule-j2.md](stuecklisten/saeule-j2.md). STL: `cad/export/stl/Saeule_J2/` mit `Druckeinstellungen.md`. Renders: `cad/renders/saeule_j2_*.png`.
 
 Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeule_j2.py`, `saeule_j2_schalen.py`, `saeule_j2_ueberhang.py`, `saeule_j2_stl.py`; Testteil `saeule_j2_testteile.py` (PETG-Toleranzstreifen).
 
-**Gutachten:** Runde 1 (03.12.) 5/10, Befunde eingearbeitet (siehe unten «Änderungen nach Gutachten Runde 1»); Runde 2 steht aus.
+**Gutachten:** Runde 1 (03.12.) 5/10, Runde 2 (03.12.) 6/10, **Runde 3 (05.12., letzte) 7/10: Gerüst baubar mit 4 Auflagen**, alle eingearbeitet (siehe unten «Änderungen nach Gutachten Runde 1 / 2 / 3»).
 
 ## Aufbau
 
 - **Antrieb 72:1** in drei Riemenstufen, nur zwei Achsen (J2 und Welle Z):
-  - GT2 20:72 (Riemen 326 mm, 10 mm breit) vom Motor auf das **Doppelrad**.
+  - GT2 20:72 (Riemen 326 oder 328 mm, 10 mm breit) vom Motor auf das **Doppelrad**.
   - 3M 16:80 (318 mm, 15 mm) vom Doppelrad auf die **Scheibe Z80** auf Welle Z.
   - 5M 18:72 (410 mm, 25 mm) vom **Ritzel auf Welle Z** zur Scheibe im Oberarm.
 - **Doppelrad** (GT2 Z72 + 3M Z16, ein Druckteil) läuft lose auf der festen J2-Achse:
   - innen auf 2 × 688ZZ unter dem GT2-Kranz,
   - aussen auf einer Gleitbuchse SF-1 0810 im 3M-Teil.
-- **Motor** 60 mm, Doppelwelle: liegt quer in der Mitte, innen an die rechte Platte geschraubt, mit **2 Schrauben vorne** (versenkt) in Langlöchern, Weg 2 mm nur weg von J2 (spannt GT2). Die hinteren Flanschlöcher liegen hinter dem Plattenrand, dort liegt der Flansch nur flach auf. Die **Bremse** sitzt auf der hinteren Welle, im Durchgang der linken Platte (Platzhalter, Datenblatt fehlt).
+- **Motor** 60 mm, Doppelwelle: liegt quer in der Mitte, innen an die rechte Platte geschraubt, mit **2 Schrauben vorne** (versenkt) in Langlöchern, Weg **+1 … −2 mm** (+ = zu J2 hin; spannt GT2). Nach dem Spannen hält ein gedruckter **Motorkeil** im Langloch die Lage formschlüssig. Die hinteren Flanschlöcher liegen hinter dem Plattenrand, dort liegt der Flansch nur flach auf. Die **Bremse** sitzt auf der hinteren Welle, im Durchgang der linken Platte (Platzhalter, Datenblatt fehlt).
 - **Gerüst:**
   - Zwei Platten (8 mm, PETG). Ihr Kragen bildet den dunklen Streifen zwischen Säule und Wange.
   - Der Boden (8 mm, **PETG**) steht mit dem eingeklebten **Zentrierring Ø 65** im Teller und ist mit **4 × M5** angeschraubt. Die Platten stehen auf je 2 Füssen und sind von unten mit M3 verschraubt.
@@ -23,7 +23,7 @@ Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeul
   - Zwischen den Platten gibt es sonst keinen freien Platz für Querverbindungen (Motor, Riemen, Schieber, Arm). Darum zieht die J2-Achse die Platten oben zusammen.
 - **Welle Z** (D-Welle Ø 8):
   - Sie läuft in 2 × 608 in **Lagerschiebern**. Nach unten gezogen, spannen sie 3M und 5M zusammen, mit je einer Sechskantschraube **M3 × 20** von unten (Gabelschlüssel 5,5). Weg 2 mm nach oben (Riemen auflegen) und 3,2 mm nach unten (spannen).
-  - Das Ritzel 5M (gekauft) sitzt in der Mitte, die Z80 (gedruckt, D-Bohrung) aussen rechts.
+  - Das Ritzel 5M (gekauft) sitzt in der Mitte, die Z80 (gedruckt, D-Bohrung, Gewindestift auf die Fläche) aussen rechts. Ihr äusserer Bord ist eine **lose Bordscheibe** (3 Blechschrauben), damit der 3M-Riemen von aussen aufgeschoben werden kann.
 - **Parkanschlag:** M5 × 16 mit O-Ring 5 × 2 in jeder Platte. Er greift in eine Bogennut der Oberarmscheiben, der Arm schwenkt so von −47,5° bis +92°.
 - **Riemenschutz:** Band 1,5 mm über dem 5M-Riemen zwischen den Armscheiben (1,9 mm Luft). Oben ist er mit M3 ins Querjoch geschraubt, unten hält ihn ein Magnet auf der Fuss-Schale.
 - **Kabel:**
@@ -33,31 +33,37 @@ Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeul
 
 ## Montage (Reihenfolge im CAD geprüft)
 
-Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit Motor senkrecht, Platte L seitlich, Welle Z von rechts, J2-Achse von links. Ebenso der Werkzeugweg für die 4 M5 von oben und die Fussschrauben von unten. Nirgends stösst etwas an.
+Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit Motor senkrecht, Platte L seitlich, Welle Z von rechts, J2-Achse von links. Ebenso der Werkzeugweg für die 4 M5 von oben und die Fussschrauben von unten. Nirgends stösst etwas an. Motor und Bremse sind in den Lagen +1, 0, −1 und −2 mm frei (05.12.).
 
-1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (608, 688, Buchse, D-Welle, Einsätze). Dann alle Einsätze einschmelzen, Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
-2. **Motor vorbereiten:** GT2-Ritzel **mit der Nabe zum Motor** auf die vordere Welle, so dass der Zahnkranz bei 2,5–12,5 mm vor dem Flansch liegt, Gewindestifte festziehen (später kommt man nicht mehr hin). Die vordere Welle auf **höchstens 21 mm** ab Flansch kürzen (Trennscheibe, entgraten), sonst streift sie die Z80.
-3. **Boden auf dem Tisch:** Platte R mit dem Motor (2 × M3 × 10 mit Scheibe in den versenkten Langlöchern, noch locker, Motor ganz nach vorn zu J2) **senkrecht von oben** auf die Füsse setzen und von unten mit 2 × M3 × 8 **mit Scheibe** verschrauben.
-4. **Platte L seitlich von aussen** einschieben. Die hintere Motorwelle geht dabei durch den grossen Durchgang. Dann von unten 2 × M3 × 8 mit Scheibe. Erst danach die Bremse von aussen auf die hintere Welle (Halter folgt).
+1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (608, 688, Buchse, D-Welle, Einsätze). Dann alle Einsätze einschmelzen (auch der in der Z80), Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
+2. **Motor vorbereiten:**
+   - **Gewindetiefe** in den Flanschlöchern messen (Messschieber-Tiefenmass). Bei 4,5 mm M3 × 8 nehmen, bei 6 mm oder mehr M3 × 10.
+   - Die vordere Welle auf **höchstens 21 mm** ab Flansch kürzen (Trennscheibe, entgraten).
+   - GT2-Ritzel **mit der Nabe zum Motor** aufsetzen: Zahnkranz **10,5–20,5 mm ab Motorflansch** (= 2,5–12,5 mm ab Aussenseite der Platte). Gewindestifte festziehen, später kommt man nicht mehr hin.
+3. **Boden auf dem Tisch:** Platte R mit dem Motor (2 Schrauben aus Schritt 2 mit Scheibe in den versenkten Langlöchern, noch locker, Motor **ganz nach vorn zu J2**, Lage +1) **senkrecht von oben** auf die Füsse setzen und von unten mit 2 × M3 × 10 **mit Scheibe** verschrauben.
+4. **Platte L seitlich von aussen** einschieben. Die hintere Motorwelle geht dabei durch den grossen Durchgang. Dann von unten 2 × M3 × 10 mit Scheibe. Erst danach die Bremse von aussen auf die hintere Welle (Halter folgt).
 5. **Querjoch** von oben zwischen die Platten, je 1 × M3 × 10 von aussen in die Senkung der Platten.
 6. **Säule auf den Teller:** Zentrierring in die Nabe setzen (Kabel durch die Mitte, siehe Schleifring), dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
 7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 20 von unten nur ansetzen, Schieber **ganz oben**.
 8. **Oberarm-Paket** (folgt mit dem Oberarm): Scheibe 5M Z72, 5M-Riemen und Riemenschutz **ausserhalb zusammenstecken** (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben) und als Paket von oben zwischen die Platten setzen. Danach die Seitenscheiben des Oberarms einzeln anschrauben. Vorgabe Oberarm.
 9. **J2-Achse von links** durch Nabe L, Platte L, Oberarm, Platte R. Gewindestift M3 × 6 in der Nabe L eindrehen, bis er auf der Achse ansteht (ca. 1 mm versenkt).
-10. **Doppelrad** (ohne Riemen) aussen auf die Achse, Anlaufscheibe, Klemmscheibe.
-11. **GT2-Riemen:** um das Motorritzel legen und von aussen axial auf die Z72 schieben (das Doppelrad hat aussen keinen Bord). Motor steht dabei ganz vorn.
-12. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L; Klemmscheibe links. Die **Z80 mit aufgelegtem 3M-Riemen** aufschieben, das freie Riemenende liegt dabei lose um die Z16; dann den 3M-Riemen axial auf die Z16 schieben (Schieber oben, 2 mm Luft). Klemmscheiben an der Z80. Gewindestifte des 5M-Ritzels auf die Fläche.
-13. **Spannen:**
-    - Lagerschieber mit den Spannschrauben nach unten ziehen. Das spannt 3M und 5M. **Feinabgleich:** Der rechte Schieber sitzt direkt neben der Z80 und bestimmt vor allem die 3M-Spannung, beide zusammen die 5M-Spannung. Sollwerte nach Frequenz des freien Trums (Handy-App) wie bei J1, Werte folgen mit dem ersten Aufbau.
-    - Motor nach hinten (weg von J2) schieben, das spannt GT2. Dann die 2 Motorschrauben anziehen.
-14. **Riemenschutz** oben mit M3 × 8 ins Querjoch schrauben. Kabel in Rinne und Wangenkanal legen, Deckel aufklipsen. Parkanschlag-Schrauben mit O-Ring eindrehen.
-15. **Schalen** aufsetzen: Fuss nach hinten aufschieben, Rücken von oben, Wangen seitlich. Alle halten mit Magneten.
+10. **Doppelrad** (ohne Riemen) aussen auf die Achse. **Anlaufscheibe und Klemmscheibe noch nicht** (der 3M-Riemen muss darüber).
+11. **GT2-Riemen:** um das Motorritzel legen und von aussen axial auf die Z72 schieben (das Doppelrad hat aussen keinen Bord). Motor steht dabei ganz vorn (+1): mit 326 bleiben 2 mm Riemenlänge Luft, mit 328 4 mm.
+    - **Gleich jetzt spannen** (Gutachten R3 K6: ab Schritt 12 deckt die Z80 die Motorschrauben und den Keil zu): Motor nach hinten (weg von J2) schieben, die 2 Motorschrauben anziehen.
+    - **Motorkeil:** Auf der Seite zu J2 bleibt zwischen dem runden Bund des Motors (Ø 22) und dem Langloch eine Lücke (1 bis 4 mm). Den dicksten Keil aus dem Satz nehmen, der mit leichtem Druck hineingeht (3 Quetschrippen innen nehmen bis 0,4 mm Spiel auf), mit dem Kragen voran von aussen einstecken, einen Tropfen Sekundenkleber an den Kragen. So kann der Motor nicht mehr zu J2 wandern, auch wenn die Schrauben nachlassen.
+12. **Welle Z von rechts** einschieben: durch Schieber R, Hülse, Ritzel 5M (5M-Riemen darüber), Hülse, Schieber L; Klemmscheibe links. **Z80 ohne Riemen** aufschieben (Innenbord zur Platte), Gewindestift **M3 × 8** durch das obere Fenster auf die D-Fläche (Inbus 1,5). Gewindestifte des 5M-Ritzels auf die Fläche.
+13. **3M-Riemen** (Schieber ganz oben): **gleichzeitig und parallel** von aussen auf Z16 und Z80 schieben (keine Bordscheibe im Weg, kein Schrägzug). Dann die **Bordscheibe** auf die Z80 setzen, 3 × Blechschraube 2,2 × 6,5. Danach an der J2-Achse **Anlaufscheibe und Klemmscheibe** aufsetzen.
+14. **Spannen:**
+    - Lagerschieber mit den Spannschrauben nach unten ziehen. Das spannt 3M und 5M. **Feinabgleich:** Der rechte Schieber sitzt direkt neben der Z80 und bestimmt vor allem die 3M-Spannung, beide zusammen die 5M-Spannung. **Grenze: Höhenunterschied der beiden Schieber höchstens 0,3 mm** (= ⅔ Umdrehung M3; schräg stehende Welle Z ca. 0,4°). Reicht das nicht, passen die Riemenlängen schlecht zusammen: anderen 3M-Riemen nehmen. Sollwerte nach Frequenz des freien Trums (Handy-App) wie bei J1, Werte folgen mit dem ersten Aufbau.
+    - GT2 ist schon in Schritt 11 gespannt. **Wartung:** Zum Nachspannen des GT2 müssen Bordscheibe, 3M-Riemen und Z80 wieder ab (Schritte 13 → 12 rückwärts).
+15. **Riemenschutz** oben mit M3 × 8 ins Querjoch schrauben. Kabel in Rinne und Wangenkanal legen, Deckel aufklipsen. Parkanschlag-Schrauben mit O-Ring eindrehen.
+16. **Schalen** aufsetzen: Fuss nach hinten aufschieben, Rücken von oben, Wangen seitlich. Alle halten mit Magneten.
 
 ## Prüfungen (03.12.2026)
 
 | Prüfung | Ergebnis |
 |---|---|
-| Körper je Teil | jeder Körper der Säule und der Schalen = 1 (lumps), alle 20 STL = 1 zusammenhängender Körper |
+| Körper je Teil | jeder Körper der Säule und der Schalen = 1 (lumps), alle 29 STL (21 Teile, 7 Motorkeile, Testteil; davon 2 in `_nicht_drucken/`) = je 1 zusammenhängender Körper (05.12. nachgezählt) |
 | Kollision | nichts überschneidet sich. Erwartet sind nur: Riemen, die an ihren Rädern anliegen, Achsen in ihren Bohrungen, Schalenrand bündig auf dem Kragen (0 mm dick) und Platzhalter des Bauraummodells. |
 | In der Form V6 | ja. Fuss und Wangen ganz; Rücken mit gewollter Kerbenfüllung. Sichtbar offen nur der Riemendurchgang zum Arm. |
 | Schwenkbereich | −47,5° bis +92° frei (Parkanschlag), nicht verändert |
@@ -78,6 +84,30 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 - **W8:** Riemenschutz als Paket mit Scheibe und Riemen (Schritt 8).
 - **W9:** Querjoch-Laschen 12 mm breit (4 mm Wand um den Einsatz).
 - **Klein:** Anlaufbund Ø 10, Anlaufscheibe 8 × 14 × 0,5, Welle Z links 2 mm Überstand. Aussen an J2 (0,9 mm) und Z80 (0,4 mm) begrenzt die Schale den Überstand: flache Klemmscheiben. Lagerbord des Schiebers bleibt flach 1 mm (Kegel würde das Lager nicht mehr axial halten).
+
+**Änderungen nach Gutachten Runde 2 (05.12., Protokoll `docs/reviews/2026-12-03-saeule-j2.md`, Abschnitt Runde 2):**
+- **K4 GT2 ohne Spielraum:** Motorweg jetzt **+1 … −2 mm** (`HUB_MOTOR` 1,5, `MO_VERSATZ` −0,5). Mit 326 straff bei 0 und Auflegen bei +1 (2 mm Luft), mit 328 straff bei −1. Die gekürzte Welle (≤ 21 mm, Ende y 56) bleibt in allen Lagen vor der Z80 (ab y 58). Im CAD geprüft: Motor, Bremse und Ritzel in +1 / 0 / −1 / −2 ohne Berührung, Motor zum 5M-Ritzel 4,4 mm.
+- **Dabei gefunden (nicht im Gutachten):** Die Bremse streifte schon im alten Weg (−1 … −2) den Kragen der Platte L und die Wangenschale L. Jetzt Durchgang und hintere Öffnung auch im Kragen, Wangenschale L innen 0,5 mm frei um die Bremse in allen Lagen. Die Haut der Schale bleibt aussen ganz (geprüft, Restwand dort ca. 1,2 mm; die Bremse ist noch ein Platzhalter Ø 40 × 30).
+- **K5 3M auflegen:** Z80 ohne äusseren Kegelbord, dafür **Bordscheibe_Z80** (PETG, Ø 78,5 × 1,2, 3 Blechschrauben 2,2 × 6,5 in den Speichen bei r 21). 3M wird parallel auf Z16 und Z80 geschoben (Schritt 13).
+- **W-neu 2 Boden:** `Boden.stl` liegt in `_nicht_drucken/`, erst nach der Schleifring-Halterung drucken. `Uhrfeder_Kern_Basis.stl` ebenfalls dort.
+- **W-neu 3 Motor:** Senkung Ø 7,8; Schraubenlänge nach gemessener Gewindetiefe (M3 × 8 oder × 10); **Motorkeil** als Satz 1,0 … 4,0 mm (formschlüssig gegen Wandern). Keil im CAD in Lage 0 kollisionsfrei (0,3 mm zum Motor, 1,8 mm zum GT2-Riemen, 2,7 mm zum Ritzel). Zwischen Senkung und Schieberfenster bleiben in Lage +1 ca. 6,7 mm (die Fensterseite zum Motor ist gerade, nicht schräg; Gutachten R3 korrigiert).
+- **W-neu 4:** Ritzellage ab Motorflansch angegeben (Schritt 2).
+- **W-neu 5 Boden-Leisten:** Rippe 8 × 10 mm auf jeder Leiste (x −81 … −73, |y| 23 … 34,8), 0,2 mm Luft zur Platte. Ohne Querschraube: Am gleichen Ort sitzt aussen der Fuss mit seinem senkrechten Einsatz, eine Querschraube hätte ihn gekreuzt. Fussschrauben jetzt M3 × 10.
+- **W-neu 6 axiale Sicherung:** Z80 mit Gewindestift M3 × 6 radial auf die D-Fläche (Einsatz, Tropfenloch), Klemmscheiben an der Z80 entfallen. J2-Achse 1,2 mm länger (133,2 mm, bestellen 133), die Wangenschale R ist innen Ø 18 getascht (Restwand mindestens 0,9 mm, geprüft); hinter der Klemmscheibe stehen jetzt 2,1 mm Welle.
+- **W1 Grenze Feinabgleich:** Schieber höchstens 0,3 mm Höhenunterschied (Schritt 14).
+- **W7 Wärme:** Grenzwert Innenfläche der PLA-Rückenschale **höchstens 50 °C** nach 60 min Halten. Liegt sie darüber: Rückenschale in PETG oder Lüftungsschlitze in der Kerbe.
+- **Klein:** Toleranzstreifen Buchsenlöcher auf x 69 / 83 / 97 (3,8 mm Wand). Querjoch: 45°-Konsole unter der Lasche (Überhangprüfung: Stelle weg). Überhangprüfung meldet jetzt auch alles flacher als 60° (`ERGEBNIS60`). Kommentare (`Y_DR`, Fussschrauben, Kopfdatum) und `parameter.md`-Lochbild korrigiert. Herkunft der 100 N beim Parkanschlag in der Lastrechnung.
+- Die Klemmscheibe Z80 innen entfällt ganz, damit auch ihr Konflikt mit dem GT2-Riemen.
+- **Noch offen aus R2:** Einsatzlöcher Querjoch rund (Ø 4, unkritisch); Schleifring-Anforderungen W-neu 1 (siehe Offen).
+
+**Änderungen nach Gutachten Runde 3 (05.12., 7/10, letzte Runde):**
+- **K6 Reihenfolge:** GT2 spannen, Motorschrauben anziehen und Keil setzen direkt nach dem Auflegen (Schritt 11), weil die Z80 danach Schrauben und Keil verdeckt. Wartungshinweis in Schritt 14.
+- **W-neu 7 Keil hält nicht spielfrei:** 3 **Quetschrippen** (0,4 mm) innen auf Höhe des Bundes, dazu ein Tropfen Sekundenkleber. Quetschrippen sind bei gedruckten Presssitzen üblich und nehmen das Spiel der 0,5-mm-Stufen auf.
+- **W-neu 8 Keil streift die GT2-Trums:** Bogen ±22° statt ±30°. Im CAD in Lage 0: 2,7 mm zum Ritzel, 3,3 mm zum Riemen.
+- **W-neu 9 Gewindestift Z80 greift zu wenig:** Einsatz sitzt tiefer (bis r 7), Gewindestift **M3 × 8** (ca. 4,5 mm im Einsatz).
+- **W-neu 10 Riemen ohne Spiel zwischen den Borden:** Bordscheibe mit 0,5-mm-Distanzring auf den Speichen (jetzt 15,55 mm Platz für 15 mm). Bordscheibe wird mit der Aussenseite auf dem Bett gedruckt. Die Wangenschale R ist im ganzen Drehbereich von Bordscheibe und Schraubenköpfen 1 mm frei, Restwand der Schale dort mindestens 1,4 mm (geprüft).
+- **Klein:** Anlaufscheibe zusammen mit der Klemmscheibe (Schritt 13); Blechschrauben auf r 22,5 (3,6 mm Wand); Einsatzloch der Nabe L als Tropfen; Brim-Angabe in den Druckeinstellungen; Achslänge überall 133 mm; Prüftabelle; Rippe 7–10 MPa; Abstand Senkung–Fenster 6,7 mm.
+- **Geprüft nach dem Einarbeiten (Fusion):** alle Körper 1 Lump, alle 29 STL je 1 Körper, Motor/Bremse/Ritzel in Lage +1 / 0 / −1 / −2 ohne Berührung, neue Teile ohne Kollision, Überhänge neu nur 45°-Tropfen.
 
 **Im Zuge der Prüfung geändert (03.12. abends):**
 - **Platte L:** Der vordere Fuss sitzt jetzt aussen. Vorher lag er innen, und die Platte lag nicht flach auf dem Bett.
@@ -100,20 +130,28 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
 | Welle Z, Lager 608 | Z80 aussen 25 mm über dem rechten Lager, 3M 177 N + 5M 330 N | rechter Schieber ca. 400 N (608 C0 1,37 kN) |
 | Spannschraube Schieber | senkrechter Anteil der Riemenzüge auf den rechten Schieber | ca. 260 N auf M3-Einsatz (Ausreissen ca. 500–1000 N) |
 | Gleitbuchse, Wand | 1,0 mm PETG zwischen Buchse und Zahngrund | **Testteil** (Doppelrad zuerst drucken) |
-| Parkanschlag | ca. 100 N auf M5, 6 mm Hebel (Arm liegt auf, Strom aus) | 87 MPa (8.8: 640 MPa) |
+| Parkanschlag | Herkunft der 100 N (R2): Armmoment in Parklage 11,8 Nm · cos 47,5° = 8,0 Nm, auf 2 Stifte r 46 mm = 87 N je Stift, aufgerundet 100 N. Arm liegt auf, Strom aus, Getriebe-Reibung nicht abgezogen. M5, 6 mm Hebel | 87 MPa (8.8: 640 MPa) |
 | Anschlag mit vollem Strom (Fehlerfall, Gutachten R1 W5) | 0,64 Nm × 72 × 0,65…0,9 = 30–41 Nm, zwei Stifte r 46 | 330–450 N je Stift, 370–500 MPa: hält 8.8 knapp. **Darum Referenzfahrt nur mit reduziertem Strom**, Endschalter vor dem Anschlag |
 | Bock Spannschraube (R1 W3) | 260 N, 5,6 mm Hebel, Querschnitt 14 × 10 | ca. 6 MPa (PETG, Schichtfuge) |
+| Boden-Leiste mit Rippe (R2 W-neu 5) | Zug hintere Fussschraube ca. 195 N; Leiste 4 mm + Rippe 10 mm (T-Querschnitt, |y| 24 … 35) statt 4-mm-Platte | Widerstandsmoment ca. 4- bis 10-mal grösser, Spannung grob 7–10 MPa statt 20–30 (Gutachten R3 nachgerechnet; PETG vertretbar, volle Last nur gestreckt mit Nutzlast) |
+| Motorkeil (R2 W-neu 3) | Riemenzug im Fehlerfall ca. 120 N auf den Bund Ø 22 × 2 mm, Bogen ±30° (ca. 11 mm Anlage) | ca. 5–6 MPa Flächenpressung (PETG) |
 
 ## Offen
 
-- **Schleifring J1:** Modell wählen (Nutzer prüft Preise), dann Halterung im Hohlzapfen und Umbau der Dose.
-- **Gutachten Runde 2.**
+- **Schleifring J1:** Modell wählen (Nutzer prüft Preise), dann Halterung im Hohlzapfen und Umbau der Dose. Anforderungen ergänzt (Gutachten R2 W-neu 1):
+  - **Flansch an der drehenden Säule** (Boden) festschrauben; die andere Seite im festen Hohlzapfen nur mit **Verdrehsicherung mit Spiel** (Lasche in Schlitz, ca. 0,5 mm), nie beidseitig starr.
+  - Litzen AWG 26 (bei 2 A üblich), Länge beider Seiten notieren, Zugentlastung beidseitig.
+  - Freie Länge im Hohlzapfen unten mit `basis_j1.py` nachmessen, wenn das Modell feststeht.
+  - USB 2.0 nur mit ausgewiesener USB-Spezifikation des Rings.
+  - **Vor dem Kauf besprechen:** Variante Treiber auf der Drehseite (durch den Ring nur 24 V/GND je 2–3 Ringe und Bus/USB, 8–12 Kreise statt 36; weniger Störquellen für die Treiber-Diagnose). Hängt am Kabelkonzept.
+  - Umbau danach: Dose und Schlitz aus dem Boden, Flanschsitz mit Lochkreis, Verdrehsicherung in der Basis, Rinnenanfang anpassen, Boden neu exportieren.
+- **Gutachten Runde 3** (letzte).
 - **Bremse:** Datenblatt fehlt, darum gibt es noch keinen Halter. Lösen von Hand und Strom bei 24 V sind ebenfalls offen.
 - **Kaufteile messen:**
   - 5M-Ritzel: Nabe und Borde, danach evtl. die Hülsen anpassen.
   - Motor: Eckfase und Länge der hinteren Welle; vordere Welle auf ≤ 21 mm kürzen.
   - Toleranzstreifen PETG: beste Masse für 608, 688, Buchse, D-Welle, Einsätze.
-  - GT2-Riemen 326: Ist die Länge erhältlich?
+  - GT2-Riemen: 326 oder 328 in 10 mm Breite erhältlich? Gewindetiefe im Motorflansch.
 - **Mit dem Oberarm festlegen:**
   - Seitenscheiben einzeln anschraubbar (wegen des Riemenschutzes).
   - Gabel-Fuss innen bis 76 mm um J2 offen.

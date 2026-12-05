@@ -1,4 +1,4 @@
-"""Säule J2, tragendes Gerüst (1. Stand 04.12.2026) in der freigegebenen Hülle Schulter V6.
+"""Säule J2, tragendes Gerüst (Stand 05.12.2026, Gutachten R2 eingearbeitet) in der freigegebenen Hülle Schulter V6.
 
 Teile (PETG, tragend): Platte_R / Platte_L (8 mm, y ±35..43), Boden auf dem J1-Teller.
 Achsen: J2-Achse Ø 8 fest durch beide Platten (Oberarm dreht auf Lagern darauf, Doppelrad GT2 Z72 + 3M Z16
@@ -59,8 +59,10 @@ for i in range(root.occurrences.count - 1, -1, -1):
 G = komponente(root, NAME_GERUEST)
 
 U_MO = einheit(MO, J2)               # Spannrichtung Motor (GT2)
-HUB_MOTOR = 1.0                      # Gutachten R1 W1: Motorweg einseitig 0 .. -2 (nur weg von J2, sonst trifft die Welle die Z80)
-MO_VERSATZ = -1.0                    # Mitte der Langlöcher 1 mm hinter MO (Richtung weg von J2)
+HUB_MOTOR = 1.5                      # Gutachten R2 K4: Motorweg +1 .. -2 (Welle <= 21 mm trifft die Z80 nicht mehr)
+MO_VERSATZ = -0.5                    # Mitte der Langlöcher 0,5 mm hinter MO. GT2 326 straff bei 0, Auflegen bei +1 (2 mm
+                                     # Riemenlänge Luft); GT2 328 straff bei -1. Beide Längen passen.
+R_SENK_MOTOR = 3.9                   # Gutachten R2 W-neu 3: Senkung Ø 7,8 (Scheibe DIN 125 M3 aussen Ø 7,0)
 um_platte = [(x, max(z, Z_BODEN[1])) for x, z in einziehen2(um_w, SPALT_SCHALE)]
 
 
@@ -112,7 +114,7 @@ JOCH = (JOCH[0], JOCH[1], JOCH[2], 187.0)            # 05.12.: oben 1 mm tiefer,
 JOCH_LA = (-83.5, -71.5, 170.0, 181.0)                # Laschen an den Platten (x0, x1, z0, z1), |y| 29..35; 12 breit (Gutachten R1 W9: 4 mm Wand um den Einsatz)
 JOCH_S = ((JOCH_LA[0] + JOCH_LA[1]) / 2, 175.5)       # Schraube M3 von aussen durch die Platte in die Lasche
 # Doppelrad (GT2 Z72 + 3M Z16, ein Druckteil) läuft auf 2 x 688ZZ (8x16x5) auf der festen J2-Achse
-Y_DR = (Y_GT2[0] - BORD - 0.2 + 0.0, Y_3M[1])              # 44,3 .. 74,5 (R1: ohne Aussenbord, Platz für Anlauf- und Klemmscheibe vor der Schale)
+Y_DR = (Y_GT2[0] - BORD - 0.2 + 0.0, Y_3M[1])              # 43,8 .. 74,5 (R1: ohne Aussenbord, Platz für Anlauf- und Klemmscheibe vor der Schale)
 # Kabelweg (04.12.): J1-Hohlzapfen (Mitte) -> über den Boden nach hinten links -> vor dem vorderen Fuss durch die
 # Platte L -> in der linken Wange hoch zur Übergabe an J2 (Übergabe in den Oberarm: mit dem Oberarm festlegen)
 KW_X = (-39.0, -20.0)
@@ -185,10 +187,11 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
         tbm.booleanOperation(k, langloch_y(MO, U_MO, 12.0, y0 - 1, y1 + 1), DIFF)
         # 03.12. (Gutachten R1 / Nachprüfung): die hinteren Flanschlöcher (x MO-15,5) liegen hinter dem Plattenrand
         # (dort nur der 2-mm-Kragen) und ausserhalb der Form V6 -> Motor mit den 2 vorderen Schrauben, der Flansch liegt
-        # hinten flach auf. Vordere Köpfe lagen im GT2-Riemen -> Langloch-Senkung Ø 7 x 3,5 (M3x10 mit Scheibe).
+        # hinten flach auf. Vordere Köpfe lagen im GT2-Riemen -> Langloch-Senkung Ø 7,8 x 3,5 (M3 mit Scheibe, Länge
+        # nach gemessener Gewindetiefe im Motor). Gegen Wandern: Motorkeil im Langloch Ø 24 (siehe unten).
         for dz in (-15.5, 15.5):
             tbm.booleanOperation(k, langloch_y((MO[0] + 15.5, MO[1] + dz), U_MO, 1.7, y0 - 1, y1 + 1), DIFF)
-            tbm.booleanOperation(k, langloch_y((MO[0] + 15.5, MO[1] + dz), U_MO, 3.5, y1 - 3.5, y1 + 1), DIFF)
+            tbm.booleanOperation(k, langloch_y((MO[0] + 15.5, MO[1] + dz), U_MO, R_SENK_MOTOR, y1 - 3.5, y1 + 1), DIFF)
         VERSATZ = 0.0
     else:         # 4. Bremse: Durchgang ±1,5 wie der Motor; 2. J2-Achse links mit langem Sitz (Nabe 12 mm aussen)
         HUB, VERSATZ = HUB_MOTOR, MO_VERSATZ
@@ -204,9 +207,8 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
         tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, Y_DR[0] + 1, 4.05), DIFF)
     else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x6 radial von oben in der Nabe (Einsatz M3; Oberfläche r 11 -> Achse r 4 = 7 mm, Stift sitzt ca. 1 mm versenkt, greift ca. 4 mm im Einsatz)
         _yg = -(y_a + 6.0)
-        tbm.booleanOperation(k, zyl_y(J2[0], J2[1] + 11.0 - 5.7, J2[1] + 11.5, 0, 0, 0) if False else
-                             tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 5.3), 2.0 * MM, P(J2[0], _yg, J2[1] + 11.5), 2.0 * MM), DIFF)
-        tbm.booleanOperation(k, tbm.createCylinderOrCone(P(J2[0], _yg, J2[1] + 3.0), 1.7 * MM, P(J2[0], _yg, J2[1] + 6.0), 1.7 * MM), DIFF)
+        tbm.booleanOperation(k, tropfen_z(J2[0], _yg, J2[1] + 5.3, J2[1] + 11.5, 2.0, -1), DIFF)   # R3: Tropfen (im Druck waagrecht)
+        tbm.booleanOperation(k, tropfen_z(J2[0], _yg, J2[1] + 3.0, J2[1] + 6.0, 1.7, -1), DIFF)
     _pk = (J2[0] + PARK["r"] * math.cos(math.radians(PARK["phi"])), J2[1] + PARK["r"] * math.sin(math.radians(PARK["phi"])))
     tbm.booleanOperation(k, zyl_y(*_pk, y0 - 1, y1 + 1, 3.2), DIFF)                 # Einschmelzmutter M5 (Ø 6,4)
     tbm.booleanOperation(k, zyl_y(*JOCH_S, y0 - 1, y1 + 1, 1.7), DIFF)              # Querjoch, M3 von aussen
@@ -226,6 +228,11 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
     tbm.booleanOperation(kr, prisma_xz(um_platte, -100, 100), DIFF)
     if sgn < 0:
         tbm.booleanOperation(kr, quader(KW_X - 6.5, KW_X + 8.0, -100, 100, Z_BODEN[1] - 1, SB_Z[0] - SB_TIEF - 0.2 - 3.5), DIFF)
+        # 05.12. (Prüfung Motorweg): Bremse streifte in Lage -1..-2 den Kragen -> Durchgang und hintere Öffnung auch im Kragen
+        HUB, VERSATZ = HUB_MOTOR, MO_VERSATZ
+        tbm.booleanOperation(kr, langloch_y(MO, U_MO, R_BREMSE + 1.5, y0 - 3, y1 + 3), DIFF)
+        VERSATZ = 0.0
+        tbm.booleanOperation(kr, quader(-150, MO[0], y0 - 3, y1 + 3, MO[1] - R_BREMSE - 3, MO[1] + R_BREMSE + 3), DIFF)
     tbm.booleanOperation(k, kr, UNION)
     ablegen(G, "Platte_" + s_, k, "Anthrazit")
 
@@ -290,6 +297,10 @@ for sg in (1, -1):
     tbm.booleanOperation(joch, prisma_yz_x([(y, z) for _, y, z in _f], JOCH[0] - 1, JOCH[1] + 1), DIFF)    # Fase 6 x 6
     la = quader(JOCH_LA[0], JOCH_LA[1], *sorted((sg * 29.0, sg * Y_PLATTE)), JOCH_LA[2], JOCH[2] + 1.0)
     tbm.booleanOperation(joch, la, UNION)
+    # Gutachten R2 Klein: Lasche steht 3,5 mm über das Joch (Druck Oberseite unten = waagrechter Überhang) -> 45°-Konsole
+    _ys = sorted((sg * 29.0, sg * Y_PLATTE))
+    tbm.booleanOperation(joch, prisma_xz([(JOCH[1] - 0.5, JOCH[2] + 1.0), (JOCH_LA[1], JOCH[2] + 1.0),
+                                          (JOCH[1] - 0.5, JOCH[2] + 1.0 + JOCH_LA[1] - JOCH[1] + 0.5)], *_ys), UNION)
     tbm.booleanOperation(joch, zyl_y(*JOCH_S, sg * (Y_PLATTE + 1), sg * (Y_PLATTE - 6.0), 2.0), DIFF)     # Einsätze M3
 tbm.booleanOperation(joch, tbm.createCylinderOrCone(P(JOCH_M[0], 0, JOCH[3] + 1), 2.0 * MM, P(JOCH_M[0], 0, JOCH[3] - 6), 2.0 * MM), DIFF)
 ablegen(G, "Querjoch", joch, "Anthrazit")
@@ -336,7 +347,7 @@ for i in range(2):
     ablegen(G, "Lager_688ZZ_%d" % (i + 1), l, "Stahl")
 
 # Achse J2: Silberstahl Ø 8 h6, von der linken Nabe bis hinter das Doppelrad
-_aj = (-(Y_PLATTE + T_PLATTE + 12.0), Y_DR[1] + 2.5)                         # R1: 0,9 mm Überstand (mehr verhindert die Schale, Achsende 0,5 vor der Schale)
+_aj = (-(Y_PLATTE + T_PLATTE + 12.0), Y_DR[1] + 3.7)                         # R2 W-neu 6: 2,1 mm hinter der Klemmscheibe (Schale innen Ø 18 getascht, Restwand >= 0,9)
 ablegen(G, "Achse_J2_8x%d" % round(_aj[1] - _aj[0]), zyl_y(*J2, _aj[0], _aj[1], 4.0), "Stahl")
 _an = zyl_y(*J2, Y_DR[1] + 0.1, Y_DR[1] + 0.6, 7.0)                           # R1: Anlaufscheibe 8x14x0,5 (Messing/PTFE)
 tbm.booleanOperation(_an, zyl_y(*J2, Y_DR[1], Y_DR[1] + 1, 4.0), DIFF)
@@ -351,21 +362,41 @@ def d_bohrung(c, y0, y1, r=4.1, flach=3.6):
     b = zyl_y(*c, y0, y1, r)
     tbm.booleanOperation(b, quader(c[0] - 6, c[0] + 6, y0 - 1, y1 + 1, c[1] - 6, c[1] + flach), INTER)
     return b
-Y_Z80 = (Y_3M[0] - BORD, Y_3M[1] + 1.4)
+# Gutachten R2 K5: kein äusserer Kegelbord mehr; der Bord ist eine lose Bordscheibe (wie bei gekauften Zahnscheiben),
+# die nach dem 3M-Riemen mit 3 Blechschrauben 2,2 x 6,5 in den Speichen aufgesetzt wird. 3M wird parallel auf Z16 und
+# Z80 geschoben. Axial hält ein Gewindestift M3 x 6 radial auf die D-Fläche (Einsatz in der Nabe, durch Fenster oben).
+Y_Z80 = (Y_3M[0] - BORD, Y_3M[1])
+Y_WZ_ENDE = Y_3M[1] + 2.9                                  # Wellenende wie bisher (77,4)
+BS = dict(t=1.2, r=39.25, r_s=22.5, w=(0.0, 120.0, 240.0), ring=0.5)   # Bordscheibe Ø 78,5 x 1,2, Schrauben r 22,5 in den Speichen (R3: 3,6 mm Wand); Ring 0,5 innen = Riemenspiel (R3 W-neu 10)
 z80, ra80 = zahnkranz_y(ZW, Y_3M[0], Y_3M[1], 80, 3.0, 0.381, 1.17, 0.95)
 tbm.booleanOperation(z80, zyl_y(*ZW, Y_Z80[0], Y_3M[0] + 0.01, R3G + 1.0), UNION)
-tbm.booleanOperation(z80, kegel_y(*ZW, Y_3M[1] - 0.01, ra80, Y_Z80[1], ra80 + 1.4), UNION)
 tbm.booleanOperation(z80, d_bohrung(ZW, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
 for i in range(6):        # Gewicht sparen: 6 Fenster (senkrecht gedruckt, kein Überhang)
     a = 2 * math.pi * (i + 0.5) / 6
     q = [(ZW[0] + rr * math.cos(a + d), ZW[1] + rr * math.sin(a + d)) for rr in (14.0, 28.0) for d in (-0.32, 0.32)]
     tbm.booleanOperation(z80, prisma_xz(q, Y_Z80[0] - 1, Y_Z80[1] + 1), DIFF)
+_yg80 = (Y_Z80[0] + Y_Z80[1]) / 2
+tbm.booleanOperation(z80, tropfen_z(ZW[0], _yg80, ZW[1] + 7.0, ZW[1] + 14.5, 2.0, 1), DIFF)   # Einsatz M3 bis r 7 einsinken (R3 W-neu 9), Tropfen nach +y
+tbm.booleanOperation(z80, tropfen_z(ZW[0], _yg80, ZW[1] + 3.0, ZW[1] + 7.5, 1.7, 1), DIFF)     # Gewindestift M3 x 8: greift ca. 4,5 mm
+_bs_pos = [(ZW[0] + BS["r_s"] * math.cos(math.radians(w)), ZW[1] + BS["r_s"] * math.sin(math.radians(w))) for w in BS["w"]]
+for bx, bz in _bs_pos:
+    tbm.booleanOperation(z80, zyl_y(bx, bz, Y_Z80[1] - 7.0, Y_Z80[1] + 1, 0.9), DIFF)        # Kernloch Blechschraube 2,2
 ablegen(G, "Scheibe_3M_Z80", z80, "Grau")
-Y_WZ = (-(Y_PLATTE + T_PLATTE + 3.2), Y_Z80[1] + 1.5)   # R1: links 2 mm Überstand für die Klemmscheibe (rechts begrenzt die Schale)
+_yb = Y_Z80[1] + BS["ring"]                                  # Bordfläche 0,5 mm vor der Z80
+bsch = zyl_y(*ZW, _yb, _yb + BS["t"], BS["r"])
+_ri = zyl_y(*ZW, Y_Z80[1] + 0.02, _yb + 0.01, BS["r_s"] + 4.5)             # Distanzring r 18..27 liegt auf den Speichen
+tbm.booleanOperation(_ri, zyl_y(*ZW, Y_Z80[1] - 1, _yb + 1, BS["r_s"] - 4.5), DIFF)
+tbm.booleanOperation(bsch, _ri, UNION)
+tbm.booleanOperation(bsch, zyl_y(*ZW, Y_Z80[1] - 1, Y_Z80[1] + 3, 6.0), DIFF)               # Mitte frei (Welle, Hand)
+for bx, bz in _bs_pos:
+    tbm.booleanOperation(bsch, zyl_y(bx, bz, Y_Z80[1] - 1, Y_Z80[1] + 3, 1.3), DIFF)
+ablegen(G, "Bordscheibe_Z80", bsch, "Grau")
+for i, (bx, bz) in enumerate(_bs_pos):                       # Köpfe der Blechschrauben (Linsenkopf Ø 4 x 1,6)
+    ablegen(G, "Blechschraube_2_2_Kopf_%d" % (i + 1), zyl_y(bx, bz, _yb + BS["t"], _yb + BS["t"] + 1.6, 2.0), "Stahl")
+Y_WZ = (-(Y_PLATTE + T_PLATTE + 3.2), Y_WZ_ENDE)       # R1: links 2 mm Überstand für die Klemmscheibe (rechts begrenzt die Schale)
 wz = zyl_y(*ZW, *Y_WZ, 4.0)
 ablegen(G, "Welle_Z_D8x%d" % round(Y_WZ[1] - Y_WZ[0] + 0.5), wz, "Stahl")
-for nm, yy in (("Klemmscheibe_Z80_innen", Y_Z80[0] - 1.1), ("Klemmscheibe_Z80_aussen", Y_Z80[1] + 0.1),
-               ("Klemmscheibe_WZ_links", -(Y_PLATTE + T_PLATTE) - 1.2)):
+for nm, yy in (("Klemmscheibe_WZ_links", -(Y_PLATTE + T_PLATTE) - 1.2),):   # R2: an der Z80 keine Klemmscheiben mehr (Gewindestift)
     ks = zyl_y(*ZW, yy, yy + 1.0, 8.0)
     tbm.booleanOperation(ks, zyl_y(*ZW, yy - 1, yy + 2, 4.0), DIFF)
     ablegen(G, nm, ks, "Stahl")
@@ -439,10 +470,14 @@ _nut = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (ZR["r_a"] + 0.05) * MM, 
 tbm.booleanOperation(_nut, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 2), (ZR["r_i"] - 0.05) * MM, P(0, 0, Z_TELLER + ZR["nut"] + 1), (ZR["r_i"] - 0.05) * MM), DIFF)
 for x, y in M5_SAEULE:
     tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(x, y, Z_TELLER - 1), 2.75 * MM, P(x, y, Z_BODEN[1] + 1), 2.75 * MM), DIFF)
-for sgn, s_ in ((1, "R"), (-1, "L")):   # Schrauben M3x10 von unten in die Füsse der Platten
+for sgn, s_ in ((1, "R"), (-1, "L")):   # Schrauben M3 x 10 mit Scheibe von unten in die Füsse der Platten (R2: 5,5 mm im Einsatz)
     for xf, ym in FUESSE[s_]:
         tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_TELLER - 1), 1.7 * MM,
                                                           P(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_BODEN[1] + 1), 1.7 * MM), DIFF)
+# Gutachten R2 W-neu 5: Rippe auf der Leiste (x -81..-73, |y| 24..34,8, 10 hoch) macht die 4-mm-Leiste zum T-Träger;
+# 0,2 mm Luft zur Platteninnenseite (Platte L wird seitlich eingeschoben).
+for sg in (1, -1):
+    tbm.booleanOperation(kb, quader(-81.0, -73.0, *sorted((sg * 23.0, sg * (Y_PLATTE - 0.2))), Z_BODEN[1] - 0.5, Z_BODEN[1] + 10.0), UNION)
 # in der Schalenkerbe nichts sichtbar lassen: Boden über z 104 auf das Innere der Schalen V6 beschneiden
 _v6 = [o for o in root.allOccurrences if o.component.name == "Schulter_V6"][0]
 _H = None
@@ -619,6 +654,38 @@ for x, y in MAG_FUSS + MAG_RUECKEN_BODEN:
     _tasche("Boden", tbm.createCylinderOrCone(P(x, y, Z_BODEN[1] - MAG_T), MAG_R * MM, P(x, y, Z_BODEN[1] + 1.0), MAG_R * MM))
 for x, y in MAG_JOCH:
     _tasche("Querjoch", tbm.createCylinderOrCone(P(x, y, JOCH[3] - 4.6), 3.3 * MM, P(x, y, JOCH[3] + 1.0), 3.3 * MM))
+
+# ---------------------------------------------------------------- Motorkeil (Gutachten R2 W-neu 3)
+# Hält die GT2-Spannung formschlüssig: nach dem Spannen von aussen in die Lücke zwischen Zentrierbund Ø 22 und Langloch
+# Ø 24 auf der Seite zu J2 stecken. Lücke = 2 - p (p = Motorlage +1 .. -2) -> Satz 1,0 .. 4,0 in 0,5-Schritten.
+# Bogen ±30° um die Richtung zu J2 (Schrauben-Senkungen liegen bei ±45°), Kragen 1 mm aussen auf der Platte.
+def motorkeil(g, p=None):
+    p = 2.0 - g if p is None else p
+    c = (MO[0] + U_MO[0] * p, MO[1] + U_MO[1] * p)
+    w0 = math.atan2(U_MO[1], U_MO[0])
+    def bogen(r0, r1, y0, y1, dw=math.radians(22)):     # R3 W-neu 8: ±22° passt zwischen die GT2-Trums
+        k = None
+        for i in range(6):
+            a0, a1 = w0 - dw + 2 * dw * i / 6, w0 - dw + 2 * dw * (i + 1) / 6
+            q = [(c[0] + rr * math.cos(a), c[1] + rr * math.sin(a)) for rr in (r0, r1) for a in (a0, a1)]
+            t = prisma_xz(q, y0, y1)
+            if k is None:
+                k = t
+            else:
+                tbm.booleanOperation(k, t, UNION)
+        return k
+    k = bogen(11.1, 11.0 + g + 2.0, Y_PLATTE + 0.3, Y_PLATTE + T_PLATTE + 0.01)
+    _w = (MO[0] + U_MO[0] * (MO_VERSATZ + HUB_MOTOR), MO[1] + U_MO[1] * (MO_VERSATZ + HUB_MOTOR))   # Langlochende zu J2
+    tbm.booleanOperation(k, zyl_y(*_w, Y_PLATTE, Y_PLATTE + T_PLATTE + 1, 12.0 - 0.1), INTER)      # folgt der Lochwand
+    tbm.booleanOperation(k, bogen(11.1, 11.0 + g + 1.5, Y_PLATTE + T_PLATTE, Y_PLATTE + T_PLATTE + 1.0), UNION)
+    # R3 W-neu 7: 3 Quetschrippen (0,4 mm) innen auf Höhe des Bundes: nehmen das Spiel der 0,5-mm-Stufen auf (Presssitz)
+    for dw in (-14.0, 0.0, 14.0):
+        a = w0 + math.radians(dw)
+        q = [(c[0] + rr * math.cos(a + d), c[1] + rr * math.sin(a + d)) for rr in (10.7, 11.3) for d in (-0.035, 0.035)]
+        tbm.booleanOperation(k, prisma_xz(q, Y_PLATTE + 0.3, Y_PLATTE + 2.8), UNION)
+    return k
+KEILE = [1.0 + 0.5 * i for i in range(7)]                    # Lücke = 2 - p
+ablegen(G, "Motorkeil_2_0", motorkeil(2.0, 0.0), "Grau")
 
 einfuegen()
 print("Schieber z %.1f..%.1f, Lasche %.1f..%.1f, Bock %.1f..%.1f, Fenster unten %.1f" % (SB_Z + LA + BOCK + (SB_Z[0] - SB_TIEF,)))

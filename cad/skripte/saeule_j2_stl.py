@@ -9,7 +9,7 @@ os.makedirs(ZIEL, exist_ok=True)
 # Teil: Richtung, die auf dem Bett liegt (Normale der Bettseite)
 LAGE = {"Platte_R": "-y", "Platte_L": "+y", "Lagerschieber_R": "-y", "Lagerschieber_L": "+y", "Riemenschutz": "-y",
         "Querjoch": "+z", "Doppelrad_GT2Z72_3MZ16": "-y", "Scheibe_3M_Z80": "-y", "Huelse_WZ_links": "-y",
-        "Huelse_WZ_rechts": "-y", "Uhrfeder_Kern_Basis": "-z", "Boden": "-z", "Zentrierring_D65": "-z",
+        "Huelse_WZ_rechts": "-y", "Boden": "-z", "Bordscheibe_Z80": "+y", "Zentrierring_D65": "-z",
         "Deckel_Rinne_Boden": "+z", "Kabelkanal_Wange": "-x", "Deckel_Kabelkanal_Wange": "+x",
         "Schale_Wange_R": "-y", "Schale_Wange_L": "+y", "Schale_Fuss": "-x", "Schale_Ruecken": "+y"}
 _tbm = adsk.fusion.TemporaryBRepManager.get()
@@ -66,4 +66,34 @@ for nm, lage in LAGE.items():
     design.exportManager.execute(opt)
     STL_BERICHT[nm] = (b.lumps.count, [round((bb.maxPoint.x - bb.minPoint.x) * 10, 1), round((bb.maxPoint.y - bb.minPoint.y) * 10, 1),
                                         round((bb.maxPoint.z - bb.minPoint.z) * 10, 1)], round(q.volume * 1000 / 1000, 1))
+# Gutachten R2 W-neu 3: Satz Motorkeile (Lücke 1,0 .. 4,0 mm), Kragen auf dem Bett
+for g in KEILE:
+    nm = "Motorkeil_%.1f" % g
+    k = motorkeil(g)
+    _tbm.transform(k, _matrix("+y"))
+    bb = k.boundingBox
+    t = adsk.core.Matrix3D.create()
+    t.translation = adsk.core.Vector3D.create(-(bb.minPoint.x + bb.maxPoint.x) / 2, -(bb.minPoint.y + bb.maxPoint.y) / 2, -bb.minPoint.z)
+    _tbm.transform(k, t)
+    bf = _c.features.baseFeatures.add()
+    bf.startEdit()
+    _c.bRepBodies.add(k, bf)
+    bf.finishEdit()
+    b = _c.bRepBodies.item(_c.bRepBodies.count - 1)
+    b.name = nm
+    assert b.lumps.count == 1, nm
+    opt = design.exportManager.createSTLExportOptions(b, os.path.join(ZIEL, nm.replace(".", "_") + ".stl"))
+    opt.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
+    opt.isBinaryFormat = True
+    design.exportManager.execute(opt)
+    bb = b.boundingBox
+    STL_BERICHT[nm] = (b.lumps.count, [round((bb.maxPoint.x - bb.minPoint.x) * 10, 1), round((bb.maxPoint.y - bb.minPoint.y) * 10, 1),
+                                        round((bb.maxPoint.z - bb.minPoint.z) * 10, 1)], round(b.volume, 2))
+# Boden erst nach der Schleifring-Halterung drucken (Gutachten R2 W-neu 2): eigener Unterordner
+import shutil
+os.makedirs(os.path.join(ZIEL, "_nicht_drucken"), exist_ok=True)
+_ziel_b = os.path.join(ZIEL, "_nicht_drucken", "Boden.stl")
+if os.path.exists(_ziel_b):
+    os.remove(_ziel_b)
+shutil.move(os.path.join(ZIEL, "Boden.stl"), _ziel_b)
 _occ.deleteMe()

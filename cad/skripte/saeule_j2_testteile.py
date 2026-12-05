@@ -38,7 +38,7 @@ tbm.transform(ecke, m)
 tbm.booleanOperation(k, ecke, B.DifferenceBooleanType)
 LOECHER = [(15, 15, 22.10), (46, 15, 22.20), (77, 15, 22.30),
            (12, 42, 16.10), (32, 42, 16.20), (52, 42, 16.30),
-           (66, 42, 10.05), (80, 42, 10.10), (94, 42, 10.15)]
+           (69, 42, 10.05), (83, 42, 10.10), (97, 42, 10.15)]   # R2: 3,8 mm Wand zum 688-Loch (vorher 0,8)
 for x, y, d in LOECHER:
     tbm.booleanOperation(k, zyl(x, y, -1, DICKE + 1, d / 2), B.DifferenceBooleanType)
 # D-Bohrung wie Scheibe_3M_Z80 (r 4,1, Abflachung 3,6 ab Mitte)

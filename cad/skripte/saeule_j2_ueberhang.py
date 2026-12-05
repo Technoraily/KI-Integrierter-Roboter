@@ -1,7 +1,8 @@
 """Überhangprüfung Säule J2 (Druckteile), im Fusion-Python nach saeule_j2.py / saeule_j2_schalen.py ausführen.
 
 Für jedes Druckteil und jede der 6 Achsrichtungen als «unten»: Dreiecksnetz, Flächen die nach unten zeigen und
-flacher als 45° sind (Bambu stützt 45° noch), nicht auf dem Bett. Gruppiert in zusammenhängende Stellen
+flacher als 45° sind (Bambu stützt 45° noch), nicht auf dem Bett.
+Zusätzlich (Gutachten R2, Regel CLAUDE.md): ERGEBNIS60 mit Grenze 60° (alles flacher als 60° = Warnung). Gruppiert in zusammenhängende Stellen
 (Rasterzellen 2 mm), damit sich Brücken (waagrecht, kurz) von echten Überhängen unterscheiden lassen.
 Ergebnis: ERGEBNIS[teil][richtung] = (Fläche mm², [Stellen]) ; Stelle = (mm², waagrecht?, Spannweite mm, Höhe mm, bbox).
 """
@@ -9,10 +10,11 @@ import math
 
 QUELLEN = {"Saeule_J2": ["Platte_R", "Platte_L", "Lagerschieber_R", "Lagerschieber_L", "Riemenschutz", "Querjoch",
                          "Doppelrad_GT2Z72_3MZ16", "Scheibe_3M_Z80", "Huelse_WZ_links", "Huelse_WZ_rechts",
-                         "Uhrfeder_Kern_Basis", "Boden", "Zentrierring_D65", "Deckel_Rinne_Boden", "Kabelkanal_Wange", "Deckel_Kabelkanal_Wange"],
+                         "Boden", "Bordscheibe_Z80", "Motorkeil_2_0", "Zentrierring_D65", "Deckel_Rinne_Boden", "Kabelkanal_Wange", "Deckel_Kabelkanal_Wange"],
            "Saeule_J2_Schalen": ["Schale_Wange_R", "Schale_Wange_L", "Schale_Fuss", "Schale_Ruecken"]}
 RICHTUNGEN = {"-z": (0, 0, -1), "+z": (0, 0, 1), "-x": (-1, 0, 0), "+x": (1, 0, 0), "-y": (0, -1, 0), "+y": (0, 1, 0)}
 COS45 = math.cos(math.radians(45))
+COS60 = math.cos(math.radians(60))
 
 
 def netz_dreiecke(body):
@@ -35,13 +37,14 @@ def netz_dreiecke(body):
     return tri
 
 
-def pruefe(tri, unten):
+def pruefe(tri, unten, grenze=None):
+    grenze = COS45 if grenze is None else grenze
     hoehe = lambda p: -(p[0] * unten[0] + p[1] * unten[1] + p[2] * unten[2])
     h0 = min(hoehe(p) for t in tri for p in t[2:])
     zellen = {}
     for n, a, pa, pb, pd in tri:
         d = n[0] * unten[0] + n[1] * unten[1] + n[2] * unten[2]
-        if d < COS45:
+        if d < grenze:
             continue
         hs = [hoehe(p) - h0 for p in (pa, pb, pd)]
         if max(hs) < 0.15:                                      # liegt auf dem Bett
@@ -79,15 +82,16 @@ def pruefe(tri, unten):
     return round(sum(s[0] for s in stellen), 1), stellen
 
 
-ERGEBNIS = {}
+ERGEBNIS, ERGEBNIS60 = {}, {}
 for occ_name, namen in QUELLEN.items():
     occ = [o for o in design.rootComponent.allOccurrences if o.component.name == occ_name][0]
     koerper = {b.name: b for b in occ.bRepBodies}
     for nm in namen:
         tri = netz_dreiecke(koerper[nm])
         ERGEBNIS[nm] = {r: pruefe(tri, u) for r, u in RICHTUNGEN.items()}
+        ERGEBNIS60[nm] = {r: pruefe(tri, u, COS60) for r, u in RICHTUNGEN.items()}
 
 import json, os
 _aus = os.path.join(os.environ.get("TEMP", "."), "saeule_j2_ueberhang.json")
 with open(_aus, "w", encoding="utf-8") as f:
-    json.dump(ERGEBNIS, f)
+    json.dump({"45": ERGEBNIS, "60": ERGEBNIS60}, f)

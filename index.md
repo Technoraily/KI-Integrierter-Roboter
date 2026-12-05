@@ -27,7 +27,9 @@ Die Schulter J2 hat ihre Form gefunden (**Schulter V6**). Der Motor liegt quer i
 
 ![Echte Schalen der Säule J2](cad/renders/saeule_j2_schalen_uebersicht.png)
 
-**Später am Abend:** Die Säule J2 ist durchgeprüft: Montagewege im CAD, Überhänge (Stützen nur innen in den Schalen und unter 4 kurzen Bodenleisten), jedes Teil genau 1 Körper, Lastrechnung. Dabei gefunden und behoben: Das Doppelrad wurde vom Riemen über seine Lager gekippt (ca. 740 N am äusseren Lager), eine Gleitbuchse am anderen Ende senkt das auf ca. 160 N. Fertig sind 20 STL-Dateien in Drucklage mit Druckeinstellungen und die [Stückliste](docs/stuecklisten/saeule-j2.md). Die Bauanleitung der Basis J1 zeigt das neue Lochbild für die Säule. Das unabhängige Gutachten (Runde 1: 5/10) fand u. a., dass die Kabel-Uhrfeder nur ca. ±97° schafft, zwei Schraubenköpfe im Riemen lagen und sich zwei geschlossene Riemen nicht auflegen liessen. Alles ist eingearbeitet; für die Kabel durch J1 kommt nun ein **Schleifring**. Runde 2 läuft.
+**Später am Abend:** Die Säule J2 ist durchgeprüft: Montagewege im CAD, Überhänge (Stützen nur innen in den Schalen und unter 4 kurzen Bodenleisten), jedes Teil genau 1 Körper, Lastrechnung. Dabei gefunden und behoben: Das Doppelrad wurde vom Riemen über seine Lager gekippt (ca. 740 N am äusseren Lager), eine Gleitbuchse am anderen Ende senkt das auf ca. 160 N. Fertig sind 20 STL-Dateien in Drucklage mit Druckeinstellungen und die [Stückliste](docs/stuecklisten/saeule-j2.md). Die Bauanleitung der Basis J1 zeigt das neue Lochbild für die Säule. Das unabhängige Gutachten (Runde 1: 5/10) fand u. a., dass die Kabel-Uhrfeder nur ca. ±97° schafft, zwei Schraubenköpfe im Riemen lagen und sich zwei geschlossene Riemen nicht auflegen liessen. Alles ist eingearbeitet; für die Kabel durch J1 kommt nun ein **Schleifring**.
+
+**5. Dezember:** Gutachten Runde 2 (6/10) und Runde 3 (7/10, letzte Runde) sind eingearbeitet, das **Gerüst der Säule ist baubar**. Der Motor lässt sich jetzt +1 bis −2 mm verschieben, damit passt ein GT2-Riemen mit 326 oder 328 mm. Ein kleiner gedruckter Keil mit Quetschrippen hält ihn danach fest. Die grosse 3M-Scheibe hat eine abschraubbare Bordscheibe, so lässt sich der Riemen ohne Gewalt auflegen. Dabei kam ein alter Fehler zum Vorschein: Die Bremse streifte in der hinteren Motorlage Platte und Schale, das ist jetzt frei. Den Boden drucke ich erst, wenn der Schleifring feststeht. Als Erstes werden der PETG-Toleranzstreifen und das Doppelrad gedruckt.
 
 ![Kabel-Uhrfeder von oben](cad/renders/saeule_j2_uhrfeder_oben.png)
 
@@ -73,7 +75,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten R1 5/10 eingearbeitet, R2 läuft; Oberarm offen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 3 Runden 7/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm offen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |

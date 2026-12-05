@@ -59,7 +59,7 @@ Gilt für jede Basis (heute auf der Holzplatte, später auf der Schiene J0), Que
 
 | Mass | Wert |
 |---|---|
-| Lochbild | 4 × M5 bei (x 45, y ±20) und (x −50, y ±20), x nach vorn; Muttern M5 unten im Teller. **Geändert 04.12.2026** (vorher Ø 120 bei 45°): so liegen alle Schrauben unter der Schale der Säule (Schulter V6) und sind von oben erreichbar; unsymmetrisch, die Säule passt nur in einer Richtung. Schraube M5 × 20 |
+| Lochbild | 4 × M5 bei (x 45, y ±20), (x −50, y 20) und (x −60, y −8), x nach vorn (Stand 05.12.2026, wie `basis_j1.py` `M5_POS`); Muttern M5 unten im Teller. **Geändert 04.12.2026** (vorher Ø 120 bei 45°): so liegen alle Schrauben unter der Schale der Säule (Schulter V6) und sind von oben erreichbar; unsymmetrisch, die Säule passt nur in einer Richtung. Schraube M5 × 20 |
 | Auflagefläche | Teller-Oberseite z = 103,5 mm über der Holzplatte, 12-Eck r 72 |
 | Zentrierung | Zapfen der Säule Ø 65,0 in der Nabenbohrung Ø 65,2, **höchstens 8 mm tief**, innen **≥ Ø 58 frei** (darunter steht der feste Spannring mit Schraubenköpfen bis z 94) |
 | Kabeldurchgang | Hohlzapfen Ø 30 mm frei, steht still (Kabel drehen mit der Säule, Schlaufe in der Säule) |

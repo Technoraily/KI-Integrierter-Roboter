@@ -112,8 +112,16 @@ _bau = NAME_SAEULE
 for s_, sgn in (("R", 1), ("L", -1)):
     ab("Schale_Wange_" + s_, prisma_xz(einziehen2(um_platte, -0.5), *sorted((sgn * (Y_PLATTE - 1), sgn * (Y_PLATTE + T_PLATTE + 0.5)))))
     ab("Schale_Wange_" + s_, quader(-200, 200, -150, 150, Z_TELLER - 20, Z_TELLER + 0.5))
-for nm in ("Scheibe_3M_Z80", "Doppelrad_GT2Z72_3MZ16"):
+for nm in ("Scheibe_3M_Z80", "Doppelrad_GT2Z72_3MZ16", "Bordscheibe_Z80") + tuple("Blechschraube_2_2_Kopf_%d" % i for i in (1, 2, 3)):
     ab("Schale_Wange_R", dick(_b(NAME_GERUEST, nm), 1.0))
+# R3 (05.12.): Bordscheibe und Schraubenköpfe drehen mit der Z80 -> ganzer Drehbereich 1 mm frei (Ring r 19..26, Scheibe r 40,3)
+_y1 = _yb + BS["t"]
+_rg = tbm.createCylinderOrCone(P(ZW[0], _y1 - 0.1, ZW[1]), (BS["r_s"] + 3.5) * MM, P(ZW[0], _y1 + 1.6 + 1.0, ZW[1]), (BS["r_s"] + 3.5) * MM)
+tbm.booleanOperation(_rg, tbm.createCylinderOrCone(P(ZW[0], _y1 - 1, ZW[1]), (BS["r_s"] - 3.5) * MM, P(ZW[0], _y1 + 4, ZW[1]), (BS["r_s"] - 3.5) * MM), DIFF)
+ab("Schale_Wange_R", _rg)
+ab("Schale_Wange_R", tbm.createCylinderOrCone(P(ZW[0], _yb - 0.5, ZW[1]), (BS["r"] + 1.0) * MM, P(ZW[0], _y1 + 1.0, ZW[1]), (BS["r"] + 1.0) * MM))
+# Gutachten R2 W-neu 6: Tasche Ø 18 innen für Klemmscheibe und Ende der J2-Achse (Achse 1,5 mm länger)
+ab("Schale_Wange_R", tbm.createCylinderOrCone(P(J2[0], Y_DR[1], J2[1]), 9.0 * MM, P(J2[0], _aj[1] + 0.2, J2[1]), 9.0 * MM))
 ab("Schale_Wange_R", dick(_b(_bau, "Riemen_3M_318_15"), 0.5))
 # Fuss: hinten unter z 126 offen (dort liegt die Kerbenfüllung des Rückens davor), Boden frei
 ab("Schale_Fuss", quader(-60, -30, -50, 50, Z_TELLER - 1, 126.0))
@@ -126,6 +134,12 @@ ab("Schale_Ruecken", dick(_b(_bau, "Riemen_5M_410_25"), 1.5))
 ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Boden"), 0.4))
 ab("Schale_Ruecken", dick(_b(_bau, "Motor_J2_60"), 3.0))              # Gutachten R1 W7: 3 mm Luft um den warmen Motor
 ab("Schale_Ruecken", dick(_b(_bau, "Bremse_Annahme_D40x30"), 3.0))
+# 05.12. (Prüfung Motorweg +1 .. -2): Bremse in allen Lagen 0,5 mm frei von der Wangenschale L
+for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
+    _k = dick(_b(_bau, "Bremse_Annahme_D40x30"), 0.5)
+    _m = adsk.core.Matrix3D.create(); _m.translation = V(U_MO[0] * _dp * MM, 0, U_MO[1] * _dp * MM)
+    tbm.transform(_k, _m)
+    ab("Schale_Wange_L", _k)
 
 # Fugen zwischen den Schalen (0,3 mm): Säulenschalen enden an der Wange, Fuss endet vor dem Rücken
 for nm in ("Schale_Fuss", "Schale_Ruecken"):

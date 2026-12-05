@@ -1,10 +1,12 @@
 # Druckeinstellungen Säule J2
 
-Stand 03.12.2026, CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
+Stand 05.12.2026 (Gutachten R2 eingearbeitet), CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
 
-Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. **Stützen AUS**, ausser in der Tabelle steht etwas anderes. Brücken (Magnettaschen Ø 6,2, Nut des Zentrierrings 3 mm, Einsatzlöcher) brauchen keine Stützen.
+Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. **Stützen AUS**, ausser in der Tabelle steht etwas anderes. **Kein Brim**, ausser bei den Motorkeilen (Brim 3 mm, kleine Auflage). Brücken (Magnettaschen Ø 6,2, Nut des Zentrierrings 3 mm, Einsatzlöcher) brauchen keine Stützen.
 
-**Warum PETG:** Nur wo es nötig ist (ca. 290 g PETG grau oder schwarz, neue Rolle; mit Boden und Toleranzstreifen).
+**Warum PETG:** Nur wo es nötig ist (ca. 255 g PETG grau oder schwarz, neue Rolle; mit Toleranzstreifen, ohne Boden. Der Boden kommt später mit ca. 50 g dazu).
+
+**Ordner `_nicht_drucken/`:** `Boden.stl` (enthält noch die Uhrfeder-Dose, **erst nach der Schleifring-Halterung drucken**, Gutachten R2 W-neu 2) und `Uhrfeder_Kern_Basis.stl` (entfällt, Schleifring statt Uhrfeder).
 - Die rechte Platte trägt den Motor. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich.
 - Die linke Platte trägt die Bremse, deren Spule im Betrieb dauernd Strom hat.
 - Lagerschieber, Doppelrad, Z80 und Hülsen stehen dauernd unter Riemenzug, PLA würde dort kriechen.
@@ -18,13 +20,15 @@ Farbe: PETG grau oder schwarz (Entscheid 03.12.), damit der Plattenrand zwischen
 | `Platte_L.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 Nabe (Gewindestift), 1 M5-Einschmelzmutter, 4 Magnete |
 | `Lagerschieber_R.stl`, `_L.stl` | je 1 | PETG dunkel | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (Mass aus dem Toleranzstreifen), 1 M3-Einsatz in der Lasche |
 | `Doppelrad_GT2Z72_3MZ16.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
-| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | Seite zur Platte unten | D-Bohrung mit der Welle probieren |
+| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, 1 M3-Einsatz ganz bis zum Grund einschmelzen (Gewindestift M3 × 8, durch das obere Fenster) |
+| `Bordscheibe_Z80.stl` | 1 | PETG dunkel | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,5 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
+| `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 100 % | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
 | `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | PETG dunkel | 3 | – | 100 % | keine | stehend | – |
-| `Boden.stl` | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
+| `_nicht_drucken/Boden.stl` (**erst nach Schleifring-Halterung**) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
 | `Zentrierring_D65.stl` | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
 | `Querjoch.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |
 | `Riemenschutz.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | flach (Seite unten) | 1 Magnet unten in der Strebe |
-| `Uhrfeder_Kern_Basis.stl` | 1 | – | – | – | – | – | – | **nicht drucken** (Uhrfeder wird durch einen Schleifring ersetzt, Gutachten R1 K1) |
+| `_nicht_drucken/Uhrfeder_Kern_Basis.stl` | 0 | – | – | – | – | – | – | **nicht drucken** (Uhrfeder wird durch einen Schleifring ersetzt, Gutachten R1 K1) |
 | `Deckel_Rinne_Boden.stl` | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
 | `Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
 | `Deckel_Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
@@ -40,7 +44,7 @@ Farbe: PETG grau oder schwarz (Entscheid 03.12.), damit der Plattenrand zwischen
 
 **Zuerst als Testteile drucken** (vor allem anderen):
 
-`Toleranzstreifen_PETG.stl` (PETG dunkel, 3 Wände, 4/4, 100 %, keine Stützen, flach wie exportiert, ca. 38 g). Vorne von links nach rechts Sitz 608 Ø 22,10 / 22,20 / 22,30, hinten Sitz 688 Ø 16,10 / 16,20 / 16,30 und Gleitbuchse Ø 10,05 / 10,10 / 10,15; rechts die D-Bohrung der Z80 und 2 Löcher für M3-Einschmelzgewinde. Die abgeschrägte Ecke liegt beim kleinsten Mass. Probieren und melden, welches Mass jeweils passt (Lager: stramm eindrücken, hält von selbst). Danach passe ich die Teile an, falls nötig.
+`Toleranzstreifen_PETG.stl` (PETG dunkel, 3 Wände, 4/4, 100 %, keine Stützen, flach wie exportiert, ca. 38 g). Vorne von links nach rechts Sitz 608 Ø 22,10 / 22,20 / 22,30, hinten Sitz 688 Ø 16,10 / 16,20 / 16,30 und Gleitbuchse Ø 10,05 / 10,10 / 10,15 (R2: Buchsenlöcher weiter rechts, 3,8 mm Wand zum 688-Loch); rechts die D-Bohrung der Z80 und 2 Löcher für M3-Einschmelzgewinde. Die abgeschrägte Ecke liegt beim kleinsten Mass. Probieren und melden, welches Mass jeweils passt (Lager: stramm eindrücken, hält von selbst). Danach passe ich die Teile an, falls nötig.
 
 `Doppelrad_GT2Z72_3MZ16.stl`:
 - 688-Lager einpressen und die Gleitbuchse einkleben. Prüfen, ob die Wand zwischen Buchse und Zahngrund (ca. 1,0 mm) dicht und ganz ist.
