@@ -681,13 +681,13 @@ docs/app/  planung.md, später benutzerhandbuch.md
 |---|---|---|---|
 | J0 Schiene (später) | 1000 mm | GT2-Ritzel 20 | U |
 | J1 | ±170° | 20 | X |
-| J2 | ±90° laut Parameterliste; **−50…+90° wegen Schulter V6** (`docs/design-vorgabe.md`) | 72 | Y |
+| J2 | **−50…+90°** (Entscheid 06.12.2026 wegen Schulter V6, `docs/design-vorgabe.md`; in `parameter.py`/`parameter.md` nachgeführt) | 72 | Y |
 | J3 | ±135° | 70 | Z |
 | J4 | ±180° | 20 | A |
 | J5 | ±110° | 18,75 | B |
 | J6 | ±180° | 8 | C |
 
-**Offene Frage:** Für J2 gilt in der App der engere Bereich −50…+90°, bis du anders entscheidest. Das Roboterprofil `robots/kira6.json` wird die **einzige Quelle**. Ein Test vergleicht es mit `parameter.py`, damit beide nicht auseinanderlaufen.
+**Entschieden (06.12.2026):** J2 −50…+90°. Das Roboterprofil `robots/kira6.json` wird die **einzige Quelle**. Ein Test vergleicht es mit `parameter.py`, damit beide nicht auseinanderlaufen.
 
 ### 10.2 Vorwärts- und Rückwärtsrechnung
 
@@ -997,7 +997,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 
 | M | Inhalt | Fertig, wenn |
 |---|---|---|
-| M0 | Gerüst: Tauri + Svelte 5, Tokens, Schriften lokal, leere Schrittleiste (ca. 1 Sitzung) | `tauri dev` startet; WebGL2-Test unter Windows und Linux bestanden |
+| M0 | Gerüst: Tauri + Svelte 5, Tokens, Schriften lokal, leere Schrittleiste (ca. 1 Sitzung) | `tauri dev` startet; WebGL2-Test unter Windows und Linux bestanden. **Stand 06.12.: Oberfläche im Browser fertig (Schrittleiste, Tokens, Plex lokal, 3D-Arm mit Gelenkreglern, Flanschlage = Python), WebGL2 unter Windows ok; offen: Tauri (Rust + C++-Bauwerkzeuge fehlen), Linux-Test** |
 | M1 | Kinematik-Port und Parität (ca. 1 Sitzung) | 1000 Referenzstellungen bestehen den Vergleich aus 10.2; J2-Grenze entschieden |
 | M2 | 3D-Ansicht und Jog (ca. 2 Sitzungen) | Arm aus Grundkörpern bewegt sich mit Gelenk- und kartesischem Jog; Grenzbalken |
 | M3 | Projekt und Rückgängig (ca. 1–2 Sitzungen) | Speichern/Laden, Schema, Migration, Rückgängig für alles, Befehlspalette |
@@ -1038,7 +1038,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 
 ### 16.4 Offene Fragen an den Nutzer
 
-1. **J2-Bereich:** −50…+90° (V6) übernehmen und `parameter.py` / `parameter.md` nachführen?
+1. ~~**J2-Bereich**~~ – entschieden 06.12.2026: −50…+90°, nachgeführt.
 2. **Name der App:** «Roboter-Studio» ist ein Arbeitstitel. Hast du einen Wunsch?
 3. **Lizenz** für App und Repo (Vorschlag GPL-3.0)?
 4. **Reihenfolge der Referenzfahrt** (z. B. J3 vor J2): folgt aus der Mechanik und wird bei der Inbetriebnahme geklärt.

@@ -1,0 +1,72 @@
+/* Token-Plan aus docs/app/planung.md Kap. 8.3. Keine Verläufe, kein Violett, keine Glas-Unschärfe. */
+:root {
+  color-scheme: dark light;
+  --grund: oklch(0.18 0.005 70);
+  --flaeche-1: oklch(0.22 0.005 70);
+  --flaeche-2: oklch(0.26 0.005 70);
+  --linie: oklch(0.32 0.005 70);
+  --text: oklch(0.92 0.004 70);
+  --text-leise: oklch(0.68 0.005 70);
+  --akzent: oklch(0.74 0.15 62);
+  --ok: oklch(0.72 0.12 150);
+  --warnung: oklch(0.80 0.13 90);
+  --fehler: oklch(0.65 0.19 28);
+
+  --schrift: 'IBM Plex Sans', system-ui, sans-serif;
+  --schrift-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-feld: 3px;
+  --r-schwebend: 6px;
+  --zeile: 24px;
+  --dauer: 120ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --grund: oklch(0.97 0.004 70);
+    --flaeche-1: oklch(0.995 0.002 70);
+    --flaeche-2: oklch(0.94 0.004 70);
+    --linie: oklch(0.86 0.004 70);
+    --text: oklch(0.22 0.005 70);
+    --text-leise: oklch(0.48 0.005 70);
+    --akzent: oklch(0.62 0.16 55);
+    --ok: oklch(0.55 0.12 150);
+    --warnung: oklch(0.62 0.14 85);
+    --fehler: oklch(0.55 0.20 28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dauer: 0ms; }
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--grund);
+  color: var(--text);
+  font: 400 12px/1.4 var(--schrift);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--akzent);
+  outline-offset: 1px;
+}
+
+.zahl {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.leise { color: var(--text-leise); }

@@ -1,0 +1,20 @@
+# Roboter-Studio (Steuer-App, Prototyp)
+
+Planung: `../docs/app/planung.md`. Stand: **M0** (Gerüst), Oberfläche läuft im Browser.
+
+## Starten
+
+- Windows: `starten.cmd` doppelklicken. Der Browser öffnet sich mit der App.
+- Von Hand: `npm install` (einmal), dann `npm run dev` und die angezeigte Adresse öffnen.
+- Stellung über die Adresse vorgeben: `?q=0,30,60,0,60,0` (J1…J6 in Grad).
+
+Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) braucht es zusätzlich Rust und die C++-Bauwerkzeuge von Visual Studio; das kommt später in M0 dazu.
+
+## Was M0 kann
+
+- Feste Schrittleiste (Tasten 1–5), Farben und Schriften nach Planung Kap. 8.3, IBM Plex lokal
+- 3D-Ansicht (three.js, WebGL2) mit Arm aus Grundkörpern, Längen aus `robots/kira6.json`
+- Gelenke von Hand stellen (Grenzbalken mit 2°-Reserve, gelb nahe an der Grenze, rot an der Grenze)
+- Lage des Flansches; stimmt mit `software/roboterarm/kinematik.py` überein (geprüft 06.12.2026)
+
+Noch **nicht**: Kollision, Programme, Simulation über die Zeit, Hardware.

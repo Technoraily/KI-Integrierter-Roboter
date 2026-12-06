@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "kira6",
+  "name": "KI-integrierter Roboterarm (6 Achsen)",
+  "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 06.12.2026)",
+  "einheiten": { "laenge": "mm", "winkel": "grad" },
+  "masse_mm": { "h_schulter": 200, "l_oberarm": 200, "l_unterarm": 190, "l_hand": 60 },
+  "reserve_grad": 2,
+  "gelenke": [
+    { "name": "J1", "achse": "z", "min": -170, "max": 170, "untersetzung": 20,    "firmware": "X" },
+    { "name": "J2", "achse": "y", "min": -50,  "max": 90,  "untersetzung": 72,    "firmware": "Y" },
+    { "name": "J3", "achse": "y", "min": -135, "max": 135, "untersetzung": 70,    "firmware": "Z" },
+    { "name": "J4", "achse": "z", "min": -180, "max": 180, "untersetzung": 20,    "firmware": "A" },
+    { "name": "J5", "achse": "y", "min": -110, "max": 110, "untersetzung": 18.75, "firmware": "B" },
+    { "name": "J6", "achse": "z", "min": -180, "max": 180, "untersetzung": 8,     "firmware": "C" }
+  ]
+}

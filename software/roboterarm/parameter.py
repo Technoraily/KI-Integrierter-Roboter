@@ -14,7 +14,7 @@ L_HAND = 0.060  # Handgelenkmitte -> Flanschfläche
 # Gelenkbereiche (min, max) in Grad; Nullstellung = Arm senkrecht nach oben
 GELENKBEREICH = (
     (-170.0, 170.0),  # J1
-    (-90.0, 90.0),  # J2, Capstan-Halbscheibe
+    (-50.0, 90.0),  # J2, Entscheid 06.12.2026 wegen Schulter V6 (vorher ±90)
     (-135.0, 135.0),  # J3, Capstan-Vollscheibe
     (-180.0, 180.0),  # J4
     (-110.0, 110.0),  # J5
