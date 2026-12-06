@@ -8,34 +8,44 @@ import { profil, grenzzustand, type Grenzzustand } from '../core/robot/profil'
 // Rz(q1)·T(H)·Ry(q2)·T(L1)·Ry(q3)·Rz(q4)·T(L2)·Ry(q5)·T(L3)·Rz(q6)
 // Der Arm besteht vorerst aus Grundkörpern; die Längen stimmen, die Dicken sind Platzhalter.
 
-const FARBE_PETG = 0xa3a29d
-const FARBE_GELENK = 0x6f6e6a
 const FARBE_NAHE = 0xd6ad3e // entspricht --warnung
 const FARBE_GRENZE = 0xd65a3c // entspricht --fehler
 
-function material(farbe: number) {
-  return new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.82, metalness: 0.0 })
+/** Stilrichtungen zur Auswahl (Gestaltungsentscheid offen, 06.12.2026). */
+export type Stil = 'ruhig' | 'facette' | 'instrument' | 'werkplan'
+
+interface StilDaten {
+  segmente: number // Ecken der Zylinder
+  flach: boolean // Facetten sichtbar (flatShading)
+  arm: number
+  gelenke: number[] // Grundfarbe je Gelenk J1…J6
+  kanten: number | null // Kantenlinien wie in einer Zeichnung
+  rasterFein: [number, number] // Farbe, Deckkraft
+  rasterGrob: [number, number]
+  reichweite: { farbe: number; gestrichelt: boolean; teilung: boolean } | null
+  punkteRaster: boolean
 }
 
-function zylinderZ(r: number, h: number, mat: THREE.Material, z0 = 0) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), mat)
-  m.rotation.x = Math.PI / 2 // three-Zylinder steht in y; hier in z
-  m.position.z = z0 + h / 2
-  m.castShadow = true
-  return m
-}
-
-function zylinderY(r: number, l: number, mat: THREE.Material) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 40), mat)
-  m.castShadow = true
-  return m
-}
-
-function quader(bx: number, by: number, bz: number, mat: THREE.Material, z0 = 0) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(bx, by, bz), mat)
-  m.position.z = z0 + bz / 2
-  m.castShadow = true
-  return m
+const STILE: Record<Stil, StilDaten> = {
+  ruhig: {
+    segmente: 40, flach: false, arm: 0xa3a29d, gelenke: Array(6).fill(0x6f6e6a), kanten: null,
+    rasterFein: [0x5a5751, 0.35], rasterGrob: [0x8a847a, 0.55], reichweite: null, punkteRaster: false,
+  },
+  // Low-Poly wie die Schalen des Arms (Gestaltung V4/V6): Facetten, Gelenkkappen in Signal-Orange
+  facette: {
+    segmente: 8, flach: true, arm: 0xb4b1aa, gelenke: Array(6).fill(0xd9822b), kanten: null,
+    rasterFein: [0x5a5751, 0.25], rasterGrob: [0x8a847a, 0.45], reichweite: { farbe: 0xd9822b, gestrichelt: true, teilung: false }, punkteRaster: false,
+  },
+  // Messgerät: jedes Gelenk hat seine Farbe, in 3D und in der Liste gleich
+  instrument: {
+    segmente: 48, flach: false, arm: 0xc9c7c1, gelenke: [0x4fa3a5, 0x5b8fd6, 0x6fb36f, 0xc9a77c, 0x8aa1b1, 0xc48aa8], kanten: null,
+    rasterFein: [0x5a5751, 0.0], rasterGrob: [0x8a847a, 0.3], reichweite: { farbe: 0x8a847a, gestrichelt: false, teilung: true }, punkteRaster: true,
+  },
+  // Technische Zeichnung: helle Körper mit dunklen Kanten, blaues Raster, Massring
+  werkplan: {
+    segmente: 32, flach: false, arm: 0xdfe4ea, gelenke: Array(6).fill(0xb9c3cf), kanten: 0x1b2a3a,
+    rasterFein: [0x6d8fb3, 0.25], rasterGrob: [0x9ab8d8, 0.5], reichweite: { farbe: 0xd9822b, gestrichelt: false, teilung: true }, punkteRaster: false,
+  },
 }
 
 export type Ansicht = 'iso' | 'vorn' | 'seite' | 'oben'
@@ -56,7 +66,11 @@ export class ArmSzene {
   /** 3D-Griff: Zielpunkt beim Ziehen (mm, Welt), null beim Loslassen */
   onGriff: (p: [number, number, number] | null) => void = () => {}
 
-  constructor(private behaelter: HTMLElement, canvas: HTMLCanvasElement) {
+  private st: StilDaten
+  private gelenkFarbe: number[] = []
+
+  constructor(private behaelter: HTMLElement, canvas: HTMLCanvasElement, stil: Stil = 'ruhig') {
+    this.st = STILE[stil]
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true })
     if (!gl) throw new Error('webgl2')
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true })
@@ -111,17 +125,54 @@ export class ArmSzene {
     this.szene.add(sonne)
 
     // Tischraster: 50-mm-Felder, alle 250 mm kräftiger, 1000 × 1000 mm.
-    const fein = new THREE.GridHelper(1000, 20, 0x777169, 0x5a5751)
-    fein.rotation.x = Math.PI / 2
-    ;(fein.material as THREE.Material).transparent = true
-    ;(fein.material as THREE.Material).opacity = 0.35
-    this.szene.add(fein)
-    const grob = new THREE.GridHelper(1000, 4, 0x8a847a, 0x8a847a)
+    const st = this.st
+    if (st.rasterFein[1] > 0) {
+      const fein = new THREE.GridHelper(1000, 20, st.rasterFein[0], st.rasterFein[0])
+      fein.rotation.x = Math.PI / 2
+      ;(fein.material as THREE.Material).transparent = true
+      ;(fein.material as THREE.Material).opacity = st.rasterFein[1]
+      this.szene.add(fein)
+    }
+    const grob = new THREE.GridHelper(1000, 4, st.rasterGrob[0], st.rasterGrob[0])
     grob.rotation.x = Math.PI / 2
     grob.position.z = 0.1
     ;(grob.material as THREE.Material).transparent = true
-    ;(grob.material as THREE.Material).opacity = 0.55
+    ;(grob.material as THREE.Material).opacity = st.rasterGrob[1]
     this.szene.add(grob)
+
+    if (st.punkteRaster) {
+      // Punkte alle 50 mm statt feiner Linien
+      const pos: number[] = []
+      for (let x = -500; x <= 500; x += 50) for (let y = -500; y <= 500; y += 50) pos.push(x, y, 0.2)
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+      this.szene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8a847a, size: 2.5, sizeAttenuation: false })))
+    }
+
+    if (st.reichweite) {
+      // Reichweite des Flansches um die J1-Achse: L_oberarm + L_unterarm + L_hand
+      const m = profil.masse_mm
+      const r = m.l_oberarm + m.l_unterarm + m.l_hand
+      const kreis = new THREE.BufferGeometry().setFromPoints(
+        Array.from({ length: 181 }, (_, i) => new THREE.Vector3(r * Math.cos((i / 180) * Math.PI * 2), r * Math.sin((i / 180) * Math.PI * 2), 0.4)),
+      )
+      const lmat = st.reichweite.gestrichelt
+        ? new THREE.LineDashedMaterial({ color: st.reichweite.farbe, dashSize: 14, gapSize: 9 })
+        : new THREE.LineBasicMaterial({ color: st.reichweite.farbe })
+      const linie = new THREE.Line(kreis, lmat)
+      linie.computeLineDistances()
+      this.szene.add(linie)
+      if (st.reichweite.teilung) {
+        // Teilstriche alle 10°, alle 30° länger
+        const pts: THREE.Vector3[] = []
+        for (let w = 0; w < 360; w += 10) {
+          const a = (w * Math.PI) / 180
+          const l = w % 30 === 0 ? 22 : 10
+          pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), 0.4), new THREE.Vector3((r - l) * Math.cos(a), (r - l) * Math.sin(a), 0.4))
+        }
+        this.szene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: st.reichweite.farbe })))
+      }
+    }
 
     const boden = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.22 }))
     boden.receiveShadow = true
@@ -135,11 +186,42 @@ export class ArmSzene {
 
   private bauArm() {
     const m = profil.masse_mm
-    const petg = material(FARBE_PETG)
+    const st = this.st
+    // Mit Kantenlinien: Flächen leicht nach hinten versetzen, sonst verdecken sie die Linien
+    const mat = (farbe: number) =>
+      new THREE.MeshStandardMaterial({
+        color: farbe, roughness: 0.8, metalness: 0, flatShading: st.flach,
+        polygonOffset: st.kanten !== null, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+      })
+    const petg = mat(st.arm)
     const neuGelenkMat = () => {
-      const mat = material(FARBE_GELENK)
-      this.gelenkMat.push(mat)
-      return mat
+      const i = this.gelenkMat.length
+      const m2 = mat(st.gelenke[i])
+      this.gelenkFarbe.push(st.gelenke[i])
+      this.gelenkMat.push(m2)
+      return m2
+    }
+    const kanten = (k: THREE.Mesh) => {
+      if (st.kanten !== null) k.add(new THREE.LineSegments(new THREE.EdgesGeometry(k.geometry, 20), new THREE.LineBasicMaterial({ color: st.kanten })))
+      return k
+    }
+    const zylinderZ = (r: number, h: number, ma: THREE.Material, z0 = 0) => {
+      const k = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, st.segmente), ma)
+      k.rotation.x = Math.PI / 2 // three-Zylinder steht in y; hier in z
+      k.position.z = z0 + h / 2
+      k.castShadow = true
+      return kanten(k)
+    }
+    const zylinderY = (r: number, l: number, ma: THREE.Material) => {
+      const k = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, st.segmente), ma)
+      k.castShadow = true
+      return kanten(k)
+    }
+    const quader = (bx: number, by: number, bz: number, ma: THREE.Material, z0 = 0) => {
+      const k = new THREE.Mesh(new THREE.BoxGeometry(bx, by, bz), ma)
+      k.position.z = z0 + bz / 2
+      k.castShadow = true
+      return kanten(k)
     }
 
     // Fester Unterbau
@@ -200,7 +282,7 @@ export class ArmSzene {
       grp.rotation.set(0, g.achse === 'y' ? rad : 0, g.achse === 'z' ? rad : 0)
       const zustand: Grenzzustand = grenzzustand(g, w)
       this.gelenkMat[i].color.setHex(
-        zustand === 'grenze' ? FARBE_GRENZE : zustand === 'nahe' ? FARBE_NAHE : FARBE_GELENK,
+        zustand === 'grenze' ? FARBE_GRENZE : zustand === 'nahe' ? FARBE_NAHE : this.gelenkFarbe[i],
       )
     })
     if (!this.ziehtGriff) this.griffAufFlansch()

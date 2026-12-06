@@ -85,7 +85,15 @@
 
 <div class="fenster">
   <header>
-    <span class="titel">{t.app}</span>
+    <span class="titel">
+      <svg class="marke" viewBox="0 0 20 20" aria-hidden="true">
+        <path class="m1" d="M10 1.5 L17.5 6 L17.5 14 L10 18.5 L2.5 14 L2.5 6 Z" />
+        <path class="m2" d="M10 1.5 L17.5 6 L10 10.5 Z" />
+        <path class="m3" d="M10 10.5 L17.5 6 L17.5 14 Z" />
+        <circle class="m4" cx="10" cy="10.5" r="2.2" />
+      </svg>
+      {t.app}
+    </span>
     <Schrittleiste bind:aktiv={schritt} />
     <span class="modus">{t.modusSim}</span>
   </header>
@@ -107,6 +115,13 @@
 
   <main>
     <Viewport {winkel} onGrafik={(g) => (grafik = g)} onGriff={griff} />
+    <table class="schriftfeld" aria-hidden="true">
+      <tbody>
+        <tr><td colspan="2" class="sf-titel">{t.app}</td><td>Blatt</td><td>{t.schritte[schritt]}</td></tr>
+        <tr><td>Roboter</td><td>kira6</td><td>Masse</td><td>mm, °</td></tr>
+        <tr><td>Reichweite</td><td>450 mm</td><td>Stand</td><td>06.12.2026</td></tr>
+      </tbody>
+    </table>
     <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; meldung = null }} />
   </main>
 
@@ -136,6 +151,9 @@
     border-bottom: 1px solid var(--linie);
   }
   .titel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     align-self: center;
     font-weight: 600;
     font-size: 13px;

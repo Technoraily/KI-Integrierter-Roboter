@@ -96,7 +96,7 @@
 
   {#if modus === 'gelenk'}
     {#each profil.gelenke as g, i}
-      <div class="zeile" data-zustand={grenzzustand(g, q[i])}>
+      <div class="zeile gelenk" data-zustand={grenzzustand(g, q[i])} style="--gf: var(--g{i + 1})">
         <span class="name">{g.name}</span>
         <HalteTaste richtung={-1} titel="{g.name} minus" ondruck={() => druck(i, -1)} onlos={() => los(i)} />
         <Grenzbalken gelenk={g} wert={q[i]} onwert={(w) => { const n = [...q]; n[i] = w; onstellung(n) }} />

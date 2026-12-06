@@ -940,6 +940,33 @@ Er läuft beim ersten Start oder mit einem neuen Arm. Jeder Schritt hat ein Bild
 
 **Kalibrieren** (Erweitert, später): Versatz jeder Achse aus einer Messung (Lineal, Messuhr, später Kamera). Die Ergebnisse kommen mit Datum in `maschine.json`.
 
+### 13a. Onboarding der Software (Ergänzung 06.12.2026)
+
+Der Einrichtungs-Assistent oben kümmert sich um die Hardware. Dazu kommt das Kennenlernen der App selbst. Ziel bleibt: **erstes Pick&Place in unter 15 Minuten, ohne Handbuch** (Kap. 1).
+
+| Baustein | Was | Wann |
+|---|---|---|
+| **Erster Start** | Sprache wählen, hell/dunkel/System, «Echter Arm oder nur Simulation?» (übernimmt Schritt 1 des Assistenten) | v0.1 |
+| **Beispielprojekt «Erste Schritte»** | fertige Zelle: Tisch, roter Würfel, Ablage; die App öffnet es beim ersten Start, statt leer zu starten | v0.1 |
+| **Geführte erste Aufgabe** | Checkliste am Rand statt Bildschirm-Tour mit Sprechblasen: «1 Arm bewegen · 2 Punkt über dem Würfel speichern · 3 Pick&Place anlegen · 4 Simulieren · 5 Ausführen (simuliert)». Jeder Punkt hakt sich **von selbst** ab, wenn man ihn getan hat, und zeigt auf die Stelle in der Oberfläche. Ausblendbar, später über «Hilfe» wieder holbar | v0.1 |
+| **Leere Zustände** | Jede leere Liste sagt, was hineingehört, und hat genau eine Aktion («Noch keine Punkte. Arm hinfahren und `P` drücken.») | v0.1 |
+| **Fachbegriffe** | gepunktet unterstrichen; Tooltip mit Satz und kleinem Bild (TCP, Singularität, Lösungszweig, Überschleifen) | v0.1 |
+| **Kürzel-Übersicht** | Taste `?` zeigt alle Tastenkürzel des aktuellen Schritts | v0.1 |
+| **Hilfe offline** | kurze Seiten pro Schritt, in der App mitgeliefert, mit Bildern; Sicherheitskapitel immer erreichbar | v0.2 |
+| **Vorlagen** | siehe 6.6 | v0.1 |
+| **Was ist neu** | nach einem Update eine kurze Liste mit Bildern, einmal | ab v0.2 |
+| **Rückmeldung** | «Fehler melden» erstellt einen Bericht (Protokoll, Version, Systeminfo) zum Anhängen an ein GitHub-Issue; nichts wird automatisch gesendet | v0.2 |
+
+Was wir bewusst **nicht** machen: Pflicht-Tour mit Abdunklung und «Weiter»-Knöpfen (wird weggeklickt und vergessen), Pop-ups beim Start, Tipps des Tages.
+
+### 13b. Sprachen, Einheiten, Barrierefreiheit (Ergänzung 06.12.2026)
+
+- **Sprachdateien** je Sprache (`src/i18n/de-CH.ts`, `en.ts`, …) mit denselben Schlüsseln; ein Test prüft, dass keiner fehlt. Mehrzahl und Zahlen über die Browser-Schnittstelle `Intl` (Plural- und Zahlformat je Sprache).
+- **Reihenfolge:** Deutsch (Schweiz) in v0.1, Englisch direkt danach; weitere Sprachen (z. B. Französisch, Italienisch) als Beitrag von Nachbauern möglich, weil nur eine Datei zu übersetzen ist. Offene Frage 6.
+- **Sprache umschalten** ohne Neustart in den Einstellungen; Projekte sind sprachneutral (Namen bleiben, wie sie getippt wurden).
+- **Zahlen:** Anzeige nach Sprache (de-CH mit Komma), Eingabe nimmt Komma und Punkt. Einheiten bleiben mm und Grad; Zoll ist nicht geplant.
+- **Barrierefreiheit:** alles mit der Tastatur bedienbar, sichtbarer Fokus, Kontrast ≥ 4,5 : 1, Farbe nie allein (Symbol und Wort dazu), Schriftgrösse der Oberfläche einstellbar (90–130 %), «Bewegung reduzieren» wird beachtet.
+
 ---
 
 ## 14. Plattformen, Installer, Updates
@@ -1005,7 +1032,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 | M5 | Programmieren (ca. 2 Sitzungen) | Punkte (auch relativ zu Objekt), Schrittliste, Pick&Place, Wiederholen |
 | M6 | Simulieren (ca. 2 Sitzungen) | Zeitleiste, eingefärbte Bahn, Prüfungen aus 16.0, Sperre für Ausführen |
 | M7 | Ausführen mit SimDriver (ca. 2 Sitzungen) | Rust nimmt echten G93-Strom, Status 20 Hz, Not-Halt, Heartbeat |
-| M8 | Einrichtungs-Assistent (simuliert, ca. 1 Sitzung) | alle 10 Schritte durchklickbar |
+| M8 | Einrichtungs-Assistent (simuliert) und Onboarding 13a (ca. 2 Sitzungen) | alle 10 Schritte durchklickbar; Beispielprojekt, geführte erste Aufgabe mit Selbst-Abhaken, leere Zustände, `?`-Übersicht |
 | M9 | v0.1 (ca. 1–2 Sitzungen) | Screenshot-Tests, Handbuch-Entwurf, Installer für alle drei Systeme |
 
 «Sitzung» = ein Arbeitstag mit Claude; die Schätzungen sind grob. Nach M2 und nach M6 gibt es je einen Zwischenstand mit Screenshots zur Freigabe, damit die Gestaltung früh korrigiert werden kann.

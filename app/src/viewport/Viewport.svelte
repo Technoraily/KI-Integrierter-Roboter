@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
+  import { stil } from '../ui/stil'
 
   let { winkel, onGrafik, onGriff }: {
     winkel: number[]
@@ -16,7 +17,7 @@
 
   onMount(() => {
     try {
-      szene = new ArmSzene(behaelter, canvas)
+      szene = new ArmSzene(behaelter, canvas, stil)
       szene.onGriff = (p) => onGriff(p)
       onGrafik(szene.grafikInfo())
     } catch {
