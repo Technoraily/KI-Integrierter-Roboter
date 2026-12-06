@@ -468,7 +468,21 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
       probe(b, i, q, 0)
       return
     }
-    if (b.neuesTeil) teile.delete(b.neuesTeil) // neues Teil an der Aufnahme
+    // Pick&Place beginnt: Liegt das Teil (z. B. schon umgesetzt) dort, wo gegriffen wird, bleibt es dort.
+    // Sonst kommt ein neues Teil an die Aufnahme (Wiederholen: nächstes Teil am selben Ort).
+    if (b.neuesTeil && teile.has(b.neuesTeil)) {
+      const jetzt = teile.get(b.neuesTeil)!
+      const h = objekte.get(b.neuesTeil)
+      const g = b.griff ? matrixAusLage(b.griff) : null
+      let dort = false
+      if (h && g) {
+        const inv = invers(jetzt)
+        const l = [0, 1, 2].map((r) => inv[r][0] * g[0][3] + inv[r][1] * g[1][3] + inv[r][2] * g[2][3] + inv[r][3])
+        const rand = 70 // Flansch sitzt beim Greifen bis rund eine Werkzeuglänge vor dem Teil
+        dort = l.every((v, k) => v >= h.min[k] - rand && v <= h.max[k] + rand)
+      }
+      if (!dort) teile.delete(b.neuesTeil)
+    }
     const n = Math.max(1, Math.ceil(b.dauer / TAKT_S))
     const dt = b.dauer / n
     const linear = b.art === 'linear'

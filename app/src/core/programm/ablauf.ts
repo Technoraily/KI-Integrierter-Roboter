@@ -13,8 +13,10 @@ import type { LageT, ProjektT, PunktT, SchrittT, Tempo, ZweigT } from '../projec
 export interface Kontakt {
   /** Objekte, die Hand und gegriffenes Teil in diesem Abschnitt berühren dürfen (Planung 10.4, erlaubte Berührungen) */
   erlaubt?: string[]
-  /** Pick&Place beginnt: ein neues Teil liegt wieder an der Aufnahme */
+  /** Pick&Place beginnt: dieses Teil wird gegriffen; liegt es nicht (mehr) an der Aufnahme, kommt ein neues dorthin */
   neuesTeil?: string
+  /** Flanschlage beim Greifen (Welt), um zu prüfen, ob das Teil schon dort liegt */
+  griff?: LageT
 }
 
 export type Bewegung =
@@ -145,7 +147,7 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
           const teilHoehe = teil && b.bezug ? Math.max(0, a.lage.xyz[2]) : 0
           const wbRoh = weltLage(p, b)
           const wb = wbRoh && hoeher(wbRoh, teilHoehe)
-          d += fahre(s.id, 'ptp', 'Vor Aufnahme anfahren', wa && zurueck(wa, h), a.zweig, t, { neuesTeil: teil || undefined })
+          d += fahre(s.id, 'ptp', 'Vor Aufnahme anfahren', wa && zurueck(wa, h), a.zweig, t, { neuesTeil: teil || undefined, griff: wa ?? undefined })
           d += fahre(s.id, 'linear', 'Einfahren', wa, a.zweig, 'langsam', { erlaubt: beruehrt(a.bezug) })
           bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Greifen', aktion: 'schliessen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: beruehrt(a.bezug) })
           d += profil.programm.greifer_s
