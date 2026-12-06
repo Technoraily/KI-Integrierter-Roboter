@@ -3,7 +3,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js'
 import { profil, grenzzustand, type Grenzzustand } from '../core/robot/profil'
-import { ZellenAnsicht } from './zellenansicht'
+import { ZellenAnsicht, stlGeometrie } from './zellenansicht'
+import type { Werkzeugprofil } from '../core/robot/werkzeuge'
 import type { ProjektT } from '../core/project/schema'
 
 // Welt: z nach oben, Ursprung = J1-Achse auf der Tischfläche, Einheit mm (Planung 10.2a).
@@ -353,6 +354,35 @@ export class ArmSzene {
       }
     })
     this.setzeWinkel(this.gelenke.map((g, i) => THREE.MathUtils.radToDeg(profil.gelenke[i].achse === 'y' ? g.rotation.y : g.rotation.z)))
+  }
+
+  /** Werkzeug am Flansch (Profil aus robots/werkzeuge), null = blanker Flansch. */
+  private werkzeugGruppe = new THREE.Group()
+  private werkzeugId: string | null = null
+  async setzeWerkzeug(w: Werkzeugprofil | null) {
+    if ((w?.id ?? null) === this.werkzeugId) return
+    this.werkzeugId = w?.id ?? null
+    this.flansch.remove(this.werkzeugGruppe)
+    this.werkzeugGruppe = new THREE.Group()
+    this.flansch.add(this.werkzeugGruppe)
+    this.zeichnen()
+    if (!w) return
+    const gruppe = this.werkzeugGruppe
+    const kanten = new THREE.LineBasicMaterial({ color: KANTEN })
+    for (const m of w.modelle) {
+      try {
+        const r = await fetch(import.meta.env.BASE_URL + m.datei)
+        if (!r.ok) continue
+        const { geo } = stlGeometrie(await r.arrayBuffer())
+        const k = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: m.farbe, roughness: 0.8, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))
+        k.castShadow = true
+        k.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), kanten))
+        if (gruppe === this.werkzeugGruppe) gruppe.add(k)
+      } catch {
+        /* Modell fehlt: Werkzeug zählt trotzdem für die Kollision */
+      }
+    }
+    this.zeichnen()
   }
 
   /** Winkel in Grad, Reihenfolge J1…J6. */

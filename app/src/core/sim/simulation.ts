@@ -15,6 +15,7 @@ import { objektMatrix, zweigVon, zweigZahl } from '../project/punkte'
 import type { ProjektT } from '../project/schema'
 import { berechneAblauf, type Bewegung } from '../programm/ablauf'
 import kollision from '../../../robots/kira6_kollision.json'
+import { werkzeugVon } from '../robot/werkzeuge'
 
 export const TAKT_S = 0.02 // 50 Proben pro Sekunde, wie die Blockrate (Planung 10.3)
 const BERUEHRUNG_MM = 0.5 // Flächen, die sich nur berühren, gelten nicht als Kollision
@@ -137,9 +138,10 @@ const EINHEIT: Mat4 = [
   [0, 0, 0, 1],
 ]
 
-export function gliedQuader(q: number[]): Quader[][] {
+/** Quader je Glied; werkzeug = Quader des Werkzeugs im Flanschsystem, sie zählen zu Glied 6 (Flansch). */
+export function gliedQuader(q: number[], werkzeug: { min: number[]; max: number[] }[] = []): Quader[][] {
   const lagen = [EINHEIT, ...gliedlagenRad(zuRad(q))]
-  return GLIED_BOXEN.map((boxen, i) => boxen.map((b) => quaderAus(lagen[i], b.min, b.max)))
+  return GLIED_BOXEN.map((boxen, i) => (i === 6 ? [...boxen, ...werkzeug] : boxen).map((b) => quaderAus(lagen[i], b.min, b.max)))
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -294,6 +296,7 @@ const fmt = (v: number, n = 1) => v.toFixed(n).replace('.', ',').replace('-', '�
 export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => undefined): Simulation {
   const ablauf = berechneAblauf(p, start)
   const hin = hindernisse(p, masse)
+  const werkzeugBoxen = werkzeugVon(p)?.kollision ?? []
   const zonen = p.zelle.zonen
   const S = profil.jog.singularitaet
   const grenzen = profil.gelenke.map(appGrenze)
@@ -315,7 +318,7 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
   // Probleme aus der Kurzprüfung (fehlende Punkte, unerreichbare Ziele) sind Fehler am Schrittanfang
   const schrittStart = new Map<string, number>()
 
-  function pruefe(b: Bewegung, qn: number[], qv: number[], dt: number, linear: boolean, erlaubt?: string): 0 | 1 | 2 {
+  function pruefe(b: Bewegung, qn: number[], qv: number[], dt: number, linear: boolean, erlaubt: string[] = []): 0 | 1 | 2 {
     let zustand: 0 | 1 | 2 = 0
     const fehler = (k: string, was: string, tun: string) => {
       melde('fehler', b, k, was, tun)
@@ -349,7 +352,7 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
       if (Math.hypot(mitte[0][3], mitte[1][3]) < S.mitte_stopp_mm) warnung('singm', 'Handgelenk fast über der Drehachse J1.', 'Bahn weiter vom Fuss des Arms weg legen.')
     }
     // Kollision (grob)
-    const glieder = gliedQuader(qn)
+    const glieder = gliedQuader(qn, werkzeugBoxen)
     const flansch = vorwaerts(qn)
     const teilQ = gegriffen && teilQuader(gegriffen.id, mal(flansch, gegriffen.rel))
     for (const h of hin) {
@@ -358,13 +361,13 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
       const hq = quaderAus(lage, h.min, h.max, BERUEHRUNG_MM)
       for (let g = 0; g < 7; g++) {
         if (h.tisch && g <= 1) continue // Fuss und Säule stehen auf dem Tisch
-        if (h.id === erlaubt && g >= 5) continue // Hand an Aufnahme/Ablage
+        if (erlaubt.includes(h.id) && g >= 5) continue // Hand an Aufnahme/Ablage
         if (glieder[g].some((k) => ueberlappen(k, hq))) {
           fehler(`koll${g}${h.id}`, `${GLIEDNAME[g]} stösst an «${h.name}».`, 'Punkt höher legen, Objekt verschieben oder Zwischenpunkt einfügen.')
           break
         }
       }
-      if (teilQ && h.id !== erlaubt && ueberlappen(teilQ, hq))
+      if (teilQ && !erlaubt.includes(h.id) && ueberlappen(teilQ, hq))
         fehler(`teil${h.id}`, `Das gegriffene Teil «${objektName.get(gegriffen!.id)}» stösst an «${h.name}».`, 'Anfahrhöhe erhöhen oder Bahn anders legen.')
     }
     for (const [a, c] of SELBST_PAARE) {

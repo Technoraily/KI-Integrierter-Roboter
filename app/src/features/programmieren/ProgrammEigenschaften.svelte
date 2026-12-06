@@ -77,7 +77,8 @@
       {@render punktWahl(s.aufnahme, 'Aufnahme', (id) => aendern('Aufnahme ändern', (x) => void ((x as Mit<'pickplace'>).aufnahme = id)))}
       {@render punktWahl(s.ablage, 'Ablage', (id) => aendern('Ablage ändern', (x) => void ((x as Mit<'pickplace'>).ablage = id)))}
       <Zahlfeld beschriftung="Anfahrhöhe" wert={s.anfahrhoehe_mm} min={0} onwert={(v) => aendern('Anfahrhöhe', (x) => void ((x as Mit<'pickplace'>).anfahrhoehe_mm = v))} />
-      <p class="leise klein">Der Arm fährt über den Punkt, senkt sich gerade ab, greift, hebt um die Anfahrhöhe, fährt über die Ablage, senkt ab, lässt los und hebt wieder.</p>
+      <Zahlfeld beschriftung="Hub (Gabel)" wert={s.hub_mm ?? 0} min={0} onwert={(v) => aendern('Hub', (x) => void ((x as Mit<'pickplace'>).hub_mm = v))} />
+      <p class="leise klein">Wie bei Industrierobotern: Der Arm fährt um die Anfahrhöhe vor den Punkt (entgegen der Greiferachse, beim Greifen von oben also darüber), fährt gerade ein, greift, zieht gerade zurück, macht dasselbe an der Ablage und lässt los.</p>
       {@render tempoWahl(s.tempo, (t) => aendern('Tempo', (x) => void ((x as Mit<'pickplace'>).tempo = t)))}
     {:else if schritt.typ === 'greifer'}
       {@const s = schritt}

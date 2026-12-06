@@ -2,6 +2,7 @@
  * Projektsteuerung (M3): neu, öffnen, speichern, Punkte, Rückgängig, Autospeichern.
  * Speichern schreibt nur auf Befehl (Strg+S), Autospeichern alle 60 s nur in die Wiederherstellung (Planung 6.6).
  */
+import { WERKZEUGPROFILE } from '../../core/robot/werkzeuge'
 import { Verlauf } from '../../core/history/verlauf.svelte'
 import { ausText, inText } from '../../core/project/datei'
 import { lageAusMatrix, lageIm, neueId, neuerPunktName, stellungVonPunkt, weltLage, zweigFuer, zweigVon, lageAufFlaeche } from '../../core/project/punkte'
@@ -183,6 +184,27 @@ export class Projektsteuerung {
     this.verlauf.aendern('Punkt umbenennen', (p) => {
       const x = p.punkte.find((x) => x.id === id)
       if (x) x.name = n
+    })
+  }
+
+  /** Werkzeug für das Programm montieren (Profil-ID) oder abnehmen (null). Nur der Mensch (Planung 12.5.1). */
+  werkzeugSetzen(profilId: string | null) {
+    const prof = profilId ? WERKZEUGPROFILE[profilId] : null
+    const name = prof?.name ?? ''
+    this.verlauf.aendern(profilId ? `Werkzeug montieren: ${name}` : 'Werkzeug abnehmen', (p) => {
+      const a = p.aufgaben[0]
+      if (!a) return
+      if (!profilId) {
+        delete a.werkzeug
+        return
+      }
+      let w = p.werkzeuge.find((x) => x.profil === profilId)
+      if (!w) {
+        const tcp = prof?.tcp ?? { xyz: [0, 0, 0], rpy: [0, 0, 0] }
+        w = { id: neueId('w', p), profil: profilId, name, tcp: { xyz: [tcp.xyz[0], tcp.xyz[1], tcp.xyz[2]], rpy: [tcp.rpy[0], tcp.rpy[1], tcp.rpy[2]] }, masse_kg: prof?.masse_kg ?? 0 }
+        p.werkzeuge.push(w)
+      }
+      a.werkzeug = w.id
     })
   }
 

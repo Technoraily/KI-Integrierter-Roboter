@@ -14,8 +14,13 @@ export interface Befehl {
 
 const kopie = <T>(x: T): T => structuredClone($state.snapshot(x)) as T
 
+const neueProjektId = () => Math.random().toString(36).slice(2, 10)
+
 export class Verlauf {
   projekt = $state<ProjektT>(leeresProjekt())
+  /** Stand für die KI-Schnittstelle (Planung 12.5.2): zufällige ID je geöffnetem Projekt, Revision je Änderung */
+  projektId = $state(neueProjektId())
+  revision = $state(0)
   private zurueck = $state<Befehl[]>([])
   private vor = $state<Befehl[]>([])
   /** Stand beim letzten Speichern: Länge des Stapels und der letzte Befehl darauf */
@@ -43,6 +48,7 @@ export class Verlauf {
     b.ausfuehren()
     this.zurueck.push(b)
     this.vor = []
+    this.revision++
   }
 
   rueckgaengig(): string | null {
@@ -50,6 +56,7 @@ export class Verlauf {
     if (!b) return null
     b.zuruecknehmen()
     this.vor.push(b)
+    this.revision++
     return b.name
   }
 
@@ -58,12 +65,15 @@ export class Verlauf {
     if (!b) return null
     b.ausfuehren()
     this.zurueck.push(b)
+    this.revision++
     return b.name
   }
 
   /** Neues oder geöffnetes Projekt: Verlauf beginnt leer. ungespeichert = z. B. aus der Wiederherstellung. */
   ersetze(p: ProjektT, ungespeichert = false) {
     this.projekt = kopie(p)
+    this.projektId = neueProjektId()
+    this.revision = 0
     this.zurueck = []
     this.vor = []
     if (ungespeichert) this.gespeichert = { tiefe: -1, oben: null }

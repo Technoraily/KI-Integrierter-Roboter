@@ -10,6 +10,9 @@
   import GelenkKarte from '../features/gelenkkarte/GelenkKarte.svelte'
   import PunktePanel from '../features/projekt/PunktePanel.svelte'
   import Projektkopf from '../features/projekt/Projektkopf.svelte'
+  import KiAnzeige from '../features/ki/KiAnzeige.svelte'
+  import { KiSchnittstelle } from '../features/ki/ki.svelte'
+  import { werkzeugVon } from '../core/robot/werkzeuge'
   import Befehlspalette from '../features/palette/Befehlspalette.svelte'
   import { Projektsteuerung } from '../features/projekt/projekt.svelte'
   import { befehle, kombination } from '../features/palette/befehle.svelte'
@@ -45,6 +48,14 @@
   let winkel = $state([...start])
   let jogMeldung = $state<Meldung | null>(null)
   const projekt = new Projektsteuerung()
+  // KI-Schnittstelle (Planung 12.5): wirkt nur auf Projekt und simulierten Arm
+  const ki = new KiSchnittstelle(projekt, {
+    q: () => [...winkel],
+    setzen: (q) => stellung(q),
+    beschaeftigt: () => jog.aktiv(),
+    nurLesen: () => schritt === 4,
+    masse: (d) => projekt.modellInfo.get(d)?.masse,
+  })
   // Bewegungsmeldungen haben Vorrang vor Projektmeldungen
   const meldung = $derived(jogMeldung ?? projekt.meldung)
   let paletteOffen = $state(false)
@@ -143,6 +154,9 @@
   $effect(() => {
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
     szene?.setzeArmGriff(!simulieren)
+  })
+  $effect(() => {
+    void szene?.setzeWerkzeug(werkzeugVon(projekt.projekt))
   })
   $effect(() => {
     szene?.setzeGriffModus(griffModus)
@@ -306,13 +320,21 @@
       ...t.schritte.map((s, i) => ({ id: `schritt-${i + 1}`, titel: `Schritt ${i + 1}: ${s}`, gruppe: 'Ablauf', kuerzel: String(i + 1), ausfuehren: () => (schritt = i) })),
       ...(['iso', 'vorn', 'seite', 'oben'] as Ansicht[]).map(ansichtBefehl),
       { id: 'palette', titel: 'Befehlspalette', gruppe: 'Hilfe', kuerzel: 'Strg+K', ausfuehren: () => (paletteOffen = true) },
+      { id: 'werkzeug-gabel', titel: 'Werkzeug montieren: Gabelgreifer', gruppe: 'Werkzeug', ausfuehren: () => projekt.werkzeugSetzen('gabelgreifer'), moeglich: () => !projekt.nurLesen && werkzeugVon(projekt.projekt)?.id !== 'gabelgreifer' },
+      { id: 'werkzeug-ab', titel: 'Werkzeug abnehmen (blanker Flansch)', gruppe: 'Werkzeug', ausfuehren: () => projekt.werkzeugSetzen(null), moeglich: () => !projekt.nurLesen && !!werkzeugVon(projekt.projekt) },
+      { id: 'ki-an', titel: 'KI-Schnittstelle einschalten', gruppe: 'KI', ausfuehren: () => void ki.schalten(true), moeglich: () => ki.verfuegbar && !ki.status.an },
+      { id: 'ki-aus', titel: 'KI-Schnittstelle ausschalten und trennen', gruppe: 'KI', ausfuehren: () => void ki.schalten(false), moeglich: () => ki.status.an },
+      { id: 'ki-schluessel', titel: 'KI-Schnittstelle: neuer Schlüssel', gruppe: 'KI', ausfuehren: () => void ki.neuerSchluessel(), moeglich: () => ki.status.an },
     ])
+    let kiWeg = () => {}
+    void ki.starten().then((w) => (kiWeg = w))
     void projekt.starteAutospeichern()
     // Beim Schliessen ungesicherte Änderungen noch in die Wiederherstellung schreiben
     const weg = () => void projekt.sichern()
     window.addEventListener('beforeunload', weg)
     return () => {
       ab()
+      kiWeg()
       projekt.stoppeAutospeichern()
       window.removeEventListener('beforeunload', weg)
     }
@@ -353,6 +375,7 @@
     <span class="titel"><Typenschild betrieb="Simulation" /></span>
     <Schrittleiste bind:aktiv={schritt} {merk} />
     <Projektkopf steuerung={projekt} onpalette={() => (paletteOffen = true)} />
+    <KiAnzeige {ki} />
     <span class="modus">{t.modusSim}</span>
   </header>
 

@@ -59,7 +59,7 @@ export const Punkt = z.object({
 
 export type Tempo = 'langsam' | 'normal' | 'schnell'
 export type SchrittT =
-  | { id: string; typ: 'pickplace'; aufnahme: string; ablage: string; anfahrhoehe_mm: number; tempo?: Tempo }
+  | { id: string; typ: 'pickplace'; aufnahme: string; ablage: string; anfahrhoehe_mm: number; hub_mm?: number; tempo?: Tempo }
   | { id: string; typ: 'fahren'; ziel: string; art: 'ptp' | 'linear'; tempo?: Tempo }
   | { id: string; typ: 'greifer'; aktion: 'oeffnen' | 'schliessen' }
   | { id: string; typ: 'warten'; s: number }
@@ -68,7 +68,7 @@ export type SchrittT =
 const tempo = z.enum(['langsam', 'normal', 'schnell'])
 export const Schritt: z.ZodType<SchrittT> = z.lazy(() =>
   z.discriminatedUnion('typ', [
-    z.object({ id: z.string(), typ: z.literal('pickplace'), aufnahme: id, ablage: id, anfahrhoehe_mm: zahl.nonnegative(), tempo: tempo.optional() }),
+    z.object({ id: z.string(), typ: z.literal('pickplace'), aufnahme: id, ablage: id, anfahrhoehe_mm: zahl.nonnegative(), hub_mm: zahl.nonnegative().optional(), tempo: tempo.optional() }),
     z.object({ id: z.string(), typ: z.literal('fahren'), ziel: id, art: z.enum(['ptp', 'linear']), tempo: tempo.optional() }),
     z.object({ id: z.string(), typ: z.literal('greifer'), aktion: z.enum(['oeffnen', 'schliessen']) }),
     z.object({ id: z.string(), typ: z.literal('warten'), s: zahl.nonnegative() }),

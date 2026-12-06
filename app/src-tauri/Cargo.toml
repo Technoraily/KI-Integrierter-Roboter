@@ -25,3 +25,9 @@ tauri = { version = "2.13.0", features = [] }
 tauri-plugin-log = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
+rmcp = { version = "3.12.1", features = ["server", "transport-streamable-http-server"] }
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["full"] }
+getrandom = "0.4.3"
+subtle = "2.6.1"
+tokio-util = "0.7.20"

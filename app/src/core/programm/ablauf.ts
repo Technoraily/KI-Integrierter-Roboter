@@ -5,13 +5,13 @@
  */
 import { vorwaerts } from '../kinematics/kinematik'
 import { gelenkHoechst, profil } from '../robot/profil'
-import { stellungFuer, weltLage } from '../project/punkte'
+import { matrixAusLage, stellungFuer, weltLage } from '../project/punkte'
 import type { LageT, ProjektT, PunktT, SchrittT, Tempo, ZweigT } from '../project/schema'
 
 /** Angaben für die Simulation (M6): welches Objekt berührt werden darf, welches Teil gegriffen wird. */
 export interface Kontakt {
-  /** Objekt, das Hand und gegriffenes Teil in diesem Abschnitt berühren dürfen (Planung 10.4, erlaubte Berührungen) */
-  erlaubt?: string
+  /** Objekte, die Hand und gegriffenes Teil in diesem Abschnitt berühren dürfen (Planung 10.4, erlaubte Berührungen) */
+  erlaubt?: string[]
   /** Pick&Place beginnt: ein neues Teil liegt wieder an der Aufnahme */
   neuesTeil?: string
 }
@@ -54,10 +54,26 @@ function hoeher(l: LageT, dz: number): LageT {
   return { xyz: [l.xyz[0], l.xyz[1], l.xyz[2] + dz], rpy: l.rpy }
 }
 
+/**
+ * Anfahrpunkt wie bei Industrierobotern: um d mm entgegen der Werkzeugachse z zurück (Approach-Vektor).
+ * Greift die Hand von oben (z zeigt nach unten), ist das genau «d mm darüber»; greift sie waagrecht
+ * (z. B. in ein Regalfach), fährt sie waagrecht hinein und zieht das Teil gerade heraus.
+ */
+function zurueck(l: LageT, d: number): LageT {
+  const m = matrixAusLage(l)
+  return { xyz: [l.xyz[0] - d * m[0][2], l.xyz[1] - d * m[1][2], l.xyz[2] - d * m[2][2]], rpy: l.rpy }
+}
+
 const runde = (v: number) => Math.round(v * 10) / 10
 
 /** Dauer einer Gelenkfahrt (für die Simulation gleich wie in der Schätzung). */
 export { ptpDauer, linearDauer }
+
+/** Liste erlaubter Berührungen ohne Lücken */
+function beruehrt(...ids: (string | undefined | null)[]): string[] | undefined {
+  const l = ids.filter((x): x is string => !!x)
+  return l.length ? l : undefined
+}
 
 export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgaben[0]): Ablauf {
   const bewegungen: Bewegung[] = []
@@ -127,16 +143,22 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
           const teilHoehe = teil && b.bezug ? Math.max(0, a.lage.xyz[2]) : 0
           const wbRoh = weltLage(p, b)
           const wb = wbRoh && hoeher(wbRoh, teilHoehe)
-          d += fahre(s.id, 'ptp', 'Über Aufnahme anfahren', wa && hoeher(wa, h), a.zweig, t, { neuesTeil: teil || undefined })
-          d += fahre(s.id, 'linear', 'Absenken', wa, a.zweig, 'langsam', { erlaubt: a.bezug })
-          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Greifen', aktion: 'schliessen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: a.bezug })
+          d += fahre(s.id, 'ptp', 'Vor Aufnahme anfahren', wa && zurueck(wa, h), a.zweig, t, { neuesTeil: teil || undefined })
+          d += fahre(s.id, 'linear', 'Einfahren', wa, a.zweig, 'langsam', { erlaubt: beruehrt(a.bezug) })
+          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Greifen', aktion: 'schliessen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: beruehrt(a.bezug) })
           d += profil.programm.greifer_s
-          d += fahre(s.id, 'linear', 'Heben', wa && hoeher(wa, h), a.zweig, 'langsam', { erlaubt: a.bezug })
-          d += fahre(s.id, 'ptp', 'Über Ablage anfahren', wb && hoeher(wb, h), b.zweig, t)
-          d += fahre(s.id, 'linear', 'Absenken', wb, b.zweig, 'langsam', { erlaubt: unten })
-          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Loslassen', aktion: 'oeffnen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: unten })
+          // Hub (Gabelgreifer): nach dem Greifen anheben, an der Ablage erst über der Fläche einfahren, dann absenken
+          const hub = s.hub_mm ?? 0
+          const waOben = wa && hoeher(wa, hub)
+          const wbOben = wb && hoeher(wb, hub)
+          if (hub > 0) d += fahre(s.id, 'linear', 'Anheben', waOben, a.zweig, 'langsam', { erlaubt: beruehrt(a.bezug) })
+          d += fahre(s.id, 'linear', 'Herausziehen', waOben && zurueck(waOben, h), a.zweig, 'langsam', { erlaubt: beruehrt(a.bezug) })
+          d += fahre(s.id, 'ptp', 'Vor Ablage anfahren', wbOben && zurueck(wbOben, h), b.zweig, t)
+          d += fahre(s.id, 'linear', 'Einfahren', wbOben, b.zweig, 'langsam', { erlaubt: beruehrt(unten) })
+          if (hub > 0) d += fahre(s.id, 'linear', 'Absenken', wb, b.zweig, 'langsam', { erlaubt: beruehrt(unten) })
+          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Loslassen', aktion: 'oeffnen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: beruehrt(unten) })
           d += profil.programm.greifer_s
-          d += fahre(s.id, 'linear', 'Heben', wb && hoeher(wb, h), b.zweig, 'langsam', { erlaubt: unten })
+          d += fahre(s.id, 'linear', 'Wegfahren', wb && zurueck(wb, h), b.zweig, 'langsam', { erlaubt: beruehrt(unten, teil || undefined) })
           break
         }
         case 'greifer':

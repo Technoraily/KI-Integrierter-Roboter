@@ -1,0 +1,109 @@
+{
+  "id": "gabelgreifer",
+  "name": "Gabelgreifer",
+  "quelle": "cad/skripte/gabelgreifer.py (V1, 06.12.2026); Masse im Flanschsystem (z aus dem Flansch heraus, Zinken bei +x = unten, wenn der Greifer waagrecht nach vorn zeigt), mm",
+  "modelle": [
+    {
+      "datei": "modelle/werkzeuge/wechsler_ansicht.stl",
+      "farbe": "#3c3c3f"
+    },
+    {
+      "datei": "modelle/werkzeuge/gabelgreifer.stl",
+      "farbe": "#c8312a"
+    }
+  ],
+  "tcp": {
+    "xyz": [
+      29,
+      0,
+      52.4
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ]
+  },
+  "masse_kg": 0.06,
+  "hub_mm": 8,
+  "kollision": [
+    {
+      "min": [
+        -35,
+        -35,
+        0
+      ],
+      "max": [
+        35,
+        35,
+        16.4
+      ],
+      "teil": "Werkzeugwechsler"
+    },
+    {
+      "min": [
+        -30,
+        -32,
+        16.4
+      ],
+      "max": [
+        35,
+        32,
+        22.4
+      ],
+      "teil": "Gabelträger"
+    },
+    {
+      "min": [
+        29,
+        -24,
+        22.4
+      ],
+      "max": [
+        35,
+        -16,
+        82.4
+      ],
+      "teil": "Zinke rechts"
+    },
+    {
+      "min": [
+        29,
+        16,
+        22.4
+      ],
+      "max": [
+        35,
+        24,
+        82.4
+      ],
+      "teil": "Zinke links"
+    },
+    {
+      "min": [
+        14,
+        -22.5,
+        22.4
+      ],
+      "max": [
+        29,
+        -17.5,
+        37.4
+      ],
+      "teil": "Rippe rechts"
+    },
+    {
+      "min": [
+        14,
+        17.5,
+        22.4
+      ],
+      "max": [
+        29,
+        22.5,
+        37.4
+      ],
+      "teil": "Rippe links"
+    }
+  ]
+}
