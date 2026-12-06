@@ -318,6 +318,7 @@ export class Projektsteuerung {
         : typ === 'pickplace' ? { id, typ, aufnahme: pk.at(-2)?.id ?? letzterPunkt, ablage: letzterPunkt, anfahrhoehe_mm: 50, tempo: 'normal' }
         : typ === 'greifer' ? { id, typ, aktion: 'schliessen' }
         : typ === 'warten' ? { id, typ, s: 1 }
+        : typ === 'werkzeug' ? { id, typ, aktion: 'aufnehmen', platz: auswahl && pk.some((x) => x.id === auswahl) ? auswahl : letzterPunkt, profil: 'gabelgreifer' }
         : { id, typ, anzahl: 3, schritte: [] }
       const f = auswahl ? this.finde(prog.schritte, auswahl) : null
       if (f && f.liste[f.i].typ === 'wiederholen') (f.liste[f.i] as Extract<SchrittT, { typ: 'wiederholen' }>).schritte.push(s)
@@ -399,7 +400,7 @@ export class Projektsteuerung {
 
   objektHinzu(typ: Exclude<ObjektTyp, 'modell'>) {
     let id = ''
-    this.verlauf.aendern(`${typ === 'tisch' ? 'Tisch' : typ === 'box' ? 'Box' : 'Zylinder'} hinzufügen`, (p) => {
+    this.verlauf.aendern(`${typ === 'tisch' ? 'Tisch' : typ === 'box' ? 'Box' : typ === 'palette' ? 'Palette' : 'Zylinder'} hinzufügen`, (p) => {
       const o = neuesObjekt(p, typ)
       id = o.id
       p.zelle.objekte.push(o)

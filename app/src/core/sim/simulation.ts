@@ -11,11 +11,11 @@
  */
 import { gliedlagenRad, mal, rueckwaerts, vorwaerts, zuRad, type Mat4 } from '../kinematics/kinematik'
 import { appGrenze, gelenkHoechst, profil } from '../robot/profil'
-import { objektMatrix, zweigVon, zweigZahl } from '../project/punkte'
+import { matrixAusLage, objektMatrix, zweigVon, zweigZahl } from '../project/punkte'
 import type { ProjektT } from '../project/schema'
 import { berechneAblauf, type Bewegung } from '../programm/ablauf'
 import kollision from '../../../robots/kira6_kollision.json'
-import { werkzeugVon } from '../robot/werkzeuge'
+import { WERKZEUGPROFILE, werkzeugStart } from '../robot/werkzeuge'
 
 export const TAKT_S = 0.02 // 50 Proben pro Sekunde, wie die Blockrate (Planung 10.3)
 const BERUEHRUNG_MM = 0.5 // Flächen, die sich nur berühren, gelten nicht als Kollision
@@ -47,6 +47,8 @@ export interface Probe {
   zustand: 0 | 1 | 2
   /** verschobene Objekte (gegriffen oder abgelegt): id → Weltlage */
   teile: [string, Mat4][]
+  /** Werkzeug: Profil und Lage im Ständer (Flanschlage beim Ablegen), lage null = am Flansch */
+  werkzeug: { profil: string; lage: Mat4 | null } | null
 }
 
 export interface Abschnitt {
@@ -296,7 +298,10 @@ const fmt = (v: number, n = 1) => v.toFixed(n).replace('.', ',').replace('-', '�
 export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => undefined): Simulation {
   const ablauf = berechneAblauf(p, start)
   const hin = hindernisse(p, masse)
-  const werkzeugBoxen = werkzeugVon(p)?.kollision ?? []
+  // Werkzeug: am Flansch (zählt zur Kollision des Flanschs) oder im Ständer
+  const ws = werkzeugStart(p)
+  let werkzeug: { profil: string; lage: Mat4 | null } | null = ws ? { profil: ws.profil.id, lage: ws.lage && matrixAusLage(ws.lage) } : null
+  let werkzeugBoxen = werkzeug && !werkzeug.lage ? (WERKZEUGPROFILE[werkzeug.profil]?.kollision ?? []) : []
   const zonen = p.zelle.zonen
   const S = profil.jog.singularitaet
   const grenzen = profil.gelenke.map(appGrenze)
@@ -407,7 +412,7 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
     const dt = pv ? zeit - pv.t : 0
     const v = pv && dt > 0 ? Math.hypot(pos[0] - pv.p[0], pos[1] - pv.p[1], pos[2] - pv.p[2]) / dt : 0
     if (gegriffen) teile.set(gegriffen.id, mal(m, gegriffen.rel))
-    proben.push({ t: zeit, q: qn, p: pos, v, b: i, zustand, teile: [...teile] })
+    proben.push({ t: zeit, q: qn, p: pos, v, b: i, zustand, teile: [...teile], werkzeug })
   }
 
   // Startstellung
@@ -430,6 +435,20 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
     if (!bereich.has(o)) bereich.set(o, { schritt: o, von: zeit, bis: zeit })
     if (!schrittStart.has(o)) schrittStart.set(o, zeit)
     if (b.art === 'warten') {
+      zeit += b.dauer
+      probe(b, i, q, 0)
+      return
+    }
+    if (b.art === 'werkzeug') {
+      if (b.aktion === 'koppeln') {
+        if (werkzeug && !werkzeug.lage) melde('fehler', b, 'wz-doppelt', 'Es hängt schon ein Werkzeug am Flansch.', 'Zuerst das Werkzeug ablegen.')
+        werkzeug = { profil: b.profil, lage: null }
+        werkzeugBoxen = WERKZEUGPROFILE[b.profil]?.kollision ?? []
+      } else {
+        if (!werkzeug || werkzeug.lage) melde('fehler', b, 'wz-fehlt', 'Am Flansch hängt kein Werkzeug, das abgelegt werden könnte.', 'Zuerst ein Werkzeug aufnehmen.')
+        werkzeug = { profil: b.profil, lage: vorwaerts(q) }
+        werkzeugBoxen = []
+      }
       zeit += b.dauer
       probe(b, i, q, 0)
       return

@@ -10,7 +10,7 @@ import { alleSchritte, lageAufFlaeche, lageAusMatrix, lageIm, matrixAusLage, neu
 import type { LageT, ObjektT, ProjektT, SchrittT, Tempo } from '../project/schema'
 import { berechneAblauf } from '../programm/ablauf'
 import { simuliere } from '../sim/simulation'
-import { werkzeugVon } from '../robot/werkzeuge'
+import { WERKZEUGPROFILE, werkzeugVon } from '../robot/werkzeuge'
 
 export const WERKZEUGE = server.werkzeuge.map((w) => w.name)
 const AENDERND = new Set(['aenderungen', 'arm_stellen', 'rueckgaengig'])
@@ -123,6 +123,7 @@ function schrittBeschreibung(p: ProjektT, s: SchrittT): Record<string, unknown> 
     case 'pickplace': return { id: s.id, schritttyp: 'pickplace', aufnahme: pn(s.aufnahme), ablage: pn(s.ablage), anfahrhoehe_mm: s.anfahrhoehe_mm, hub_mm: s.hub_mm ?? 0, tempo: s.tempo ?? 'normal' }
     case 'greifer': return { id: s.id, schritttyp: 'greifer', greifer: s.aktion }
     case 'warten': return { id: s.id, schritttyp: 'warten', wartezeit_s: s.s }
+    case 'werkzeug': return { id: s.id, schritttyp: 'werkzeug', werkzeug_aktion: s.aktion, platz: pn(s.platz), werkzeug: s.profil, anfahrt_mm: s.anfahrt_mm ?? 90 }
     case 'wiederholen': return { id: s.id, schritttyp: 'wiederholen', anzahl: s.anzahl, schritte: s.schritte.map((x) => schrittBeschreibung(p, x)) }
   }
 }
@@ -150,7 +151,7 @@ function operation(p: ProjektT, e: Eingabe, q: number[]): string {
   if (ziel === 'objekt') {
     if (art === 'hinzufuegen') {
       const typ = text(e, 'typ') ?? 'box'
-      if (typ !== 'box' && typ !== 'zylinder') fehler('typ: box oder zylinder (Tisch und Modelle legt der Mensch an).')
+      if (typ !== 'box' && typ !== 'zylinder' && typ !== 'palette') fehler('typ: box, zylinder oder palette (Tisch und Modelle legt der Mensch an).')
       const id = neueId('o', p)
       const g: [number, number, number] = [zahl(e, 'groesse_x_mm') ?? 50, zahl(e, 'groesse_y_mm') ?? 50, zahl(e, 'groesse_z_mm') ?? 50]
       if (g.some((v) => v <= 0)) fehler('Grössen müssen grösser als 0 sein.')
@@ -159,7 +160,7 @@ function operation(p: ProjektT, e: Eingabe, q: number[]): string {
       const name = text(e, 'name') ?? `${typ === 'box' ? 'Box' : 'Zylinder'} ${p.zelle.objekte.length}`
       if (p.zelle.objekte.some((x) => x.name === name)) fehler(`Ein Objekt «${sauber(name)}» gibt es schon.`)
       p.zelle.objekte.push({
-        id, name, typ: typ as 'box' | 'zylinder', lage: lageAus(e) ?? { xyz: [200, 0, 0], rpy: [0, 0, 0] }, groesse: g,
+        id, name, typ: typ as 'box' | 'zylinder' | 'palette', lage: lageAus(e) ?? { xyz: [200, 0, 0], rpy: [0, 0, 0] }, groesse: g,
         ...(farbe ? { farbe } : {}), ...(e.kollision === false ? { kollision: false } : {}),
       })
       return `${id}, ${sauber(name)}`
@@ -283,7 +284,8 @@ function operation(p: ProjektT, e: Eingabe, q: number[]): string {
         : typ === 'greifer' ? { id, typ, aktion: text(e, 'greifer') === 'oeffnen' ? 'oeffnen' : 'schliessen' }
         : typ === 'warten' ? { id, typ, s: Math.max(0, zahl(e, 'wartezeit_s') ?? 1) }
         : typ === 'wiederholen' ? { id, typ, anzahl: Math.max(1, Math.round(zahl(e, 'anzahl') ?? 2)), schritte: [] }
-        : fehler('schritttyp: fahren, pickplace, greifer, warten oder wiederholen.')
+        : typ === 'werkzeug' ? { id, typ, aktion: text(e, 'werkzeug_aktion') === 'ablegen' ? 'ablegen' : 'aufnehmen', platz: pid('platz', true)!, profil: werkzeugProfil(text(e, 'werkzeug')), ...(zahl(e, 'anfahrt_mm') !== undefined ? { anfahrt_mm: Math.max(0, zahl(e, 'anfahrt_mm')!) } : {}) }
+        : fehler('schritttyp: fahren, pickplace, greifer, warten, wiederholen oder werkzeug.')
       const nach = text(e, 'nach')
       const block = text(e, 'in_block')
       if (block) {
@@ -329,12 +331,25 @@ function operation(p: ProjektT, e: Eingabe, q: number[]): string {
         const g = text(e, 'greifer')
         if (g) s.aktion = g === 'oeffnen' ? 'oeffnen' : 'schliessen'
       } else if (s.typ === 'warten') s.s = Math.max(0, zahl(e, 'wartezeit_s') ?? s.s)
-      else s.anzahl = Math.max(1, Math.round(zahl(e, 'anzahl') ?? s.anzahl))
+      else if (s.typ === 'werkzeug') {
+        const a = text(e, 'werkzeug_aktion')
+        if (a) s.aktion = a === 'ablegen' ? 'ablegen' : 'aufnehmen'
+        s.platz = pid('platz', false) ?? s.platz
+        if (text(e, 'werkzeug')) s.profil = werkzeugProfil(text(e, 'werkzeug'))
+        const an = zahl(e, 'anfahrt_mm')
+        if (an !== undefined) s.anfahrt_mm = Math.max(0, an)
+      } else s.anzahl = Math.max(1, Math.round(zahl(e, 'anzahl') ?? s.anzahl))
       return `${s.id} geändert`
     }
     return fehler('schritt: art hinzufuegen, aendern, entfernen oder umordnen.')
   }
   return fehler('ziel: objekt, zone, punkt oder schritt.')
+}
+
+/** Werkzeugprofil prüfen (ID oder Name aus robots/werkzeuge). */
+function werkzeugProfil(v: string | undefined): string {
+  const w = Object.values(WERKZEUGPROFILE).find((x) => x.id === v || x.name === v)
+  return w ? w.id : fehler(`Werkzeug «${sauber(v ?? '')}» gibt es nicht. Vorhanden: ${Object.keys(WERKZEUGPROFILE).join(', ')}.`)
 }
 
 /** Weltlage einer Lage im Objekt. */

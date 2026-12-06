@@ -5,6 +5,7 @@
   import type { SchrittT, Tempo } from '../../core/project/schema'
   import { alleSchritte, stellungVonPunkt, weltLage } from '../../core/project/punkte'
   import Zahlfeld from '../../ui/Zahlfeld.svelte'
+  import { WERKZEUGPROFILE } from '../../core/robot/werkzeuge'
   import { SYMBOL } from '../aufbauen/symbole'
   import { SCHRITT_NAME, sekunden, symbolVon } from './texte'
 
@@ -87,6 +88,21 @@
         <button class:aktiv={s.aktion === 'oeffnen'} disabled={nur} onclick={() => aendern('Greifer', (x) => void ((x as Mit<'greifer'>).aktion = 'oeffnen'))}>öffnen</button>
       </div>
       <p class="leise klein">In der Simulation wird ein Objekt unter dem Greifer beim Schliessen angehängt und beim Öffnen abgelegt (M6).</p>
+    {:else if schritt.typ === 'werkzeug'}
+      {@const s = schritt}
+      <div class="gruppe" role="group" aria-label="Werkzeug">
+        <button class:aktiv={s.aktion === 'aufnehmen'} disabled={nur} onclick={() => aendern('Werkzeug', (x) => void ((x as Mit<'werkzeug'>).aktion = 'aufnehmen'))}>aufnehmen</button>
+        <button class:aktiv={s.aktion === 'ablegen'} disabled={nur} onclick={() => aendern('Werkzeug', (x) => void ((x as Mit<'werkzeug'>).aktion = 'ablegen'))}>ablegen</button>
+      </div>
+      <label class="wahl">
+        <span class="leise">Werkzeug</span>
+        <select value={s.profil} disabled={nur} onchange={(e) => { const v = e.currentTarget.value; aendern('Werkzeug wählen', (x) => void ((x as Mit<'werkzeug'>).profil = v)) }}>
+          {#each Object.values(WERKZEUGPROFILE) as w (w.id)}<option value={w.id}>{w.name}</option>{/each}
+        </select>
+      </label>
+      {@render punktWahl(s.platz, 'Platz im Ständer', (id) => aendern('Platz ändern', (x) => void ((x as Mit<'werkzeug'>).platz = id)))}
+      <Zahlfeld beschriftung="Ausheben" wert={s.anfahrt_mm ?? 90} min={0} onwert={(v) => aendern('Ausheben', (x) => void ((x as Mit<'werkzeug'>).anfahrt_mm = v))} />
+      <p class="leise klein">Werkzeugwechsel wie im Industrieroboter: über dem Platz anfahren, gerade andocken, verriegeln und gerade heraus heben (beim Ablegen umgekehrt). Der Platz ist die Flanschlage im angedockten Zustand.</p>
     {:else if schritt.typ === 'warten'}
       {@const s = schritt}
       <Zahlfeld beschriftung="Dauer" einheit="s" wert={s.s} min={0} onwert={(v) => aendern('Wartezeit', (x) => void ((x as Mit<'warten'>).s = v))} />

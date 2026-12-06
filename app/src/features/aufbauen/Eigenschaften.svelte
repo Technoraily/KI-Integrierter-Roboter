@@ -20,7 +20,7 @@
   const info = $derived(objekt?.datei ? modellInfo(objekt.datei) : null)
   const nur = $derived(steuerung.nurLesen)
 
-  const TYP = { tisch: 'Tisch', box: 'Box', zylinder: 'Zylinder', modell: 'Modell (STL)' }
+  const TYP = { tisch: 'Tisch', box: 'Box', zylinder: 'Zylinder', palette: 'Palette', modell: 'Modell (STL)' }
   const ACHSE = ['x', 'y', 'z'] as const
 
   function lage(i: number, v: number) {

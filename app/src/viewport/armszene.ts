@@ -359,13 +359,17 @@ export class ArmSzene {
   /** Werkzeug am Flansch (Profil aus robots/werkzeuge), null = blanker Flansch. */
   private werkzeugGruppe = new THREE.Group()
   private werkzeugId: string | null = null
-  async setzeWerkzeug(w: Werkzeugprofil | null) {
-    if ((w?.id ?? null) === this.werkzeugId) return
+  /** lage = Flanschlage (Welt, 4×4) im Ständer; ohne lage hängt das Werkzeug am Flansch. */
+  async setzeWerkzeug(w: Werkzeugprofil | null, lage: number[][] | null = null) {
+    // Ort wechseln ohne neu zu laden
+    if ((w?.id ?? null) === this.werkzeugId) {
+      this.werkzeugOrt(lage)
+      return
+    }
     this.werkzeugId = w?.id ?? null
-    this.flansch.remove(this.werkzeugGruppe)
+    this.werkzeugGruppe.parent?.remove(this.werkzeugGruppe)
     this.werkzeugGruppe = new THREE.Group()
-    this.flansch.add(this.werkzeugGruppe)
-    this.zeichnen()
+    this.werkzeugOrt(lage)
     if (!w) return
     const gruppe = this.werkzeugGruppe
     const kanten = new THREE.LineBasicMaterial({ color: KANTEN })
@@ -381,6 +385,28 @@ export class ArmSzene {
       } catch {
         /* Modell fehlt: Werkzeug zählt trotzdem für die Kollision */
       }
+    }
+    this.zeichnen()
+  }
+
+  private werkzeugOrt(lage: number[][] | null) {
+    const g = this.werkzeugGruppe
+    const ziel = lage ? this.szene : this.flansch
+    if (g.parent !== ziel) {
+      g.parent?.remove(g)
+      ziel.add(g)
+    }
+    if (lage) {
+      g.matrixAutoUpdate = false
+      const m = lage
+      g.matrix.set(m[0][0], m[0][1], m[0][2], m[0][3], m[1][0], m[1][1], m[1][2], m[1][3], m[2][0], m[2][1], m[2][2], m[2][3], 0, 0, 0, 1)
+      g.matrixWorldNeedsUpdate = true
+    } else {
+      g.matrixAutoUpdate = true
+      g.matrix.identity()
+      g.position.set(0, 0, 0)
+      g.rotation.set(0, 0, 0)
+      g.updateMatrix()
     }
     this.zeichnen()
   }

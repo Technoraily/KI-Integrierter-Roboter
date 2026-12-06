@@ -1,6 +1,7 @@
 // Kurztexte der Schritte für Liste, Zeitleiste und Eigenschaften (Planung 6.4).
 import type { ProjektT, SchrittT } from '../../core/project/schema'
 import { zahlText } from '../../ui/zahl'
+import { WERKZEUGPROFILE } from '../../core/robot/werkzeuge'
 
 export const SCHRITT_NAME: Record<SchrittT['typ'], string> = {
   fahren: 'Fahren',
@@ -8,6 +9,7 @@ export const SCHRITT_NAME: Record<SchrittT['typ'], string> = {
   greifer: 'Greifer',
   warten: 'Warten',
   wiederholen: 'Wiederholen',
+  werkzeug: 'Werkzeug',
 }
 
 export function schrittText(s: SchrittT, p: ProjektT): string {
@@ -23,6 +25,8 @@ export function schrittText(s: SchrittT, p: ProjektT): string {
       return `${zahlText(s.s)} s warten`
     case 'wiederholen':
       return `Wiederholen × ${s.anzahl}`
+    case 'werkzeug':
+      return `${WERKZEUGPROFILE[s.profil]?.name ?? s.profil} ${s.aktion === 'aufnehmen' ? 'aufnehmen' : 'ablegen'} («${name(s.platz)}»)`
   }
 }
 

@@ -22,7 +22,7 @@ export const Zweig = z.object({
 export const Objekt = z.object({
   id,
   name: z.string().optional(),
-  typ: z.enum(['tisch', 'box', 'zylinder', 'modell']),
+  typ: z.enum(['tisch', 'box', 'zylinder', 'palette', 'modell']),
   lage: Lage,
   groesse: vek3.optional(),
   datei: z.string().optional(),
@@ -62,6 +62,8 @@ export type SchrittT =
   | { id: string; typ: 'pickplace'; aufnahme: string; ablage: string; anfahrhoehe_mm: number; hub_mm?: number; tempo?: Tempo }
   | { id: string; typ: 'fahren'; ziel: string; art: 'ptp' | 'linear'; tempo?: Tempo }
   | { id: string; typ: 'greifer'; aktion: 'oeffnen' | 'schliessen' }
+  /** Werkzeugwechsel am Ständer: platz = Flanschlage im angedockten Zustand, profil = robots/werkzeuge/<profil>.json */
+  | { id: string; typ: 'werkzeug'; aktion: 'aufnehmen' | 'ablegen'; platz: string; profil: string; anfahrt_mm?: number }
   | { id: string; typ: 'warten'; s: number }
   | { id: string; typ: 'wiederholen'; anzahl: number; schritte: SchrittT[] }
 
@@ -69,6 +71,7 @@ const tempo = z.enum(['langsam', 'normal', 'schnell'])
 export const Schritt: z.ZodType<SchrittT> = z.lazy(() =>
   z.discriminatedUnion('typ', [
     z.object({ id: z.string(), typ: z.literal('pickplace'), aufnahme: id, ablage: id, anfahrhoehe_mm: zahl.nonnegative(), hub_mm: zahl.nonnegative().optional(), tempo: tempo.optional() }),
+    z.object({ id: z.string(), typ: z.literal('werkzeug'), aktion: z.enum(['aufnehmen', 'ablegen']), platz: id, profil: z.string().min(1), anfahrt_mm: zahl.nonnegative().optional() }),
     z.object({ id: z.string(), typ: z.literal('fahren'), ziel: id, art: z.enum(['ptp', 'linear']), tempo: tempo.optional() }),
     z.object({ id: z.string(), typ: z.literal('greifer'), aktion: z.enum(['oeffnen', 'schliessen']) }),
     z.object({ id: z.string(), typ: z.literal('warten'), s: zahl.nonnegative() }),

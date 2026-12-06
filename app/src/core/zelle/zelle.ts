@@ -20,10 +20,11 @@ export const STANDARDFARBE: Record<ObjektTyp, string> = {
   tisch: '#c9a77c',
   box: '#9a9893',
   zylinder: '#9a9893',
+  palette: '#2f6fb0',
   modell: '#ecebe7',
 }
 
-const TYPNAME: Record<ObjektTyp, string> = { tisch: 'Tisch', box: 'Box', zylinder: 'Zylinder', modell: 'Modell' }
+const TYPNAME: Record<ObjektTyp, string> = { tisch: 'Tisch', box: 'Box', zylinder: 'Zylinder', palette: 'Palette', modell: 'Modell' }
 
 /** Freien Platz vor dem Arm suchen, damit neue Objekte nicht aufeinander liegen. */
 function freierPlatz(p: ProjektT): [number, number, number] {
@@ -46,6 +47,7 @@ export function neuesObjekt(p: ProjektT, typ: ObjektTyp, extra: Partial<ObjektT>
     tisch: [600, 400, 0],
     box: [60, 60, 60],
     zylinder: [50, 50, 80],
+    palette: [60, 60, 43],
     modell: undefined,
   }
   return {
@@ -143,4 +145,29 @@ export function modellPfad(p: ProjektT, dateiname: string): string {
   let pfad = `modelle/${basis}.stl`
   for (let i = 2; belegt.has(pfad); i++) pfad = `modelle/${basis}_${i}.stl`
   return pfad
+}
+
+/**
+ * Palette (verkleinerte Europalette mit Ware): unten Kufen, dazwischen Klötze in drei Reihen quer zur
+ * Einfahrrichtung x, oben das Deck, darauf die Ware. Einfahröffnungen für die Gabel liegen zwischen den
+ * Klötzen: in y von 6 bis 26 mm neben der Mitte (Zinken des Gabelgreifers bei ±16…24 mm), in z von 2 bis 10 mm.
+ * Für die Kollision zählt die ganze Hülle (groesse).
+ */
+export const PALETTE = { kufe: 2, oeffnung: 8, deck: 3, klotzMitte: 6, oeffnungBis: 26 } as const
+export function paletteTeile(g: [number, number, number]): { min: number[]; max: number[]; holz: boolean }[] {
+  const [a, b, c] = g
+  const { kufe, oeffnung, deck, klotzMitte, oeffnungBis } = PALETTE
+  const unten = kufe + oeffnung
+  const t: { min: number[]; max: number[]; holz: boolean }[] = []
+  for (const [y0, y1] of [[-b / 2, -oeffnungBis], [-klotzMitte, klotzMitte], [oeffnungBis, b / 2]]) {
+    t.push({ min: [-a / 2, y0, 0], max: [a / 2, y1, kufe], holz: true }) // Kufe
+    for (const x of [-a / 2, -5, a / 2 - 10]) t.push({ min: [x, y0, kufe], max: [x + 10, y1, unten], holz: true }) // Klötze
+  }
+  for (let i = 0; i < 5; i++) {
+    const w = (b - 4 * 3) / 5
+    const y0 = -b / 2 + i * (w + 3)
+    t.push({ min: [-a / 2, y0, unten], max: [a / 2, y0 + w, unten + deck], holz: true }) // Deckbretter
+  }
+  t.push({ min: [-a / 2 + 2, -b / 2 + 2, unten + deck], max: [a / 2 - 2, b / 2 - 2, Math.max(unten + deck + 1, c)], holz: false }) // Ware
+  return t
 }

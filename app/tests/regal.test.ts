@@ -28,9 +28,7 @@ describe('Regal mit Gabelgreifer', () => {
   const alle: string[] = REIHEN.flatMap(([r]: [string]) => SPALTEN.map(([c]: [string]) => r + c))
   it.each(alle)('Palette %s holen: Simulation ohne Fehler', (pal) => {
     const k = kontext()
-    // Werkzeug montiert der Mensch; hier direkt im Projekt
-    k.projekt.werkzeuge.push({ id: 'w1', profil: 'gabelgreifer', name: 'Gabelgreifer', tcp: { xyz: [29, 0, 52.4], rpy: [0, 0, 0] }, masse_kg: 0.06 })
-    k.projekt.aufgaben[0].werkzeug = 'w1'
+    // Kein Werkzeug montiert: das Programm holt den Gabelgreifer zuerst aus dem Ständer
     const g = JSON.parse(kiAufruf('erreichbar', { x_mm: GRUND[0], y_mm: GRUND[1], z_mm: GRUND[2], rx_grad: 0, ry_grad: GRUND_RY, rz_grad: 0 }, k).text)
     k.q = g.naechster.q
     const r = kiAufruf('aenderungen', { erwarteter_stand: 'test:0', titel: 'Regal', operationen: regalOps(pal) }, k)
@@ -39,5 +37,6 @@ describe('Regal mit Gabelgreifer', () => {
     expect(sim.fehler, JSON.stringify(sim.meldungen, null, 1)).toBe(0)
     const ab = JSON.parse(kiAufruf('ablauf_lesen', {}, k).text)
     expect(JSON.stringify(ab)).toContain('"hub_mm":8')
+    expect(ab.schritte.map((s: { schritttyp: string }) => s.schritttyp)).toEqual(['werkzeug', 'fahren', 'pickplace', 'fahren', 'werkzeug'])
   })
 })

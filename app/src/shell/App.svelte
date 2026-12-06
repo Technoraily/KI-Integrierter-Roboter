@@ -12,7 +12,7 @@
   import Projektkopf from '../features/projekt/Projektkopf.svelte'
   import KiAnzeige from '../features/ki/KiAnzeige.svelte'
   import { KiSchnittstelle } from '../features/ki/ki.svelte'
-  import { werkzeugVon } from '../core/robot/werkzeuge'
+  import { WERKZEUGPROFILE, werkzeugStart, werkzeugVon } from '../core/robot/werkzeuge'
   import Befehlspalette from '../features/palette/Befehlspalette.svelte'
   import { Projektsteuerung } from '../features/projekt/projekt.svelte'
   import { befehle, kombination } from '../features/palette/befehle.svelte'
@@ -155,8 +155,15 @@
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
     szene?.setzeArmGriff(!simulieren)
   })
+  // Werkzeug: in der Simulation laut Probe (am Flansch oder im Ständer), sonst Zustand beim Programmstart
   $effect(() => {
-    void szene?.setzeWerkzeug(werkzeugVon(projekt.projekt))
+    if (probe) {
+      const w = probe.werkzeug
+      void szene?.setzeWerkzeug(w ? (WERKZEUGPROFILE[w.profil] ?? null) : null, w?.lage ?? null)
+      return
+    }
+    const s = werkzeugStart(projekt.projekt)
+    void szene?.setzeWerkzeug(s?.profil ?? null, s?.lage ? matrixAusLage(s.lage) : null)
   })
   $effect(() => {
     szene?.setzeGriffModus(griffModus)

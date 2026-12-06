@@ -14,37 +14,55 @@ export const ANFAHRT = E('ANF', 80)
 export const GRUND = [E('GX', 220), 0, E('GZ', 260)]
 export const GRUND_RY = E('GRY', 90)
 export const UEBERGABE = [E('UX', 200), E('UY', -220), E('UH', 120)] // Mitte x, y und Höhe des Sockels
+// Werkzeugständer: Säule mit zwei Taschen für die Zinken; der Gabelgreifer steht darin mit den Zinken nach unten,
+// die Platte liegt oben auf. Platz = Flanschlage angedockt: 22,4 mm über der Säule (Wechsler 16,4 + Platte 6).
+export const STAENDER = [E('SX', 230), E('SY', 180), E('SH', 197.6), E('SRZ', 38)]
 export const REIHEN = [['A', 0], ['B', 1], ['C', 2]].map(([r, i]) => [r, BASIS + i * TEILUNG])
 export const SPALTEN = [['1', SPALTE], ['2', 0], ['3', -SPALTE]]
-const HOLZ = '#b08a5a'
-const FARBEN = ['#c8312a', '#2f6fb0', '#e0a020', '#3a9a4a', '#8a5ab0', '#c8312a', '#2f6fb0', '#e0a020', '#3a9a4a']
-const TIEFE = 70 // Regalböden
-const PAL = [60, 60, 40]
+const STEHER = '#2f5fa8' // blau wie im Palettenregal
+const TRAVERSE = '#e08a1e' // orange Querträger
+const WARE = ['#c8312a', '#2f6fb0', '#e0a020', '#3a9a4a', '#8a5ab0', '#ecebe7', '#c8312a', '#2f6fb0', '#e0a020']
+const TIEFE = 56 // Regaltiefe: vordere und hintere Traverse
+const PAL = [60, 60, 43] // Palette mit Ware: Holz 13 mm, Ware 30 mm
 
-export function regalOps(palette = 'B2') {
+export function regalOps(palette = 'B2', werkzeugwechsel = true) {
   const ops = []
-  const box = (name, x, y, z, gx, gy, gz, farbe) => ops.push({ art: 'hinzufuegen', ziel: 'objekt', typ: 'box', name, x_mm: x, y_mm: y, z_mm: z, groesse_x_mm: gx, groesse_y_mm: gy, groesse_z_mm: gz, farbe })
-  const mx = FRONT + TIEFE / 2
-  const breite = 2 * SPALTE + PAL[1] + 16
-  const dach = BASIS + 3 * TEILUNG
-  REIHEN.forEach(([r, z]) => box('Regal Boden ' + r, mx, 0, z - 8, TIEFE, breite, 8, HOLZ))
-  box('Regal Dach', mx, 0, dach - 8, TIEFE, breite, 8, HOLZ)
-  box('Regal Wand links', mx, breite / 2 + 4, 0, TIEFE, 8, dach, HOLZ)
-  box('Regal Wand rechts', mx, -breite / 2 - 4, 0, TIEFE, 8, dach, HOLZ)
+  const box = (name, x, y, z, gx, gy, gz, farbe, typ = 'box') => ops.push({ art: 'hinzufuegen', ziel: 'objekt', typ, name, x_mm: x, y_mm: y, z_mm: z, groesse_x_mm: gx, groesse_y_mm: gy, groesse_z_mm: gz, farbe })
+  // Palettenregal: Steher an den Fachgrenzen, je Ebene eine vordere und hintere Traverse; darunter offen
+  const hoehe = BASIS + 2 * TEILUNG + 70
+  const grenzen = [-1.5, -0.5, 0.5, 1.5].map((f) => f * SPALTE)
+  const breite = 3 * SPALTE + 6
+  grenzen.forEach((y, i) => {
+    box(`Steher ${i + 1} vorn`, FRONT + 3, y, 0, 6, 6, hoehe, STEHER)
+    box(`Steher ${i + 1} hinten`, FRONT + TIEFE - 3, y, 0, 6, 6, hoehe, STEHER)
+  })
+  for (const [r, z] of REIHEN) {
+    box(`Traverse ${r} vorn`, FRONT + 3, 0, z - 8, 6, breite, 8, TRAVERSE)
+    box(`Traverse ${r} hinten`, FRONT + TIEFE - 3, 0, z - 8, 6, breite, 8, TRAVERSE)
+  }
   let i = 0
   for (const [r, zb] of REIHEN) for (const [c, y] of SPALTEN) {
-    box('Palette ' + r + c, FRONT + 2 + PAL[0] / 2, y, zb, PAL[0], PAL[1], PAL[2], FARBEN[i++])
-    // Gabel waagrecht ins Regal (+x), Zinken unten
-    ops.push({ art: 'hinzufuegen', ziel: 'punkt', name: 'Griff ' + r + c, bezug: 'Palette ' + r + c, x_mm: -52.4, y_mm: 0, z_mm: 37, rx_grad: 0, ry_grad: 90, rz_grad: 0 })
+    // Palette liegt auf den Traversen, 2 mm vor der vorderen Kante
+    box('Palette ' + r + c, FRONT - 2 + PAL[0] / 2, y, zb, PAL[0], PAL[1], PAL[2], WARE[i++], 'palette')
+    // Gabel waagrecht (+x) in die Einfahröffnungen: Zinken 3…9 mm über dem Palettenboden, Deck ab 10 mm
+    ops.push({ art: 'hinzufuegen', ziel: 'punkt', name: 'Griff ' + r + c, bezug: 'Palette ' + r + c, x_mm: -52.4, y_mm: 0, z_mm: 38, rx_grad: 0, ry_grad: 90, rz_grad: 0 })
   }
   const [ux, uy, uh] = UEBERGABE
   box('Übergabe', ux, uy, 0, 70, 70, uh, '#3c3c3f')
   // Ablage oben auf der Übergabe: Gabel zeigt nach -y (rx 90, ry 90), Palette landet mittig
   ops.push({ art: 'hinzufuegen', ziel: 'punkt', name: 'Übergabe Ablage', bezug: 'Übergabe', x_mm: 0, y_mm: 52.4, z_mm: uh, rx_grad: 90, ry_grad: 90, rz_grad: 0 })
+  if (werkzeugwechsel) {
+    const [sx, sy, sh, srz] = STAENDER
+    box('Werkzeugständer', sx, sy, 0, 70, 70, sh, '#6b6b70')
+    ops.push({ art: 'hinzufuegen', ziel: 'punkt', name: 'Platz Gabelgreifer', bezug: 'Werkzeugständer', x_mm: 0, y_mm: 0, z_mm: sh + 22.4, rx_grad: 0, ry_grad: 180, rz_grad: srz })
+  }
   ops.push({ art: 'hinzufuegen', ziel: 'punkt', name: 'Grundstellung', x_mm: GRUND[0], y_mm: GRUND[1], z_mm: GRUND[2], rx_grad: 0, ry_grad: GRUND_RY, rz_grad: 0 })
+  const wz = (aktion) => ops.push({ art: 'hinzufuegen', ziel: 'schritt', schritttyp: 'werkzeug', werkzeug_aktion: aktion, platz: 'Platz Gabelgreifer', werkzeug: 'gabelgreifer', anfahrt_mm: 120 })
+  if (werkzeugwechsel) wz('aufnehmen')
   ops.push({ art: 'hinzufuegen', ziel: 'schritt', schritttyp: 'fahren', ziel_punkt: 'Grundstellung', fahrart: 'ptp', tempo: 'normal' })
   ops.push({ art: 'hinzufuegen', ziel: 'schritt', schritttyp: 'pickplace', aufnahme: 'Griff ' + palette, ablage: 'Übergabe Ablage', anfahrhoehe_mm: ANFAHRT, hub_mm: 8, tempo: 'normal' })
   ops.push({ art: 'hinzufuegen', ziel: 'schritt', schritttyp: 'fahren', ziel_punkt: 'Grundstellung', fahrart: 'ptp', tempo: 'normal' })
+  if (werkzeugwechsel) wz('ablegen')
   return ops
 }
 

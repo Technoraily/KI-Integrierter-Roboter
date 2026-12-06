@@ -6,7 +6,7 @@
 import * as THREE from 'three'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import type { ProjektT, ObjektT, ZoneT } from '../core/project/schema'
-import { STANDARDFARBE, zoneMitte } from '../core/zelle/zelle'
+import { STANDARDFARBE, paletteTeile, zoneMitte } from '../core/zelle/zelle'
 
 const KANTE = 0x1f1f21
 const ZONE_FARBE = { verboten: 0xc8312a, langsam: 0xd9a400 } as const
@@ -168,6 +168,17 @@ export class ZellenAnsicht {
       }
       case 'box':
         return this.koerper(new THREE.BoxGeometry(a, b, c).translate(0, 0, c / 2), farbe)
+      case 'palette': {
+        const holz: THREE.BufferGeometry[] = []
+        const ware: THREE.Object3D[] = []
+        for (const s of paletteTeile([a, b, c])) {
+          const gr = [0, 1, 2].map((i) => s.max[i] - s.min[i]) as [number, number, number]
+          const geo = new THREE.BoxGeometry(...gr).translate(...([0, 1, 2].map((i) => (s.min[i] + s.max[i]) / 2) as [number, number, number]))
+          if (s.holz) holz.push(geo)
+          else ware.push(...this.koerper(geo, farbe))
+        }
+        return [...holz.flatMap((g) => this.koerper(g, '#b8925c')), ...ware]
+      }
       case 'zylinder': {
         const geo = new THREE.CylinderGeometry(1, 1, 1, 40).rotateX(Math.PI / 2).translate(0, 0, 0.5).scale(a / 2, b / 2, c)
         return this.koerper(geo, farbe)

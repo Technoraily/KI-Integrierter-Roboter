@@ -18,7 +18,7 @@
 
   const prog = $derived(steuerung.projekt.aufgaben[0]?.schritte ?? [])
   let offen = $state<Record<string, boolean>>({})
-  const ARTEN: SchrittT['typ'][] = ['fahren', 'pickplace', 'greifer', 'warten', 'wiederholen']
+  const ARTEN: SchrittT['typ'][] = ['fahren', 'pickplace', 'werkzeug', 'greifer', 'warten', 'wiederholen']
   /** Teilschritte = erster zusammenhängender Lauf der Bewegungen dieses Schritts (ohne Wiederholungen) */
   function teile(id: string) {
     const start = ablauf.bewegungen.findIndex((b) => b.schritt === id)

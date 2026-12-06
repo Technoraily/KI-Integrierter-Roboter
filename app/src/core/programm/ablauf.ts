@@ -6,6 +6,7 @@
 import { vorwaerts } from '../kinematics/kinematik'
 import { gelenkHoechst, profil } from '../robot/profil'
 import { matrixAusLage, stellungFuer, weltLage } from '../project/punkte'
+import { WERKZEUGPROFILE } from '../robot/werkzeuge'
 import type { LageT, ProjektT, PunktT, SchrittT, Tempo, ZweigT } from '../project/schema'
 
 /** Angaben für die Simulation (M6): welches Objekt berührt werden darf, welches Teil gegriffen wird. */
@@ -20,6 +21,7 @@ export type Bewegung =
   | ({ schritt: string; art: 'ptp' | 'linear'; text: string; ziel: LageT; q: number[]; von: number[]; dauer: number; tempo: Tempo } & Kontakt)
   | ({ schritt: string; art: 'greifer'; text: string; aktion: 'oeffnen' | 'schliessen'; dauer: number; objekt?: string } & Kontakt)
   | { schritt: string; art: 'warten'; text: string; dauer: number }
+  | ({ schritt: string; art: 'werkzeug'; text: string; aktion: 'koppeln' | 'loesen'; profil: string; dauer: number } & Kontakt)
 
 export interface Ablauf {
   bewegungen: Bewegung[]
@@ -165,6 +167,26 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
           d = profil.programm.greifer_s
           bewegungen.push({ schritt: s.id, art: 'greifer', text: s.aktion === 'schliessen' ? 'Greifer schliessen' : 'Greifer öffnen', aktion: s.aktion, dauer: d })
           break
+        case 'werkzeug': {
+          // Wie im Industrieroboter: über dem Platz anfahren, gerade andocken, Riegel, gerade heraus
+          const pl = punkt(s.id, s.platz, 'Werkzeugplatz')
+          if (!pl) break
+          if (!WERKZEUGPROFILE[s.profil]) {
+            melde(s.id, `Das Werkzeug «${s.profil}» ist unbekannt.`)
+            break
+          }
+          const w = weltLage(p, pl)
+          const anf = s.anfahrt_mm ?? 90
+          const staender = beruehrt(pl.bezug)
+          const auf = s.aktion === 'aufnehmen'
+          d += fahre(s.id, 'ptp', auf ? 'Über Werkzeugplatz' : 'Über Werkzeugplatz (mit Werkzeug)', w && zurueck(w, anf), pl.zweig, TEMPO)
+          d += fahre(s.id, 'linear', auf ? 'Andocken' : 'Werkzeug einsetzen', w, pl.zweig, 'langsam', { erlaubt: staender })
+          const dw = profil.programm.greifer_s * 2
+          bewegungen.push({ schritt: s.id, art: 'werkzeug', text: auf ? 'Verriegeln' : 'Entriegeln', aktion: auf ? 'koppeln' : 'loesen', profil: s.profil, dauer: dw, erlaubt: staender })
+          d += dw
+          d += fahre(s.id, 'linear', auf ? 'Werkzeug herausheben' : 'Wegfahren', w && zurueck(w, anf), pl.zweig, 'langsam', { erlaubt: staender })
+          break
+        }
         case 'warten':
           d = s.s
           bewegungen.push({ schritt: s.id, art: 'warten', text: `${s.s} s warten`, dauer: d })

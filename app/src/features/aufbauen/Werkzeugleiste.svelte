@@ -9,6 +9,7 @@
   const KNOEPFE = [
     { id: 'box', text: 'Box', tun: () => steuerung.objektHinzu('box') },
     { id: 'zylinder', text: 'Zylinder', tun: () => steuerung.objektHinzu('zylinder') },
+    { id: 'palette', text: 'Palette', tun: () => steuerung.objektHinzu('palette') },
     { id: 'tisch', text: 'Tisch', tun: () => steuerung.objektHinzu('tisch') },
     { id: 'modell', text: 'Modell (STL)', tun: () => datei.click() },
     { id: 'zone', text: 'Schutzzone', tun: () => steuerung.zoneHinzu() },
