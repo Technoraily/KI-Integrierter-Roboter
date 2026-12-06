@@ -773,6 +773,8 @@ Ein Punkt speichert seinen Zweig. Der Planer wählt bei Gelenkfahrten den gespei
 | Last | Moment J2/J3 aus dem Modell von `lastrechnung.py` mit Werkzeugmasse | Warnung bei Sicherheit < 1,5 |
 | Durchhang J2 | 17 Nm/° gemessen → Hinweis auf Abweichung bei voller Last | Hinweis |
 
+**Umsetzung M6 (06.12.2026):** Die groben Quader des Arms stammen aus dem Fusion-Modell (`tools/gen_kollision.mjs` → `robots/kira6_kollision.json`: je Glied Scheiben ≤ 60 mm, als Quader im Gelenkrahmen), nicht aus geschätzten Radien. Arm ↔ Arm prüft nur Glieder, die mindestens drei Gelenke auseinanderliegen. **Ablage auf einer Fläche:** Liegt der Ablagepunkt auf einem Objekt, fährt der Flansch um die Höhe des gegriffenen Teils höher (das Teil kommt *auf* die Fläche); ein freier Punkt ohne Bezug ist die Flanschlage beim Loslassen. Bei Wiederholen liegt an der Aufnahme jedes Mal ein neues Teil.
+
 **Erlaubte Berührungen** (wie die «Allowed Collision Matrix» bei MoveIt): Ohne Ausnahmen wäre jedes Pick&Place rot. Nicht als Kollision gelten:
 
 | Paar | Wann erlaubt |
@@ -1129,7 +1131,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 | M3 | Projekt und Rückgängig (ca. 1–2 Sitzungen) | Speichern/Laden, Schema, Migration, Rückgängig für alles, Befehlspalette – **fertig 06.12.2026** (Punkte speichern/anfahren, Autospeichern 60 s mit Wiederherstellung; Oberflächentests im echten App-Fenster) |
 | M4 | Aufbauen (ca. 2 Sitzungen) | Box, Zylinder, Tisch, Import STL, Gizmo, Schutzzone – **fertig 06.12.2026** (Tisch voreingestellt, Griffe mit Fangen 1 mm/5°, Klick-Auswahl in 3D, Eingabe als Rechnung, Einheit beim STL-Import geraten und nachgefragt, Modelle in modelle/; noch nicht: Messen, Fangen an Objektkanten, «an Objekt anlegen», OBJ/STEP) |
 | M5 | Programmieren (ca. 2 Sitzungen) | Punkte (auch relativ zu Objekt), Schrittliste, Pick&Place, Wiederholen – **fertig 06.12.2026** (Punkt per Klick auf eine Fläche, Bezug wählbar, Schritte Fahren/Pick&Place/Greifer/Warten/Wiederholen, Zeitleiste, Dauer geschätzt, Kurzprüfung mit ⚠, Bahnlinien, Alt+↑/↓, Strg+D; Tempo-Stufen im Profil sind Annahmen bis zur Messung; Umordnen per Ziehen noch nicht) |
-| M6 | Simulieren (ca. 2 Sitzungen) | Zeitleiste, eingefärbte Bahn, Prüfungen aus 16.0, Sperre für Ausführen |
+| M6 | Simulieren (ca. 2 Sitzungen) | Zeitleiste, eingefärbte Bahn, Prüfungen aus 16.0, Sperre für Ausführen – **fertig 06.12.2026** (Takt 20 ms, Trapez wie Schätzung, Linearfahrt per IK mit Slerp; Prüfungen Grenze, Reichweite, Zweigwechsel, Gelenktempo, Singularität, grobe Kollision mit Quadern aus dem Fusion-Modell gegen Objekte, Zonen und Arm selbst, gegriffenes Teil fährt mit; Freigabe über Prüfwert; Start = Armstellung beim Öffnen. Noch nicht: feine Kollision mit Netzen, Last/Durchhang, Einfärben nach Tempo/Gelenkreserve, Worker) |
 | M6b | KI-Schnittstelle MCP, Teil 1 (ca. 1 Sitzung) | Kap. 12.5: Server in `mcp.rs` (rmcp, nur 127.0.0.1, Prüfschicht Host/Origin/Schlüssel/Rate), Warteschlange und Fristen, Lese- und Prüfwerkzeuge, Bündel `aenderungen`, Stand, Sperre bei verbundenem Arm, **Brücke `--mcp-stdio`**, Anbindung Claude Code. Heikle Operationen werden in M6b **abgelehnt** («kommt in M6c»), nie ausgeführt |
 | M6c | KI-Schnittstelle MCP, Teil 2 (ca. 0,5–1 Sitzung) | `ansicht_bild`, Brücke mit Claude Desktop testen, Protokollansicht, Vorschläge für heikle Änderungen, Liste «Von der KI geändert», restliche Sicherheitstests |
 | M7 | Ausführen mit SimDriver (ca. 2 Sitzungen) | Rust nimmt echten G93-Strom, Status 20 Hz, Not-Halt, Heartbeat |

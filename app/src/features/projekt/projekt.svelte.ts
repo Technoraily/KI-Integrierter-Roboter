@@ -28,14 +28,14 @@ export class Projektsteuerung {
   /** Inhalte importierter Modelle, Schlüssel = Pfad im Projektordner (modelle/…) */
   readonly dateien = new SvelteMap<string, ArrayBuffer>()
   /** Grösste Ausdehnung (Dateieinheiten) und Dreiecke je Modell, für die Eigenschaften */
-  readonly modellInfo = new SvelteMap<string, { ausdehnung: number; dreiecke: number }>()
+  readonly modellInfo = new SvelteMap<string, { ausdehnung: number; masse?: [number, number, number]; dreiecke: number }>()
 
   private merkeModell(datei: string, daten: ArrayBuffer): boolean {
     try {
-      const { geo, ausdehnung, dreiecke } = stlGeometrie(daten)
+      const { geo, ausdehnung, masse, dreiecke } = stlGeometrie(daten)
       geo.dispose()
       this.dateien.set(datei, daten)
-      this.modellInfo.set(datei, { ausdehnung, dreiecke })
+      this.modellInfo.set(datei, { ausdehnung, masse, dreiecke })
       return true
     } catch {
       return false
@@ -449,7 +449,7 @@ export class Projektsteuerung {
       return this.hinweis(`«${datei.name}» ist keine STL-Datei.`, 'In v0.1 gehen nur STL-Dateien; OBJ und STEP folgen.', 'warnung')
     }
     const daten = await datei.arrayBuffer()
-    let info: { ausdehnung: number; dreiecke: number }
+    let info: { ausdehnung: number; masse: [number, number, number]; dreiecke: number }
     try {
       info = stlGeometrie(daten)
     } catch {

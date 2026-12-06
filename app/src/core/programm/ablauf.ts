@@ -8,9 +8,17 @@ import { gelenkHoechst, profil } from '../robot/profil'
 import { stellungFuer, weltLage } from '../project/punkte'
 import type { LageT, ProjektT, PunktT, SchrittT, Tempo, ZweigT } from '../project/schema'
 
+/** Angaben für die Simulation (M6): welches Objekt berührt werden darf, welches Teil gegriffen wird. */
+export interface Kontakt {
+  /** Objekt, das Hand und gegriffenes Teil in diesem Abschnitt berühren dürfen (Planung 10.4, erlaubte Berührungen) */
+  erlaubt?: string
+  /** Pick&Place beginnt: ein neues Teil liegt wieder an der Aufnahme */
+  neuesTeil?: string
+}
+
 export type Bewegung =
-  | { schritt: string; art: 'ptp' | 'linear'; text: string; ziel: LageT; q: number[]; von: number[]; dauer: number }
-  | { schritt: string; art: 'greifer'; text: string; aktion: 'oeffnen' | 'schliessen'; dauer: number }
+  | ({ schritt: string; art: 'ptp' | 'linear'; text: string; ziel: LageT; q: number[]; von: number[]; dauer: number; tempo: Tempo } & Kontakt)
+  | ({ schritt: string; art: 'greifer'; text: string; aktion: 'oeffnen' | 'schliessen'; dauer: number; objekt?: string } & Kontakt)
   | { schritt: string; art: 'warten'; text: string; dauer: number }
 
 export interface Ablauf {
@@ -46,6 +54,9 @@ function hoeher(l: LageT, dz: number): LageT {
 
 const runde = (v: number) => Math.round(v * 10) / 10
 
+/** Dauer einer Gelenkfahrt (für die Simulation gleich wie in der Schätzung). */
+export { ptpDauer, linearDauer }
+
 export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgaben[0]): Ablauf {
   const bewegungen: Bewegung[] = []
   const probleme = new Map<string, string[]>()
@@ -60,7 +71,7 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
   }
 
   /** Fahrt zu einer Weltlage im gegebenen Zweig; false = nicht möglich (Problem gemeldet). */
-  function fahre(id: string, art: 'ptp' | 'linear', text: string, ziel: LageT | null, zweig: ZweigT, tempo: Tempo): number {
+  function fahre(id: string, art: 'ptp' | 'linear', text: string, ziel: LageT | null, zweig: ZweigT, tempo: Tempo, kontakt: Kontakt = {}): number {
     if (!ziel) {
       melde(id, 'Das Bezugsobjekt des Punkts fehlt.')
       return 0
@@ -71,7 +82,7 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
       return 0
     }
     const d = art === 'ptp' ? ptpDauer(q, r.q, tempo) : linearDauer(q, r.q, tempo)
-    bewegungen.push({ schritt: id, art, text, ziel, q: r.q, von: q, dauer: d })
+    bewegungen.push({ schritt: id, art, text, ziel, q: r.q, von: q, dauer: d, tempo, ...kontakt })
     q = r.q
     return d
   }
@@ -97,19 +108,27 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
           const b = punkt(s.id, s.ablage, 'Ablage')
           if (!a || !b) break
           const wa = weltLage(p, a)
-          const wb = weltLage(p, b)
           const h = s.anfahrhoehe_mm
           const t = s.tempo ?? TEMPO
-          d += fahre(s.id, 'ptp', 'Über Aufnahme anfahren', wa && hoeher(wa, h), a.zweig, t)
-          d += fahre(s.id, 'linear', 'Absenken', wa, a.zweig, 'langsam')
-          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Greifen', aktion: 'schliessen', dauer: profil.programm.greifer_s })
+          // Gegriffen wird das Objekt, auf dem die Aufnahme liegt (ausser dem Tisch); abgelegt auf das der Ablage
+          const teil = a.bezug && p.zelle.objekte.find((o) => o.id === a.bezug && o.typ !== 'tisch')?.id
+          const unten = b.bezug
+          // Liegt die Ablage auf einem Objekt (Fläche), kommt das Teil darauf: der Flansch hält das Teil an
+          // seiner Oberseite, also legt er um die Höhe des Teils (Aufnahmepunkt über dessen Grundfläche) höher ab.
+          // Ein freier Punkt (ohne Bezug) ist dagegen genau die Lage des Flansches beim Loslassen.
+          const teilHoehe = teil && b.bezug ? Math.max(0, a.lage.xyz[2]) : 0
+          const wbRoh = weltLage(p, b)
+          const wb = wbRoh && hoeher(wbRoh, teilHoehe)
+          d += fahre(s.id, 'ptp', 'Über Aufnahme anfahren', wa && hoeher(wa, h), a.zweig, t, { neuesTeil: teil || undefined })
+          d += fahre(s.id, 'linear', 'Absenken', wa, a.zweig, 'langsam', { erlaubt: a.bezug })
+          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Greifen', aktion: 'schliessen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: a.bezug })
           d += profil.programm.greifer_s
-          d += fahre(s.id, 'linear', 'Heben', wa && hoeher(wa, h), a.zweig, 'langsam')
+          d += fahre(s.id, 'linear', 'Heben', wa && hoeher(wa, h), a.zweig, 'langsam', { erlaubt: a.bezug })
           d += fahre(s.id, 'ptp', 'Über Ablage anfahren', wb && hoeher(wb, h), b.zweig, t)
-          d += fahre(s.id, 'linear', 'Absenken', wb, b.zweig, 'langsam')
-          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Loslassen', aktion: 'oeffnen', dauer: profil.programm.greifer_s })
+          d += fahre(s.id, 'linear', 'Absenken', wb, b.zweig, 'langsam', { erlaubt: unten })
+          bewegungen.push({ schritt: s.id, art: 'greifer', text: 'Loslassen', aktion: 'oeffnen', dauer: profil.programm.greifer_s, objekt: teil || undefined, erlaubt: unten })
           d += profil.programm.greifer_s
-          d += fahre(s.id, 'linear', 'Heben', wb && hoeher(wb, h), b.zweig, 'langsam')
+          d += fahre(s.id, 'linear', 'Heben', wb && hoeher(wb, h), b.zweig, 'langsam', { erlaubt: unten })
           break
         }
         case 'greifer':

@@ -401,6 +401,7 @@ export class ArmSzene {
   setzeZelle(zelle: ProjektT['zelle'], dateien: ReadonlyMap<string, ArrayBuffer>, auswahl: string | null, bearbeiten: boolean) {
     if (this.ziehtObjekt) return // während des Ziehens nicht neu bauen
     this.zelle.aktualisiere(zelle, dateien, bearbeiten ? auswahl : null)
+    this.zelle.setzeLagen(this.teilLagen)
     this.bearbeiten = bearbeiten
     this.auswahl = auswahl
     const ziel = bearbeiten && auswahl ? this.zelle.teil(auswahl) : undefined
@@ -470,6 +471,33 @@ export class ArmSzene {
       if (s.art === 'ptp') l.computeLineDistances()
       this.bahnGruppe.add(l)
     }
+    this.zeichnen()
+  }
+
+  /** Simulation: Bahn des Flansches als eine Linie, eingefärbt nach Zustand (0 ok, 1 Warnung, 2 Fehler). */
+  setzeSimBahn(punkte: [number, number, number][], zustand: number[]) {
+    this.setzeBahn([])
+    if (punkte.length < 2) return
+    const farben = [new THREE.Color(0x3c3c3f), new THREE.Color(0xd9a400), new THREE.Color(0xc8312a)]
+    const pos = new Float32Array(punkte.length * 3)
+    const col = new Float32Array(punkte.length * 3)
+    punkte.forEach((p, i) => {
+      pos.set(p, i * 3)
+      const c = farben[zustand[i] ?? 0]
+      col.set([c.r, c.g, c.b], i * 3)
+    })
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
+    this.bahnGruppe.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true })))
+    this.zeichnen()
+  }
+
+  private teilLagen: [string, number[][]][] = []
+  /** Simulation: gegriffene und abgelegte Teile an ihre Lage zum Zeitpunkt setzen. */
+  setzeTeilLagen(lagen: [string, number[][]][]) {
+    this.teilLagen = lagen
+    this.zelle.setzeLagen(lagen)
     this.zeichnen()
   }
 

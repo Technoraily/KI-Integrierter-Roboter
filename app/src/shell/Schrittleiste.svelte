@@ -2,7 +2,11 @@
   // Feste Schrittleiste wie in Bambu Studio (Planung Kap. 5). Tasten 1 bis 5 wechseln.
   import { t } from '../i18n/de-CH'
 
-  let { aktiv = $bindable() }: { aktiv: number } = $props()
+  let { aktiv = $bindable(), merk = [] }: {
+    aktiv: number
+    /** Zusatz je Schritt, z. B. «✕ 2» bei Simulieren oder «gesperrt» bei Ausführen */
+    merk?: ({ text: string; art: 'fehler' | 'warnung' | 'ok' | 'gesperrt'; titel: string } | null)[]
+  } = $props()
 
   function taste(e: KeyboardEvent) {
     const ziel = e.target as HTMLElement
@@ -19,10 +23,11 @@
     <button
       class:aktiv={aktiv === i}
       aria-current={aktiv === i ? 'step' : undefined}
-      title="{name} (Taste {i + 1})"
+      title="{name} (Taste {i + 1}){merk[i] ? ` – ${merk[i]!.titel}` : ''}"
       onclick={() => (aktiv = i)}
     >
       <span class="ballon">{i + 1}</span>{name}
+      {#if merk[i]}<span class="merk {merk[i]!.art}">{merk[i]!.text}</span>{/if}
     </button>
   {/each}
 </nav>
@@ -47,6 +52,11 @@
     transition: color var(--dauer);
   }
   button:hover { color: var(--text); }
+  .merk { font: 600 12px var(--schrift-schmal); padding: 0 5px; border-radius: 2px; line-height: 18px; }
+  .merk.fehler { background: var(--fehler); color: #fff; }
+  .merk.warnung { background: var(--warnung); color: #1c1c1e; }
+  .merk.ok { border: 1px solid currentColor; line-height: 16px; }
+  .merk.gesperrt { border: 1px dashed currentColor; line-height: 16px; font-weight: 500; }
   button.aktiv {
     background: var(--aktiv);
     color: var(--auf-aktiv);

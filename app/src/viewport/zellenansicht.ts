@@ -26,7 +26,7 @@ interface ModellGeo {
 const loader = new STLLoader()
 
 /** STL lesen, auf Mitte der Grundfläche schieben. Wirft bei kaputter Datei. */
-export function stlGeometrie(daten: ArrayBuffer): { geo: THREE.BufferGeometry; ausdehnung: number; dreiecke: number } {
+export function stlGeometrie(daten: ArrayBuffer): { geo: THREE.BufferGeometry; ausdehnung: number; masse: [number, number, number]; dreiecke: number } {
   const geo = loader.parse(daten)
   const anzahl = geo.getAttribute('position')?.count ?? 0
   if (anzahl < 3) throw new Error('Die Datei enthält keine Dreiecke.')
@@ -37,7 +37,7 @@ export function stlGeometrie(daten: ArrayBuffer): { geo: THREE.BufferGeometry; a
   b.getSize(g)
   // Normalen immer selbst rechnen: manche Programme schreiben «facet normal 0 0 0», dann wäre das Modell schwarz
   geo.computeVertexNormals()
-  return { geo, ausdehnung: Math.max(g.x, g.y, g.z), dreiecke: anzahl / 3 }
+  return { geo, ausdehnung: Math.max(g.x, g.y, g.z), masse: [g.x, g.y, g.z], dreiecke: anzahl / 3 }
 }
 
 export class ZellenAnsicht {
@@ -54,6 +54,22 @@ export class ZellenAnsicht {
 
   teil(id: string): THREE.Group | undefined {
     return this.teile.get(id)
+  }
+
+  /** Simulation: Objekte vorübergehend an andere Weltlagen setzen (gegriffen oder abgelegt). Leer = alle zurück. */
+  setzeLagen(lagen: [string, number[][]][]) {
+    const neu = new Map(lagen)
+    for (const [id, g] of this.teile) {
+      const m = neu.get(id)
+      if (m) {
+        g.matrixAutoUpdate = false
+        g.matrix.set(m[0][0], m[0][1], m[0][2], m[0][3], m[1][0], m[1][1], m[1][2], m[1][3], m[2][0], m[2][1], m[2][2], m[2][3], 0, 0, 0, 1)
+        g.matrixWorldNeedsUpdate = true
+      } else if (!g.matrixAutoUpdate) {
+        g.matrixAutoUpdate = true
+        g.updateMatrix()
+      }
+    }
   }
 
   aktualisiere(zelle: ProjektT['zelle'], dateien: ReadonlyMap<string, ArrayBuffer>, auswahl: string | null) {

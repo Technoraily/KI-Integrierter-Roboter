@@ -24,6 +24,11 @@
   import ProgrammEigenschaften from '../features/programmieren/ProgrammEigenschaften.svelte'
   import { berechneAblauf, flanschPunkt } from '../core/programm/ablauf'
   import { SCHRITT_NAME } from '../features/programmieren/texte'
+  import { probeBei, pruefwert, simuliere, type Simulation } from '../core/sim/simulation'
+  import SimMeldungen from '../features/simulieren/SimMeldungen.svelte'
+  import SimWerte from '../features/simulieren/SimWerte.svelte'
+  import SimZeitleiste from '../features/simulieren/SimZeitleiste.svelte'
+  import { untrack } from 'svelte'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -50,10 +55,72 @@
   let reiter = $state<'schritte' | 'punkte'>('schritte')
   let punktSetzen = $state(false)
 
+  // Simulation (M6, Planung 5.4): rechnet nach jeder Änderung neu (kurz verzögert), auch ausserhalb
+  // des Schritts, damit die Schrittleiste den Stand zeigt und «Ausführen» gesperrt bleibt.
+  const simulieren = $derived(schritt === 3)
+  let simStart = $state([...start])
+  let sim = $state.raw<Simulation | null>(null)
+  let simZeit = $state(0)
+  let simSpielt = $state(false)
+  $effect(() => {
+    // pruefwert liest das ganze Projekt: so rechnet der Effekt auch nach Änderungen an Ort und Stelle neu
+    pruefwert(projekt.projekt, simStart)
+    const p = $state.snapshot(projekt.projekt) as typeof projekt.projekt
+    const s = [...simStart]
+    const masse = (d: string) => projekt.modellInfo.get(d)?.masse
+    const h = setTimeout(() => (sim = simuliere(p, s, masse)), untrack(() => sim) ? 150 : 0)
+    return () => clearTimeout(h)
+  })
+  // Freigabe nur für genau diesen Stand (Prüfwert) und ohne Fehler
+  const freigegeben = $derived(!!sim && sim.proben.length > 0 && sim.fehler === 0 && sim.pruefwert === pruefwert(projekt.projekt, simStart))
+  const probe = $derived(sim && simulieren ? probeBei(sim, simZeit) : null)
+  // Beim Betreten: Start = Stellung des Arms, Schieber an den Anfang
+  $effect(() => {
+    if (!simulieren) return void (simSpielt = false)
+    untrack(() => {
+      if (winkel.some((w, i) => Math.abs(w - simStart[i]) > 1e-6)) simStart = [...winkel]
+      simZeit = 0
+    })
+  })
+  // Abspielen in Echtzeit
+  $effect(() => {
+    if (!simSpielt || !sim) return
+    let vorher = 0
+    let id = requestAnimationFrame(function schritt(jetzt) {
+      if (vorher) simZeit = Math.min(sim!.dauer, simZeit + (jetzt - vorher) / 1000)
+      vorher = jetzt
+      if (simZeit >= sim!.dauer) simSpielt = false
+      else id = requestAnimationFrame(schritt)
+    })
+    return () => cancelAnimationFrame(id)
+  })
+  const merk = $derived([
+    null,
+    null,
+    null,
+    !sim || !(projekt.projekt.aufgaben[0]?.schritte.length)
+      ? null
+      : sim.fehler
+        ? { text: `✕ ${sim.fehler}`, art: 'fehler' as const, titel: `${sim.fehler} Fehler in der Simulation` }
+        : sim.warnungen
+          ? { text: `⚠ ${sim.warnungen}`, art: 'warnung' as const, titel: `${sim.warnungen} Warnungen, keine Fehler` }
+          : { text: '✓', art: 'ok' as const, titel: 'Simulation ohne Meldungen' },
+    freigegeben ? null : { text: 'gesperrt', art: 'gesperrt' as const, titel: 'Erst ein fehlerfreies Programm simulieren' },
+  ])
+  function springen(t: number, schrittId: string) {
+    simSpielt = false
+    simZeit = t
+    projekt.auswahl = schrittId
+  }
+
   // Programm: Bewegungen, Dauer und Kurzprüfung ab der aktuellen Stellung (Planung 6.4)
   const ablauf = $derived(berechneAblauf(projekt.projekt, winkel))
   $effect(() => {
     if (!szene) return
+    if (simulieren) {
+      szene.setzeSimBahn(sim ? sim.proben.map((x) => x.p) : [], sim ? sim.proben.map((x) => x.zustand) : [])
+      return
+    }
     szene.setzeBahn(
       programmieren
         ? ablauf.bewegungen.flatMap((b) => (b.art === 'ptp' || b.art === 'linear' ? [{ a: flanschPunkt(b.von), b: flanschPunkt(b.q), art: b.art, gewaehlt: b.schritt === projekt.auswahl }] : []))
@@ -69,6 +136,9 @@
     return w ? [{ id: x.id, m: matrixAusLage(w) }] : []
   }))
 
+  $effect(() => {
+    szene?.setzeTeilLagen(probe ? probe.teile : [])
+  })
   // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
   $effect(() => {
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
@@ -139,6 +209,32 @@
   function taste(e: KeyboardEvent, runter: boolean) {
     if (runter && !e.repeat && kuerzel(e)) return
     const ziel = e.target as HTMLElement
+    // Simulieren: Leertaste spielt, ← → springen (auch wenn der Zeitschieber den Fokus hat)
+    if (simulieren && runter && sim && !ziel.closest('textarea, [contenteditable], input:not([type="range"])')) {
+      const sprung = e.shiftKey ? 1 : 0.1
+      if (e.key === ' ') {
+        e.preventDefault()
+        if (simZeit >= sim.dauer) simZeit = 0
+        simSpielt = !simSpielt
+        return
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        simSpielt = false
+        simZeit = Math.min(sim.dauer, Math.max(0, simZeit + (e.key === 'ArrowLeft' ? -sprung : sprung)))
+        return
+      }
+      if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault()
+        simSpielt = false
+        simZeit = e.key === 'Home' ? 0 : sim.dauer
+        return
+      }
+      if (e.key === 'Escape') {
+        simSpielt = false
+        return
+      }
+    }
     if (ziel.closest('input, textarea, [role="slider"], [contenteditable]')) return
     if (e.key === 'Escape') {
       if (runter && (aufbauen || programmieren) && !jog.aktiv()) {
@@ -173,7 +269,7 @@
       if (e.key === 'd' || e.key === 'D') return void (griffModus = 'rotate')
     }
     const b = TASTEN[e.key]
-    if (!b || jog.modus !== 'kartesisch') return
+    if (!b || jog.modus !== 'kartesisch' || simulieren) return
     e.preventDefault()
     if (e.repeat) return
     if (runter) {
@@ -251,10 +347,10 @@
 
 <Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
 
-<div class="fenster" class:mit-rechts={aufbauen || programmieren}>
+<div class="fenster" class:mit-rechts={aufbauen || programmieren || simulieren}>
   <header>
     <span class="titel"><Typenschild betrieb="Simulation" /></span>
-    <Schrittleiste bind:aktiv={schritt} />
+    <Schrittleiste bind:aktiv={schritt} {merk} />
     <Projektkopf steuerung={projekt} onpalette={() => (paletteOffen = true)} />
     <span class="modus">{t.modusSim}</span>
   </header>
@@ -262,6 +358,8 @@
   <aside>
     {#if aufbauen}
       <ZellenListe steuerung={projekt} />
+    {:else if simulieren}
+      <SimMeldungen {sim} projekt={projekt.projekt} start={simStart} gewaehlt={projekt.auswahl} onspringen={springen} onstart={() => (simStart = [...winkel])} />
     {:else if programmieren}
       <ProgrammPanel steuerung={projekt} {ablauf} q={winkel} {anfahren} bind:reiter bind:punktSetzen />
       <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
@@ -286,10 +384,14 @@
 
   <main ondragover={(e) => { if (aufbauen) e.preventDefault() }} ondrop={modellDrop}>
     {#if aufbauen}<Werkzeugleiste steuerung={projekt} />{/if}
-    <Viewport {winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
+    <Viewport winkel={probe ? probe.q : winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
+    {#if simulieren}<SimZeitleiste {sim} bind:zeit={simZeit} bind:spielt={simSpielt} gewaehlt={projekt.auswahl} onschritt={(id, von) => springen(von, id)} />{/if}
     <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
   </main>
 
+  {#if simulieren}
+    <SimWerte {sim} {probe} projekt={projekt.projekt} />
+  {/if}
   {#if programmieren}
     <ProgrammEigenschaften steuerung={projekt} {ablauf} q={winkel} {anfahren} />
   {/if}
@@ -380,7 +482,7 @@
     grid-area: ansicht;
     position: relative;
     display: grid;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr auto auto;
     min-width: 0;
     min-height: 0;
   }
