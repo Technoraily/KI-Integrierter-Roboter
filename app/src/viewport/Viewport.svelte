@@ -3,9 +3,8 @@
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
 
-  let { winkel, onFlansch, onGrafik }: {
+  let { winkel, onGrafik }: {
     winkel: number[]
-    onFlansch: (p: [number, number, number]) => void
     onGrafik: (info: string) => void
   } = $props()
 
@@ -28,7 +27,6 @@
   $effect(() => {
     if (!szene) return
     szene.setzeWinkel(winkel)
-    onFlansch(szene.flanschLage())
   })
 
   const ansichten: Ansicht[] = ['iso', 'vorn', 'seite', 'oben']

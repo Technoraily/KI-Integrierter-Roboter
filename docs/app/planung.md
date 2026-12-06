@@ -998,7 +998,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 | M | Inhalt | Fertig, wenn |
 |---|---|---|
 | M0 | Gerüst: Tauri + Svelte 5, Tokens, Schriften lokal, leere Schrittleiste (ca. 1 Sitzung) | `tauri dev` startet; WebGL2-Test unter Windows und Linux bestanden. **Stand 06.12.: Oberfläche im Browser fertig (Schrittleiste, Tokens, Plex lokal, 3D-Arm mit Gelenkreglern, Flanschlage = Python), WebGL2 unter Windows ok; offen: Tauri (Rust + C++-Bauwerkzeuge fehlen), Linux-Test** |
-| M1 | Kinematik-Port und Parität (ca. 1 Sitzung) | 1000 Referenzstellungen bestehen den Vergleich aus 10.2; J2-Grenze entschieden |
+| M1 | Kinematik-Port und Parität (ca. 1 Sitzung) | 1000 Referenzstellungen bestehen den Vergleich aus 10.2; J2-Grenze entschieden. **Erfüllt 06.12.: 1004 Fälle (davon 4 singulär) × 8 Zweige, Abweichung < 1e-6 mm / 1e-9, Anzahl Lösungen in Grenzen gleich, Profil = parameter.py; Gegenprobe mit absichtlichem Fehler schlägt fehl (`npm test`)** |
 | M2 | 3D-Ansicht und Jog (ca. 2 Sitzungen) | Arm aus Grundkörpern bewegt sich mit Gelenk- und kartesischem Jog; Grenzbalken |
 | M3 | Projekt und Rückgängig (ca. 1–2 Sitzungen) | Speichern/Laden, Schema, Migration, Rückgängig für alles, Befehlspalette |
 | M4 | Aufbauen (ca. 2 Sitzungen) | Box, Zylinder, Tisch, Import STL, Gizmo, Schutzzone |

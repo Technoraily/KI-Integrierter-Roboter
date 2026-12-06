@@ -4,6 +4,7 @@
   import Grenzbalken from '../ui/Grenzbalken.svelte'
   import { profil } from '../core/robot/profil'
   import { t } from '../i18n/de-CH'
+  import { vorwaerts } from '../core/kinematics/kinematik'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -12,7 +13,11 @@
   // Stellung über die Adresse vorgeben, z. B. ?q=0,30,60,0,60,0 (für Screenshots und Tests)
   const ausAdresse = new URLSearchParams(location.search).get('q')?.split(',').map(Number)
   let winkel = $state(ausAdresse?.length === 6 && ausAdresse.every(Number.isFinite) ? ausAdresse : [0, 0, 0, 0, 0, 0])
-  let flansch = $state<[number, number, number]>([0, 0, 0])
+  // Flanschlage aus der Kinematik (M1), nicht aus der 3D-Szene
+  const flansch = $derived.by(() => {
+    const m = vorwaerts(winkel)
+    return [m[0][3], m[1][3], m[2][3]]
+  })
   let grafik = $state('')
 
   // Arbeitsstellung: J3 und J5 gebeugt, damit keine Handgelenk-Singularität (Planung 10.2a)
@@ -59,7 +64,7 @@
   </aside>
 
   <main>
-    <Viewport {winkel} onFlansch={(p) => (flansch = p)} onGrafik={(g) => (grafik = g)} />
+    <Viewport {winkel} onGrafik={(g) => (grafik = g)} />
   </main>
 
   <footer>
