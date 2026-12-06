@@ -13,6 +13,20 @@ export const de = {
   webgl2Fehlt:
     'Die 3D-Ansicht braucht WebGL2, und dieser Browser bzw. diese Grafikkarte bietet es nicht an. Grafiktreiber aktualisieren oder einen anderen Browser versuchen.',
   ansicht: { iso: 'Schräg', vorn: 'Vorn', seite: 'Seite', oben: 'Oben' },
+  jog: {
+    titel: 'Bewegen',
+    modus: 'Art der Bewegung',
+    gelenke: 'Gelenke',
+    kartesisch: 'Gerade (x y z)',
+    schritt: 'Schritt',
+    bezug: 'Bezug',
+    basis: 'Basis',
+    werkzeug: 'Werkzeug',
+    tempo: 'Tempo',
+    tastatur: 'Tastatur: Pfeile = x/y, Bild↑/↓ = z. Halten zum Fahren, Loslassen = Halt.',
+  },
+  griff: 'In 3D an den Pfeilen am Flansch ziehen (rot = x, grün = y, blau = z): der Arm folgt mit begrenztem Tempo.',
+  vorschauHinweis2: 'Nur Simulation. Kollision und Programme folgen in M4 bis M6.',
 } as const
 
 export const t = de

@@ -3,7 +3,7 @@
   // Ziehen oder Pfeiltasten (Umschalt = 10°), Zahl rechts mit fester Breite.
   import { appGrenze, grenzzustand, type Gelenk } from '../core/robot/profil'
 
-  let { gelenk, wert = $bindable() }: { gelenk: Gelenk; wert: number } = $props()
+  let { gelenk, wert, onwert }: { gelenk: Gelenk; wert: number; onwert: (w: number) => void } = $props()
 
   const [lo, hi] = $derived(appGrenze(gelenk))
   const zustand = $derived(grenzzustand(gelenk, wert))
@@ -16,7 +16,7 @@
   let balken: HTMLDivElement
 
   function setzen(v: number) {
-    wert = Math.round(Math.min(hi, Math.max(lo, v)) * 10) / 10
+    onwert(Math.round(Math.min(hi, Math.max(lo, v)) * 10) / 10)
   }
 
   function ausZeiger(e: PointerEvent) {
@@ -44,7 +44,6 @@
 </script>
 
 <div class="zeile" data-zustand={zustand}>
-  <span class="name">{gelenk.name}</span>
   <div
     class="balken"
     bind:this={balken}
@@ -65,19 +64,13 @@
     <div class="null"></div>
     <div class="marke"></div>
   </div>
-  <span class="zahl wert">{fmt(wert)}<span class="leise">°</span></span>
-  <span class="zahl bereich leise">{String(gelenk.min).replace("-", "−")}…{gelenk.max}</span>
 </div>
 
 <style>
   .zeile {
-    display: grid;
-    grid-template-columns: 22px 1fr 52px 64px;
-    align-items: center;
-    gap: 8px;
-    height: 28px;
+    display: block;
+    flex: 1;
   }
-  .name { font-weight: 600; }
   .balken {
     position: relative;
     height: 14px;
@@ -115,7 +108,4 @@
   }
   .zeile[data-zustand='nahe'] .marke { background: var(--warnung); }
   .zeile[data-zustand='grenze'] .marke { background: var(--fehler); }
-  .zeile[data-zustand='grenze'] .wert { color: var(--fehler); }
-  .wert { font-size: 13px; }
-  .bereich { font-size: 11px; }
 </style>

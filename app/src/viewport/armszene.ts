@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { profil, grenzzustand, type Grenzzustand } from '../core/robot/profil'
 
 // Welt: z nach oben, Ursprung = J1-Achse auf der Tischfläche, Einheit mm (Planung 10.2a).
@@ -49,6 +50,11 @@ export class ArmSzene {
   private flansch = new THREE.Group()
   private beobachter: ResizeObserver
   private bildAngefordert = false
+  private griff = new THREE.Object3D()
+  private griffSteuerung: TransformControls
+  private ziehtGriff = false
+  /** 3D-Griff: Zielpunkt beim Ziehen (mm, Welt), null beim Loslassen */
+  onGriff: (p: [number, number, number] | null) => void = () => {}
 
   constructor(private behaelter: HTMLElement, canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true })
@@ -68,6 +74,26 @@ export class ArmSzene {
 
     this.bauUmgebung()
     this.bauArm()
+
+    // 3D-Griff am Flansch: nur Verschieben, Drehen folgt später
+    this.szene.add(this.griff)
+    this.griffSteuerung = new TransformControls(this.kamera, canvas)
+    this.griffSteuerung.setMode('translate')
+    this.griffSteuerung.setSize(0.7)
+    this.griffSteuerung.attach(this.griff)
+    this.szene.add(this.griffSteuerung.getHelper())
+    this.griffSteuerung.addEventListener('change', () => this.zeichnen())
+    this.griffSteuerung.addEventListener('dragging-changed', (e) => {
+      this.ziehtGriff = Boolean(e.value)
+      this.steuerung.enabled = !this.ziehtGriff
+      if (!this.ziehtGriff) {
+        this.onGriff(null)
+        this.griffAufFlansch()
+      }
+    })
+    this.griffSteuerung.addEventListener('objectChange', () => {
+      if (this.ziehtGriff) this.onGriff([this.griff.position.x, this.griff.position.y, this.griff.position.z])
+    })
 
     this.beobachter = new ResizeObserver(() => this.groesse())
     this.beobachter.observe(behaelter)
@@ -177,7 +203,13 @@ export class ArmSzene {
         zustand === 'grenze' ? FARBE_GRENZE : zustand === 'nahe' ? FARBE_NAHE : FARBE_GELENK,
       )
     })
+    if (!this.ziehtGriff) this.griffAufFlansch()
     this.zeichnen()
+  }
+
+  private griffAufFlansch() {
+    this.szene.updateMatrixWorld(true)
+    this.flansch.getWorldPosition(this.griff.position)
   }
 
   /** Lage des Flansches in Weltkoordinaten, mm. */
@@ -231,6 +263,7 @@ export class ArmSzene {
 
   aufraeumen() {
     this.beobachter.disconnect()
+    this.griffSteuerung.dispose()
     this.steuerung.dispose()
     this.renderer.dispose()
   }

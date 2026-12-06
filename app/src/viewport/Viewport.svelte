@@ -3,8 +3,9 @@
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
 
-  let { winkel, onGrafik }: {
+  let { winkel, onGrafik, onGriff }: {
     winkel: number[]
+    onGriff: (p: [number, number, number] | null) => void
     onGrafik: (info: string) => void
   } = $props()
 
@@ -16,6 +17,7 @@
   onMount(() => {
     try {
       szene = new ArmSzene(behaelter, canvas)
+      szene.onGriff = (p) => onGriff(p)
       onGrafik(szene.grafikInfo())
     } catch {
       fehlt = true

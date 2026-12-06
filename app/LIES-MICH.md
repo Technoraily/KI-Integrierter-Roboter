@@ -23,4 +23,12 @@ Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusät
 - `npm test`: Kinematik TypeScript gegen Python (`fixtures/kinematik.json`, 1004 Stellungen × 8 Lösungszweige) und Roboterprofil gegen `parameter.py`.
 - Referenz neu erzeugen, wenn sich `software/roboterarm` ändert: `python app/tools/gen_fixtures.py` (aus dem Repo-Ordner).
 
+## Bewegen (M2)
+
+- Links «Bewegen»: **Gelenke** oder **Gerade (x y z)**. Pfeiltasten ◀ ▶ gedrückt halten = fahren, loslassen = sanft halten.
+- Schritt 0,1 / 1 / 10 fährt pro Klick genau so weit; ∞ = stufenlos.
+- Tastatur im Modus «Gerade»: Pfeile = x/y, Bild↑/↓ = z, Esc = Halt.
+- In 3D an den Pfeilen am Flansch ziehen: der Arm folgt.
+- Oberflächentests: `npm run test:e2e` (nutzt Microsoft Edge).
+
 Noch **nicht**: Kollision, Programme, Simulation über die Zeit, Hardware.

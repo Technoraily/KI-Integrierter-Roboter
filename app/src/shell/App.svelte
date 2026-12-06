@@ -1,30 +1,87 @@
 <script lang="ts">
   import Schrittleiste from './Schrittleiste.svelte'
+  import Meldungsleiste from './Meldungsleiste.svelte'
   import Viewport from '../viewport/Viewport.svelte'
-  import Grenzbalken from '../ui/Grenzbalken.svelte'
+  import JogPanel from '../features/jog/JogPanel.svelte'
   import { profil } from '../core/robot/profil'
+  import { Jog, type Meldung } from '../core/jog/jog'
   import { t } from '../i18n/de-CH'
-  import { vorwaerts } from '../core/kinematics/kinematik'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
 
-  let schritt = $state(0)
-  // Stellung über die Adresse vorgeben, z. B. ?q=0,30,60,0,60,0 (für Screenshots und Tests)
-  const ausAdresse = new URLSearchParams(location.search).get('q')?.split(',').map(Number)
-  let winkel = $state(ausAdresse?.length === 6 && ausAdresse.every(Number.isFinite) ? ausAdresse : [0, 0, 0, 0, 0, 0])
-  // Flanschlage aus der Kinematik (M1), nicht aus der 3D-Szene
-  const flansch = $derived.by(() => {
-    const m = vorwaerts(winkel)
-    return [m[0][3], m[1][3], m[2][3]]
-  })
-  let grafik = $state('')
-
   // Arbeitsstellung: J3 und J5 gebeugt, damit keine Handgelenk-Singularität (Planung 10.2a)
   const ARBEIT = [0, 30, 60, 0, 60, 0]
 
-  const fmt = (v: number) => v.toFixed(1).replace('.', ',').replace('-', '−')
+  // Stellung über die Adresse vorgeben, z. B. ?q=0,30,60,0,60,0 (für Screenshots und Tests)
+  const ausAdresse = new URLSearchParams(location.search).get('q')?.split(',').map(Number)
+  const start = ausAdresse?.length === 6 && ausAdresse.every(Number.isFinite) ? ausAdresse : [0, 0, 0, 0, 0, 0]
+
+  const jog = new Jog(start)
+  let schritt = $state(0)
+  let winkel = $state([...start])
+  let meldung = $state<Meldung | null>(null)
+  let grafik = $state('')
+
+  // Bewegungstakt: läuft nur, solange sich etwas bewegt
+  let takt = 0
+  let zuletzt = 0
+  function laufe(jetzt: number) {
+    const dt = zuletzt ? (jetzt - zuletzt) / 1000 : 1 / 60
+    zuletzt = jetzt
+    if (jog.takt(dt)) winkel = [...jog.q]
+    meldung = jog.meldung
+    if (jog.aktiv()) takt = requestAnimationFrame(laufe)
+    else {
+      takt = 0
+      zuletzt = 0
+    }
+  }
+  function anstossen() {
+    meldung = jog.meldung
+    if (!takt) takt = requestAnimationFrame(laufe)
+  }
+
+  function stellung(q: number[]) {
+    jog.setzeStellung(q)
+    winkel = [...jog.q]
+    meldung = null
+  }
+
+  function griff(p: [number, number, number] | null) {
+    jog.folge(p)
+    anstossen()
+  }
+
+  // Tastatur (Planung 6.5): Pfeile x/y, Bild↑/↓ z; nur im Modus «Gerade»
+  const TASTEN: Record<string, [number, 1 | -1]> = {
+    ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], PageUp: [2, 1], PageDown: [2, -1],
+  }
+  function taste(e: KeyboardEvent, runter: boolean) {
+    const ziel = e.target as HTMLElement
+    if (ziel.closest('input, textarea, [role="slider"], [contenteditable]')) return
+    if (e.key === 'Escape') {
+      jog.halt(true)
+      anstossen()
+      return
+    }
+    const b = TASTEN[e.key]
+    if (!b || jog.modus !== 'kartesisch') return
+    e.preventDefault()
+    if (e.repeat) return
+    if (runter) {
+      jog.druecke(b[0], b[1])
+      anstossen()
+    } else jog.loslassen(b[0])
+  }
+  // Fenster verliert den Fokus: sofort halten (Planung 7.3)
+  function fokusWeg() {
+    jog.halt(true)
+    anstossen()
+  }
 </script>
+
+<svelte:window onkeydown={(e) => taste(e, true)} onkeyup={(e) => taste(e, false)} onblur={fokusWeg} />
 
 <div class="fenster">
   <header>
@@ -39,32 +96,18 @@
       <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
     </section>
 
-    <section>
-      <div class="kopf">
-        <h2>{t.gelenke}</h2>
-        <div class="knoepfe">
-          <button onclick={() => (winkel = [0, 0, 0, 0, 0, 0])}>{t.nullstellung}</button>
-          <button onclick={() => (winkel = [...ARBEIT])}>{t.arbeitsstellung}</button>
-        </div>
-      </div>
-      {#each profil.gelenke as g, i}
-        <Grenzbalken gelenk={g} bind:wert={winkel[i]} />
-      {/each}
+    <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} />
 
-      <dl class="lage">
-        <dt class="leise">{t.flansch}</dt>
-        <dd class="zahl">
-          {#each ['x', 'y', 'z'] as achse, i}
-            <span><span class="leise">{achse}</span> {fmt(flansch[i])}<span class="leise">&nbsp;mm</span></span>
-          {/each}
-        </dd>
-      </dl>
-      <p class="hinweis leise">{t.vorschauHinweis}</p>
+    <section class="stellungen">
+      <button onclick={() => stellung([0, 0, 0, 0, 0, 0])}>{t.nullstellung}</button>
+      <button onclick={() => stellung([...ARBEIT])}>{t.arbeitsstellung}</button>
     </section>
+    <p class="hinweis leise">{t.griff} {t.vorschauHinweis2}</p>
   </aside>
 
   <main>
-    <Viewport {winkel} onGrafik={(g) => (grafik = g)} />
+    <Viewport {winkel} onGrafik={(g) => (grafik = g)} onGriff={griff} />
+    <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; meldung = null }} />
   </main>
 
   <footer>
@@ -123,43 +166,29 @@
     font-weight: 600;
   }
   section p { margin: 0; }
-  .kopf {
+  .stellungen {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 6px;
+    gap: 6px;
   }
-  .knoepfe { display: flex; gap: 4px; }
-  .knoepfe button {
-    height: 22px;
-    padding: 0 8px;
+  .stellungen button {
+    height: 24px;
+    padding: 0 10px;
     border: 1px solid var(--linie);
     border-radius: var(--r-feld);
     background: var(--flaeche-2);
     cursor: pointer;
-    font-size: 11px;
   }
-  .knoepfe button:hover { border-color: var(--text-leise); }
-  .lage {
-    margin: 12px 0 0;
-    padding-top: 10px;
-    border-top: 1px solid var(--linie);
-  }
-  .lage dt { font-size: 11px; margin-bottom: 2px; }
-  .lage dd {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    font-size: 13px;
-  }
+  .stellungen button:hover { border-color: var(--text-leise); }
   .hinweis {
-    margin-top: 12px !important;
+    margin: 0;
+    padding: 12px;
     font-size: 11px;
     max-width: 44ch;
   }
   main {
     grid-area: ansicht;
     display: grid;
+    grid-template-rows: 1fr auto;
     min-width: 0;
     min-height: 0;
   }

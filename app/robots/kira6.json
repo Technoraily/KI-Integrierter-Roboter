@@ -3,15 +3,81 @@
   "id": "kira6",
   "name": "KI-integrierter Roboterarm (6 Achsen)",
   "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 06.12.2026)",
-  "einheiten": { "laenge": "mm", "winkel": "grad" },
-  "masse_mm": { "h_schulter": 200, "l_oberarm": 200, "l_unterarm": 190, "l_hand": 60 },
+  "einheiten": {
+    "laenge": "mm",
+    "winkel": "grad"
+  },
+  "masse_mm": {
+    "h_schulter": 200,
+    "l_oberarm": 200,
+    "l_unterarm": 190,
+    "l_hand": 60
+  },
   "reserve_grad": 2,
   "gelenke": [
-    { "name": "J1", "achse": "z", "min": -170, "max": 170, "untersetzung": 20,    "firmware": "X" },
-    { "name": "J2", "achse": "y", "min": -50,  "max": 90,  "untersetzung": 72,    "firmware": "Y" },
-    { "name": "J3", "achse": "y", "min": -135, "max": 135, "untersetzung": 70,    "firmware": "Z" },
-    { "name": "J4", "achse": "z", "min": -180, "max": 180, "untersetzung": 20,    "firmware": "A" },
-    { "name": "J5", "achse": "y", "min": -110, "max": 110, "untersetzung": 18.75, "firmware": "B" },
-    { "name": "J6", "achse": "z", "min": -180, "max": 180, "untersetzung": 8,     "firmware": "C" }
-  ]
+    {
+      "name": "J1",
+      "achse": "z",
+      "min": -170,
+      "max": 170,
+      "untersetzung": 20,
+      "firmware": "X"
+    },
+    {
+      "name": "J2",
+      "achse": "y",
+      "min": -50,
+      "max": 90,
+      "untersetzung": 72,
+      "firmware": "Y"
+    },
+    {
+      "name": "J3",
+      "achse": "y",
+      "min": -135,
+      "max": 135,
+      "untersetzung": 70,
+      "firmware": "Z"
+    },
+    {
+      "name": "J4",
+      "achse": "z",
+      "min": -180,
+      "max": 180,
+      "untersetzung": 20,
+      "firmware": "A"
+    },
+    {
+      "name": "J5",
+      "achse": "y",
+      "min": -110,
+      "max": 110,
+      "untersetzung": 18.75,
+      "firmware": "B"
+    },
+    {
+      "name": "J6",
+      "achse": "z",
+      "min": -180,
+      "max": 180,
+      "untersetzung": 8,
+      "firmware": "C"
+    }
+  ],
+  "motordrehzahl_u_min": 400,
+  "jog": {
+    "_hinweis": "App-Werte (Planung 6.5, 7.3): Tempo-Grenzen beim Bewegen von Hand",
+    "kartesisch_max_mm_s": 100,
+    "dreh_max_grad_s": 30,
+    "gelenk_max_grad_s": 30,
+    "rampe_s": 0.25,
+    "singularitaet": {
+      "j5_stopp_grad": 5,
+      "j5_bremsen_grad": 15,
+      "j3_stopp_grad": 5,
+      "j3_bremsen_grad": 15,
+      "mitte_stopp_mm": 30,
+      "mitte_bremsen_mm": 60
+    }
+  }
 }
