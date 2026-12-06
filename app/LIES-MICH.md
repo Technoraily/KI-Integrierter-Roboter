@@ -4,11 +4,12 @@ Planung: `../docs/app/planung.md`. Stand: **M0** (Gerüst, Oberfläche im Browse
 
 ## Starten
 
-- Windows: `starten.cmd` doppelklicken. Der Browser öffnet sich mit der App.
+- Windows, eigenes Fenster: `fenster-starten.cmd` doppelklicken (braucht Rust und die C++-Bauwerkzeuge von Visual Studio; der erste Start baut einige Minuten).
+- Windows, im Browser: `starten.cmd` doppelklicken.
 - Von Hand: `npm install` (einmal), dann `npm run dev` und die angezeigte Adresse öffnen.
 - Stellung über die Adresse vorgeben: `?q=0,30,60,0,60,0` (J1…J6 in Grad).
 
-Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) braucht es zusätzlich Rust und die C++-Bauwerkzeuge von Visual Studio; das kommt später in M0 dazu.
+Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusätzlich Rust (rustup) und «Desktopentwicklung mit C++» aus dem Visual Studio Installer.
 
 ## Was M0 kann
 
