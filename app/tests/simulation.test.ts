@@ -119,3 +119,17 @@ describe('Simulation', () => {
     expect(sim.fehler + sim.warnungen).toBeGreaterThan(0)
   })
 })
+
+describe('Pick&Place ohne Objekt', () => {
+  it('Aufnahme als freier Punkt: Warnung «greift ins Leere», aber kein Fehler', () => {
+    const p = beispiel()
+    p.punkte[0].bezug = undefined
+    p.punkte[0].lage = { xyz: [280, 0, 30], rpy: p.punkte[0].lage.rpy }
+    const ablauf = berechneAblauf(p, ARBEIT)
+    const text = ablauf.probleme.get('s_1')?.[0] ?? ''
+    expect(text).toContain('ins Leere')
+    expect(ablauf.warnungen.has(text)).toBe(true)
+    const sim = simuliere(p, ARBEIT)
+    expect(sim.meldungen.find((m) => m.was.includes('ins Leere'))?.art).toBe('warnung')
+  })
+})

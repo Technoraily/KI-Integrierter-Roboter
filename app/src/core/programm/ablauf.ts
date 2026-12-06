@@ -25,6 +25,8 @@ export interface Ablauf {
   bewegungen: Bewegung[]
   /** Probleme je Schritt-ID (Kurzprüfung), ohne Wiederholungen */
   probleme: Map<string, string[]>
+  /** Texte in «probleme», die nur Warnungen sind (Programm läuft trotzdem); alle anderen sind Fehler */
+  warnungen: Set<string>
   /** Dauer je Schritt-ID in s (Wiederholen: ganzer Block mit allen Durchgängen) */
   dauer: Map<string, number>
   gesamt: number
@@ -61,6 +63,7 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
   const bewegungen: Bewegung[] = []
   const probleme = new Map<string, string[]>()
   const dauer = new Map<string, number>()
+  const warnungen = new Set<string>()
   const punkte = new Map(p.punkte.map((x) => [x.id, x]))
   let q = [...start]
 
@@ -113,6 +116,11 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
           // Gegriffen wird das Objekt, auf dem die Aufnahme liegt (ausser dem Tisch); abgelegt auf das der Ablage
           const teil = a.bezug && p.zelle.objekte.find((o) => o.id === a.bezug && o.typ !== 'tisch')?.id
           const unten = b.bezug
+          if (!teil) {
+            const w = 'Die Aufnahme liegt auf keinem Objekt: der Greifer greift ins Leere. Punkt mit «Punkt auf Objekt setzen» oben auf das Teil legen.'
+            warnungen.add(w)
+            melde(s.id, w)
+          }
           // Liegt die Ablage auf einem Objekt (Fläche), kommt das Teil darauf: der Flansch hält das Teil an
           // seiner Oberseite, also legt er um die Höhe des Teils (Aufnahmepunkt über dessen Grundfläche) höher ab.
           // Ein freier Punkt (ohne Bezug) ist dagegen genau die Lage des Flansches beim Loslassen.
@@ -151,7 +159,7 @@ export function berechneAblauf(p: ProjektT, start: number[], aufgabe = p.aufgabe
   }
 
   const gesamt = aufgabe ? lauf(aufgabe.schritte, true) : 0
-  return { bewegungen, probleme, dauer, gesamt: runde(gesamt) }
+  return { bewegungen, probleme, warnungen, dauer, gesamt: runde(gesamt) }
 }
 
 /** Weltposition (mm) einer Stellung, für Bahnlinien. */

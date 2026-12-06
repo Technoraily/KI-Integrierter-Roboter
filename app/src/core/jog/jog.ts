@@ -64,6 +64,11 @@ export class Jog {
   /** null = stufenlos (Halten zum Fahren) */
   schritt: number | null = null
   meldung: Meldung | null = null
+  /**
+   * 3D-Griff: true = Arm springt sofort auf die gezogene Lage (nur Simulation, kein echter Arm verbunden).
+   * false = fährt mit echtem Tempo und Rampe hin (Pflicht, sobald ein echter Arm verbunden ist, M7).
+   */
+  sofortFolgen = true
 
   private kanaele: Kanal[] = Array.from({ length: 6 }, () => ({ ziel: 0, ist: 0 }))
   private auftrag: SchrittAuftrag | null = null
@@ -286,6 +291,24 @@ export class Jog {
     let w: Vek3 = [0, 0, 0]
     let kanalWeg = 0
 
+    if (this.folgeZiel && this.sofortFolgen) {
+      // Simulation: direkt zur gezogenen Lage, Drehung bleibt; nur Grenzen und Umklappen verhindern
+      const ziel = lageAus(drehung(t), this.folgeZiel)
+      this.folgeZiel = null
+      const q = this.loese(ziel)
+      if (!q) return void (this.meldung = this.grundOhneLoesung(ziel))
+      if (Math.max(...q.map((x, i) => Math.abs(x - this.q[i]))) > 45) {
+        this.meldung = {
+          art: 'warnung',
+          was: 'Dorthin müsste der Arm umklappen (andere Armhaltung).',
+          tun: 'In kleineren Schritten ziehen oder im Modus «Gelenke» umstellen.',
+        }
+        return
+      }
+      this.meldung = null
+      this.q = q
+      return
+    }
     if (this.folgeZiel) {
       const d = minus(this.folgeZiel, position(t))
       const abstand = laenge(d)

@@ -489,7 +489,7 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
   // Kurzprüfung: Probleme, die gar keine Bewegung ergeben haben
   for (const [id, liste] of ablauf.probleme) {
     const t = schrittStart.get(id) ?? 0
-    for (const was of liste) roh.push({ art: 'fehler', schritt: id, t, schluessel: `kurz${was}`, was, tun: 'Im Schritt «Programmieren» beheben.' })
+    for (const was of liste) roh.push({ art: ablauf.warnungen.has(was) ? 'warnung' : 'fehler', schritt: id, t, schluessel: `kurz${was}`, was, tun: 'Im Schritt «Programmieren» beheben.' })
   }
 
   // Gleiche Meldungen desselben Schritts zu einem Zeitbereich zusammenfassen

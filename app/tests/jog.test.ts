@@ -133,13 +133,31 @@ describe('Kartesischer Jog', () => {
     expect(j.aktiv()).toBe(false)
   })
 
-  it('3D-Griff: TCP fährt zum Zielpunkt und hält dort', () => {
+  it('3D-Griff (echter Arm): TCP fährt mit Tempo zum Zielpunkt und hält dort', () => {
     const j = new Jog(ARBEIT)
+    j.sofortFolgen = false
     const p0 = pos(j.q)
     const ziel: [number, number, number] = [p0[0] - 40, p0[1] + 60, p0[2] + 30]
     j.folge(ziel)
     laufe(j, 4)
     const p1 = pos(j.q)
     for (let i = 0; i < 3; i++) expect(p1[i]).toBeCloseTo(ziel[i], 1)
+  })
+
+  it('3D-Griff (Simulation): Arm steht nach einem Takt am Ziel, Drehung bleibt', () => {
+    const j = new Jog(ARBEIT)
+    const p0 = pos(j.q)
+    const ziel: [number, number, number] = [p0[0] - 40, p0[1] + 60, p0[2] + 30]
+    j.folge(ziel)
+    laufe(j, 0.02)
+    const p1 = pos(j.q)
+    for (let i = 0; i < 3; i++) expect(p1[i]).toBeCloseTo(ziel[i], 6)
+    expect(j.aktiv()).toBe(false)
+    // unerreichbar weit weg: Arm bleibt stehen und meldet es
+    const vorher = [...j.q]
+    j.folge([2000, 0, 300])
+    laufe(j, 0.02)
+    expect(j.q).toEqual(vorher)
+    expect(j.meldung).not.toBeNull()
   })
 })
