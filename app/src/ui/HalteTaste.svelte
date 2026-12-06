@@ -43,7 +43,7 @@
   onblur={aus}
 >
   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-    <path d={richtung < 0 ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13'} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d={richtung < 0 ? 'M11 3 L4 8 L11 13 Z' : 'M5 3 L12 8 L5 13 Z'} fill="currentColor" />
   </svg>
 </button>
 
@@ -53,15 +53,15 @@
     height: 22px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--linie);
+    border: 1px solid var(--text-leise);
     border-radius: var(--r-feld);
     background: var(--flaeche-2);
-    color: var(--text-leise);
+    color: var(--text);
     cursor: pointer;
     touch-action: none;
     user-select: none;
-    transition: color var(--dauer), border-color var(--dauer);
+    transition: border-color var(--dauer);
   }
-  button:hover { color: var(--text); border-color: var(--text-leise); }
-  button.gedrueckt { color: var(--akzent); border-color: var(--akzent); }
+  button:hover { border-color: var(--text); }
+  button.gedrueckt { background: var(--aktiv); color: var(--auf-aktiv); border-color: var(--aktiv); }
 </style>

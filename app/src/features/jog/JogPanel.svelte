@@ -98,10 +98,9 @@
 
   {#if modus === 'gelenk'}
     {#each profil.gelenke as g, i}
-      <div class="zeile gelenk" class:hervor={hervor === i} data-zustand={grenzzustand(g, q[i])} style="--gf: var(--g{i + 1})"
+      <div class="zeile gelenk" class:hervor={hervor === i} data-zustand={grenzzustand(g, q[i])}
         role="group" aria-label={g.name} onpointerenter={() => onhervor?.(i)} onpointerleave={() => onhervor?.(null)}>
-        <span class="name">{g.name}</span>
-        <span class="ballon" aria-hidden="true">{i + 1}</span>
+        <span class="ballon" title={g.name}>{i + 1}</span>
         <!-- Eigene Symbole nach ISO-7000-Logik: Drehen um die Längsachse bzw. Schwenken um eine Querachse -->
         <svg class="dreh" viewBox="0 0 20 20" aria-hidden="true">
           {#if g.achse === 'z'}
@@ -166,51 +165,65 @@
   }
   h2 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 600;
+    font: 600 16px/1.2 var(--schrift-schmal);
   }
   .optionen {
     display: flex;
     align-items: center;
     gap: 6px;
     margin-bottom: 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .zeile {
     display: grid;
     grid-template-columns: 22px 24px 1fr 24px 56px;
     align-items: center;
     gap: 6px;
-    height: 30px;
+    height: 32px;
   }
-  .name { font-weight: 600; }
-  .ballon, .dreh { display: none; }
-  .wert { font-size: 13px; }
+  .zeile.gelenk { grid-template-columns: 22px 20px 24px 1fr 24px 54px; height: 34px; }
+  .name { font: 600 14px var(--schrift-schmal); }
+  .wert { font: 600 16px var(--schrift-schmal); }
   .breit { text-align: center; }
-  .zeile[data-zustand='grenze'] .wert { color: var(--fehler); }
+  .gelenk.hervor .ballon { border-width: 2.5px; }
+  .gelenk[data-zustand='nahe'] .ballon { background: var(--warnung); color: oklch(0.21 0.004 250); border-color: oklch(0.21 0.004 250); }
+  .gelenk[data-zustand='grenze'] .ballon { background: var(--fehler); border-color: var(--fehler); color: white; }
+  .gelenk[data-zustand='grenze'] .wert { color: var(--fehler); }
+  /* Eigene Symbole: Drehen um die Längsachse bzw. Schwenken um eine Querachse (Logik nach ISO 7000) */
+  .dreh {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dreh .achse { stroke-dasharray: 3 2; stroke-width: 1.2; }
+  .dreh .voll { fill: var(--text); stroke: none; }
   .tempo {
     display: grid;
     grid-template-columns: 44px 1fr 40px 64px;
     align-items: center;
     gap: 6px;
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
-  .tempo input { accent-color: var(--akzent); }
+  .tempo input { accent-color: var(--text); }
   .klein {
     margin: 6px 0 0;
-    font-size: 11px;
+    font-size: 12px;
   }
   .lage {
     margin: 12px 0 0;
     padding-top: 10px;
     border-top: 1px solid var(--linie);
   }
-  .lage dt { font-size: 11px; margin-bottom: 2px; }
+  .lage dt { font-size: 12px; margin-bottom: 2px; }
   .lage dd {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    font-size: 13px;
+    font: 500 15px var(--schrift-schmal);
   }
 </style>

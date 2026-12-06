@@ -18,7 +18,7 @@
 <style>
   .umschalter {
     display: inline-flex;
-    border: 1px solid var(--linie);
+    border: 1px solid var(--text-leise);
     border-radius: var(--r-feld);
     overflow: hidden;
   }
@@ -28,11 +28,11 @@
     border: 0;
     background: none;
     color: var(--text-leise);
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
   button + button { border-left: 1px solid var(--linie); }
   button:hover { color: var(--text); }
-  button.an { background: var(--flaeche-2); color: var(--text); font-weight: 600; }
+  button.an { background: var(--aktiv); color: var(--auf-aktiv); font-weight: 600; }
 </style>

@@ -8,7 +8,6 @@
   import { t } from '../i18n/de-CH'
   import Typenschild from '../features/typenschild/Typenschild.svelte'
   import GelenkKarte from '../features/gelenkkarte/GelenkKarte.svelte'
-  import { stil } from '../ui/stil'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -89,19 +88,7 @@
 
 <div class="fenster">
   <header>
-    {#if stil === 'typenschild'}
-      <span class="titel"><Typenschild betrieb="Simulation" /></span>
-    {:else}
-    <span class="titel">
-      <svg class="marke" viewBox="0 0 20 20" aria-hidden="true">
-        <path class="m1" d="M10 1.5 L17.5 6 L17.5 14 L10 18.5 L2.5 14 L2.5 6 Z" />
-        <path class="m2" d="M10 1.5 L17.5 6 L10 10.5 Z" />
-        <path class="m3" d="M10 10.5 L17.5 6 L17.5 14 Z" />
-        <circle class="m4" cx="10" cy="10.5" r="2.2" />
-      </svg>
-      {t.app}
-    </span>
-    {/if}
+    <span class="titel"><Typenschild betrieb="Simulation" /></span>
     <Schrittleiste bind:aktiv={schritt} />
     <span class="modus">{t.modusSim}</span>
   </header>
@@ -112,9 +99,7 @@
       <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
     </section>
 
-    {#if stil === 'typenschild'}
-      <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
-    {/if}
+    <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
     <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
 
     <section class="stellungen">
@@ -126,13 +111,6 @@
 
   <main>
     <Viewport {winkel} onGrafik={(g) => (grafik = g)} onGriff={griff} />
-    <table class="schriftfeld" aria-hidden="true">
-      <tbody>
-        <tr><td colspan="2" class="sf-titel">{t.app}</td><td>Blatt</td><td>{t.schritte[schritt]}</td></tr>
-        <tr><td>Roboter</td><td>kira6</td><td>Masse</td><td>mm, °</td></tr>
-        <tr><td>Reichweite</td><td>450 mm</td><td>Stand</td><td>06.12.2026</td></tr>
-      </tbody>
-    </table>
     <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; meldung = null }} />
   </main>
 
@@ -159,30 +137,28 @@
     gap: 24px;
     padding: 0 12px;
     background: var(--flaeche-1);
-    border-bottom: 1px solid var(--linie);
+    border-bottom: var(--rand-stark);
   }
   .titel {
     display: flex;
     align-items: center;
     gap: 8px;
     align-self: center;
-    font-weight: 600;
-    font-size: 13px;
     width: 316px;
   }
   .modus {
     margin-left: auto;
     align-self: center;
-    font-size: 11px;
+    font: 500 13px var(--schrift-schmal);
     color: var(--text-leise);
-    border: 1px solid var(--linie);
+    border: 1px solid var(--text-leise);
     border-radius: var(--r-feld);
     padding: 2px 8px;
   }
   aside {
     grid-area: seite;
     background: var(--flaeche-1);
-    border-right: 1px solid var(--linie);
+    border-right: var(--rand-stark);
     overflow-y: auto;
   }
   section {
@@ -191,8 +167,7 @@
   }
   h2 {
     margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 600;
+    font: 600 16px/1.2 var(--schrift-schmal);
   }
   section p { margin: 0; }
   .stellungen {
@@ -202,12 +177,12 @@
   .stellungen button {
     height: 24px;
     padding: 0 10px;
-    border: 1px solid var(--linie);
+    border: 1px solid var(--text-leise);
     border-radius: var(--r-feld);
     background: var(--flaeche-2);
     cursor: pointer;
   }
-  .stellungen button:hover { border-color: var(--text-leise); }
+  .stellungen button:hover { border-color: var(--text); }
   .hinweis {
     margin: 0;
     padding: 12px;

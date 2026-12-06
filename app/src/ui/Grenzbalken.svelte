@@ -67,45 +67,49 @@
 </div>
 
 <style>
+  /* Skala wie ein Zeigerinstrument (ISA-101): Linie mit Teilstrichen alle 10 %, Zeiger als Dreieck,
+     Reserve vor der Firmware-Grenze schraffiert, Nullpunkt als langer Strich */
   .zeile {
     display: block;
     flex: 1;
   }
   .balken {
     position: relative;
-    height: 14px;
-    border-radius: var(--r-feld);
-    background: var(--flaeche-2);
+    height: 18px;
     cursor: ew-resize;
     touch-action: none;
+    background:
+      repeating-linear-gradient(90deg, var(--text-leise) 0 1px, transparent 1px 10%) 0 100% / calc(100% + 1px) 6px no-repeat,
+      linear-gradient(var(--text), var(--text)) 0 calc(100% - 6px) / 100% 1.5px no-repeat;
   }
   .reserve {
     position: absolute;
-    top: 0;
     bottom: 0;
+    height: 6px;
     width: var(--res);
-    background: repeating-linear-gradient(135deg, var(--linie) 0 2px, transparent 2px 5px);
+    background: repeating-linear-gradient(135deg, var(--text) 0 1.5px, transparent 1.5px 4px);
   }
   .reserve.links { left: 0; }
   .reserve.rechts { right: 0; }
   .null {
     position: absolute;
     left: calc(var(--n) * 100%);
-    top: 3px;
-    bottom: 3px;
-    width: 1px;
-    background: var(--text-leise);
+    bottom: 0;
+    height: 12px;
+    width: 1.5px;
+    background: var(--text);
   }
   .marke {
     position: absolute;
     left: calc(var(--a) * 100%);
-    top: -2px;
-    bottom: -2px;
-    width: 3px;
-    margin-left: -1.5px;
-    border-radius: 1px;
-    background: var(--text);
+    bottom: 7px;
+    width: 0;
+    height: 0;
+    margin-left: -6px;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid var(--text);
   }
-  .zeile[data-zustand='nahe'] .marke { background: var(--warnung); }
-  .zeile[data-zustand='grenze'] .marke { background: var(--fehler); }
+  .zeile[data-zustand='nahe'] .marke { border-top-color: var(--warnung-text); }
+  .zeile[data-zustand='grenze'] .marke { border-top-color: var(--fehler); }
 </style>

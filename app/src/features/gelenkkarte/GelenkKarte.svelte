@@ -148,7 +148,7 @@
   .schraffurlinie { stroke: var(--text-leise); stroke-width: 2; }
   .mittellinie { stroke: var(--text-leise); stroke-width: 2.5; stroke-dasharray: 34 8 4 8; fill: none; }
   .mittellinie.fein { stroke-width: 2; stroke-dasharray: 14 5 3 5; }
-  .dunkel { fill: oklch(0.3 0.004 250); stroke: var(--text); stroke-width: 3; }
+  .dunkel { fill: var(--fuss); stroke: var(--text); stroke-width: 3; }
   .schale { fill: var(--flaeche-2); stroke: var(--text); stroke-width: 3; }
   .glied { fill: none; stroke: var(--flaeche-2); stroke-linecap: butt; }
   .glied.rand { stroke: var(--text); }

@@ -37,8 +37,8 @@
     flex-direction: column;
     justify-content: center;
     padding: 0 10px;
-    background: var(--text);
-    color: var(--flaeche-2);
+    background: var(--aktiv);
+    color: var(--auf-aktiv);
   }
   .typ strong {
     font-size: 18px;
@@ -50,7 +50,7 @@
     font-weight: 500;
     color: var(--text-leise);
   }
-  .typ .klein { color: oklch(0.75 0 0); }
+  .typ .klein { color: inherit; opacity: 0.7; }
   dl {
     display: flex;
     margin: 0;

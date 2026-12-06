@@ -1,37 +1,43 @@
-/* Token-Plan aus docs/app/planung.md Kap. 8.3. Keine Verläufe, kein Violett, keine Glas-Unschärfe. */
+/* Token-Plan (docs/app/planung.md 8.3, Richtung «Typenschild», docs/app/gestaltung-recherche.md).
+   Heller neutraler Grund nach ISA-101, Farbe nur bei Abweichung: gelb nahe der Grenze, rot an der Grenze
+   und bei Fehlern. Aktives ist schwarz wie der Fuss des Arms (im Dunkeln umgekehrt). Das Rot der
+   Farbringe gehört dem Arm in 3D, nicht der Bedienung. Keine Verläufe, kein Violett, keine Glas-Unschärfe. */
 :root {
-  color-scheme: dark light;
-  --grund: oklch(0.18 0.005 70);
-  --flaeche-1: oklch(0.22 0.005 70);
-  --flaeche-2: oklch(0.26 0.005 70);
-  --linie: oklch(0.32 0.005 70);
-  --text: oklch(0.92 0.004 70);
-  --text-leise: oklch(0.68 0.005 70);
-  --akzent: oklch(0.74 0.15 62);
-  --ok: oklch(0.72 0.12 150);
-  --warnung: oklch(0.80 0.13 90);
-  --fehler: oklch(0.65 0.19 28);
+  color-scheme: light dark;
+  --grund: oklch(0.885 0.002 250);
+  --flaeche-1: oklch(0.935 0.002 250);
+  --flaeche-2: oklch(0.975 0.001 250);
+  --linie: oklch(0.76 0.003 250);
+  --text: oklch(0.21 0.004 250);
+  --text-leise: oklch(0.45 0.004 250);
+  --aktiv: var(--text); /* gedrückt, ausgewählt, aktueller Schritt */
+  --auf-aktiv: var(--flaeche-2);
+  --fuss: oklch(0.3 0.004 250); /* dunkles Achteck des Arms in Zeichnungen */
+  --warnung: oklch(0.83 0.16 90);
+  --warnung-text: oklch(0.52 0.13 85); /* Gelb als Linie/Schrift auf hellem Grund */
+  --fehler: oklch(0.55 0.21 27);
 
-  --schrift: 'IBM Plex Sans', system-ui, sans-serif;
+  --schrift: 'Barlow', system-ui, sans-serif;
+  --schrift-schmal: 'Barlow Condensed', 'Barlow', sans-serif;
   --schrift-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --r-feld: 3px;
-  --r-schwebend: 6px;
+  --r-feld: 2px;
+  --rand-stark: 1.5px solid var(--text);
   --zeile: 24px;
   --dauer: 120ms;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --grund: oklch(0.97 0.004 70);
-    --flaeche-1: oklch(0.995 0.002 70);
-    --flaeche-2: oklch(0.94 0.004 70);
-    --linie: oklch(0.86 0.004 70);
-    --text: oklch(0.22 0.005 70);
-    --text-leise: oklch(0.48 0.005 70);
-    --akzent: oklch(0.62 0.16 55);
-    --ok: oklch(0.55 0.12 150);
-    --warnung: oklch(0.62 0.14 85);
-    --fehler: oklch(0.55 0.20 28);
+    --grund: oklch(0.235 0.003 250);
+    --flaeche-1: oklch(0.275 0.003 250);
+    --flaeche-2: oklch(0.32 0.003 250);
+    --linie: oklch(0.45 0.004 250);
+    --text: oklch(0.93 0.003 250);
+    --text-leise: oklch(0.72 0.004 250);
+    --fuss: oklch(0.17 0.003 250);
+    --warnung: oklch(0.83 0.15 90);
+    --warnung-text: oklch(0.83 0.15 90);
+    --fehler: oklch(0.62 0.2 27);
   }
 }
 
@@ -49,7 +55,7 @@ html, body, #app {
 body {
   background: var(--grund);
   color: var(--text);
-  font: 400 12px/1.4 var(--schrift);
+  font: 400 13px/1.4 var(--schrift);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -60,7 +66,7 @@ button {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--akzent);
+  outline: 2px solid var(--text);
   outline-offset: 1px;
 }
 
@@ -70,3 +76,16 @@ button {
 }
 
 .leise { color: var(--text-leise); }
+
+/* Positionsnummer wie auf einer Zusammenbauzeichnung: Kreis mit Nummer */
+.ballon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font: 600 12px/1 var(--schrift-schmal);
+  font-variant-numeric: tabular-nums;
+}

@@ -2,7 +2,6 @@
   import { onMount } from 'svelte'
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
-  import { stil } from '../ui/stil'
 
   let { winkel, onGrafik, onGriff }: {
     winkel: number[]
@@ -17,7 +16,7 @@
 
   onMount(() => {
     try {
-      szene = new ArmSzene(behaelter, canvas, stil)
+      szene = new ArmSzene(behaelter, canvas)
       szene.onGriff = (p) => onGriff(p)
       onGrafik(szene.grafikInfo())
     } catch {
@@ -42,7 +41,18 @@
   {:else}
     <div class="werkzeuge" role="toolbar" aria-label="Ansicht">
       {#each ansichten as a}
-        <button onclick={() => szene?.ansicht(a)}>{t.ansicht[a]}</button>
+        <button onclick={() => szene?.ansicht(a)} title={t.ansicht[a]} aria-label={t.ansicht[a]}>
+          <!-- Würfel in Schrägansicht; gefüllt ist die Seite, auf die man schaut -->
+          <svg viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M11 2.5 L18.5 6.5 L18.5 15.5 L11 19.5 L3.5 15.5 L3.5 6.5 Z" />
+            <path d="M3.5 6.5 L11 10.5 L18.5 6.5 M11 10.5 V19.5" />
+            {#if a === 'oben'}<path class="flaeche" d="M11 2.5 L18.5 6.5 L11 10.5 L3.5 6.5 Z" />{/if}
+            {#if a === 'vorn'}<path class="flaeche" d="M11 10.5 L18.5 6.5 L18.5 15.5 L11 19.5 Z" />{/if}
+            {#if a === 'seite'}<path class="flaeche" d="M3.5 6.5 L11 10.5 L11 19.5 L3.5 15.5 Z" />{/if}
+            {#if a === 'iso'}<circle class="punkt" cx="11" cy="10.5" r="2" />{/if}
+          </svg>
+          <span>{t.ansicht[a]}</span>
+        </button>
       {/each}
     </div>
   {/if}
@@ -67,21 +77,35 @@
     top: 8px;
     right: 8px;
     display: flex;
-    border: 1px solid var(--linie);
+    border: var(--rand-stark);
     border-radius: var(--r-feld);
-    background: var(--flaeche-1);
+    background: var(--flaeche-2);
   }
   .werkzeuge button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     border: 0;
     background: none;
-    height: var(--zeile);
-    padding: 0 10px;
+    height: 28px;
+    padding: 0 9px 0 6px;
     cursor: pointer;
-    color: var(--text-leise);
-    transition: color var(--dauer), background var(--dauer);
+    color: var(--text);
+    font: 500 14px var(--schrift-schmal);
+    transition: background var(--dauer);
   }
   .werkzeuge button + button { border-left: 1px solid var(--linie); }
-  .werkzeuge button:hover { color: var(--text); background: var(--flaeche-2); }
+  .werkzeuge button:hover { background: var(--flaeche-1); }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+  .flaeche { fill: currentColor; stroke: none; }
+  .punkt { fill: currentColor; stroke: none; }
   .fehlt {
     position: absolute;
     inset: auto 24px 24px 24px;

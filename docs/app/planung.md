@@ -60,7 +60,7 @@ Der Ablauf ist **immer derselbe** und steht als Leiste oben im Fenster: *Einrich
 ### 1.4 Erfolgskriterien
 
 - Ein Nachbauer schafft das **erste Pick&Place in unter 15 Minuten** nach dem Einrichten, ohne Handbuch.
-- Kein Bildschirm hat mehr als **eine Hauptaktion** (eine Akzent-Schaltfläche).
+- Kein Bildschirm hat mehr als **eine Hauptaktion** (eine schwarz gefüllte Schaltfläche).
 - Jede Bearbeitung lässt sich **rückgängig machen**.
 - Projektdateien sind **lesbarer Text** und lassen sich mit git vergleichen.
 - Die App läuft auf **Windows, macOS und Linux** aus einer Codebasis; der Installer ist unter 30 MB.
@@ -248,7 +248,7 @@ Tastenkürzel: `1` bis `5` wechseln den Schritt, `Strg+K` öffnet die Befehlspal
 
 ### 5.6 Bildschirmskizzen
 
-Alle Skizzen zeigen dasselbe Grundgerüst; nur die Seitenleisten wechseln. Die Hauptaktion des Schritts ist mit `[[ ]]` markiert; sie ist die einzige Schaltfläche in Akzentfarbe.
+Alle Skizzen zeigen dasselbe Grundgerüst; nur die Seitenleisten wechseln. Die Hauptaktion des Schritts ist mit `[[ ]]` markiert; sie ist die einzige schwarz gefüllte Schaltfläche.
 
 **Aufbauen**
 
@@ -304,7 +304,7 @@ Alle Skizzen zeigen dasselbe Grundgerüst; nur die Seitenleisten wechseln. Die H
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-(In der App stehen statt der Textzeichen ✓ ✕ ⚠ ▶ Symbole aus dem Lucide-Satz.)
+(In der App stehen statt der Textzeichen ✓ ✕ ⚠ ▶ eigene Symbole, siehe 8.3.)
 
 ---
 
@@ -515,42 +515,43 @@ Darum verzichten wir auf genau diese Bausteine (Kap. 9) und bauen ein eigenes, k
 
 ### 8.3 Token-Plan
 
-**Farben** in OKLCH, einem Farbraum, in dem gleiche Zahlenabstände gleich hell wirken. Die neutralen Töne sind leicht warm (Farbton 70, Sättigung 0,005), damit es nicht nach Standard-Grau aussieht.
+**Richtung «Typenschild»** (Entscheid 06.12.2026 nach Recherche, `docs/app/gestaltung-recherche.md`; ersetzt den ersten Plan mit warmem Schwarz, Orange-Akzent, IBM Plex und Lucide, der nach KI-Standard aussah). Alles leitet sich aus dem Produkt ab: dem gedruckten Arm, Typenschildern, Zusammenbauzeichnungen und der Norm ISA-101 für Bedienoberflächen in Anlagen.
 
-| Token | Dunkel | Hell | Verwendung |
+**Farben** in OKLCH. Neutral, leicht kühl (Farbton 250). Hell ist der Standard (ISA-101), Dunkel folgt der Einstellung des Betriebssystems.
+
+| Token | Hell | Dunkel | Verwendung |
 |---|---|---|---|
-| `--grund` | oklch(0.18 0.005 70) | oklch(0.97 0.004 70) | Fensterhintergrund |
-| `--flaeche-1` | oklch(0.22 0.005 70) | oklch(0.995 0.002 70) | Panels |
-| `--flaeche-2` | oklch(0.26 0.005 70) | oklch(0.94 0.004 70) | Eingabefelder, Hover |
-| `--linie` | oklch(0.32 0.005 70) | oklch(0.86 0.004 70) | 1-px-Trennlinien |
-| `--text` | oklch(0.92 0.004 70) | oklch(0.22 0.005 70) | Haupttext |
-| `--text-leise` | oklch(0.68 0.005 70) | oklch(0.48 0.005 70) | Einheiten, Beschriftungen |
-| `--akzent` | oklch(0.74 0.15 62) | oklch(0.62 0.16 55) | Auswahl, Fokus, Hauptaktion (Signal-Orange wie an Werkzeugmaschinen) |
-| `--ok` | oklch(0.72 0.12 150) | oklch(0.55 0.12 150) | bereit |
-| `--warnung` | oklch(0.80 0.13 90) | oklch(0.62 0.14 85) | Warnung |
-| `--fehler` | oklch(0.65 0.19 28) | oklch(0.55 0.20 28) | Fehler, Not-Halt |
+| `--grund` | oklch(0.885 0.002 250) | oklch(0.235 0.003 250) | Fenster, 3D-Hintergrund |
+| `--flaeche-1` | oklch(0.935 0.002 250) | oklch(0.275 0.003 250) | Panels |
+| `--flaeche-2` | oklch(0.975 0.001 250) | oklch(0.32 0.003 250) | Felder, Knöpfe |
+| `--linie` | oklch(0.76 0.003 250) | oklch(0.45 0.004 250) | Trennlinien |
+| `--text` | oklch(0.21 0.004 250) | oklch(0.93 0.003 250) | Text, starke Ränder, **Aktives** |
+| `--text-leise` | oklch(0.45 0.004 250) | oklch(0.72 0.004 250) | Einheiten, Beschriftungen |
+| `--warnung` | oklch(0.83 0.16 90) | oklch(0.83 0.15 90) | nahe an einer Grenze |
+| `--fehler` | oklch(0.55 0.21 27) | oklch(0.62 0.2 27) | an der Grenze, Fehler, Not-Halt |
 
-Regeln: **eine** Akzentfarbe, nur für Auswahl, Fokus und die eine Hauptaktion pro Bildschirm. Statusfarben sind ein eigener, gedämpfter Satz. Keine Verläufe, kein Violett, keine Glas-Unschärfe. Die 3D-Ansicht hat einen ruhigen, einfarbigen Hintergrund mit Tischraster. Akzent (Orange) und Fehler (Rot) liegen im Farbton nur 30° auseinander; darum trägt jeder Fehler zusätzlich ein Symbol und Text, nie nur Farbe (auch wegen Rot-Grün-Schwäche).
+Regeln: **Farbe nur bei Abweichung.** Ausgewählt, gedrückt und der aktuelle Schritt sind schwarz unterlegt (im Dunkeln hell), wie der Fuss des Arms. Gelb und Rot bedeuten immer eine Grenze oder einen Fehler und tragen zusätzlich Symbol oder Wort. Das Rot der Farbringe gehört nur dem Arm in 3D. Keine Verläufe, kein Violett, keine Glas-Unschärfe.
 
-Der Arm in 3D ist mattgrau wie gedrucktes PETG. Gelenke, die nahe an der Grenze stehen, färben sich gelb, dann rot. Farbe trägt also Bedeutung und ist keine Dekoration.
+Der Arm in 3D ist der echte Arm aus Fusion (weisse Facettenschalen mit schwarzen Kanten, dunkler Fuss, rote Ringe). Steht ein Gelenk nahe an der Grenze, färbt sich das ganze Glied gelb, an der Grenze rot.
 
 **Schrift:**
 
-- **IBM Plex Sans** für die Oberfläche, **IBM Plex Mono** nur für G-Code, Protokoll und Textansicht. Beide sind frei (SIL-Lizenz) und werden mitgeliefert, nicht aus dem Netz geladen.
-- Grössen: 11 (Beschriftungen), 12 (Standard), 13 (Listen), 15 (Panel-Titel), 18 (Assistent-Titel). Nur die Gewichte 400 und 600.
-- Zahlen immer mit `font-variant-numeric: tabular-nums` (alle Ziffern gleich breit, damit Werte beim Ändern nicht springen), rechtsbündig, feste Nachkommastellen je Einheit: mm mit 1 Stelle (12,5 mm), Grad mit 1 Stelle, Zeit in s mit 1 Stelle.
-- Dezimalzeichen nach Sprache: Deutsch (Schweiz) mit Komma in der Anzeige; die Eingabe nimmt Komma und Punkt.
-- Normale Gross- und Kleinschreibung. Keine Grossbuchstaben-Überschriften.
+- **Barlow** (DIN-1451-Anmutung wie auf Typenschildern) für die Oberfläche, **Barlow Condensed** für Titel, Zahlen und Positionsnummern, **IBM Plex Mono** nur für G-Code, Protokoll und Textansicht. Alle frei (SIL OFL) und mitgeliefert.
+- Masse in Zeichnungen kursiv (Anmutung der Normschrift ISO 3098). Die echte Normschrift osifont ist vorgesehen, braucht aber einen Download (kein npm-Paket).
+- Grössen: 12 (Beschriftungen), 13 (Standard), 15–16 (Zahlen, Panel-Titel). Zahlen mit `tabular-nums`, feste Nachkommastellen: mm und Grad mit 1 Stelle.
+- Dezimalzeichen nach Sprache; die Eingabe nimmt Komma und Punkt. Keine Grossbuchstaben-Überschriften.
+
+**Erkennungszeichen:** Typenschild des Arms im Kopf; Positionsnummern (Kreis mit Nummer) für Gelenke und Schritte, gleich in Gelenkkarte, Liste und Schrittleiste; Gelenkkarte als Seitenansicht mit Mittellinien, schraffiertem Tisch und Masslinien; Skalen wie Zeigerinstrumente (Linie, Teilstriche, Dreieckzeiger, schraffierte Reserve).
 
 **Form und Dichte:**
 
 - Raster 4 px; Zeilenhöhe 24 px (Eigenschaften) bzw. 28 px (Listen); Panel-Innenabstand 8–12 px.
-- Rundung 3 px an Feldern und Schaltflächen, 6 px an schwebenden Fenstern. Sonst eckig.
+- Rundung 2 px an Feldern und Schaltflächen, 6 px an schwebenden Fenstern. Sonst eckig. Kopf, Seitenleiste und Werkzeugleisten mit kräftigem 1,5-px-Rand in Textfarbe.
 - Trennung durch 1-px-Linien; Schatten nur bei schwebenden Ebenen (Menüs, Dialoge).
 - Keine Karten in Karten.
 - Bedienbar ab 1280 × 720 Pixel; Panels lassen sich einklappen.
 
-**Symbole:** Lucide-Icons, 16 px, Strichstärke 1,5. Eigene Symbole für Roboterbegriffe (TCP, Gelenk, Lösungszweig) werden im gleichen Stil gezeichnet. Symbol-Schaltflächen haben immer einen Tooltip mit Kürzel.
+**Symbole:** eigene, keine Icon-Pakete. Logik nach ISO 7000 / IEC 60417 (Symbole auf Maschinen: Grundformen, eine Bedeutung je Symbol), Raster 20 px, Strich 1,3–1,5 px. Bisher: Drehen um die Längsachse, Schwenken um eine Querachse, Ansichtswürfel (gefüllte Blickseite), Tipptasten als gefüllte Dreiecke. Symbol-Schaltflächen haben immer einen Tooltip mit Kürzel.
 
 **Bewegung:** nur als Rückmeldung, 100–150 ms (Hover, Aufklappen). Keine Einblend-Animationen. Wenn das Betriebssystem «Bewegung reduzieren» meldet, werden auch diese abgeschaltet. Die 3D-Kamera fliegt bei «Auf Auswahl zoomen» in 200 ms.
 
@@ -565,7 +566,7 @@ Eigene Komponenten, klein gehalten:
 - Befehlspalette, Meldungsleiste, Zeitleiste
 - Grenzbalken (Gelenkwinkel zwischen Min und Max)
 
-Alle Bausteine sind mit der Tastatur bedienbar und haben einen sichtbaren Fokusrahmen in der Akzentfarbe. Kontrast mindestens 4,5 : 1 für Text (WCAG AA).
+Alle Bausteine sind mit der Tastatur bedienbar und haben einen sichtbaren Fokusrahmen (2 px in Textfarbe). Kontrast mindestens 4,5 : 1 für Text (WCAG AA).
 
 ### 8.5 Sprache in der Oberfläche
 
@@ -620,8 +621,8 @@ Aufbau jeder Meldung: **Was** ist los, **wo** (Schritt, Zeit, Gelenk), **was tun
 | Kollision | eigene Kapseln (grob) + three-mesh-bvh (fein) im Worker | schnell genug zum Scrubben |
 | Tastatur | tinykeys | Kürzel mit wenig Code |
 | Gamepad | Gamepad-Schnittstelle des Browsers | ohne Treiber |
-| Symbole | Lucide | einheitliche Linie, frei |
-| Schrift | IBM Plex Sans/Mono | eigenständig, technisch, frei |
+| Symbole | eigene (ISO-7000-Logik) | Lucide wirkt nach KI-Standard (Recherche 06.12.2026) |
+| Schrift | Barlow / Barlow Condensed, Plex Mono | DIN-Anmutung wie auf Typenschildern, frei |
 | Tests | Vitest, cargo test, Playwright | Einheiten, Rust, ganze Abläufe mit Screenshots |
 | Build für alle OS | GitHub Actions (tauri-action) | Windows, macOS, Linux automatisch |
 

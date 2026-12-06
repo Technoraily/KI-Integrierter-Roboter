@@ -22,39 +22,33 @@
       title="{name} (Taste {i + 1})"
       onclick={() => (aktiv = i)}
     >
-      <span class="nr">{i + 1}</span>{name}
+      <span class="ballon">{i + 1}</span>{name}
     </button>
   {/each}
 </nav>
 
 <style>
+  /* Schritte mit Positionsnummer; der aktuelle Schritt ist schwarz unterlegt */
   nav {
     display: flex;
+    gap: 2px;
     height: 100%;
   }
   button {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     border: 0;
-    border-bottom: 2px solid transparent;
     background: none;
-    padding: 0 14px;
-    font-size: 13px;
+    padding: 0 14px 0 8px;
+    font: 500 15px var(--schrift-schmal);
     color: var(--text-leise);
     cursor: pointer;
     transition: color var(--dauer);
   }
   button:hover { color: var(--text); }
   button.aktiv {
-    color: var(--text);
-    font-weight: 600;
-    border-bottom-color: var(--akzent);
-  }
-  .nr {
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-leise);
-    font-weight: 400;
+    background: var(--aktiv);
+    color: var(--auf-aktiv);
   }
 </style>
