@@ -408,8 +408,19 @@ export class ArmSzene {
     const istTisch = ziel && zelle.objekte.find((o) => o.id === auswahl)?.typ === 'tisch'
     if (ziel && !istTisch) this.objektSteuerung.attach(ziel)
     else this.objektSteuerung.detach()
-    this.griffSteuerung.enabled = !bearbeiten
-    this.griffSteuerung.getHelper().visible = !bearbeiten
+    this.armGriffZeigen()
+  }
+
+  /** Flansch-Griff aus (Schritt «Simulieren»: der Arm zeigt dort die Simulation, Ziehen hätte keine sichtbare Wirkung). */
+  private armGriffAus = false
+  setzeArmGriff(an: boolean) {
+    this.armGriffAus = !an
+    this.armGriffZeigen()
+  }
+  private armGriffZeigen() {
+    const an = !this.bearbeiten && !this.armGriffAus
+    this.griffSteuerung.enabled = an
+    this.griffSteuerung.getHelper().visible = an
     this.zeichnen()
   }
 

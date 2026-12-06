@@ -142,6 +142,7 @@
   // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
   $effect(() => {
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
+    szene?.setzeArmGriff(!simulieren)
   })
   $effect(() => {
     szene?.setzeGriffModus(griffModus)
