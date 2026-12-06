@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-const bild = (n: string) => `../../../Users/Nevio/AppData/Local/Temp/claude/s/593301833691/scratchpad/${n}.png`
+// Bilder landen in test-results/ oder im Ordner aus der Umgebungsvariable BILDER
+const bild = (n: string) => `${process.env.BILDER ?? 'test-results'}/${n}.png`
 const zahl = (s: string) => Number(s.replace('−', '-').replace(',', '.').replace(/[^\d.-]/g, ''))
 
 test('Gelenk halten bewegt den Arm, Loslassen hält an', async ({ page }) => {

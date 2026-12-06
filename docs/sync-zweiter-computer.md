@@ -30,7 +30,7 @@ Liegt im Repo als `.claude/settings.json` und kommt mit `git clone` mit – nich
    (Gleicher Pfad wie auf dem ersten Computer ist empfohlen.)
 3. **Wichtig, sonst wird die private Mailadresse öffentlich:** im Projektordner
    ```
-   git config user.name "Nevio"
+   git config user.name "Technoraily"
    git config user.email "275000754+Technoraily@users.noreply.github.com"
    ```
    Das End-Skript bricht ab, wenn hier keine noreply-Adresse steht.
