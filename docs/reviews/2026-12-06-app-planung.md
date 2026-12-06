@@ -26,3 +26,26 @@ Prüfverfahren: unabhängiger Agent, Note 1–10 (0–4 unbrauchbar, 5–7 gut m
 | 10 | Prototyp zu breit | Neues Kap. 16.0 mit dem Umfang von v0.1, Zeitschätzung je Meilenstein, eigenes Befehlsmuster statt Immer, Rückfrage zur Einheit beim Import |
 | 11 | Zu wenig Bilder | Kap. 5.6 mit Skizzen von 4 Bildschirmen, dazu Bilder für Koordinatensysteme und Lösungszweige |
 | 12 | Preise ungeprüft | als «ungeprüft, Stand Suche 12/2026» gekennzeichnet |
+
+## Runde 2 (06.12.2026): 8/10 – fertig, keine weitere Runde
+
+**Begründung:** Alle 12 Mängel aus Runde 1 sind im Dokument nachweislich umgesetzt, die Zahlen stimmen mit `parameter.py`/`kinematik.py`, die grblHAL-Echtzeitbefehle sind richtig. v0.1 ist klar genug für M0. Kein Restmangel verhindert die 8.
+
+**Restmängel und Umsetzung (Version 1.1):**
+
+| # | Mangel | Umgesetzt |
+|---|---|---|
+| 1 | Kollisionsprüfung macht Pick&Place unmöglich (Greifen, Ablegen, Nachbarglieder, Säule am Tisch) | Kap. 10.4: Tabelle «Erlaubte Berührungen» wie MoveIt |
+| 2 | Arm fällt bei Not-Aus (ohne Bremse); `$1=255` fehlt | Kap. 7.6 korrigiert («sackt ab, bis Bremse eingebaut»); 12.3 Pflichtwerte `$1=255`, `$20`, `$22`, `$10` |
+| 3 | 200 ms Vorrat zu klein; nur Zeichen gezählt | Kap. 10.3 Punkt 6: Vorrat ≥ 2 × v/a mit Zahlenbeispiel, Zeichen und Zeit getrennt (`Bf:`), `$11` |
+| 4 | Nullpunkt per «Versatz» unklar | Versatz nur in der App (`maschine.json`), Firmware in MPos, G54/G92 = 0 (7.1, 12.3) |
+| 5 | Kartesischer Jog unnötig über G93 | Kap. 7.5: mehrachsige `$J=`-Stücke, F = \|Δq\|/Δt mit Beispiel; `0x85` stoppt jeden Jog |
+| 6 | Singularität nur beim Start geprüft | Kap. 10.2a: Prüfung jedes Jog-Stücks, Tempo senken und anhalten |
+| 7 | Nachlauf zu günstig gerechnet | Kap. 7.3: Jog-Stücke 50 ms, Jog ≤ 100 mm/s, schlimmster Fall 20 mm |
+| 8 | JSON: `p_b` fehlt, Objekt-Ursprung, Tischlage, Werkzeug-Ebene | Kap. 11.2: `p_b` und Ablage ergänzt, Ursprung = Mitte Grundfläche, Tisch mit `lage`, Werkzeuge als Profil auf Projektebene |
+| 9 | Esc doppelt belegt | Kap. 7.1: Esc hält immer an, solange der Arm fährt |
+| 10 | Umfang widersprüchlich (Englisch, Assistent) | Englisch direkt nach v0.1, Sprachdateien ab v0.1; Assistent (simuliert) in 16.0 |
+| 11 | «Kraft» beim Hobby-Servo | Schliessweg/Endstellung statt Kraft (6.4, 12.4) |
+| 12 | «Einheiten» stand unter 10.2b | nach 10.2 verschoben |
+
+Hinweis Gutachter: v0.1 ca. 15–17 Sitzungen; M1 braucht vorher den Entscheid zum J2-Bereich (offene Frage 1). Nach M2 einen echten Screenshot ins Dokument.

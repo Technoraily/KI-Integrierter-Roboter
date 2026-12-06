@@ -1,6 +1,6 @@
 # Planung Steuer-App «Roboter-Studio» (Arbeitstitel)
 
-Stand 06.12.2026 · Version 1.0 · Status: Entwurf zur Freigabe
+Stand 06.12.2026 · Version 1.1 · Status: Gutachten 8/10, Entwurf zur Freigabe
 
 Dieses Dokument plant die Desktop-App, mit der man den KI-integrierten Roboterarm einrichtet, programmiert, simuliert und bedient. Sie soll so einfach sein wie Bambu Studio und so verlässlich wie Industrie-Software, und sie soll auch Nachbauer ohne Robotik-Studium verstehen. Masse und Achsdaten stammen aus `docs/parameter.md`, `software/roboterarm/parameter.py` und `docs/konzept.md`, nicht aus dem Gedächtnis.
 
@@ -358,7 +358,7 @@ Die Schrittliste ist das Programm. Jeder Schritt ist eine Zeile mit Symbol, Kurz
 | Schritt | Einfach | Erweitert |
 |---|---|---|
 | **Fahren** | Ziel-Punkt, Tempo langsam/normal/schnell | Fahrart Gelenk/linear/Kreis, Tempo mm/s oder %, Beschleunigung, Überschleifen mm |
-| **Greifer** | öffnen / schliessen; beim Schliessen über einem Objekt wird es **angehängt** und fährt in der Simulation mit, beim Öffnen wird es abgelegt | Breite mm, Kraft (Servo-Grenze), Warten bis fertig, Objekt von Hand wählen |
+| **Greifer** | öffnen / schliessen; beim Schliessen über einem Objekt wird es **angehängt** und fährt in der Simulation mit, beim Öffnen wird es abgelegt | Schliessweg bzw. Endstellung in mm (ein Hobby-Servo kann keine Kraft regeln; Kraft erst mit Strommessung, nach v0.1), Warten bis fertig, Objekt von Hand wählen |
 | **Warten** | Sekunden | auf Eingang, auf Taste am Pult |
 | **Pick&Place** | Aufnahme-Punkt, Ablage-Punkt | Anfahrhöhe, Tempo nah/fern, Greifbreite |
 | **Wiederholen** | n-mal | Raster (Zeilen × Spalten × Abstand), für Paletten |
@@ -411,11 +411,11 @@ Die Schrittliste ist das Programm. Jeder Schritt ist eine Zeile mit Symbol, Kurz
 |---|---|---|
 | 1 | **Not-Aus-Pilz** (Öffner trennt Motorspannung und meldet auf PF3, `docs/verdrahtung.md`) | ja |
 | 2 | **Endschalter** (Öffner, KW11-3Z), Firmware stoppt. **Nur ein Schalter je Achse, gedacht für die Referenzfahrt** (`docs/verdrahtung.md`): schützt nur in **eine** Richtung | ja, aber einseitig |
-| 3 | **Weiche Grenzen** in der Firmware (`$20=1`, Verfahrbereiche `$130…`). **Erst nach der Referenzfahrt aktiv.** GRBL zählt nach der Referenz in den negativen Bereich; für ±170° wird der Nullpunkt per Versatz in die Mitte gelegt | ja, nach der Referenz |
+| 3 | **Weiche Grenzen** in der Firmware (`$20=1`, Verfahrbereiche `$130…`). **Erst nach der Referenzfahrt aktiv.** GRBL zählt nach der Referenz in den negativen Bereich; Die Firmware rechnet nur in **Maschinenkoordinaten** (`MPos`, z. B. J1 von 0 bis −340°); die Umrechnung in den App-Winkel (−170…+170°) macht **nur die App** mit einem Versatz je Achse aus `maschine.json`. G54/G92 bleiben 0 (siehe 12.3) | ja, nach der Referenz |
 | 4 | **Haltebremse J2** (stromlos zu); **geplant, noch nicht gekauft** | ja, sobald eingebaut |
 | 5 | **Heartbeat** Oberfläche → Rust-Kern (Kap. 7.3) | teilweise: friert nur die Oberfläche ein, hält der Rust-Kern an; stürzt die ganze App ab, hält die Firmware bei leerem Puffer an |
 | 6 | Simulation mit Kollisionsprüfung vor jeder Fahrt | nein (vorbeugend) |
-| 7 | NOT-HALT-Taste in der App, Esc und Leertaste | nein |
+| 7 | NOT-HALT-Taste in der App, Esc und Leertaste. **Solange der Arm fährt, hält Esc immer an**, auch wenn die Befehlspalette oder ein Dialog offen ist; schliessen tut Esc nur im Stillstand | nein |
 
 Die App macht Ebene 6 und 7 und überwacht 5. Die Ebenen 1–4 liegen in Hardware und Firmware. **Vor der ersten Referenzfahrt** schützen nur der Not-Aus und die einseitigen Endschalter; darum erlaubt die App ohne Referenz nur Gelenk-Jog im Einlern-Tempo. Das steht so in der App unter «Hilfe → Sicherheit» und im Einrichtungs-Assistenten.
 
@@ -423,7 +423,7 @@ Die App macht Ebene 6 und 7 und überwacht 5. Die Ebenen 1–4 liegen in Hardwar
 
 | Betriebsart | Tempo-Grenze TCP | Wie gestartet | Wofür |
 |---|---|---|---|
-| **Einlernen** (Standard) | 250 mm/s (einstellbar tiefer, z. B. 50) | Halten zum Fahren | Jog, Punkte, Schritt für Schritt |
+| **Einlernen** (Standard) | 250 mm/s, Jog höchstens 100 mm/s (einstellbar tiefer, z. B. 50) | Halten zum Fahren | Jog, Punkte, Schritt für Schritt |
 | **Automatik** | Werte aus dem Programm, Override 10–100 % | bewusst umschalten + Bestätigung | Programm laufen lassen |
 | **Nur Simulation** | keine | – | ohne Hardware |
 
@@ -438,12 +438,13 @@ Problem: Klemmt die Oberfläche oder verliert das Fenster den Fokus, während ei
 Lösung (bewährt bei Fernsteuerungen):
 
 1. Solange gehalten wird, schickt die Oberfläche **alle 50 ms** ein Lebenszeichen an den Rust-Kern.
-2. Bleibt es **150 ms** aus, hält der Kern den Arm nach dem Verfahren in 7.5 an (Gelenk-Jog: `0x85`; kartesischer Jog: `!`, Puffer leeren).
+2. Bleibt es **150 ms** aus, hält der Kern den Arm mit `0x85` (Jog-Abbruch) an; das gilt für Gelenk- und kartesischen Jog (Kap. 7.5).
 3. Der Kern prüft das in einem eigenen Faden mit Zeitgeber, unabhängig von der Oberfläche.
 4. Fensterwechsel, Minimieren oder Bildschirmsperre beenden das Halten sofort.
-5. Beim Jog schickt der Kern nur kurze Jog-Stücke (z. B. 100 ms Fahrt) nach, solange Lebenszeichen kommen. Stirbt die ganze App, läuft höchstens das letzte Stück aus.
+5. Beim Jog schickt der Kern nur kurze Jog-Stücke von **50 ms** Fahrt nach, solange Lebenszeichen kommen. Stirbt die ganze App, läuft höchstens das letzte Stück aus.
+6. **Jog-Tempo höchstens 100 mm/s** am TCP (einstellbar tiefer). Die 250 mm/s der Betriebsart Einlernen gelten nur für «Schritt für Schritt» und Anfahrten.
 
-Beim stufenlosen Jog mit 50 mm/s fährt der Arm in 150 ms höchstens **7,5 mm** nach (50 mm/s × 0,15 s), dazu kommt der Bremsweg der Firmware-Rampe.
+**Nachlauf, schlimmster Fall:** Lebenszeichen fehlt 150 ms, dazu läuft das letzte Jog-Stück von 50 ms aus: 100 mm/s × (0,15 s + 0,05 s) = **20 mm** am TCP, dazu der Bremsweg der Firmware-Rampe. Beim üblichen Jog mit 50 mm/s sind es 50 × 0,2 = **10 mm**. Ohne die Begrenzung wären es bei 250 mm/s und 100-ms-Stücken 250 × 0,25 ≈ 62,5 mm; darum die Grenze.
 
 ### 7.4 Schutzzonen und Grenzen
 
@@ -459,10 +460,10 @@ grblHAL kennt zwei Arten von Bewegung, und sie werden unterschiedlich angehalten
 | Bewegung | Gesendet als | Anhalten |
 |---|---|---|
 | Gelenk-Jog | `$J=G91 G21 Y1.0 F…` (Jog-Befehl, eine Achse) | `0x85` (Jog-Abbruch): Firmware bremst ab und verwirft den Rest |
-| Kartesischer Jog | kurze `G93`-Blöcke (alle Achsen gleichzeitig; `$J=` kann kein G93) | wie Programmlauf |
+| Kartesischer Jog | kurze `$J=`-Stücke über **mehrere Achsen** (50 ms). Vorschub F = \|Δq\| / Δt, also die Länge des Gelenk-Schritts in Grad (alle Achsen zusammen, Wurzel aus der Quadratsumme) geteilt durch die Dauer, in °/min. Beispiel: Δq = (0,8; 0,6; 0; 0; 0; 0)° → \|Δq\| = 1,0°, Δt = 0,05 s → F = 1,0 / 0,05 × 60 = **1200**. Vorteil: `0x85` wirkt, und die Firmware prüft die weichen Grenzen, ohne Alarm auszulösen | `0x85` wie Gelenk-Jog |
 | Programmlauf | `G93`-Blöcke aus dem Planer | siehe unten |
 
-**Programmlauf und kartesischen Jog anhalten:**
+**Programmlauf anhalten:**
 
 1. `!` (Vorschub-Halt) senden: Die Firmware bremst auf der Bahn ab, ohne Schritte zu verlieren.
 2. Warten, bis der Status `Hold:0` (Halt vollständig) meldet.
@@ -476,7 +477,7 @@ Dieses Verfahren wird zuerst gegen den `SimDriver` getestet, der `!`, `~`, `0x18
 
 | Ereignis | App zeigt | Arm |
 |---|---|---|
-| Not-Aus gedrückt | rote Leiste «Not-Aus aktiv: Pilz entriegeln, dann quittieren» | stromlos, Bremse zu |
+| Not-Aus gedrückt | rote Leiste «Not-Aus aktiv: Pilz entriegeln, dann quittieren» | stromlos; Bremse J2 zu, **sobald eingebaut**. **Bis dahin sackt der Arm ab** (gemessen: J2 hält ohne Strom nur bis 6,6 Nm); Bereich unter dem Arm frei halten. Die App zeigt das im Assistenten und neben der Not-Halt-Taste |
 | Endschalter angefahren | «J3 hat den Endschalter erreicht. Arm von Hand frei drehen oder Referenzfahrt starten.» | Firmware-Alarm |
 | USB getrennt | «Verbindung verloren. Position unbekannt.» | Firmware hält bei leerem Puffer an |
 | Schritt verloren (später mit Encoder) | Abweichung in Grad, Schritt anhalten | Pause |
@@ -571,7 +572,7 @@ Alle Bausteine sind mit der Tastatur bedienbar und haben einen sichtbaren Fokusr
 - Kurze, genaue Wörter: «Punkt speichern», nicht «Position erfolgreich hinzufügen».
 - Keine Ausrufezeichen, kein «Ups», kein Werbeton.
 - Fachbegriffe beim ersten Auftreten mit Tooltip-Erklärung (TCP, Singularität, Überschleifen).
-- Sprachen: Deutsch (Schweiz) und Englisch ab v0.1, weitere über Sprachdateien.
+- Sprachen: v0.1 nur Deutsch (Schweiz), aber alle Texte von Anfang an in Sprachdateien. Englisch kommt direkt nach v0.1, weitere über weitere Sprachdateien.
 
 ### 8.6 Meldungen
 
@@ -693,6 +694,7 @@ docs/app/  planung.md, später benutzerhandbuch.md
 - **Vorwärts** (Gelenkwinkel → Lage des TCP): Kette `Rz(q1)·T(H)·Ry(q2)·T(L1)·Ry(q3)·Rz(q4)·T(L2)·Ry(q5)·T(L3)·Rz(q6)` wie in `software/roboterarm/kinematik.py`. Nullstellung: Arm senkrecht nach oben.
 - **Rückwärts** (Lage → Gelenkwinkel): geschlossene Lösung mit Kugelhandgelenk (die Achsen J4, J5, J6 schneiden sich in einem Punkt). Es gibt bis zu **8 Lösungen** (Schulter vorn/hinten × Ellbogen oben/unten × Handgelenk normal/gekippt). Sie werden nach Gelenkgrenzen gefiltert, und die nächste zur aktuellen Stellung wird gewählt.
 - **Port:** `kinematik.py` wird Zeile für Zeile nach TypeScript übertragen. Python bleibt die Referenz: `tools/gen_fixtures.py` rechnet 1000 zufällige Stellungen samt aller IK-Zweige, singulärer Fälle und einer Stellung ausser Reichweite.
+- **Einheiten:** Python rechnet in Metern und Radiant, die App in mm und Grad. Umgerechnet wird nur an der Kinematik-Grenze, nirgends sonst.
 - **Toleranz des Vergleichs:** Vorwärtsrechnung auf **10⁻⁶ mm** (Lage) und 10⁻⁹ (Drehmatrix). Bei der Rückwärtsrechnung werden **nicht die Winkel** verglichen, sondern ob Vorwärts(Rückwärts(Lage)) wieder die Lage ergibt. In Singularitäten sind q4 und q6 nämlich frei wählbar (nur ihre Summe zählt), und Python und TypeScript dürfen verschieden wählen.
 
 ### 10.2a Koordinatensysteme
@@ -720,6 +722,8 @@ docs/app/  planung.md, später benutzerhandbuch.md
 
 **Nullstellung ist eine Singularität:** In der Nullstellung (Arm senkrecht) ist J5 = 0°, J4 und J6 liegen auf einer Linie. Kartesischer Jog von hier aus würde J4 und J6 beliebig schnell drehen lassen. Die App startet kartesischen Jog darum erst, wenn |J5| ≥ 5° ist, und bietet sonst «Arbeitsstellung anfahren» an (Gelenkfahrt in eine Stellung mit J3 und J5 gebeugt).
 
+**Auch während des Jogs** prüft der Kern jedes Jog-Stück vor dem Senden: Kommt der Arm einer der drei Singularitäten aus 10.4 nahe (|J5| < 5°, Handgelenkmitte näher als 30 mm an der J1-Achse, |J3| < 5°), wird das Tempo stufenlos gesenkt und das Stück an der Grenze angehalten. Die Meldung sagt, was zu tun ist: «Hand zu gerade: J5 etwas drehen (Gelenk-Jog).»
+
 ### 10.2b Lösungszweige (Bild)
 
 ```
@@ -731,7 +735,6 @@ docs/app/  planung.md, später benutzerhandbuch.md
 ```
 
 Ein Punkt speichert seinen Zweig. Der Planer wählt bei Gelenkfahrten den gespeicherten Zweig, bei Linearfahrten den aktuellen, und meldet einen Fehler, wenn er unterwegs wechseln müsste.
-- **Einheiten:** Python rechnet in Metern und Radiant, die App in mm und Grad. Umgerechnet wird nur an der Kinematik-Grenze, nirgends sonst.
 
 ### 10.3 Vom Schritt zum Fahrblock
 
@@ -744,7 +747,10 @@ Ein Punkt speichert seinen Zweig. Der Planer wählt bei Gelenkfahrten den gespei
 4. **Zeitplan:** trapezförmiges Tempoprofil (Beschleunigen, gleichmässig, Bremsen), begrenzt durch TCP-Tempo, Gelenktempo und Beschleunigung. Das langsamste Gelenk bestimmt die Dauer.
 5. **Fahrblöcke:** je Stück ein Block mit Zielwinkeln aller Achsen und Dauer. Für grblHAL wird daraus `G93` (Vorschub als «1/Minuten für diesen Block»), damit alle Achsen gleichzeitig ankommen. In G93 braucht **jede Zeile ein eigenes `F`**. Beispiel: Block 20 ms lang → `F` = 1 / (0,020 s / 60) = 3000, Zeile `G93 G1 X12.40 Y35.10 Z… A… B… C… F3000`.
    **Doppelte Planung vermeiden:** grblHAL plant selbst Rampen. Die App plant das Tempoprofil; die Beschleunigungen in der Firmware (`$120…`) werden darum etwa 1,5-mal höher gesetzt als in der App, damit die Firmware nur glättet und nicht bremst.
-6. **Rate:** 10–50 Blöcke pro Sekunde (`docs/konzept.md`). Der Rust-Kern hält 200 ms Vorrat im Firmware-Puffer.
+6. **Rate und Vorrat:** 10–50 Blöcke pro Sekunde (`docs/konzept.md`). Die Firmware plant immer so, dass sie am Ende ihres Puffers stehen kann. Ist der Vorrat kürzer als die Bremszeit, bremst sie unterwegs ab, und der Arm ruckelt. Darum gilt: **Vorrat ≥ 2 × v_max / a_firmware** (Bremszeit mit Reserve).
+   *Zahlenbeispiel (Annahme, echte Werte aus `$110…` und `$120…`):* J2 mit 33 °/s und Firmware-Beschleunigung 200 °/s² → Bremszeit 33 / 200 = 0,17 s → Vorrat ≥ **0,33 s**, also mindestens 17 Blöcke à 20 ms. Der Kern rechnet den Vorrat aus den echten Einstellungen.
+   Der Kern begrenzt **zwei Dinge getrennt**: die **Zeichen** im Empfangspuffer (Flusskontrolle, 12.3) und die **Zeit** der gesendeten, noch nicht gefahrenen Blöcke (Summe ihrer Dauern, abgeglichen mit dem Statusfeld `Bf:` = freie Planer-Blöcke). Passt der Vorrat nicht in den Planer-Puffer, senkt der Planer das Tempo.
+   Die Ecken-Glättung der Firmware (`$11`, Junction Deviation = erlaubte Abweichung an Knickstellen) wird klein gesetzt (z. B. 0,01), weil die App die Bahn schon glatt plant.
 
 **Zahlenbeispiel Gelenktempo:** Motor 400 U/min = 2400 °/s; J2 mit Untersetzung 72 → 2400 / 72 = **33 °/s**. Bei gestrecktem Arm, L_oberarm + L_unterarm + L_hand = 450 mm, entspricht das am Flansch 450 mm × 33° × π/180 ≈ **260 mm/s**. Die Einlern-Grenze von 250 mm/s liegt also etwa bei der Höchstgeschwindigkeit von J2 allein.
 
@@ -763,6 +769,18 @@ Ein Punkt speichert seinen Zweig. Der Planer wählt bei Gelenkfahrten den gespei
 | Schutzzone | Kapsel ∩ Zone | Fehler oder Warnung |
 | Last | Moment J2/J3 aus dem Modell von `lastrechnung.py` mit Werkzeugmasse | Warnung bei Sicherheit < 1,5 |
 | Durchhang J2 | 17 Nm/° gemessen → Hinweis auf Abweichung bei voller Last | Hinweis |
+
+**Erlaubte Berührungen** (wie die «Allowed Collision Matrix» bei MoveIt): Ohne Ausnahmen wäre jedes Pick&Place rot. Nicht als Kollision gelten:
+
+| Paar | Wann erlaubt |
+|---|---|
+| benachbarte Glieder (Basis–Säule, Säule–Oberarm, Oberarm–Unterarm, Unterarm–Hand, Hand–Werkzeug) | immer (sie hängen am selben Gelenk) |
+| Basis und Säule gegen Tisch | immer (die Regel «nicht unter z = 5 mm» gilt erst ab dem Oberarm) |
+| Werkzeug gegen Greif-Objekt | ab der Anfahrhöhe über der Aufnahme bis «Greifer schliessen» |
+| gegriffenes Teil gegen Ablage-Objekt | ab der Anfahrhöhe über der Ablage bis «Greifer öffnen» |
+| gegriffenes Teil gegen Werkzeug | solange es angehängt ist |
+
+Die Liste steht im Roboterprofil (Glieder) bzw. wird vom Pick&Place-Baustein gesetzt (Objekte). Eigene Ausnahmen gibt es nur im Erweitert-Modus und werden in der Simulation gelb angezeigt.
 
 Beim Scrubben läuft nur die grobe Prüfung (Kapseln), beim Loslassen und vor dem Ausführen die feine.
 
@@ -802,20 +820,28 @@ Regeln:
   "name": "Kisten sortieren",
   "zelle": {
     "objekte": [
-      { "id": "o_tisch", "typ": "tisch", "groesse": [600, 400, 0] },
-      { "id": "o_3f", "name": "Kiste rot", "typ": "box",
+      { "id": "o_tisch", "typ": "tisch", "lage": { "xyz": [150, 0, 0], "rpy": [0, 0, 0] },
+        "groesse": [600, 400, 0] },
+      { "id": "o_3f", "name": "Würfel rot", "typ": "box",
         "lage": { "xyz": [300, 0, 0], "rpy": [0, 0, 0] },
-        "groesse": [100, 80, 60], "kollision": true },
+        "groesse": [30, 30, 30], "kollision": true },
+      { "id": "o_5c", "name": "Ablage", "typ": "box",
+        "lage": { "xyz": [200, 200, 0], "rpy": [0, 0, 0] },
+        "groesse": [100, 80, 10], "kollision": true },
       { "id": "o_7a", "name": "Halter", "typ": "modell",
         "datei": "modelle/halter.step", "lage": { "xyz": [250, -150, 0], "rpy": [0, 0, 90] } }
     ],
-    "zonen": [ { "id": "z_1", "art": "verboten", "box": [[-300, 200, 0], [-100, 400, 300]] } ],
-    "werkzeuge": [ { "id": "w_g", "name": "Greifer", "tcp": { "xyz": [0, 0, 80], "rpy": [0, 0, 0] },
-                     "masse_kg": 0.15, "breite_mm": [0, 40] } ]
+    "zonen": [ { "id": "z_1", "art": "verboten", "box": [[-300, 200, 0], [-100, 400, 300]] } ]
   },
+  "werkzeuge": [ { "id": "w_g", "profil": "greifer-servo-40", "name": "Greifer",
+                   "tcp": { "xyz": [0, 0, 80], "rpy": [0, 0, 0] },
+                   "masse_kg": 0.15, "weg_mm": [0, 40] } ],
   "punkte": [
     { "id": "p_a", "name": "Aufnahme", "bezug": "o_3f",
-      "lage": { "xyz": [0, 0, 65], "rpy": [180, 0, 0] },
+      "lage": { "xyz": [0, 0, 15], "rpy": [180, 0, 0] },
+      "zweig": { "schulter": "vorn", "ellbogen": "oben", "hand": "normal" } },
+    { "id": "p_b", "name": "Ablage", "bezug": "o_5c",
+      "lage": { "xyz": [0, 0, 25], "rpy": [180, 0, 0] },
       "zweig": { "schulter": "vorn", "ellbogen": "oben", "hand": "normal" } }
   ],
   "aufgaben": [
@@ -829,6 +855,12 @@ Regeln:
 ```
 
 (Das Beispiel ist zum Lesen kompakt gesetzt; die App schreibt eine Eigenschaft pro Zeile.)
+
+**Festlegungen zum Beispiel:**
+
+- **Weltursprung** = Schnittpunkt der J1-Achse mit der Tischoberfläche (Kap. 10.2a). Der Tisch hat darum selbst eine `lage`: Hier steht seine Mitte 150 mm vor der J1-Achse.
+- **Ursprung eines Objekts** = **Mitte seiner Grundfläche**. `p_a` mit z = 15 liegt also in halber Höhe des 30-mm-Würfels (dort greift der Greifer); `p_b` mit z = 25 liegt 15 mm über der 10 mm hohen Ablage, wo der Würfel mit seiner Mitte hinkommt.
+- **Werkzeuge** stehen auf der Ebene des Projekts, nicht in der Zelle. Wie beim Filament in Bambu Studio kommt ein Werkzeug als **Profil** aus der Bibliothek (`profil`), das Projekt speichert eine Kopie, damit es auch ohne die Bibliothek läuft.
 
 ### 11.3 Was nicht ins Projekt gehört
 
@@ -873,8 +905,9 @@ J1–J3 = X/Y/Z, J4–J6 = A/B/C, Schiene J0 = U (in mm). Die Firmware-Einheit i
 
 - 115 200 Baud über USB, wie `software/j2_test.py`; der Octopus hat natives USB und ist deutlich schneller.
 - **Flusskontrolle nach Zeichenzählung:** Der Kern weiss, wie viele Zeichen im Empfangspuffer der Firmware liegen, und schickt nur nach, was Platz hat (bewährtes GRBL-Verfahren).
-- Statusabfrage `?` mit 20 Hz; die Antwort `<Idle|MPos:…|…>` wird geparst wie in `software/j2_steuerung.html`.
+- Statusabfrage `?` mit 20 Hz; die Antwort `<Idle|MPos:…|Bf:…|…>` wird geparst wie in `software/j2_steuerung.html`. `$10` wird so gesetzt, dass **MPos** (Maschinenposition) und **Bf** (freie Puffer) gemeldet werden. Die App sendet nur in Maschinenkoordinaten, G54 und G92 bleiben 0; den App-Winkel rechnet sie selbst: *Winkel = MPos + Versatz* (Versatz je Achse in `maschine.json`, Kap. 7.1).
 - Echtzeit-Befehle (`!`, `~`, `0x18`, `0x85`, Overrides `0x90…`) gehen am Puffer vorbei sofort hinaus; das Stopp-Verfahren steht in Kap. 7.5.
+- **Pflichtwerte**, die die App beim Verbinden prüft und sonst setzt (nach Rückfrage): `$1=255` (Motoren bleiben im Stillstand bestromt; sonst schaltet grblHAL sie ab, und der Arm fällt **schon in Ruhe** herunter), `$20=1` (weiche Grenzen), `$22=1` (Referenzfahrt), `$10` wie oben.
 - Beim ersten Verbinden liest die App alle Firmware-Einstellungen (`$$`) und speichert sie mit Datum in `maschine.json`. So lässt sich ein versehentlich geänderter Wert wiederherstellen.
 - Jede Sitzung schreibt ein Protokoll (gesendet, empfangen, Zeitstempel) in den Benutzerordner, wie `software/logs/` heute. Bei Fehlern hilft das bei der Suche.
 
@@ -882,7 +915,7 @@ J1–J3 = X/Y/Z, J4–J6 = A/B/C, Schiene J0 = U (in mm). Die Firmware-Einheit i
 
 `docs/konzept.md` §3.1 sieht für den Greifer-Servo den **vorhandenen Arduino Uno** vor, `docs/werkzeugwechsler.md` einen **Raspberry Pi Pico** für Riegel und Werkzeugerkennung. Die App legt sich nicht fest: Beide sprechen dasselbe Protokoll, der Treiber heisst darum `ToolDriver` (Umsetzungen `UnoToolDriver`, `PicoToolDriver`). Welche Platine es wird, ist eine offene Frage (16.4).
 
-Eigenes kleines Zeilenprotokoll über USB, z. B. `G 20 40` (Greifer auf 20 mm, Kraft 40 %), `R 1` (Riegel zu), `ID?`. Antwort `OK`, `ERR …` oder `ID 3`. Greiferbefehle gehen erst raus, wenn grblHAL `Idle` meldet (`docs/konzept.md`).
+Eigenes kleines Zeilenprotokoll über USB, z. B. `G 20` (Greifer auf 20 mm Öffnung), `R 1` (Riegel zu), `ID?`. Antwort `OK`, `ERR …` oder `ID 3`. Greiferbefehle gehen erst raus, wenn grblHAL `Idle` meldet (`docs/konzept.md`).
 
 ---
 
@@ -955,8 +988,10 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 - Ausführen mit `SimDriver`, Not-Halt, Heartbeat
 - Rückgängig, Speichern/Laden, Befehlspalette
 - Einfach- und Erweitert-Modus
+- Einrichtungs-Assistent mit allen 10 Schritten, **simuliert** (M8)
+- Texte nur Deutsch, aber in Sprachdateien (Englisch direkt danach)
 
-**Nach v0.1:** Kreisfahrt, Wenn/Unterprogramm, zweiseitige Textansicht, Gamepad, STEP/OBJ, feine Kollision mit Netzen, Experten-Modus, Assistent mit Flashen.
+**Nach v0.1:** Englisch, Kreisfahrt, Wenn/Unterprogramm, zweiseitige Textansicht, Gamepad, STEP/OBJ, feine Kollision mit Netzen, Experten-Modus, Assistent mit Flashen.
 
 ### 16.1 Meilensteine des Prototyps (nur Simulation)
 
@@ -993,7 +1028,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 |---|---|---|
 | WebGL2 fehlt unter manchen Linux-Webviews | 3D bleibt schwarz | in M0 testen; Ersatz WebGL1 mit weniger Effekten |
 | grblHAL mit 7 Achsen auf F446 ungeprüft | Hardware-Stufe verzögert sich | Treiber neutral; Marlin als Ersatz |
-| 50 Blöcke/s zu viel für USB-seriell | Ruckeln | Blöcke im Voraus planen, Rust-Puffer 200 ms, Blocklänge anpassen |
+| 50 Blöcke/s zu viel für USB-seriell | Ruckeln | Blöcke im Voraus planen, Vorrat nach 10.3 Punkt 6 (≥ 2 × Bremszeit), Blocklänge anpassen |
 | Kollisionsprüfung zu langsam | Scrubben stockt | grob beim Scrubben, fein beim Loslassen; Worker |
 | STEP-Import gross | Speicher | im Worker, Cache, Vereinfachen anbieten |
 | Einheiten durcheinander (m/rad und mm/°) | falsche Fahrt | Umrechnung nur an einer Stelle, Tests |

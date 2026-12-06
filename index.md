@@ -47,6 +47,10 @@ Neu ist die **[Bauanleitung der Basis J1 (PDF)](docs/bauanleitung/Bauanleitung_B
 
 ![Bauanleitung Basis J1, Schritt 5](docs/bauanleitung/quellen/basis_j1/bilder/05_nabe_riemen_3m.png)
 
+### Stand: 6. Dezember 2026
+
+**Neu:** Die **Steuer-App** ist geplant ([Planungsdokument](docs/app/planung.md), Gutachten nach 2 Runden 8/10). Wie bei Bambu Studio führt ein fester Ablauf durch fünf Schritte: Einrichten, Aufbauen, Programmieren, Simulieren, Ausführen. Ausführen ist erst möglich, wenn die Simulation ohne Fehler durchgelaufen ist. Technik: Tauri 2, Svelte 5 und three.js, mit eigener Gestaltung. Der erste Prototyp (v0.1) läuft nur in der Simulation.
+
 ### Stand: 27. November 2026
 
 Die Kaufteile für die Basis mit J1 sind bestellt. Der erste Gelenktest läuft mit dem vorhandenen ESP32 (FluidNC) vom J2-Prüfstand; das Steuerboard (vorgemerkt: BTT Octopus Pro mit F446) und ein Bedienpult mit Tastern folgen später.
@@ -77,7 +81,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
 | 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile bestellt; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm offen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
-| 6–9 | Verkleidung, Elektronik, Software, Dokumentation | offen |
+| 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp (nur Simulation) als Nächstes; Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
 
 ## Motorprüfstand
