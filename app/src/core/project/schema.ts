@@ -26,6 +26,10 @@ export const Objekt = z.object({
   lage: Lage,
   groesse: vek3.optional(),
   datei: z.string().optional(),
+  /** Modell: Faktor von der Dateieinheit auf mm (1 = mm, 1000 = Meter) */
+  skala: zahl.positive().optional(),
+  /** Anzeigefarbe als #rrggbb */
+  farbe: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
   kollision: z.boolean().optional(),
 })
 
@@ -89,13 +93,16 @@ export type ProjektT = z.infer<typeof Projekt>
 export type PunktT = z.infer<typeof Punkt>
 export type ZweigT = z.infer<typeof Zweig>
 export type LageT = z.infer<typeof Lage>
+export type ObjektT = z.infer<typeof Objekt>
+export type ZoneT = z.infer<typeof Zone>
 
 export function leeresProjekt(name = 'Neues Projekt', roboter = 'kira6'): ProjektT {
   return {
     schema: AKTUELLES_SCHEMA,
     roboter,
     name,
-    zelle: { objekte: [], zonen: [] },
+    // Tisch voreingestellt (Planung 6.1): 600 × 400 mm, Mitte 150 mm vor der J1-Achse, Oberfläche z = 0
+    zelle: { objekte: [{ id: 'o_tisch', name: 'Tisch', typ: 'tisch', lage: { xyz: [150, 0, 0], rpy: [0, 0, 0] }, groesse: [600, 400, 0] }], zonen: [] },
     werkzeuge: [],
     punkte: [],
     aufgaben: [{ id: 'a_1', name: 'Hauptprogramm', schritte: [] }],

@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js'
 import { profil, grenzzustand, type Grenzzustand } from '../core/robot/profil'
+import { ZellenAnsicht } from './zellenansicht'
+import type { ProjektT } from '../core/project/schema'
 
 // Welt: z nach oben, Ursprung = J1-Achse auf der Tischfläche, Einheit mm (Planung 10.2a).
 // Kette wie software/roboterarm/kinematik.py:
@@ -38,6 +40,16 @@ export class ArmSzene {
   private bildAngefordert = false
   private griff = new THREE.Object3D()
   private griffSteuerung: TransformControls
+  /** Zelle (M4) und Griffe zum Verschieben/Drehen von Objekten im Schritt «Aufbauen» */
+  readonly zelle = new ZellenAnsicht()
+  private objektSteuerung: TransformControls
+  private ziehtObjekt = false
+  private bearbeiten = false
+  private auswahl: string | null = null
+  private druck: { x: number; y: number } | null = null
+  private griffZuletzt = 0
+  onAuswahl: (id: string | null) => void = () => {}
+  onObjektGezogen: (id: string, xyz: [number, number, number], rz: number) => void = () => {}
   private ziehtGriff = false
   /** 3D-Griff: Zielpunkt beim Ziehen (mm, Welt), null beim Loslassen */
   onGriff: (p: [number, number, number] | null) => void = () => {}
@@ -85,6 +97,33 @@ export class ArmSzene {
     this.griffSteuerung.addEventListener('objectChange', () => {
       if (this.ziehtGriff) this.onGriff([this.griff.position.x, this.griff.position.y, this.griff.position.z])
     })
+
+    // Objekt-Griffe: Fangen auf 1 mm und 5° (Planung 6.1)
+    this.szene.add(this.zelle.gruppe)
+    this.objektSteuerung = new TransformControls(this.kamera, canvas)
+    this.objektSteuerung.setSize(0.8)
+    this.objektSteuerung.setTranslationSnap(1)
+    this.objektSteuerung.setRotationSnap(THREE.MathUtils.degToRad(5))
+    this.objektSteuerung.setSpace('world')
+    this.szene.add(this.objektSteuerung.getHelper())
+    this.objektSteuerung.addEventListener('change', () => {
+      if (this.ziehtObjekt) this.zelle.rahmenNachfuehren()
+      this.zeichnen()
+    })
+    this.objektSteuerung.addEventListener('dragging-changed', (e) => {
+      this.ziehtObjekt = Boolean(e.value)
+      this.steuerung.enabled = !this.ziehtObjekt
+      // Der Griff hört vor uns auf pointerdown/-up: Zeitpunkt merken, damit der Klick nicht als Auswahl zählt
+      this.griffZuletzt = performance.now()
+      const o = this.objektSteuerung.object
+      if (!this.ziehtObjekt && o?.userData.id) {
+        const p = o.position
+        const r = (v: number) => Math.round(v * 1000) / 1000
+        this.onObjektGezogen(o.userData.id as string, [r(p.x), r(p.y), r(p.z)], r(THREE.MathUtils.radToDeg(o.rotation.z)))
+      }
+    })
+    canvas.addEventListener('pointerdown', this.drueckt)
+    canvas.addEventListener('pointerup', this.loslassen)
 
     this.beobachter = new ResizeObserver(() => this.groesse())
     this.beobachter.observe(behaelter)
@@ -136,6 +175,7 @@ export class ArmSzene {
 
     const boden = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.22 }))
     boden.receiveShadow = true
+    boden.position.z = -0.6 // knapp unter der Tischplatte (zellenansicht.ts), sonst flackert es
     this.szene.add(boden)
 
     // Weltachsen klein am Ursprung: x rot, y grün, z blau (übliche CAD-Farben)
@@ -350,6 +390,50 @@ export class ArmSzene {
     this.zeichnen()
   }
 
+  /**
+   * Zelle zeichnen. bearbeiten = Schritt «Aufbauen»: Objekte per Klick wählen, Griffe am gewählten Objekt,
+   * der Flansch-Griff ist dann ausgeblendet.
+   */
+  setzeZelle(zelle: ProjektT['zelle'], dateien: ReadonlyMap<string, ArrayBuffer>, auswahl: string | null, bearbeiten: boolean) {
+    if (this.ziehtObjekt) return // während des Ziehens nicht neu bauen
+    this.zelle.aktualisiere(zelle, dateien, bearbeiten ? auswahl : null)
+    this.bearbeiten = bearbeiten
+    this.auswahl = auswahl
+    const ziel = bearbeiten && auswahl ? this.zelle.teil(auswahl) : undefined
+    const istTisch = ziel && zelle.objekte.find((o) => o.id === auswahl)?.typ === 'tisch'
+    if (ziel && !istTisch) this.objektSteuerung.attach(ziel)
+    else this.objektSteuerung.detach()
+    this.griffSteuerung.enabled = !bearbeiten
+    this.griffSteuerung.getHelper().visible = !bearbeiten
+    this.zeichnen()
+  }
+
+  /** Griff verschiebt (x, y, z) oder dreht (nur um die Hochachse z). */
+  setzeGriffModus(modus: 'translate' | 'rotate') {
+    this.objektSteuerung.setMode(modus)
+    this.objektSteuerung.showX = modus === 'translate'
+    this.objektSteuerung.showY = modus === 'translate'
+    this.zeichnen()
+  }
+
+  private drueckt = (e: PointerEvent) => {
+    this.druck = { x: e.clientX, y: e.clientY }
+  }
+
+  private loslassen = (e: PointerEvent) => {
+    const d = this.druck
+    this.druck = null
+    if (!this.bearbeiten || !d || e.button !== 0) return
+    if (this.ziehtObjekt || this.objektSteuerung.dragging || performance.now() - this.griffZuletzt < 300) return
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return // war ein Drehen der Ansicht
+    const rect = this.renderer.domElement.getBoundingClientRect()
+    const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+    const strahl = new THREE.Raycaster()
+    strahl.setFromCamera(ndc, this.kamera)
+    const id = this.zelle.treffer(strahl)
+    if (id !== this.auswahl) this.onAuswahl(id)
+  }
+
   /** Lage des Flansches in Weltkoordinaten, mm. */
   flanschLage(): [number, number, number] {
     this.szene.updateMatrixWorld(true)
@@ -403,6 +487,9 @@ export class ArmSzene {
     this.beobachter.disconnect()
     this.dunkelAbfrage.removeEventListener('change', this.farbwechsel)
     this.griffSteuerung.dispose()
+    this.objektSteuerung.dispose()
+    this.renderer.domElement.removeEventListener('pointerdown', this.drueckt)
+    this.renderer.domElement.removeEventListener('pointerup', this.loslassen)
     this.steuerung.dispose()
     this.renderer.dispose()
   }

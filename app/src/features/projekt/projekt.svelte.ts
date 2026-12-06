@@ -7,8 +7,13 @@ import { ausText, inText } from '../../core/project/datei'
 import { lageAusMatrix, neueId, neuerPunktName, stellungFuer, zweigVon } from '../../core/project/punkte'
 import { leeresProjekt, type ProjektT } from '../../core/project/schema'
 import {
-  lesen, ordnerWaehlen, schreiben, sicherungLesen, sicherungLoeschen, sicherungSchreiben, type Ort,
+  lesen, lesenBinaer, ordnerWaehlen, schreiben, schreibenBinaer, sicherungLesen, sicherungLoeschen, sicherungSchreiben, type Ort,
 } from '../../core/project/speicher'
+import { SvelteMap } from 'svelte/reactivity'
+import type { ObjektT, ZoneT } from '../../core/project/schema'
+import { einheitRaten, modellPfad, neueZone, neuesObjekt, type ObjektTyp } from '../../core/zelle/zelle'
+import { stlGeometrie } from '../../viewport/zellenansicht'
+import { zahlText } from '../../ui/zahl'
 import { vorwaerts } from '../../core/kinematics/kinematik'
 import { profil } from '../../core/robot/profil'
 import type { Meldung } from '../../core/jog/jog'
@@ -18,6 +23,24 @@ export class Projektsteuerung {
   ort = $state<Ort | null>(null)
   nurLesen = $state(false)
   meldung = $state<Meldung | null>(null)
+  /** Gewähltes Objekt oder gewählte Zone im Schritt «Aufbauen» */
+  auswahl = $state<string | null>(null)
+  /** Inhalte importierter Modelle, Schlüssel = Pfad im Projektordner (modelle/…) */
+  readonly dateien = new SvelteMap<string, ArrayBuffer>()
+  /** Grösste Ausdehnung (Dateieinheiten) und Dreiecke je Modell, für die Eigenschaften */
+  readonly modellInfo = new SvelteMap<string, { ausdehnung: number; dreiecke: number }>()
+
+  private merkeModell(datei: string, daten: ArrayBuffer): boolean {
+    try {
+      const { geo, ausdehnung, dreiecke } = stlGeometrie(daten)
+      geo.dispose()
+      this.dateien.set(datei, daten)
+      this.modellInfo.set(datei, { ausdehnung, dreiecke })
+      return true
+    } catch {
+      return false
+    }
+  }
   private sicherungTakt = 0
 
   get projekt(): ProjektT {
@@ -47,6 +70,9 @@ export class Projektsteuerung {
       this.verlauf.ersetze(leeresProjekt('Neues Projekt', profil.id))
       this.ort = null
       this.nurLesen = false
+      this.dateien.clear()
+      this.modellInfo.clear()
+      this.auswahl = null
     })
   }
 
@@ -62,6 +88,16 @@ export class Projektsteuerung {
         this.verlauf.ersetze(r.projekt)
         this.ort = ort
         this.nurLesen = r.nurLesen
+        this.auswahl = null
+        this.dateien.clear()
+        this.modellInfo.clear()
+        const fehlen: string[] = []
+        for (const o of r.projekt.zelle.objekte) {
+          if (!o.datei || this.dateien.has(o.datei)) continue
+          const b = await lesenBinaer(ort, o.datei).catch(() => null)
+          if (!b || !this.merkeModell(o.datei, b)) fehlen.push(o.datei)
+        }
+        if (fehlen.length) return this.hinweis(`Im Projektordner fehlen ${fehlen.length === 1 ? 'die Modelldatei' : 'Modelldateien'}: ${fehlen.join(', ')}.`, 'Datei wieder in den Ordner legen und das Projekt neu öffnen, oder das Modell neu importieren.', 'warnung')
         if (r.nurLesen) this.hinweis(`Das Projekt stammt aus einer neueren App (Schema ${r.schemaDatei}) und ist nur lesend geöffnet.`, 'Die App aktualisieren, um es zu ändern.', 'warnung')
         else if (r.migriertVon !== null) {
           await schreiben(ort, text, `projekt.v${r.migriertVon}.json`)
@@ -106,6 +142,12 @@ export class Projektsteuerung {
 
   private async schreibeNach(ort: Ort): Promise<boolean> {
     try {
+      // Modelle zuerst, damit projekt.json nie auf eine fehlende Datei zeigt
+      for (const d of new Set(this.projekt.zelle.objekte.map((o) => o.datei))) {
+        const b = d ? this.dateien.get(d) : undefined
+        if (d && b && (ort !== this.ort || !(await lesenBinaer(ort, d).then((x) => x?.byteLength === b.byteLength).catch(() => false))))
+          await schreibenBinaer(ort, d, b)
+      }
       await schreiben(ort, inText(this.projekt))
       this.verlauf.alsGespeichertMarkieren()
       await sicherungLoeschen()
@@ -177,6 +219,118 @@ export class Projektsteuerung {
   wiederholen() {
     const n = this.verlauf.wiederholen()
     this.hinweis(n ? `Wiederholt: ${n}.` : 'Nichts zu wiederholen.')
+  }
+
+  // ---------- Zelle (Schritt «Aufbauen») ----------
+
+  objektHinzu(typ: Exclude<ObjektTyp, 'modell'>) {
+    let id = ''
+    this.verlauf.aendern(`${typ === 'tisch' ? 'Tisch' : typ === 'box' ? 'Box' : 'Zylinder'} hinzufügen`, (p) => {
+      const o = neuesObjekt(p, typ)
+      id = o.id
+      p.zelle.objekte.push(o)
+    })
+    this.auswahl = id
+  }
+
+  zoneHinzu() {
+    let id = ''
+    this.verlauf.aendern('Schutzzone hinzufügen', (p) => {
+      const z = neueZone(p)
+      id = z.id
+      p.zelle.zonen.push(z)
+    })
+    this.auswahl = id
+  }
+
+  /** Objekt ändern (ein Eintrag im Rückgängig-Verlauf). */
+  objektAendern(id: string, was: string, fn: (o: ObjektT) => void) {
+    this.verlauf.aendern(was, (p) => {
+      const o = p.zelle.objekte.find((x) => x.id === id)
+      if (o) fn(o)
+    })
+  }
+
+  zoneAendern(id: string, was: string, fn: (z: ZoneT) => void) {
+    this.verlauf.aendern(was, (p) => {
+      const z = p.zelle.zonen.find((x) => x.id === id)
+      if (z) fn(z)
+    })
+  }
+
+  entfernen(id: string) {
+    const name = this.projekt.zelle.objekte.find((o) => o.id === id)?.name ?? 'Schutzzone'
+    this.verlauf.aendern(`«${name}» löschen`, (p) => {
+      p.zelle.objekte = p.zelle.objekte.filter((o) => o.id !== id)
+      p.zelle.zonen = p.zelle.zonen.filter((z) => z.id !== id)
+    })
+    if (this.auswahl === id) this.auswahl = null
+  }
+
+  duplizieren(id: string) {
+    let neu = ''
+    this.verlauf.aendern('Duplizieren', (p) => {
+      const o = p.zelle.objekte.find((x) => x.id === id)
+      if (o) {
+        const { id: _alt, ...rest } = structuredClone($state.snapshot(o)) as ObjektT
+        const k = neuesObjekt(p, o.typ, { ...rest, name: o.name?.replace(/\s\d+$/, '') })
+        k.lage.xyz = [o.lage.xyz[0] + 20, o.lage.xyz[1] + 20, o.lage.xyz[2]]
+        neu = k.id
+        p.zelle.objekte.push(k)
+      }
+      const z = p.zelle.zonen.find((x) => x.id === id)
+      if (z) {
+        const k = { ...structuredClone(z), id: neueId('z', p) }
+        k.box = [[z.box[0][0] + 20, z.box[0][1] + 20, z.box[0][2]], [z.box[1][0] + 20, z.box[1][1] + 20, z.box[1][2]]]
+        neu = k.id
+        p.zelle.zonen.push(k)
+      }
+    })
+    if (neu) this.auswahl = neu
+  }
+
+  /** STL importieren (Planung 6.1): Einheit raten, im Zweifel nachfragen. */
+  async modellImportieren(datei: File) {
+    if (!/\.stl$/i.test(datei.name)) {
+      return this.hinweis(`«${datei.name}» ist keine STL-Datei.`, 'In v0.1 gehen nur STL-Dateien; OBJ und STEP folgen.', 'warnung')
+    }
+    const daten = await datei.arrayBuffer()
+    let info: { ausdehnung: number; dreiecke: number }
+    try {
+      info = stlGeometrie(daten)
+    } catch {
+      return this.hinweis(`«${datei.name}» liess sich nicht lesen.`, 'Datei im CAD-Programm neu als STL exportieren.', 'fehler')
+    }
+    const geraten = einheitRaten(info.ausdehnung)
+    let id = ''
+    this.verlauf.aendern('Modell importieren', (p) => {
+      const pfad = modellPfad(p, datei.name)
+      this.dateien.set(pfad, daten)
+      this.modellInfo.set(pfad, info)
+      const o = neuesObjekt(p, 'modell', { name: datei.name.replace(/\.[^.]+$/, ''), datei: pfad, skala: geraten.skala })
+      id = o.id
+      p.zelle.objekte.push(o)
+    })
+    this.auswahl = id
+    const mm = (s: number) => zahlText(info.ausdehnung * s)
+    const setze = (s: number) => () => {
+      this.objektAendern(id, 'Einheit des Modells', (o) => void (o.skala = s))
+      this.meldung = null
+    }
+    if (!geraten.sicher) {
+      this.hinweis(
+        `«${datei.name}» ist in der Datei ${zahlText(info.ausdehnung, 3)} Einheiten gross. Angenommen: ${geraten.einheit}, also ${mm(geraten.skala)} mm.`,
+        'Stimmt die Einheit?',
+        'hinweis',
+        [
+          { text: `${mm(1)} mm (Millimeter)`, tun: setze(1) },
+          { text: `${mm(10)} mm (Zentimeter)`, tun: setze(10) },
+          { text: `${mm(1000)} mm (Meter)`, tun: setze(1000) },
+        ],
+      )
+    } else if (info.dreiecke > 200_000) {
+      this.hinweis(`«${datei.name}» hat ${zahlText(info.dreiecke, 0)} Dreiecke; das macht die Ansicht langsam.`, 'Im CAD-Programm gröber exportieren (Vereinfachen folgt in einer späteren Version).', 'warnung')
+    } else this.hinweis(`«${datei.name}» importiert, ${mm(geraten.skala)} mm gross.`, 'Mit den Griffen an die richtige Stelle schieben.')
   }
 
   // ---------- Wiederherstellung ----------

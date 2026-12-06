@@ -21,7 +21,8 @@ type Fenster = Window & { showDirectoryPicker?: (o?: { mode?: string; id?: strin
 export async function ordnerWaehlen(titel: string): Promise<Ort | null> {
   if (istTauri()) {
     const { open } = await import('@tauri-apps/plugin-dialog')
-    const pfad = await open({ directory: true, title: titel })
+    // recursive: auch Unterordner (modelle/) gehören zum erlaubten Bereich des Dateizugriffs
+    const pfad = await open({ directory: true, recursive: true, title: titel })
     if (typeof pfad !== 'string') return null
     return { name: pfad.split(/[\/]/).filter(Boolean).at(-1) ?? pfad, ziel: pfad }
   }
@@ -64,6 +65,46 @@ export async function schreiben(ort: Ort, text: string, datei = DATEI): Promise<
   const s = await f.createWritable()
   await s.write(text)
   await s.close()
+}
+
+/** Binärdatei lesen, z. B. modelle/halter.stl; null, wenn sie fehlt. */
+export async function lesenBinaer(ort: Ort, datei: string): Promise<ArrayBuffer | null> {
+  if (typeof ort.ziel === 'string') {
+    const fs = await import('@tauri-apps/plugin-fs')
+    const pfad = pfadIn(ort.ziel, datei)
+    if (!(await fs.exists(pfad))) return null
+    const b = await fs.readFile(pfad)
+    return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer
+  }
+  try {
+    const h = await handleZu(ort.ziel, datei, false)
+    return (await h.getFile()).arrayBuffer()
+  } catch (e) {
+    if ((e as DOMException).name === 'NotFoundError' || (e as DOMException).name === 'TypeMismatchError') return null
+    throw e
+  }
+}
+
+/** Binärdatei schreiben; Unterordner werden angelegt. */
+export async function schreibenBinaer(ort: Ort, datei: string, daten: ArrayBuffer): Promise<void> {
+  if (typeof ort.ziel === 'string') {
+    const fs = await import('@tauri-apps/plugin-fs')
+    const teile = datei.split('/')
+    if (teile.length > 1) await fs.mkdir(pfadIn(ort.ziel, teile.slice(0, -1).join('/')), { recursive: true }).catch(() => {})
+    await fs.writeFile(pfadIn(ort.ziel, datei), new Uint8Array(daten))
+    return
+  }
+  const h = await handleZu(ort.ziel, datei, true)
+  const s = await h.createWritable()
+  await s.write(daten)
+  await s.close()
+}
+
+async function handleZu(ordner: FileSystemDirectoryHandle, datei: string, anlegen: boolean): Promise<FileSystemFileHandle> {
+  const teile = datei.split('/')
+  let d = ordner
+  for (const t of teile.slice(0, -1)) d = await d.getDirectoryHandle(t, { create: anlegen })
+  return d.getFileHandle(teile.at(-1)!, { create: anlegen })
 }
 
 // ---------- Wiederherstellung ----------

@@ -14,8 +14,12 @@
   import { Projektsteuerung } from '../features/projekt/projekt.svelte'
   import { befehle, kombination } from '../features/palette/befehle.svelte'
   import { matrixAusLage } from '../core/project/punkte'
+  import { zoneAus, zoneMitte } from '../core/zelle/zelle'
   import type { ArmSzene, Ansicht } from '../viewport/armszene'
   import { onMount } from 'svelte'
+  import ZellenListe from '../features/aufbauen/ZellenListe.svelte'
+  import Eigenschaften from '../features/aufbauen/Eigenschaften.svelte'
+  import Werkzeugleiste from '../features/aufbauen/Werkzeugleiste.svelte'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -35,7 +39,36 @@
   // Bewegungsmeldungen haben Vorrang vor Projektmeldungen
   const meldung = $derived(jogMeldung ?? projekt.meldung)
   let paletteOffen = $state(false)
-  let szene: ArmSzene | null = null
+  let szene = $state.raw<ArmSzene | null>(null)
+  let griffModus = $state<'translate' | 'rotate'>('translate')
+  const aufbauen = $derived(schritt === 1)
+
+  // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
+  $effect(() => {
+    szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
+  })
+  $effect(() => {
+    szene?.setzeGriffModus(griffModus)
+  })
+  function szeneBereit(s: ArmSzene) {
+    szene = s
+    s.onAuswahl = (id) => (projekt.auswahl = id)
+    s.onObjektGezogen = (id, xyz, rz) => {
+      const z = projekt.projekt.zelle.zonen.find((x) => x.id === id)
+      if (z) {
+        const m = zoneMitte(z)
+        projekt.zoneAendern(id, 'Schutzzone verschieben', (x) => void (x.box = zoneAus(xyz, m.groesse)))
+      } else projekt.objektAendern(id, griffModus === 'rotate' ? 'Drehen' : 'Verschieben', (o) => {
+        o.lage.xyz = xyz
+        if (griffModus === 'rotate') o.lage.rpy[2] = rz
+      })
+    }
+  }
+  function modellDrop(e: DragEvent) {
+    if (!aufbauen) return
+    e.preventDefault()
+    for (const f of e.dataTransfer?.files ?? []) void projekt.modellImportieren(f)
+  }
   let grafik = $state('')
   let hervor = $state<number | null>(null) // Gelenk unter der Maus, in Karte und Liste gleich
 
@@ -78,9 +111,20 @@
     const ziel = e.target as HTMLElement
     if (ziel.closest('input, textarea, [role="slider"], [contenteditable]')) return
     if (e.key === 'Escape') {
+      if (runter && aufbauen && !jog.aktiv()) projekt.auswahl = null
       jog.halt(true)
       anstossen()
       return
+    }
+    // Aufbauen: Entf löscht, V verschiebt, D dreht (nur ohne Strg/Alt)
+    if (runter && aufbauen && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      if ((e.key === 'Delete' || e.key === 'Backspace') && projekt.auswahl && !projekt.nurLesen) {
+        e.preventDefault()
+        projekt.entfernen(projekt.auswahl)
+        return
+      }
+      if (e.key === 'v' || e.key === 'V') return void (griffModus = 'translate')
+      if (e.key === 'd' || e.key === 'D') return void (griffModus = 'rotate')
     }
     const b = TASTEN[e.key]
     if (!b || jog.modus !== 'kartesisch') return
@@ -158,7 +202,7 @@
 
 <Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
 
-<div class="fenster">
+<div class="fenster" class:mit-rechts={aufbauen}>
   <header>
     <span class="titel"><Typenschild betrieb="Simulation" /></span>
     <Schrittleiste bind:aktiv={schritt} />
@@ -167,6 +211,9 @@
   </header>
 
   <aside>
+    {#if aufbauen}
+      <ZellenListe steuerung={projekt} />
+    {:else}
     <section>
       <h2>{t.schritte[schritt]}</h2>
       <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
@@ -182,12 +229,18 @@
       <button onclick={() => stellung([...ARBEIT])}>{t.arbeitsstellung}</button>
     </section>
     <p class="hinweis leise">{t.griff} {t.vorschauHinweis2}</p>
+    {/if}
   </aside>
 
-  <main>
-    <Viewport {winkel} punkte={projekt.projekt.punkte.map((p) => matrixAusLage(p.lage))} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={(s) => (szene = s)} />
+  <main ondragover={(e) => { if (aufbauen) e.preventDefault() }} ondrop={modellDrop}>
+    {#if aufbauen}<Werkzeugleiste steuerung={projekt} />{/if}
+    <Viewport {winkel} punkte={projekt.projekt.punkte.map((p) => matrixAusLage(p.lage))} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
     <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
   </main>
+
+  {#if aufbauen}
+    <Eigenschaften steuerung={projekt} modus={griffModus} onmodus={(m) => (griffModus = m)} modellInfo={(d) => projekt.modellInfo.get(d) ?? null} />
+  {/if}
 
   <footer>
     <span class="leise">{t.app} · {profil.name}</span>
@@ -205,6 +258,11 @@
     min-width: 1280px;
     min-height: 600px;
   }
+  .fenster.mit-rechts {
+    grid-template-columns: 340px 1fr 280px;
+    grid-template-areas: 'kopf kopf kopf' 'seite ansicht rechts' 'fuss fuss fuss';
+  }
+  .fenster > :global(.eigenschaften) { grid-area: rechts; min-height: 0; }
   header {
     grid-area: kopf;
     display: flex;
@@ -265,6 +323,7 @@
   }
   main {
     grid-area: ansicht;
+    position: relative;
     display: grid;
     grid-template-rows: 1fr auto;
     min-width: 0;

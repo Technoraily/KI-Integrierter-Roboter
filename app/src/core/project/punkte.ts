@@ -66,6 +66,7 @@ export function neueId(praefix: string, p: ProjektT): string {
   const belegt = new Set<string>([
     ...p.punkte.map((x) => x.id),
     ...p.zelle.objekte.map((x) => x.id),
+    ...p.zelle.zonen.map((x) => x.id),
     ...p.werkzeuge.map((x) => x.id),
     ...p.aufgaben.map((x) => x.id),
   ])
