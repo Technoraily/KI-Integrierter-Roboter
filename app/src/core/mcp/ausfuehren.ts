@@ -466,6 +466,7 @@ export function kiAufruf(werkzeug: string, eingabeRoh: unknown, k: KiKontext): K
           warnungen: sim.warnungen,
           dauer_s: r1(sim.dauer),
           start_q_grad: sim.start.map(r1),
+          last_nm: sim.last,
           freigabe: sim.fehler === 0 && sim.proben.length > 0 ? 'Programm wäre für Ausführen freigegeben (der Mensch startet es)' : 'gesperrt',
           meldungen: sim.meldungen.slice(0, 40).map((m) => ({ art: m.art, schritt: nummer.get(m.schritt) ?? m.schritt, schritt_id: m.schritt, von_s: r1(m.von), bis_s: r1(m.bis), was: m.was, tun: m.tun })),
           rechenzeit_ms: Math.round(performance.now() - t0),

@@ -22,6 +22,8 @@ export const Zweig = z.object({
 export const Objekt = z.object({
   id,
   name: z.string().optional(),
+  /** Masse in kg (für die Lastprüfung); fehlt sie, gilt ein Schätzwert je Typ */
+  masse_kg: zahl.nonnegative().optional(),
   typ: z.enum(['tisch', 'box', 'zylinder', 'palette', 'modell']),
   lage: Lage,
   groesse: vek3.optional(),

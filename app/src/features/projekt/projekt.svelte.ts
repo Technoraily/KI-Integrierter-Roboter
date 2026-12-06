@@ -5,6 +5,8 @@
 import { WERKZEUGPROFILE } from '../../core/robot/werkzeuge'
 import { Verlauf } from '../../core/history/verlauf.svelte'
 import { ausText, inText } from '../../core/project/datei'
+
+const NEULADEN = 'roboter-studio.neuladen'
 import { lageAusMatrix, lageIm, neueId, neuerPunktName, stellungVonPunkt, weltLage, zweigFuer, zweigVon, lageAufFlaeche } from '../../core/project/punkte'
 import { leeresProjekt, type ProjektT } from '../../core/project/schema'
 import {
@@ -512,7 +514,26 @@ export class Projektsteuerung {
 
   // ---------- Wiederherstellung ----------
 
+  /** Beim Neuladen des Fensters (z. B. Entwicklungsmodus): Projekt synchron in die Sitzung schreiben. */
+  merkeFuerNeuladen() {
+    try {
+      sessionStorage.setItem(NEULADEN, JSON.stringify({ text: inText(this.projekt), ungespeichert: this.verlauf.geaendert }))
+    } catch {
+      /* zu gross oder gesperrt: dann bleibt die normale Wiederherstellung */
+    }
+  }
+
   async starteAutospeichern() {
+    // Nur neu geladen (gleiche Sitzung): Projekt ohne Rückfrage zurückholen
+    const nl = sessionStorage.getItem(NEULADEN)
+    sessionStorage.removeItem(NEULADEN)
+    if (nl) {
+      const { text, ungespeichert } = JSON.parse(nl) as { text: string; ungespeichert: boolean }
+      const r = ausText(text)
+      if (r.ok) this.verlauf.ersetze(r.projekt, ungespeichert)
+      this.sicherungTakt = window.setInterval(() => void this.sichern(), 60_000)
+      return
+    }
     const s = await sicherungLesen()
     if (s) {
       const r = ausText(s.text)

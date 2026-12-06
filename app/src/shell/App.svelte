@@ -337,7 +337,10 @@
     void ki.starten().then((w) => (kiWeg = w))
     void projekt.starteAutospeichern()
     // Beim Schliessen ungesicherte Änderungen noch in die Wiederherstellung schreiben
-    const weg = () => void projekt.sichern()
+    const weg = () => {
+      projekt.merkeFuerNeuladen()
+      void projekt.sichern()
+    }
     window.addEventListener('beforeunload', weg)
     return () => {
       ab()

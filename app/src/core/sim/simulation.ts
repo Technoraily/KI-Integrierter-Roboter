@@ -16,6 +16,7 @@ import type { ProjektT } from '../project/schema'
 import { berechneAblauf, type Bewegung } from '../programm/ablauf'
 import kollision from '../../../robots/kira6_kollision.json'
 import { WERKZEUGPROFILE, werkzeugStart } from '../robot/werkzeuge'
+import { gelenkmomente, SICHERHEIT_SOLL, VERFUEGBAR, type Zusatz } from './last'
 
 export const TAKT_S = 0.02 // 50 Proben pro Sekunde, wie die Blockrate (Planung 10.3)
 const BERUEHRUNG_MM = 0.5 // Flächen, die sich nur berühren, gelten nicht als Kollision
@@ -68,6 +69,8 @@ export interface Simulation {
   /** Prüfwert über Programm, Punkte, Zelle und Start: Freigabe gilt nur dafür (Planung 5.4) */
   pruefwert: string
   start: number[]
+  /** Lastprüfung: grösstes Schwerkraftmoment je Gelenk (Nm) und verfügbares Moment */
+  last: { gelenk: number; max_nm: number; verfuegbar_nm: number; sicherheit: number }[]
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -301,6 +304,36 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
   // Werkzeug: am Flansch (zählt zur Kollision des Flanschs) oder im Ständer
   const ws = werkzeugStart(p)
   let werkzeug: { profil: string; lage: Mat4 | null } | null = ws ? { profil: ws.profil.id, lage: ws.lage && matrixAusLage(ws.lage) } : null
+  // Massen am Flansch: Werkzeug (Schwerpunkt = Mitte seiner Quader) und gegriffenes Teil (Schätzwert je Typ)
+  const MASSE_TYP: Record<string, number> = { palette: 0.15, box: 0.1, zylinder: 0.1, modell: 0.1 }
+  const objektMasse = new Map(p.zelle.objekte.map((o) => [o.id, o.masse_kg ?? MASSE_TYP[o.typ] ?? 0]))
+  const lastMax = Array(6).fill(0)
+  const mitte = (boxen: { min: number[]; max: number[] }[]): number[] => {
+    let v = 0
+    const s = [0, 0, 0]
+    for (const b of boxen) {
+      const w = (b.max[0] - b.min[0]) * (b.max[1] - b.min[1]) * (b.max[2] - b.min[2])
+      for (let k = 0; k < 3; k++) s[k] += (w * (b.min[k] + b.max[k])) / 2
+      v += w
+    }
+    return v ? s.map((x) => x / v) : [0, 0, 0]
+  }
+  const zusatz = (): Zusatz[] => {
+    const z: Zusatz[] = []
+    if (werkzeug && !werkzeug.lage) {
+      const w = WERKZEUGPROFILE[werkzeug.profil]
+      if (w) z.push({ ort: mitte(w.kollision), kg: w.masse_kg })
+    }
+    if (gegriffen) {
+      const h = objekte.get(gegriffen.id)
+      if (h) {
+        const c = [0, 1, 2].map((k) => (h.min[k] + h.max[k]) / 2)
+        const r = gegriffen.rel
+        z.push({ ort: [0, 1, 2].map((i) => r[i][0] * c[0] + r[i][1] * c[1] + r[i][2] * c[2] + r[i][3]), kg: objektMasse.get(gegriffen.id) ?? 0 })
+      }
+    }
+    return z
+  }
   let werkzeugBoxen = werkzeug && !werkzeug.lage ? (WERKZEUGPROFILE[werkzeug.profil]?.kollision ?? []) : []
   const zonen = p.zelle.zonen
   const S = profil.jog.singularitaet
@@ -358,6 +391,13 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
     }
     // Kollision (grob)
     const glieder = gliedQuader(qn, werkzeugBoxen)
+    // Lastprüfung (statisch, Sicherheit 1,5 für Beschleunigung)
+    gelenkmomente(qn, zusatz()).forEach((m, g) => {
+      if (m > lastMax[g]) lastMax[g] = m
+      const v = VERFUEGBAR[g]
+      if (m > v) fehler(`last${g}`, `Gelenk ${g + 1} braucht ${fmt(m)} Nm, der Antrieb schafft nur ${fmt(v)} Nm.`, 'Last verringern, Teil näher am Arm tragen oder anders anfahren.')
+      else if (m * SICHERHEIT_SOLL > v) warnung(`lastw${g}`, `Gelenk ${g + 1}: ${fmt(m)} Nm von ${fmt(v)} Nm, weniger als 1,5-fache Reserve für Beschleunigung.`, 'Langsamer fahren oder Last näher am Arm tragen.')
+    })
     const flansch = vorwaerts(qn)
     const teilQ = gegriffen && teilQuader(gegriffen.id, mal(flansch, gegriffen.rel))
     for (const h of hin) {
@@ -562,6 +602,7 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
     warnungen: meldungen.filter((m) => m.art === 'warnung').length,
     pruefwert: pruefwert(p, start),
     start: [...start],
+    last: lastMax.map((m, g) => ({ gelenk: g + 1, max_nm: Math.round(m * 100) / 100, verfuegbar_nm: Math.round(VERFUEGBAR[g] * 100) / 100, sicherheit: m > 0 ? Math.round((VERFUEGBAR[g] / m) * 10) / 10 : 99 })),
   }
 }
 
