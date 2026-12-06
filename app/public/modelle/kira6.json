@@ -1,0 +1,532 @@
+{
+ "schema": 1,
+ "quelle": "Fusion-Dokument «J2 Arm» (Arm_Gestaltung_V4, Basis_J1, Saeule_J2, Saeule_J2_Schalen), Export 06.12.2026",
+ "einheit": "mm",
+ "hinweis": "Koordinaten je Glied im Gelenkrahmen nach dem Gelenk (0 = Welt/fest, 1..6 = nach J1..J6), Kette wie kinematik.py",
+ "stellung_fusion_grad": [
+  0,
+  -25,
+  115,
+  0,
+  -35,
+  0
+ ],
+ "teile": [
+  {
+   "glied": 0,
+   "farbe": [
+    20,
+    20,
+    20
+   ],
+   "pos": [
+    0,
+    3024
+   ],
+   "idx": [
+    12096,
+    2016
+   ],
+   "koerper": [
+    "Riemen_3M_318_15",
+    "Riemen_GT2_240_10"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    20160,
+    996
+   ],
+   "idx": [
+    24144,
+    876
+   ],
+   "koerper": [
+    "O_Ring_50x1_5",
+    "Motor_J1_17CS04A",
+    "Endschalter_J1_KW11"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    27648,
+    10890
+   ],
+   "idx": [
+    71208,
+    8094
+   ],
+   "koerper": [
+    "Motorkasten",
+    "Sockelgehaeuse_links",
+    "Sockelgehaeuse_rechts"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    120,
+    124,
+    130
+   ],
+   "pos": [
+    103584,
+    18732
+   ],
+   "idx": [
+    178512,
+    16746
+   ],
+   "koerper": [
+    "Grundplatte",
+    "Spannring",
+    "Bock_unten",
+    "Bock_Deckel",
+    "Distanzring_unten",
+    "Scheibe_GT2_80Z",
+    "Distanzring_oben",
+    "Schalterhalter"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    245496,
+    2208
+   ],
+   "idx": [
+    254328,
+    2124
+   ],
+   "koerper": [
+    "Lager_6810_unten",
+    "Lager_6810_oben",
+    "Welle_8x72",
+    "Lager_608_unten",
+    "Lager_608_oben",
+    "Endschalter_Rolle"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    196,
+    64,
+    60
+   ],
+   "pos": [
+    262824,
+    888
+   ],
+   "idx": [
+    266376,
+    792
+   ],
+   "koerper": [
+    "Farbring_J1_links",
+    "Farbring_J1_rechts"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    200,
+    204,
+    210
+   ],
+   "pos": [
+    269544,
+    1590
+   ],
+   "idx": [
+    275904,
+    1524
+   ],
+   "koerper": [
+    "Ritzel_3M_16Z",
+    "Ritzel_GT2_20Z"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    215,
+    228,
+    236
+   ],
+   "pos": [
+    282000,
+    1188
+   ],
+   "idx": [
+    286752,
+    1056
+   ],
+   "koerper": [
+    "Motorplatte"
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    290976,
+    762
+   ],
+   "idx": [
+    294024,
+    558
+   ],
+   "koerper": [
+    "Kastenkappe"
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    296256,
+    43878
+   ],
+   "idx": [
+    471768,
+    35226
+   ],
+   "koerper": [
+    "Drehteller",
+    "Nabe_Drehteller",
+    "Platte_R",
+    "Lagerschieber_R",
+    "Platte_L",
+    "Lagerschieber_L",
+    "Riemenschutz",
+    "Querjoch",
+    "Boden",
+    "Zentrierring_D65"
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    120,
+    124,
+    130
+   ],
+   "pos": [
+    612672,
+    32820
+   ],
+   "idx": [
+    743952,
+    25998
+   ],
+   "koerper": [
+    "Doppelrad_GT2Z72_3MZ16",
+    "Scheibe_3M_Z80",
+    "Bordscheibe_Z80",
+    "Huelse_WZ_links",
+    "Huelse_WZ_rechts",
+    "Uhrfeder_Kern_Basis",
+    "Deckel_Rinne_Boden",
+    "Kabelkanal_Wange",
+    "Deckel_Kabelkanal_Wange",
+    "Motorkeil_2_0"
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    847944,
+    4452
+   ],
+   "idx": [
+    865752,
+    4236
+   ],
+   "koerper": [
+    "Anschlagschraube_M5_R",
+    "Anschlagschraube_M5_L",
+    "Gleitbuchse_SF1_0810",
+    "Lager_688ZZ_1",
+    "Lager_688ZZ_2",
+    "Achse_J2_8x133",
+    "Anlaufscheibe_8x14x0_5",
+    "Blechschraube_2_2_Kopf_1",
+    "Blechschraube_2_2_Kopf_2",
+    "Blechschraube_2_2_Kopf_3",
+    "Welle_Z_D8x124",
+    "Klemmscheibe_WZ_links",
+    "Ritzel_5M_Z18_Kauf"
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    196,
+    64,
+    60
+   ],
+   "pos": [
+    882696,
+    516
+   ],
+   "idx": [
+    884760,
+    480
+   ],
+   "koerper": [
+    "Gummiring_R",
+    "Gummiring_L"
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    886680,
+    15162
+   ],
+   "idx": [
+    947328,
+    11130
+   ],
+   "koerper": [
+    "Schale_Wange_R",
+    "Schale_Wange_L",
+    "Schale_Fuss",
+    "Schale_Ruecken"
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    991848,
+    1248
+   ],
+   "idx": [
+    996840,
+    636
+   ],
+   "koerper": [
+    "Gabel_Kern_L",
+    "Gabel_Kern_R",
+    "Oberarm_Joch"
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    999384,
+    456
+   ],
+   "idx": [
+    1001208,
+    444
+   ],
+   "koerper": [
+    "Klemmscheibe_J2"
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1002984,
+    1134
+   ],
+   "idx": [
+    1007520,
+    600
+   ],
+   "koerper": [
+    "Oberarm_Fuss",
+    "Gabel_L",
+    "Gabel_R"
+   ]
+  },
+  {
+   "glied": 3,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    1009920,
+    270
+   ],
+   "idx": [
+    1011000,
+    252
+   ],
+   "koerper": [
+    "Ring_J4"
+   ]
+  },
+  {
+   "glied": 3,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1012008,
+    606
+   ],
+   "idx": [
+    1014432,
+    270
+   ],
+   "koerper": [
+    "Unterarm_hinten"
+   ]
+  },
+  {
+   "glied": 4,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    1015512,
+    720
+   ],
+   "idx": [
+    1018392,
+    408
+   ],
+   "koerper": [
+    "Handgabel_Kern_L",
+    "Handgabel_Kern_R"
+   ]
+  },
+  {
+   "glied": 4,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1020024,
+    1224
+   ],
+   "idx": [
+    1024920,
+    588
+   ],
+   "koerper": [
+    "Unterarm_vorn",
+    "Handgabel_L",
+    "Handgabel_R"
+   ]
+  },
+  {
+   "glied": 5,
+   "farbe": [
+    196,
+    64,
+    60
+   ],
+   "pos": [
+    1027272,
+    258
+   ],
+   "idx": [
+    1028304,
+    240
+   ],
+   "koerper": [
+    "Ring_Flansch"
+   ]
+  },
+  {
+   "glied": 5,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1029264,
+    396
+   ],
+   "idx": [
+    1030848,
+    240
+   ],
+   "koerper": [
+    "Hand"
+   ]
+  },
+  {
+   "glied": 6,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    1031808,
+    246
+   ],
+   "idx": [
+    1032792,
+    228
+   ],
+   "koerper": [
+    "Flansch"
+   ]
+  }
+ ]
+}

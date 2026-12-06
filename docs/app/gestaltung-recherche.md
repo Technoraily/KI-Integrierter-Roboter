@@ -30,7 +30,7 @@ Der Kern: Der KI-Look ist laut den Quellen weniger ein Stil als **das Fehlen von
 | **Teenage Engineering** (OP-1): Einschränkung als Gestaltung, wenige Möglichkeiten pro Schritt, grafische Darstellung statt Listen | Gelenke nicht als Liste, sondern **am Bild des Arms**: Jeder Winkel steht dort, wo das Gelenk ist. |
 | **Otl Aicher** (Piktogramme München 1972): festes Raster, Grundformen, konsequente Winkel | Ein Symbolraster (z. B. 24 px, Strich 2 px, nur 0°/45°/90°) für alle eigenen Symbole. |
 
-## 3. Vorgeschlagene Richtung «Typenschild» (noch nicht umgesetzt)
+## 3. Richtung «Typenschild» (Prototyp umgesetzt 06.12.2026, Standard in der App)
 
 1. **Der echte Arm** in 3D aus den Fusion-Körpern der V6-Hülle, eingefärbt wie gedruckt.
 2. **Gelenkkarte statt Liste:** eine Seitenansicht des Arms als Strichbild; an jedem Gelenk eine kleine Anzeige mit Winkel, Grenzbereich und ◀ ▶.
@@ -38,6 +38,8 @@ Der Kern: Der KI-Look ist laut den Quellen weniger ein Stil als **das Fehlen von
 4. **Typenschild** als Kopf: echte Daten des Arms, geprägt wirkendes Schild mit D-DIN.
 5. **Farbe nach ISA-101:** heller Grund, Farbe nur bei Abweichung; Orange nur für die eine Hauptaktion.
 6. **Masse in 3D** in ISO-3098-Schrift (osifont), z. B. Abstand Flansch–Tisch.
+
+Umsetzung: `app/src/ui/stile.css` (Abschnitt Typenschild), `features/typenschild/Typenschild.svelte`, `features/gelenkkarte/GelenkKarte.svelte`, Symbole in `features/jog/JogPanel.svelte`, Modell `app/public/modelle/kira6.json` + `.bin` (Export aus Fusion «J2 Arm», je Glied im Gelenkrahmen; Kontrolle: Flansch in Fusion-Stellung = App auf 0,1 mm). Schrift Barlow (OFL) statt D-DIN, weil als npm-Paket verfügbar. osifont noch nicht eingebaut (kein npm-Paket); Masse vorerst Barlow kursiv. Rot der Farbringe nur am Arm und für Alarme, aktive Bedienelemente schwarz.
 
 Prüfung wie in Kap. 8.7 der Planung, dazu der Katalog aus Abschnitt 1 als Prüfliste.
 

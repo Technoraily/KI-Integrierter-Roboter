@@ -8,11 +8,13 @@
   import { KARTESISCH, type Bezug, type Jog, type JogModus } from '../../core/jog/jog'
   import { t } from '../../i18n/de-CH'
 
-  let { jog, q, onstellung, onaenderung }: {
+  let { jog, q, onstellung, onaenderung, hervor = null, onhervor }: {
     jog: Jog
     q: number[]
     onstellung: (q: number[]) => void
     onaenderung: () => void
+    hervor?: number | null
+    onhervor?: (i: number | null) => void
   } = $props()
 
   // Anfangswerte wie in der Klasse Jog (gelenk, Basis, stufenlos, 50 %)
@@ -96,8 +98,23 @@
 
   {#if modus === 'gelenk'}
     {#each profil.gelenke as g, i}
-      <div class="zeile gelenk" data-zustand={grenzzustand(g, q[i])} style="--gf: var(--g{i + 1})">
+      <div class="zeile gelenk" class:hervor={hervor === i} data-zustand={grenzzustand(g, q[i])} style="--gf: var(--g{i + 1})"
+        role="group" aria-label={g.name} onpointerenter={() => onhervor?.(i)} onpointerleave={() => onhervor?.(null)}>
         <span class="name">{g.name}</span>
+        <span class="ballon" aria-hidden="true">{i + 1}</span>
+        <!-- Eigene Symbole nach ISO-7000-Logik: Drehen um die Längsachse bzw. Schwenken um eine Querachse -->
+        <svg class="dreh" viewBox="0 0 20 20" aria-hidden="true">
+          {#if g.achse === 'z'}
+            <path d="M10 2 V18" class="achse" />
+            <path d="M3.5 10.5 A6.5 2.6 0 1 0 6 8.2" />
+            <path d="M6.6 5.9 L6 8.2 L8.3 8.9" />
+          {:else}
+            <circle cx="10" cy="14" r="1.8" class="voll" />
+            <path d="M10 14 L15 5" class="achse" />
+            <path d="M3.5 12 A7 7 0 0 1 8.5 6.2" />
+            <path d="M6.3 5.6 L8.5 6.2 L7.8 8.4" />
+          {/if}
+        </svg>
         <HalteTaste richtung={-1} titel="{g.name} minus" ondruck={() => druck(i, -1)} onlos={() => los(i)} />
         <Grenzbalken gelenk={g} wert={q[i]} onwert={(w) => { const n = [...q]; n[i] = w; onstellung(n) }} />
         <HalteTaste richtung={1} titel="{g.name} plus" ondruck={() => druck(i, 1)} onlos={() => los(i)} />
@@ -167,6 +184,7 @@
     height: 30px;
   }
   .name { font-weight: 600; }
+  .ballon, .dreh { display: none; }
   .wert { font-size: 13px; }
   .breit { text-align: center; }
   .zeile[data-zustand='grenze'] .wert { color: var(--fehler); }

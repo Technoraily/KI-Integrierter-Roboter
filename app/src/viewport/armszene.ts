@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js'
 import { profil, grenzzustand, type Grenzzustand } from '../core/robot/profil'
 
 // Welt: z nach oben, Ursprung = J1-Achse auf der Tischfläche, Einheit mm (Planung 10.2a).
@@ -12,7 +13,7 @@ const FARBE_NAHE = 0xd6ad3e // entspricht --warnung
 const FARBE_GRENZE = 0xd65a3c // entspricht --fehler
 
 /** Stilrichtungen zur Auswahl (Gestaltungsentscheid offen, 06.12.2026). */
-export type Stil = 'ruhig' | 'facette' | 'instrument' | 'werkplan'
+export type Stil = 'typenschild' | 'ruhig' | 'facette' | 'instrument' | 'werkplan'
 
 interface StilDaten {
   segmente: number // Ecken der Zylinder
@@ -24,9 +25,17 @@ interface StilDaten {
   rasterGrob: [number, number]
   reichweite: { farbe: number; gestrichelt: boolean; teilung: boolean } | null
   punkteRaster: boolean
+  schalen?: boolean // Low-Poly-Schalen wie V6 statt Grundkörper
 }
 
 const STILE: Record<Stil, StilDaten> = {
+  // Richtung «Typenschild» (docs/app/gestaltung-recherche.md): der Arm wie gedruckt (weisse Facettenschalen,
+  // schwarze Kanten, dunkler Fuss, rote Ringe), heller ISA-101-Grund, Farbe sonst nur bei Abweichung.
+  typenschild: {
+    segmente: 8, flach: true, arm: 0xf2f1ee, gelenke: [0xf2f1ee, 0xf2f1ee, 0xf2f1ee, 0xf2f1ee, 0xf2f1ee, 0x2c2c2e], kanten: 0x1f1f21,
+    rasterFein: [0x8d9096, 0.35], rasterGrob: [0x5f6268, 0.55], reichweite: { farbe: 0x6b6e74, gestrichelt: false, teilung: true }, punkteRaster: false,
+    schalen: true,
+  },
   ruhig: {
     segmente: 40, flach: false, arm: 0xa3a29d, gelenke: Array(6).fill(0x6f6e6a), kanten: null,
     rasterFein: [0x5a5751, 0.35], rasterGrob: [0x8a847a, 0.55], reichweite: null, punkteRaster: false,
@@ -76,7 +85,7 @@ export class ArmSzene {
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     this.renderer.shadowMap.enabled = true
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    this.renderer.shadowMap.type = THREE.PCFShadowMap
 
     this.kamera = new THREE.PerspectiveCamera(32, 1, 5, 20000)
     this.kamera.up.set(0, 0, 1)
@@ -115,7 +124,13 @@ export class ArmSzene {
   }
 
   private bauUmgebung() {
-    this.szene.add(new THREE.HemisphereLight(0xf4f1ea, 0x6a665e, 2.4))
+    // Weisse Schalen brauchen mehr Grundlicht, sonst wirken sie grau
+    this.szene.add(this.st.schalen ? new THREE.HemisphereLight(0xffffff, 0x9c9a94, 3.2) : new THREE.HemisphereLight(0xf4f1ea, 0x6a665e, 2.4))
+    if (this.st.schalen) {
+      const fuell = new THREE.DirectionalLight(0xffffff, 0.9)
+      fuell.position.set(-900, 700, 600)
+      this.szene.add(fuell)
+    }
     const sonne = new THREE.DirectionalLight(0xffffff, 2.2)
     sonne.position.set(600, -900, 1400)
     sonne.castShadow = true
@@ -185,6 +200,7 @@ export class ArmSzene {
   }
 
   private bauArm() {
+    if (this.st.schalen) return this.bauSchalenArm()
     const m = profil.masse_mm
     const st = this.st
     // Mit Kantenlinien: Flächen leicht nach hinten versetzen, sonst verdecken sie die Linien
@@ -271,6 +287,152 @@ export class ArmSzene {
     this.flansch.add(tcpAchsen)
 
     this.gelenke = [j1, j2, j3, j4, j5, j6]
+  }
+
+  /**
+   * Arm aus facettierten Schalen nach dem Vorbild der V6-Hülle (cad/renders/schulter_v6_ganzer_arm.png).
+   * Vorläufig: Formen aus achteckigen Schnitten, bis die echten Netze aus Fusion kommen. Längen aus dem Profil.
+   */
+  private bauSchalenArm() {
+    const m = profil.masse_mm
+    const st = this.st
+    const WEISS = 0xf2f1ee
+    const DUNKEL = 0x2c2c2e
+    const ROT = 0xb02a2e
+    const mat = (farbe: number) =>
+      new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.85, metalness: 0, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+    const weiss = mat(WEISS)
+    const dunkel = mat(DUNKEL)
+    const rot = mat(ROT)
+    const kantenMat = new THREE.LineBasicMaterial({ color: st.kanten ?? 0x1f1f21 })
+
+    // Achteckiger Schnitt quer zur Gliedachse z (rx, ry Halbachsen) bzw. quer zu y für Gelenknaben
+    const schnittZ = (z: number, rx: number, ry: number) =>
+      Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8
+        return new THREE.Vector3(rx * Math.cos(a), ry * Math.sin(a), z)
+      })
+    const schnittY = (y: number, r: number) =>
+      Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8
+        return new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))
+      })
+    const huelle = (punkte: THREE.Vector3[], ma: THREE.Material) => {
+      const k = new THREE.Mesh(new ConvexGeometry(punkte), ma)
+      k.castShadow = true
+      k.receiveShadow = true
+      k.add(new THREE.LineSegments(new THREE.EdgesGeometry(k.geometry, 12), kantenMat))
+      return k
+    }
+    const gelenkMat = (i: number) => {
+      const g = mat(st.gelenke[i])
+      this.gelenkFarbe.push(st.gelenke[i])
+      this.gelenkMat.push(g)
+      return g
+    }
+    // Gelenknabe quer (Achse y): Schale mit Fasen, dunkle Deckel aussen
+    const nabe = (r: number, b: number, ma: THREE.Material) => {
+      const n = new THREE.Group()
+      n.add(huelle([...schnittY(-b / 2, r * 0.84), ...schnittY(-b / 2 + 8, r), ...schnittY(b / 2 - 8, r), ...schnittY(b / 2, r * 0.84)], ma))
+      for (const s of [-1, 1]) n.add(huelle([...schnittY(s * (b / 2 - 1), r * 0.7), ...schnittY(s * (b / 2 + 4), r * 0.6)], dunkel))
+      return n
+    }
+
+    // Fester Fuss: dunkles Achteck, roter Ring als Trennfuge zum Drehteil J1
+    this.szene.add(huelle([...schnittZ(0, 98, 98), ...schnittZ(60, 98, 98), ...schnittZ(66, 92, 92)], dunkel))
+    this.szene.add(huelle([...schnittZ(66, 92, 92), ...schnittZ(72, 92, 92)], rot))
+
+    const j1 = new THREE.Group()
+    this.szene.add(j1)
+    j1.add(huelle([...schnittZ(72, 88, 88), ...schnittZ(84, 84, 84)], gelenkMat(0)))
+    // Säule: verjüngt sich zur Schulter, leicht nach hinten versetzt wie die V6-Wangen
+    j1.add(huelle([...schnittZ(84, 66, 74), ...schnittZ(130, 58, 70), ...schnittZ(m.h_schulter - 30, 46, 64)], weiss))
+
+    const j2 = new THREE.Group()
+    j2.position.z = m.h_schulter
+    j1.add(j2)
+    j2.add(nabe(54, 150, gelenkMat(1)))
+    j2.add(huelle([...schnittZ(20, 40, 50), ...schnittZ(70, 38, 50), ...schnittZ(m.l_oberarm - 40, 30, 42), ...schnittZ(m.l_oberarm - 10, 28, 40)], weiss))
+
+    const j3 = new THREE.Group()
+    j3.position.z = m.l_oberarm
+    j2.add(j3)
+    j3.add(nabe(42, 110, gelenkMat(2)))
+    const j4 = new THREE.Group()
+    j3.add(j4)
+    j4.add(huelle([...schnittZ(34, 34, 34), ...schnittZ(46, 34, 34)], gelenkMat(3)))
+    j4.add(huelle([...schnittZ(46, 32, 34), ...schnittZ(110, 28, 30), ...schnittZ(m.l_unterarm - 30, 24, 26)], weiss))
+
+    const j5 = new THREE.Group()
+    j5.position.z = m.l_unterarm
+    j4.add(j5)
+    j5.add(nabe(29, 70, gelenkMat(4)))
+    j5.add(huelle([...schnittZ(18, 23, 23), ...schnittZ(m.l_hand - 16, 20, 20)], weiss))
+
+    const j6 = new THREE.Group()
+    j6.position.z = m.l_hand
+    j5.add(j6)
+    // Flansch wie gedruckt: roter Ring, dunkle Scheibe (ISO 9409-1, Lochkreis 31,5 mm)
+    j6.add(huelle([...schnittZ(-16, 25, 25), ...schnittZ(-9, 25, 25)], rot))
+    j6.add(huelle([...schnittZ(-9, 23, 23), ...schnittZ(0, 21, 21)], gelenkMat(5)))
+
+    this.flansch = new THREE.Group()
+    j6.add(this.flansch)
+    this.flansch.add(new THREE.AxesHelper(45))
+    this.gelenke = [j1, j2, j3, j4, j5, j6]
+    void this.ladeModell()
+  }
+
+  /**
+   * Echte Schalen aus Fusion (public/modelle/kira6.json + .bin, erzeugt aus dem Dokument «J2 Arm»).
+   * Ersetzt die Platzhalter, sobald geladen; fehlt die Datei, bleiben sie stehen.
+   */
+  private async ladeModell() {
+    let meta: { teile: { glied: number; farbe: [number, number, number]; pos: [number, number]; idx: [number, number] }[] }
+    let bin: ArrayBuffer
+    try {
+      const basis = import.meta.env.BASE_URL + 'modelle/kira6'
+      const [a, b] = await Promise.all([fetch(basis + '.json'), fetch(basis + '.bin')])
+      if (!a.ok || !b.ok) return
+      meta = await a.json()
+      bin = await b.arrayBuffer()
+    } catch {
+      return
+    }
+    const eltern = [this.szene as THREE.Object3D, ...this.gelenke]
+    // Platzhalter entfernen (alles ausser Untergruppen und Flansch)
+    for (const e of eltern) {
+      for (const k of [...e.children]) if (k instanceof THREE.Mesh) e.remove(k)
+    }
+    const kantenMat = new THREE.LineBasicMaterial({ color: this.st.kanten ?? 0x1f1f21 })
+    const neueGelenkMat: (THREE.MeshStandardMaterial | null)[] = Array(6).fill(null)
+    const neueFarbe: number[] = Array(6).fill(0)
+    for (const teil of meta.teile) {
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bin, teil.pos[0], teil.pos[1]), 3))
+      g.setIndex(new THREE.BufferAttribute(new Uint32Array(bin, teil.idx[0], teil.idx[1]), 1))
+      const farbe = new THREE.Color(teil.farbe[0] / 255, teil.farbe[1] / 255, teil.farbe[2] / 255).getHex()
+      const hell = teil.farbe[0] > 200 && teil.farbe[2] > 200
+      const ma = new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.85, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+      const k = new THREE.Mesh(g, ma)
+      k.castShadow = true
+      k.receiveShadow = true
+      k.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), kantenMat))
+      eltern[teil.glied].add(k)
+      // Grenzanzeige: die weissen Schalen des Glieds färben sich (sonst das grösste Teil)
+      const i = teil.glied - 1
+      if (i >= 0 && (hell || !neueGelenkMat[i])) {
+        neueGelenkMat[i] = ma
+        neueFarbe[i] = farbe
+      }
+    }
+    neueGelenkMat.forEach((ma, i) => {
+      if (ma) {
+        this.gelenkMat[i] = ma
+        this.gelenkFarbe[i] = neueFarbe[i]
+      }
+    })
+    this.setzeWinkel(this.gelenke.map((g, i) => THREE.MathUtils.radToDeg(profil.gelenke[i].achse === 'y' ? g.rotation.y : g.rotation.z)))
   }
 
   /** Winkel in Grad, Reihenfolge J1…J6. */

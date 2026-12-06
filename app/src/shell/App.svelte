@@ -6,6 +6,9 @@
   import { profil } from '../core/robot/profil'
   import { Jog, type Meldung } from '../core/jog/jog'
   import { t } from '../i18n/de-CH'
+  import Typenschild from '../features/typenschild/Typenschild.svelte'
+  import GelenkKarte from '../features/gelenkkarte/GelenkKarte.svelte'
+  import { stil } from '../ui/stil'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -22,6 +25,7 @@
   let winkel = $state([...start])
   let meldung = $state<Meldung | null>(null)
   let grafik = $state('')
+  let hervor = $state<number | null>(null) // Gelenk unter der Maus, in Karte und Liste gleich
 
   // Bewegungstakt: läuft nur, solange sich etwas bewegt
   let takt = 0
@@ -85,6 +89,9 @@
 
 <div class="fenster">
   <header>
+    {#if stil === 'typenschild'}
+      <span class="titel"><Typenschild betrieb="Simulation" /></span>
+    {:else}
     <span class="titel">
       <svg class="marke" viewBox="0 0 20 20" aria-hidden="true">
         <path class="m1" d="M10 1.5 L17.5 6 L17.5 14 L10 18.5 L2.5 14 L2.5 6 Z" />
@@ -94,6 +101,7 @@
       </svg>
       {t.app}
     </span>
+    {/if}
     <Schrittleiste bind:aktiv={schritt} />
     <span class="modus">{t.modusSim}</span>
   </header>
@@ -104,7 +112,10 @@
       <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
     </section>
 
-    <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} />
+    {#if stil === 'typenschild'}
+      <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
+    {/if}
+    <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
 
     <section class="stellungen">
       <button onclick={() => stellung([0, 0, 0, 0, 0, 0])}>{t.nullstellung}</button>
@@ -126,7 +137,7 @@
   </main>
 
   <footer>
-    <span class="leise">{profil.name}</span>
+    <span class="leise">{t.app} · {profil.name}</span>
     <span class="leise">{grafik}</span>
   </footer>
 </div>

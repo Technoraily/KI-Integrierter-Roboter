@@ -170,3 +170,115 @@ main { position: relative; }
 }
 [data-stil='werkplan'] .schriftfeld td { border: 1px solid var(--text-leise); padding: 3px 8px; }
 [data-stil='werkplan'] .schriftfeld .sf-titel { color: var(--text); font-size: 12px; }
+
+/* ================= Typenschild (Standard seit 06.12.2026, Prototyp) =================
+   Herleitung: docs/app/gestaltung-recherche.md. Heller neutraler Grund nach ISA-101, Farbe nur bei
+   Abweichung (gelb nahe Grenze, rot an der Grenze). Aktives ist schwarz wie der Fuss des Arms;
+   das Rot der Farbringe gehört dem Arm in 3D und den Alarmen, nicht der Bedienung.
+   Schrift Barlow (DIN-1451-Anmutung), Masse kursiv wie Normschrift auf Zeichnungen. */
+[data-stil='typenschild'] {
+  color-scheme: light;
+  --grund: oklch(0.885 0.002 250);
+  --flaeche-1: oklch(0.935 0.002 250);
+  --flaeche-2: oklch(0.975 0.001 250);
+  --linie: oklch(0.76 0.003 250);
+  --text: oklch(0.21 0.004 250);
+  --text-leise: oklch(0.45 0.004 250);
+  --akzent: oklch(0.21 0.004 250);
+  --warnung: oklch(0.83 0.16 90);
+  --fehler: oklch(0.55 0.21 27);
+  --schrift: 'Barlow', system-ui, sans-serif;
+  --schrift-schmal: 'Barlow Condensed', 'Barlow', sans-serif;
+  --r-feld: 2px;
+}
+[data-stil='typenschild'] body { font-size: 13px; }
+[data-stil='typenschild'] header { background: var(--flaeche-1); border-bottom: 1.5px solid var(--text); }
+[data-stil='typenschild'] aside { border-right: 1.5px solid var(--text); }
+[data-stil='typenschild'] aside h2 { font: 600 16px/1.2 var(--schrift-schmal); letter-spacing: 0.01em; }
+
+/* Schrittleiste: Positionsnummern im Kreis, aktiver Schritt schwarz unterlegt */
+[data-stil='typenschild'] nav[aria-label='Ablauf'] { gap: 2px; margin-left: 8px; }
+[data-stil='typenschild'] nav[aria-label='Ablauf'] button {
+  font: 500 15px var(--schrift-schmal);
+  padding: 0 14px 0 8px;
+  border-bottom: 0;
+  gap: 8px;
+}
+[data-stil='typenschild'] nav[aria-label='Ablauf'] .nr {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font: 600 12px var(--schrift-schmal);
+  color: inherit;
+}
+[data-stil='typenschild'] nav[aria-label='Ablauf'] button[aria-current='step'] {
+  background: var(--text);
+  color: var(--flaeche-2);
+}
+
+/* Gelenkzeilen: Positionsnummer und Drehsymbol statt «J1», Skala wie ein Zeigerinstrument */
+[data-stil='typenschild'] .jog .zeile.gelenk {
+  grid-template-columns: 22px 20px 24px 1fr 24px 54px;
+  height: 34px;
+  border-radius: 2px;
+}
+[data-stil='typenschild'] .jog .zeile.gelenk .name { display: none; }
+[data-stil='typenschild'] .jog .zeile.gelenk .ballon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  background: var(--flaeche-2);
+  font: 600 12px var(--schrift-schmal);
+}
+[data-stil='typenschild'] .jog .zeile.gelenk.hervor .ballon { border-width: 2.5px; }
+[data-stil='typenschild'] .jog .zeile.gelenk[data-zustand='nahe'] .ballon { background: var(--warnung); }
+[data-stil='typenschild'] .jog .zeile.gelenk[data-zustand='grenze'] .ballon { background: var(--fehler); border-color: var(--fehler); color: white; }
+[data-stil='typenschild'] .jog .dreh {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-stil='typenschild'] .jog .dreh .achse { stroke-dasharray: 3 2; stroke-width: 1.2; }
+[data-stil='typenschild'] .jog .dreh .voll { fill: var(--text); stroke: none; }
+[data-stil='typenschild'] .jog .wert { font: 600 16px var(--schrift-schmal); }
+[data-stil='typenschild'] .jog .zeile .name { font: 600 14px var(--schrift-schmal); }
+
+/* Skala: dünne Linie mit Teilstrichen alle 10 %, Zeiger als Dreieck, Reserve schraffiert */
+[data-stil='typenschild'] .jog [role='slider'] {
+  height: 18px;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--text-leise) 0 1px, transparent 1px 10%) 0 100% / calc(100% + 1px) 6px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 calc(100% - 6px) / 100% 1.5px no-repeat;
+}
+[data-stil='typenschild'] [role='slider'] > div:last-child {
+  top: auto;
+  bottom: 6px;
+  width: 0;
+  height: 0;
+  margin-left: -6px;
+  border-radius: 0;
+  background: transparent !important;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid var(--text);
+}
+[data-stil='typenschild'] [data-zustand='nahe'] [role='slider'] > div:last-child { border-top-color: oklch(0.6 0.15 85); }
+[data-stil='typenschild'] [data-zustand='grenze'] [role='slider'] > div:last-child { border-top-color: var(--fehler); }
+
+/* Knöpfe: flach, dunkler Rand; gedrückt schwarz wie der Fuss */
+[data-stil='typenschild'] aside button,
+[data-stil='typenschild'] [role='radiogroup'] { border-color: var(--text-leise); }
+[data-stil='typenschild'] [role='radio'][aria-checked='true'] { background: var(--text) !important; color: var(--flaeche-2) !important; }
+[data-stil='typenschild'] .tempo input { accent-color: var(--text); }
