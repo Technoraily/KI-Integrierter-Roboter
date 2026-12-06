@@ -10,4 +10,16 @@ export const SYMBOL: Record<string, string> = {
   tischlegen: 'M6 3 H14 V9 H6 Z M10 10 V14 M8 12 L10 14 L12 12 M2 16 H18',
   duplizieren: 'M7 7 H16 V16 H7 Z M4 13 V4 H13',
   loeschen: 'M5 5 L15 15 M15 5 L5 15',
+  // Programmieren
+  fahren: 'M3 15 L15 5 M9 5 H15 V11',
+  linear: 'M3 10 H17 M13 6 L17 10 L13 14',
+  pickplace: 'M3 14 V8 H8 M6 6 L8 8 L6 10 M17 6 V12 H12 M14 10 L12 12 L14 14',
+  greifer: 'M6 3 V9 L8 12 V17 M14 3 V9 L12 12 V17 M6 9 H14',
+  warten: 'M10 3 A7 7 0 1 0 10.01 3 M10 6 V10 L13 12',
+  wiederholen: 'M4 10 A6 6 0 0 1 15 6.5 M15 3 V7 H11 M16 10 A6 6 0 0 1 5 13.5 M5 17 V13 H9',
+  warnung: 'M10 3 L18 17 H2 Z M10 8 V12 M10 14.5 V14.51',
+  hoch: 'M10 15 V5 M6 9 L10 5 L14 9',
+  runter: 'M10 5 V15 M6 11 L10 15 L14 11',
+  punktsetzen: 'M10 2 V7 M10 13 V18 M2 10 H7 M13 10 H18 M7 10 A3 3 0 1 0 13 10 A3 3 0 1 0 7 10',
+  bezug: 'M8 12 L12 8 M7 9 L5 11 A2.8 2.8 0 0 0 9 15 L11 13 M13 11 L15 9 A2.8 2.8 0 0 0 11 5 L9 7',
 }

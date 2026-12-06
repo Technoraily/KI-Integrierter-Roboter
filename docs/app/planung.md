@@ -369,7 +369,7 @@ Die Schrittliste ist das Programm. Jeder Schritt ist eine Zeile mit Symbol, Kurz
 
 - Neue Schritte kommen **nach dem gewählten Schritt** (wie PolyScope), per Klick auf `+` oder Taste `N`.
 - Ziehen zum Umordnen; `Strg+D` verdoppeln; `Entf` löschen.
-- **Pick&Place** ist ein Baustein, der sich zu sechs Einzelschritten aufklappen lässt (anfahren, absenken, greifen, heben, anfahren, ablegen). Man sieht, was er tut, ohne es selbst bauen zu müssen.
+- **Pick&Place** ist ein Baustein, der sich zu acht Einzelschritten aufklappen lässt (über Aufnahme anfahren, absenken, greifen, heben, über Ablage anfahren, absenken, loslassen, heben; umgesetzt in M5). Man sieht, was er tut, ohne es selbst bauen zu müssen.
 - Jeder Schritt zeigt **sofort** ein Warnsymbol, wenn sein Ziel unerreichbar ist (Kurzprüfung schon beim Programmieren, volle Prüfung im Simulieren-Schritt).
 - **Textansicht** (Experte): Das Programm als lesbarer Text, zweiseitig bearbeitbar (Wunsch aus dem UR-Forum).
 
@@ -860,6 +860,7 @@ Regeln:
 **Festlegungen zum Beispiel:**
 
 - **Weltursprung** = Schnittpunkt der J1-Achse mit der Tischoberfläche (Kap. 10.2a). Der Tisch hat darum selbst eine `lage`: Hier steht seine Mitte 150 mm vor der J1-Achse.
+- **Drehung der Punkte im Beispiel:** rpy = (180, 0, 0) heisst «Werkzeug nach unten, x entlang Welt-x». Das verlangt von J4 oder J6 genau ±180° und liegt 2° ausserhalb der App-Grenze (gefunden in M5). Die App legt Punkte auf Flächen darum mit x zum Arm hin an (vor dem Arm: (0, 180, 0)); dann bleiben J4 und J6 nahe 0°.
 - **Ursprung eines Objekts** = **Mitte seiner Grundfläche**. `p_a` mit z = 15 liegt also in halber Höhe des 30-mm-Würfels (dort greift der Greifer); `p_b` mit z = 25 liegt 15 mm über der 10 mm hohen Ablage, wo der Würfel mit seiner Mitte hinkommt.
 - **Werkzeuge** stehen auf der Ebene des Projekts, nicht in der Zelle. Wie beim Filament in Bambu Studio kommt ein Werkzeug als **Profil** aus der Bibliothek (`profil`), das Projekt speichert eine Kopie, damit es auch ohne die Bibliothek läuft.
 
@@ -1030,7 +1031,7 @@ Damit der Prototyp fertig wird, gehört **nur das** in v0.1:
 | M2 | 3D-Ansicht und Jog (ca. 2 Sitzungen) | Arm aus Grundkörpern bewegt sich mit Gelenk- und kartesischem Jog; Grenzbalken. **Erfüllt 06.12.: Halten zum Fahren mit Rampe, Schritte 0,1/1/10, Bezug Basis/Werkzeug, Tastatur, 3D-Griff (Verschieben), Grenzen mit 2° Reserve, Gelenktempo aus Motor/Untersetzung, Singularitäten bremsen/halten, Meldungsleiste; 22 Vitest- und 3 Playwright-Tests. Noch offen: Drehen am 3D-Griff, Heartbeat (erst mit Rust-Kern in M7)** |
 | M3 | Projekt und Rückgängig (ca. 1–2 Sitzungen) | Speichern/Laden, Schema, Migration, Rückgängig für alles, Befehlspalette – **fertig 06.12.2026** (Punkte speichern/anfahren, Autospeichern 60 s mit Wiederherstellung; Oberflächentests im echten App-Fenster) |
 | M4 | Aufbauen (ca. 2 Sitzungen) | Box, Zylinder, Tisch, Import STL, Gizmo, Schutzzone – **fertig 06.12.2026** (Tisch voreingestellt, Griffe mit Fangen 1 mm/5°, Klick-Auswahl in 3D, Eingabe als Rechnung, Einheit beim STL-Import geraten und nachgefragt, Modelle in modelle/; noch nicht: Messen, Fangen an Objektkanten, «an Objekt anlegen», OBJ/STEP) |
-| M5 | Programmieren (ca. 2 Sitzungen) | Punkte (auch relativ zu Objekt), Schrittliste, Pick&Place, Wiederholen |
+| M5 | Programmieren (ca. 2 Sitzungen) | Punkte (auch relativ zu Objekt), Schrittliste, Pick&Place, Wiederholen – **fertig 06.12.2026** (Punkt per Klick auf eine Fläche, Bezug wählbar, Schritte Fahren/Pick&Place/Greifer/Warten/Wiederholen, Zeitleiste, Dauer geschätzt, Kurzprüfung mit ⚠, Bahnlinien, Alt+↑/↓, Strg+D; Tempo-Stufen im Profil sind Annahmen bis zur Messung; Umordnen per Ziehen noch nicht) |
 | M6 | Simulieren (ca. 2 Sitzungen) | Zeitleiste, eingefärbte Bahn, Prüfungen aus 16.0, Sperre für Ausführen |
 | M7 | Ausführen mit SimDriver (ca. 2 Sitzungen) | Rust nimmt echten G93-Strom, Status 20 Hz, Not-Halt, Heartbeat |
 | M8 | Einrichtungs-Assistent (simuliert) und Onboarding 13a (ca. 2 Sitzungen) | alle 10 Schritte durchklickbar; Beispielprojekt, geführte erste Aufgabe mit Selbst-Abhaken, leere Zustände, `?`-Übersicht |

@@ -3,8 +3,9 @@
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
 
-  let { winkel, punkte = [], onGrafik, onGriff, onBereit }: {
+  let { winkel, punkte = [], gewaehlt = -1, onGrafik, onGriff, onBereit }: {
     winkel: number[]
+    gewaehlt?: number
     /** gespeicherte Punkte als 4×4-Matrizen (mm, Welt) */
     punkte?: number[][][]
     onGriff: (p: [number, number, number] | null) => void
@@ -35,7 +36,7 @@
     szene.setzeWinkel(winkel)
   })
   $effect(() => {
-    szene?.setzePunkte(punkte)
+    szene?.setzePunkte(punkte, gewaehlt)
   })
 
   const ansichten: Ansicht[] = ['iso', 'vorn', 'seite', 'oben']

@@ -49,6 +49,10 @@ export class ArmSzene {
   private druck: { x: number; y: number } | null = null
   private griffZuletzt = 0
   onAuswahl: (id: string | null) => void = () => {}
+  /** Klick auf eine Fläche im Modus «Punkt setzen» (Programmieren) */
+  onFlaeche: (id: string | null, punkt: number[], normale: number[]) => void = () => {}
+  private flaechenModus = false
+  private bahnGruppe = new THREE.Group()
   onObjektGezogen: (id: string, xyz: [number, number, number], rz: number) => void = () => {}
   private ziehtGriff = false
   /** 3D-Griff: Zielpunkt beim Ziehen (mm, Welt), null beim Loslassen */
@@ -374,15 +378,15 @@ export class ArmSzene {
 
   private punkteGruppe = new THREE.Group()
 
-  /** Gespeicherte Punkte als kleine Achsenkreuze (x rot, y grün, z blau), Matrix je Punkt (mm, Welt). */
-  setzePunkte(lagen: number[][][]) {
+  /** Gespeicherte Punkte als kleine Achsenkreuze (x rot, y grün, z blau), Matrix je Punkt (mm, Welt). Der gewählte ist grösser. */
+  setzePunkte(lagen: number[][][], gewaehlt = -1) {
     if (!this.punkteGruppe.parent) this.szene.add(this.punkteGruppe)
     for (const k of [...this.punkteGruppe.children]) {
       this.punkteGruppe.remove(k)
       ;(k as THREE.AxesHelper).dispose()
     }
-    for (const m of lagen) {
-      const kreuz = new THREE.AxesHelper(30)
+    for (const [i, m] of lagen.entries()) {
+      const kreuz = new THREE.AxesHelper(i === gewaehlt ? 60 : 30)
       kreuz.matrixAutoUpdate = false
       kreuz.matrix.set(...(m.flat() as [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]))
       this.punkteGruppe.add(kreuz)
@@ -423,15 +427,56 @@ export class ArmSzene {
   private loslassen = (e: PointerEvent) => {
     const d = this.druck
     this.druck = null
-    if (!this.bearbeiten || !d || e.button !== 0) return
+    if (!d || e.button !== 0 || (!this.bearbeiten && !this.flaechenModus)) return
     if (this.ziehtObjekt || this.objektSteuerung.dragging || performance.now() - this.griffZuletzt < 300) return
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return // war ein Drehen der Ansicht
     const rect = this.renderer.domElement.getBoundingClientRect()
     const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
     const strahl = new THREE.Raycaster()
     strahl.setFromCamera(ndc, this.kamera)
+    if (this.flaechenModus) {
+      const f = this.zelle.flaeche(strahl)
+      if (f) this.onFlaeche(f.id, f.punkt, f.normale)
+      else {
+        // Kein Objekt getroffen: Schnitt mit der Tischebene z = 0
+        const t = new THREE.Vector3()
+        if (strahl.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), t)) this.onFlaeche(null, [t.x, t.y, 0].map((v) => Math.round(v * 10) / 10), [0, 0, 1])
+      }
+      return
+    }
     const id = this.zelle.treffer(strahl)
     if (id !== this.auswahl) this.onAuswahl(id)
+  }
+
+  /**
+   * Bahnlinien des Programms (Planung 5.3): Gelenkfahrt gestrichelt (der Flansch fährt dabei keine
+   * Gerade), Linearfahrt durchgezogen; Linien des gewählten Schritts dunkel.
+   */
+  setzeBahn(stuecke: { a: number[]; b: number[]; art: 'ptp' | 'linear'; gewaehlt: boolean }[]) {
+    if (!this.bahnGruppe.parent) this.szene.add(this.bahnGruppe)
+    for (const k of [...this.bahnGruppe.children]) {
+      this.bahnGruppe.remove(k)
+      const l = k as THREE.Line
+      l.geometry.dispose()
+      ;(l.material as THREE.Material).dispose()
+    }
+    for (const s of stuecke) {
+      const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...s.a), new THREE.Vector3(...s.b)])
+      const farbe = s.gewaehlt ? 0x1f1f21 : 0x6f6d68
+      const mat = s.art === 'ptp'
+        ? new THREE.LineDashedMaterial({ color: farbe, dashSize: 8, gapSize: 6, transparent: !s.gewaehlt, opacity: 0.8 })
+        : new THREE.LineBasicMaterial({ color: farbe, transparent: !s.gewaehlt, opacity: 0.8 })
+      const l = new THREE.Line(geo, mat)
+      if (s.art === 'ptp') l.computeLineDistances()
+      this.bahnGruppe.add(l)
+    }
+    this.zeichnen()
+  }
+
+  /** Klick in 3D setzt einen Punkt auf die getroffene Fläche (statt Objekte zu wählen). */
+  setzeFlaechenModus(an: boolean) {
+    this.flaechenModus = an
+    this.renderer.domElement.style.cursor = an ? 'crosshair' : ''
   }
 
   /** Lage des Flansches in Weltkoordinaten, mm. */

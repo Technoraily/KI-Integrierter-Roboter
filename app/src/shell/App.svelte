@@ -13,13 +13,17 @@
   import Befehlspalette from '../features/palette/Befehlspalette.svelte'
   import { Projektsteuerung } from '../features/projekt/projekt.svelte'
   import { befehle, kombination } from '../features/palette/befehle.svelte'
-  import { matrixAusLage } from '../core/project/punkte'
+  import { matrixAusLage, weltLage } from '../core/project/punkte'
   import { zoneAus, zoneMitte } from '../core/zelle/zelle'
   import type { ArmSzene, Ansicht } from '../viewport/armszene'
   import { onMount } from 'svelte'
   import ZellenListe from '../features/aufbauen/ZellenListe.svelte'
   import Eigenschaften from '../features/aufbauen/Eigenschaften.svelte'
   import Werkzeugleiste from '../features/aufbauen/Werkzeugleiste.svelte'
+  import ProgrammPanel from '../features/programmieren/ProgrammPanel.svelte'
+  import ProgrammEigenschaften from '../features/programmieren/ProgrammEigenschaften.svelte'
+  import { berechneAblauf, flanschPunkt } from '../core/programm/ablauf'
+  import { SCHRITT_NAME } from '../features/programmieren/texte'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -42,6 +46,28 @@
   let szene = $state.raw<ArmSzene | null>(null)
   let griffModus = $state<'translate' | 'rotate'>('translate')
   const aufbauen = $derived(schritt === 1)
+  const programmieren = $derived(schritt === 2)
+  let reiter = $state<'schritte' | 'punkte'>('schritte')
+  let punktSetzen = $state(false)
+
+  // Programm: Bewegungen, Dauer und Kurzprüfung ab der aktuellen Stellung (Planung 6.4)
+  const ablauf = $derived(berechneAblauf(projekt.projekt, winkel))
+  $effect(() => {
+    if (!szene) return
+    szene.setzeBahn(
+      programmieren
+        ? ablauf.bewegungen.flatMap((b) => (b.art === 'ptp' || b.art === 'linear' ? [{ a: flanschPunkt(b.von), b: flanschPunkt(b.q), art: b.art, gewaehlt: b.schritt === projekt.auswahl }] : []))
+        : [],
+    )
+  })
+  $effect(() => {
+    szene?.setzeFlaechenModus(programmieren && punktSetzen)
+  })
+  // Punkte in Weltlage (wandern mit ihrem Objekt), der gewählte grösser
+  const punktLagen = $derived(projekt.projekt.punkte.flatMap((x) => {
+    const w = weltLage(projekt.projekt, x)
+    return w ? [{ id: x.id, m: matrixAusLage(w) }] : []
+  }))
 
   // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
   $effect(() => {
@@ -53,6 +79,10 @@
   function szeneBereit(s: ArmSzene) {
     szene = s
     s.onAuswahl = (id) => (projekt.auswahl = id)
+    s.onFlaeche = (id, punkt, normale) => {
+      projekt.punktAufFlaeche(id, punkt, normale, winkel)
+      punktSetzen = false
+    }
     s.onObjektGezogen = (id, xyz, rz) => {
       const z = projekt.projekt.zelle.zonen.find((x) => x.id === id)
       if (z) {
@@ -111,10 +141,26 @@
     const ziel = e.target as HTMLElement
     if (ziel.closest('input, textarea, [role="slider"], [contenteditable]')) return
     if (e.key === 'Escape') {
-      if (runter && aufbauen && !jog.aktiv()) projekt.auswahl = null
+      if (runter && (aufbauen || programmieren) && !jog.aktiv()) {
+        if (punktSetzen) punktSetzen = false
+        else projekt.auswahl = null
+      }
       jog.halt(true)
       anstossen()
       return
+    }
+    // Programmieren: Entf löscht Schritt oder Punkt, Alt+↑/↓ verschiebt den Schritt
+    if (runter && programmieren && projekt.auswahl && !projekt.nurLesen) {
+      if ((e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey) {
+        e.preventDefault()
+        projekt.entfernen(projekt.auswahl)
+        return
+      }
+      if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && projekt.auswahl.startsWith('s_')) {
+        e.preventDefault()
+        projekt.schrittVerschieben(projekt.auswahl, e.key === 'ArrowUp' ? -1 : 1)
+        return
+      }
     }
     // Aufbauen: Entf löscht, V verschiebt, D dreht (nur ohne Strg/Alt)
     if (runter && aufbauen && !e.ctrlKey && !e.altKey && !e.metaKey) {
@@ -153,6 +199,9 @@
       { id: 'rueckgaengig', titel: 'Rückgängig', gruppe: 'Bearbeiten', kuerzel: 'Strg+Z', ausfuehren: () => projekt.rueckgaengig(), moeglich: () => projekt.verlauf.kannZurueck },
       { id: 'wiederholen', titel: 'Wiederholen', gruppe: 'Bearbeiten', kuerzel: 'Strg+Umschalt+Z', ausfuehren: () => projekt.wiederholen(), moeglich: () => projekt.verlauf.kannVor },
       { id: 'wiederholen-y', titel: 'Wiederholen', gruppe: 'Bearbeiten', kuerzel: 'Strg+Y', ausfuehren: () => projekt.wiederholen(), moeglich: () => projekt.verlauf.kannVor },
+      { id: 'verdoppeln', titel: 'Schritt verdoppeln', gruppe: 'Programm', kuerzel: 'Strg+D', ausfuehren: () => projekt.schrittVerdoppeln(projekt.auswahl!), moeglich: () => programmieren && !!projekt.auswahl?.startsWith('s_') && !projekt.nurLesen },
+      ...(['fahren', 'pickplace', 'greifer', 'warten', 'wiederholen'] as const).map((a) => ({ id: `schritt-neu-${a}`, titel: `Schritt hinzufügen: ${SCHRITT_NAME[a]}`, gruppe: 'Programm', ausfuehren: () => { schritt = 2; reiter = 'schritte'; projekt.schrittHinzu(a) }, moeglich: () => !projekt.nurLesen })),
+      { id: 'punkt-flaeche', titel: 'Punkt auf Objekt setzen', gruppe: 'Punkte', ausfuehren: () => { schritt = 2; reiter = 'punkte'; punktSetzen = true }, moeglich: () => !projekt.nurLesen },
       { id: 'punkt', titel: 'Punkt hier speichern', gruppe: 'Punkte', kuerzel: 'P', ausfuehren: () => projekt.punktSpeichern(winkel), moeglich: () => !projekt.nurLesen },
       { id: 'null', titel: t.nullstellung, gruppe: 'Arm', ausfuehren: () => stellung([0, 0, 0, 0, 0, 0]) },
       { id: 'arbeit', titel: t.arbeitsstellung, gruppe: 'Arm', ausfuehren: () => stellung([...ARBEIT]) },
@@ -202,7 +251,7 @@
 
 <Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
 
-<div class="fenster" class:mit-rechts={aufbauen}>
+<div class="fenster" class:mit-rechts={aufbauen || programmieren}>
   <header>
     <span class="titel"><Typenschild betrieb="Simulation" /></span>
     <Schrittleiste bind:aktiv={schritt} />
@@ -213,6 +262,9 @@
   <aside>
     {#if aufbauen}
       <ZellenListe steuerung={projekt} />
+    {:else if programmieren}
+      <ProgrammPanel steuerung={projekt} {ablauf} q={winkel} {anfahren} bind:reiter bind:punktSetzen />
+      <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
     {:else}
     <section>
       <h2>{t.schritte[schritt]}</h2>
@@ -234,10 +286,13 @@
 
   <main ondragover={(e) => { if (aufbauen) e.preventDefault() }} ondrop={modellDrop}>
     {#if aufbauen}<Werkzeugleiste steuerung={projekt} />{/if}
-    <Viewport {winkel} punkte={projekt.projekt.punkte.map((p) => matrixAusLage(p.lage))} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
+    <Viewport {winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
     <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
   </main>
 
+  {#if programmieren}
+    <ProgrammEigenschaften steuerung={projekt} {ablauf} q={winkel} {anfahren} />
+  {/if}
   {#if aufbauen}
     <Eigenschaften steuerung={projekt} modus={griffModus} onmodus={(m) => (griffModus = m)} modellInfo={(d) => projekt.modellInfo.get(d) ?? null} />
   {/if}

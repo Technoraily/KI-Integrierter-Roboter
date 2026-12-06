@@ -103,6 +103,16 @@ export class ZellenAnsicht {
     return (liste[0]?.object.userData.id as string | undefined) ?? null
   }
 
+  /** Fläche unter dem Zeiger (ohne Schutzzonen): Objekt-ID, Punkt und Flächennormale in Weltkoordinaten. */
+  flaeche(strahl: THREE.Raycaster): { id: string; punkt: number[]; normale: number[] } | null {
+    const teile = [...this.teile.values()].filter((g) => !String(g.userData.id).startsWith('z_'))
+    const t = strahl.intersectObjects(teile, true).find((x) => (x.object as THREE.Mesh).isMesh && x.face)
+    if (!t || !t.face) return null
+    const n = t.face.normal.clone().transformDirection(t.object.matrixWorld)
+    const r = (v: number) => Math.round(v * 10) / 10
+    return { id: t.object.userData.id as string, punkt: [r(t.point.x), r(t.point.y), r(t.point.z)], normale: [n.x, n.y, n.z] }
+  }
+
   private neu(id: string, inhalt: THREE.Object3D[], xyz: number[], rpy: number[]) {
     const g = new THREE.Group()
     g.position.set(xyz[0], xyz[1], xyz[2])

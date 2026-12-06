@@ -2,6 +2,8 @@
   // Punkte des Projekts (M3): aktuelle Flanschlage speichern, umbenennen, neu setzen, anfahren, löschen.
   // Jede Änderung ist rückgängig zu machen (Strg+Z).
   import type { Projektsteuerung } from './projekt.svelte'
+  import { weltLage } from '../../core/project/punkte'
+  import { SYMBOL } from '../aufbauen/symbole'
 
   let { steuerung, q, anfahren }: { steuerung: Projektsteuerung; q: number[]; anfahren: (id: string) => void } = $props()
 
@@ -27,6 +29,7 @@
   {:else}
     <ul>
       {#each steuerung.projekt.punkte as p (p.id)}
+        {@const w = weltLage(steuerung.projekt, p)}
         <li>
           <svg class="kreuz" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" /><path d="M10 3 V17 M3 10 H17" /></svg>
           {#if bearbeitet === p.id}
@@ -34,10 +37,11 @@
             <input value={p.name} autofocus onblur={(e) => fertig(p.id, e)}
               onkeydown={(e) => { if (e.key === 'Enter') fertig(p.id, e); if (e.key === 'Escape') { e.stopPropagation(); bearbeitet = null } }} />
           {:else}
-            <button class="name" ondblclick={() => (bearbeitet = p.id)} title="Doppelklick zum Umbenennen">{p.name}</button>
+            <button class="name" class:gewaehlt={steuerung.auswahl === p.id} onclick={() => (steuerung.auswahl = p.id)} ondblclick={() => (bearbeitet = p.id)}
+              title="Klick wählt, Doppelklick benennt um{p.bezug ? ' · wandert mit dem Objekt' : ''}">{#if p.bezug}<svg class="bezug" viewBox="0 0 20 20" aria-label="an Objekt gebunden"><path d={SYMBOL.bezug} /></svg>{/if}{p.name}</button>
           {/if}
-          <span class="lage zahl leise" title="x, y, z in mm · {p.zweig.schulter}, Ellbogen {p.zweig.ellbogen}, Hand {p.zweig.hand}">
-            {fmt(p.lage.xyz[0])} · {fmt(p.lage.xyz[1])} · {fmt(p.lage.xyz[2])}
+          <span class="lage zahl leise" title="x, y, z in mm (Welt) · Schulter {p.zweig.schulter}, Ellbogen {p.zweig.ellbogen}, Hand {p.zweig.hand}">
+            {#if w}{fmt(w.xyz[0])} · {fmt(w.xyz[1])} · {fmt(w.xyz[2])}{:else}Objekt fehlt{/if}
           </span>
           <button class="klein" onclick={() => anfahren(p.id)} title="Anfahren (Gelenkfahrt)" aria-label="{p.name} anfahren">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path class="voll" d="M6 4 L15 10 L6 16 Z" /></svg>
@@ -102,6 +106,8 @@
   }
   li:last-child { border-bottom: 0; }
   .kreuz { color: var(--text-leise); }
+  .bezug { width: 13px; height: 13px; margin-right: 3px; vertical-align: -2px; }
+  .name.gewaehlt { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .name {
     overflow: hidden;
     padding: 0;
@@ -111,7 +117,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font: 500 14px var(--schrift);
-    cursor: text;
+    cursor: pointer;
   }
   input {
     min-width: 0;

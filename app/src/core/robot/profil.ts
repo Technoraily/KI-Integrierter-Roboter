@@ -16,6 +16,12 @@ export interface Roboterprofil {
   reserve_grad: number
   motordrehzahl_u_min: number
   gelenke: Gelenk[]
+  programm: {
+    stufen: Record<'langsam' | 'normal' | 'schnell', number>
+    linear_max_mm_s: number
+    rampe_s: number
+    greifer_s: number
+  }
   jog: {
     kartesisch_max_mm_s: number
     dreh_max_grad_s: number
@@ -63,4 +69,9 @@ export function gelenkTempoMax(g: Gelenk): number {
 export function inAppGrenze(g: Gelenk, winkel: number, toleranz = 1e-6): boolean {
   const [lo, hi] = appGrenze(g)
   return winkel >= lo - toleranz && winkel <= hi + toleranz
+}
+
+/** Höchstes Gelenktempo in °/s aus Motordrehzahl und Untersetzung (z. B. J1: 400 U/min / 20 = 120 °/s). */
+export function gelenkHoechst(g: Gelenk): number {
+  return (profil.motordrehzahl_u_min / 60) * 360 / g.untersetzung
 }

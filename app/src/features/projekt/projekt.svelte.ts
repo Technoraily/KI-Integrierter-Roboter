@@ -4,13 +4,13 @@
  */
 import { Verlauf } from '../../core/history/verlauf.svelte'
 import { ausText, inText } from '../../core/project/datei'
-import { lageAusMatrix, neueId, neuerPunktName, stellungFuer, zweigVon } from '../../core/project/punkte'
+import { lageAusMatrix, lageIm, neueId, neuerPunktName, stellungVonPunkt, weltLage, zweigFuer, zweigVon, lageAufFlaeche } from '../../core/project/punkte'
 import { leeresProjekt, type ProjektT } from '../../core/project/schema'
 import {
   lesen, lesenBinaer, ordnerWaehlen, schreiben, schreibenBinaer, sicherungLesen, sicherungLoeschen, sicherungSchreiben, type Ort,
 } from '../../core/project/speicher'
 import { SvelteMap } from 'svelte/reactivity'
-import type { ObjektT, ZoneT } from '../../core/project/schema'
+import type { ObjektT, SchrittT, ZoneT } from '../../core/project/schema'
 import { einheitRaten, modellPfad, neueZone, neuesObjekt, type ObjektTyp } from '../../core/zelle/zelle'
 import { stlGeometrie } from '../../viewport/zellenansicht'
 import { zahlText } from '../../ui/zahl'
@@ -203,7 +203,7 @@ export class Projektsteuerung {
   stellungVon(id: string): number[] | null {
     const x = this.projekt.punkte.find((x) => x.id === id)
     if (!x) return null
-    const r = stellungFuer(x.lage, x.zweig)
+    const r = stellungVonPunkt(this.projekt, x)
     if ('grund' in r) {
       this.hinweis(`«${x.name}» lässt sich nicht anfahren: ${r.grund}`, 'Punkt neu setzen oder löschen.', 'warnung')
       return null
@@ -219,6 +219,158 @@ export class Projektsteuerung {
   wiederholen() {
     const n = this.verlauf.wiederholen()
     this.hinweis(n ? `Wiederholt: ${n}.` : 'Nichts zu wiederholen.')
+  }
+
+  /** Bezug eines Punkts ändern; die Weltlage bleibt gleich (Planung 6.3). */
+  punktBezug(id: string, bezug: string | undefined) {
+    this.verlauf.aendern(bezug ? 'Punkt an Objekt binden' : 'Punkt vom Objekt lösen', (p) => {
+      const x = p.punkte.find((x) => x.id === id)
+      if (!x) return
+      const w = weltLage(p, x)
+      if (!w) return
+      x.lage = lageIm(p, bezug, w)
+      if (bezug) x.bezug = bezug
+      else delete x.bezug
+    })
+  }
+
+  punktLageSetzen(id: string, lage: { xyz: [number, number, number]; rpy: [number, number, number] }) {
+    this.verlauf.aendern('Punkt verschieben', (p) => {
+      const x = p.punkte.find((x) => x.id === id)
+      if (x) x.lage = lage
+    })
+  }
+
+  /**
+   * Punkt auf einer Objektfläche (Planung 6.3, Weg 2): Werkzeug zeigt senkrecht hinein, Punkt wandert
+   * mit dem Objekt. Zweig = erreichbarer Zweig, der der aktuellen Stellung am nächsten liegt.
+   */
+  punktAufFlaeche(objekt: string | null, welt: number[], normale: number[], q: number[]): string {
+    const lage = lageAufFlaeche(welt, normale)
+    const z = zweigFuer(lage, q)
+    let name = ''
+    let id = ''
+    this.verlauf.aendern('Punkt auf Objekt setzen', (p) => {
+      const o = objekt ? p.zelle.objekte.find((x) => x.id === objekt) : undefined
+      const bezug = o && o.typ !== 'tisch' ? o.id : undefined
+      name = o && o.typ !== 'tisch' ? `${o.name ?? 'Objekt'} oben` : neuerPunktName(p)
+      if (p.punkte.some((x) => x.name === name)) name = `${name} ${p.punkte.length + 1}`
+      id = neueId('p', p)
+      p.punkte.push({ id, name, lage: lageIm(p, bezug, lage), zweig: z?.zweig ?? zweigVon(q), ...(bezug ? { bezug } : {}) })
+    })
+    this.auswahl = id
+    if (!z) this.hinweis(`«${name}» liegt so, dass der Arm ihn nicht erreicht.`, 'Punkt näher an den Arm legen oder Objekt verschieben.', 'warnung')
+    else this.hinweis(`«${name}» gesetzt: Werkzeug zeigt senkrecht in die Fläche.`, 'Verschiebt man das Objekt, wandert der Punkt mit.')
+    return id
+  }
+
+  // ---------- Programm (Schritt «Programmieren») ----------
+
+  /** Liste, die den Schritt enthält, und seine Stelle darin. */
+  private finde(liste: SchrittT[], id: string): { liste: SchrittT[]; i: number; eltern: SchrittT[] | null; elternI: number } | null {
+    const suche = (l: SchrittT[], eltern: SchrittT[] | null, elternI: number): ReturnType<Projektsteuerung['finde']> => {
+      for (let i = 0; i < l.length; i++) {
+        if (l[i].id === id) return { liste: l, i, eltern, elternI }
+        const s = l[i]
+        if (s.typ === 'wiederholen') {
+          const r = suche(s.schritte, l, i)
+          if (r) return r
+        }
+      }
+      return null
+    }
+    return suche(liste, null, -1)
+  }
+
+  /** Neuer Schritt nach dem gewählten (Planung 6.4); in einen gewählten Wiederholen-Block hinein. */
+  schrittHinzu(typ: SchrittT['typ']) {
+    const auswahl = this.auswahl
+    let neu = ''
+    this.verlauf.aendern('Schritt hinzufügen', (p) => {
+      const prog = p.aufgaben[0]
+      const id = neueId('s', p)
+      const pk = p.punkte
+      const letzterPunkt = pk.at(-1)?.id ?? ''
+      const s: SchrittT =
+        typ === 'fahren' ? { id, typ, ziel: auswahl && pk.some((x) => x.id === auswahl) ? auswahl : letzterPunkt, art: 'ptp', tempo: 'normal' }
+        : typ === 'pickplace' ? { id, typ, aufnahme: pk.at(-2)?.id ?? letzterPunkt, ablage: letzterPunkt, anfahrhoehe_mm: 50, tempo: 'normal' }
+        : typ === 'greifer' ? { id, typ, aktion: 'schliessen' }
+        : typ === 'warten' ? { id, typ, s: 1 }
+        : { id, typ, anzahl: 3, schritte: [] }
+      const f = auswahl ? this.finde(prog.schritte, auswahl) : null
+      if (f && f.liste[f.i].typ === 'wiederholen') (f.liste[f.i] as Extract<SchrittT, { typ: 'wiederholen' }>).schritte.push(s)
+      else if (f) f.liste.splice(f.i + 1, 0, s)
+      else prog.schritte.push(s)
+      neu = id
+    })
+    this.auswahl = neu
+  }
+
+  schrittAendern(id: string, was: string, fn: (s: SchrittT) => void) {
+    this.verlauf.aendern(was, (p) => {
+      const f = this.finde(p.aufgaben[0].schritte, id)
+      if (f) fn(f.liste[f.i])
+    })
+  }
+
+  schrittLoeschen(id: string) {
+    this.verlauf.aendern('Schritt löschen', (p) => {
+      const f = this.finde(p.aufgaben[0].schritte, id)
+      if (f) f.liste.splice(f.i, 1)
+    })
+    if (this.auswahl === id) this.auswahl = null
+  }
+
+  schrittVerdoppeln(id: string) {
+    let neu = ''
+    this.verlauf.aendern('Schritt verdoppeln', (p) => {
+      const f = this.finde(p.aufgaben[0].schritte, id)
+      if (!f) return
+      const vergeben = new Set<string>()
+      const frisch = () => {
+        let i: string
+        do i = neueId('s', p)
+        while (vergeben.has(i))
+        vergeben.add(i)
+        return i
+      }
+      const neueIds = (s: SchrittT): SchrittT => {
+        const k = { ...structuredClone(s), id: frisch() } as SchrittT
+        if (k.typ === 'wiederholen') k.schritte = k.schritte.map(neueIds)
+        return k
+      }
+      const k = neueIds(f.liste[f.i])
+      f.liste.splice(f.i + 1, 0, k)
+      neu = k.id
+    })
+    if (neu) this.auswahl = neu
+  }
+
+  /**
+   * Schritt um eins nach oben/unten. Am Rand eines Blocks springt er hinaus; trifft er auf einen
+   * Wiederholen-Block, geht er hinein (wie Ziehen, aber mit Tastatur: Alt+↑/↓).
+   */
+  schrittVerschieben(id: string, richtung: -1 | 1) {
+    this.verlauf.aendern(richtung < 0 ? 'Schritt nach oben' : 'Schritt nach unten', (p) => {
+      const prog = p.aufgaben[0].schritte
+      const f = this.finde(prog, id)
+      if (!f) return
+      const [s] = f.liste.splice(f.i, 1)
+      const ziel = f.i + richtung
+      if (ziel < 0 || ziel > f.liste.length) {
+        // aus dem Block hinaus
+        if (!f.eltern) return void f.liste.splice(f.i, 0, s)
+        f.eltern.splice(f.elternI + (richtung > 0 ? 1 : 0), 0, s)
+        return
+      }
+      const nachbar = richtung < 0 ? f.liste[ziel] : f.liste[f.i]
+      if (nachbar && nachbar.typ === 'wiederholen' && s.typ !== 'wiederholen') {
+        if (richtung < 0) nachbar.schritte.push(s)
+        else nachbar.schritte.unshift(s)
+        return
+      }
+      f.liste.splice(ziel, 0, s)
+    })
   }
 
   // ---------- Zelle (Schritt «Aufbauen») ----------
@@ -259,6 +411,8 @@ export class Projektsteuerung {
   }
 
   entfernen(id: string) {
+    if (id.startsWith('s_')) return this.schrittLoeschen(id)
+    if (id.startsWith('p_')) return this.punktLoeschen(id)
     const name = this.projekt.zelle.objekte.find((o) => o.id === id)?.name ?? 'Schutzzone'
     this.verlauf.aendern(`«${name}» löschen`, (p) => {
       p.zelle.objekte = p.zelle.objekte.filter((o) => o.id !== id)
