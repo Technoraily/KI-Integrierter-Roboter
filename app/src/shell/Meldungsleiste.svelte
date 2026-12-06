@@ -19,6 +19,9 @@
       <span class="art">{wort[meldung.art]}</span>
       <span>{meldung.was}</span>
       <span class="tun">{meldung.tun}</span>
+      {#each meldung.aktionen ?? [] as a, i}
+        <button class="aktion" class:erste={i === 0} onclick={a.tun}>{a.text}</button>
+      {/each}
     </div>
     <button onclick={onschliessen} aria-label="Meldung schliessen" title="Schliessen">×</button>
   </div>
@@ -50,4 +53,15 @@
     cursor: pointer;
   }
   button:hover { color: var(--text); }
+  .text { align-items: center; }
+  .aktion {
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid var(--text-leise);
+    border-radius: var(--r-feld);
+    background: var(--flaeche-2);
+    color: var(--text);
+    font: 600 13px var(--schrift-schmal);
+  }
+  .aktion.erste { background: var(--aktiv); color: var(--auf-aktiv); border-color: var(--aktiv); }
 </style>

@@ -8,6 +8,14 @@
   import { t } from '../i18n/de-CH'
   import Typenschild from '../features/typenschild/Typenschild.svelte'
   import GelenkKarte from '../features/gelenkkarte/GelenkKarte.svelte'
+  import PunktePanel from '../features/projekt/PunktePanel.svelte'
+  import Projektkopf from '../features/projekt/Projektkopf.svelte'
+  import Befehlspalette from '../features/palette/Befehlspalette.svelte'
+  import { Projektsteuerung } from '../features/projekt/projekt.svelte'
+  import { befehle, kombination } from '../features/palette/befehle.svelte'
+  import { matrixAusLage } from '../core/project/punkte'
+  import type { ArmSzene, Ansicht } from '../viewport/armszene'
+  import { onMount } from 'svelte'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -22,7 +30,12 @@
   const jog = new Jog(start)
   let schritt = $state(0)
   let winkel = $state([...start])
-  let meldung = $state<Meldung | null>(null)
+  let jogMeldung = $state<Meldung | null>(null)
+  const projekt = new Projektsteuerung()
+  // Bewegungsmeldungen haben Vorrang vor Projektmeldungen
+  const meldung = $derived(jogMeldung ?? projekt.meldung)
+  let paletteOffen = $state(false)
+  let szene: ArmSzene | null = null
   let grafik = $state('')
   let hervor = $state<number | null>(null) // Gelenk unter der Maus, in Karte und Liste gleich
 
@@ -33,7 +46,7 @@
     const dt = zuletzt ? (jetzt - zuletzt) / 1000 : 1 / 60
     zuletzt = jetzt
     if (jog.takt(dt)) winkel = [...jog.q]
-    meldung = jog.meldung
+    jogMeldung = jog.meldung
     if (jog.aktiv()) takt = requestAnimationFrame(laufe)
     else {
       takt = 0
@@ -41,14 +54,14 @@
     }
   }
   function anstossen() {
-    meldung = jog.meldung
+    jogMeldung = jog.meldung
     if (!takt) takt = requestAnimationFrame(laufe)
   }
 
   function stellung(q: number[]) {
     jog.setzeStellung(q)
     winkel = [...jog.q]
-    meldung = null
+    jogMeldung = null
   }
 
   function griff(p: [number, number, number] | null) {
@@ -61,6 +74,7 @@
     ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], PageUp: [2, 1], PageDown: [2, -1],
   }
   function taste(e: KeyboardEvent, runter: boolean) {
+    if (runter && !e.repeat && kuerzel(e)) return
     const ziel = e.target as HTMLElement
     if (ziel.closest('input, textarea, [role="slider"], [contenteditable]')) return
     if (e.key === 'Escape') {
@@ -77,6 +91,62 @@
       anstossen()
     } else jog.loslassen(b[0])
   }
+  function anfahren(id: string) {
+    const q = projekt.stellungVon(id)
+    if (!q) return
+    jog.fahreZu(q)
+    anstossen()
+  }
+
+  // Alle Befehle für Palette und Kürzel (Planung 6.6)
+  const ansichtBefehl = (a: Ansicht) => ({ id: `ansicht-${a}`, titel: `Ansicht ${t.ansicht[a]}`, gruppe: 'Ansicht', ausfuehren: () => szene?.ansicht(a) })
+  onMount(() => {
+    const ab = befehle.anmelden([
+      { id: 'neu', titel: 'Neues Projekt', gruppe: 'Projekt', kuerzel: 'Strg+N', ausfuehren: () => projekt.neu() },
+      { id: 'oeffnen', titel: 'Projekt öffnen …', gruppe: 'Projekt', kuerzel: 'Strg+O', ausfuehren: () => projekt.oeffnen() },
+      { id: 'speichern', titel: 'Speichern', gruppe: 'Projekt', kuerzel: 'Strg+S', ausfuehren: () => void projekt.speichern(), moeglich: () => !projekt.nurLesen },
+      { id: 'speichern-unter', titel: 'Speichern unter …', gruppe: 'Projekt', kuerzel: 'Strg+Umschalt+S', ausfuehren: () => void projekt.speichernUnter() },
+      { id: 'rueckgaengig', titel: 'Rückgängig', gruppe: 'Bearbeiten', kuerzel: 'Strg+Z', ausfuehren: () => projekt.rueckgaengig(), moeglich: () => projekt.verlauf.kannZurueck },
+      { id: 'wiederholen', titel: 'Wiederholen', gruppe: 'Bearbeiten', kuerzel: 'Strg+Umschalt+Z', ausfuehren: () => projekt.wiederholen(), moeglich: () => projekt.verlauf.kannVor },
+      { id: 'wiederholen-y', titel: 'Wiederholen', gruppe: 'Bearbeiten', kuerzel: 'Strg+Y', ausfuehren: () => projekt.wiederholen(), moeglich: () => projekt.verlauf.kannVor },
+      { id: 'punkt', titel: 'Punkt hier speichern', gruppe: 'Punkte', kuerzel: 'P', ausfuehren: () => projekt.punktSpeichern(winkel), moeglich: () => !projekt.nurLesen },
+      { id: 'null', titel: t.nullstellung, gruppe: 'Arm', ausfuehren: () => stellung([0, 0, 0, 0, 0, 0]) },
+      { id: 'arbeit', titel: t.arbeitsstellung, gruppe: 'Arm', ausfuehren: () => stellung([...ARBEIT]) },
+      { id: 'halt', titel: 'Anhalten', gruppe: 'Arm', kuerzel: 'Esc', ausfuehren: () => { jog.halt(true); anstossen() } },
+      ...t.schritte.map((s, i) => ({ id: `schritt-${i + 1}`, titel: `Schritt ${i + 1}: ${s}`, gruppe: 'Ablauf', kuerzel: String(i + 1), ausfuehren: () => (schritt = i) })),
+      ...(['iso', 'vorn', 'seite', 'oben'] as Ansicht[]).map(ansichtBefehl),
+      { id: 'palette', titel: 'Befehlspalette', gruppe: 'Hilfe', kuerzel: 'Strg+K', ausfuehren: () => (paletteOffen = true) },
+    ])
+    void projekt.starteAutospeichern()
+    // Beim Schliessen ungesicherte Änderungen noch in die Wiederherstellung schreiben
+    const weg = () => void projekt.sichern()
+    window.addEventListener('beforeunload', weg)
+    return () => {
+      ab()
+      projekt.stoppeAutospeichern()
+      window.removeEventListener('beforeunload', weg)
+    }
+  })
+
+  // Fenstertitel mit Projektname, • = ungespeichert
+  $effect(() => {
+    document.title = `${projekt.projekt.name}${projekt.verlauf.geaendert ? ' •' : ''} – ${t.app}`
+  })
+
+  /** Kürzel mit Strg (und «P») laufen über die Befehlsliste; Ziffern und Pfeile wie bisher. */
+  function kuerzel(e: KeyboardEvent): boolean {
+    const ziel = e.target as HTMLElement
+    const imFeld = !!ziel.closest('input, textarea, [contenteditable]')
+    const k = kombination(e)
+    if (imFeld && !k.startsWith('Strg+')) return false
+    if (k === 'Strg+Z' && imFeld) return false // Rückgängig im Textfeld bleibt beim Feld
+    const b = befehle.liste.find((x) => x.kuerzel === k && (k.startsWith('Strg+') || k === 'P'))
+    if (!b) return false
+    e.preventDefault()
+    if (b.moeglich?.() !== false) b.ausfuehren()
+    return true
+  }
+
   // Fenster verliert den Fokus: sofort halten (Planung 7.3)
   function fokusWeg() {
     jog.halt(true)
@@ -86,10 +156,13 @@
 
 <svelte:window onkeydown={(e) => taste(e, true)} onkeyup={(e) => taste(e, false)} onblur={fokusWeg} />
 
+<Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
+
 <div class="fenster">
   <header>
     <span class="titel"><Typenschild betrieb="Simulation" /></span>
     <Schrittleiste bind:aktiv={schritt} />
+    <Projektkopf steuerung={projekt} onpalette={() => (paletteOffen = true)} />
     <span class="modus">{t.modusSim}</span>
   </header>
 
@@ -102,6 +175,8 @@
     <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
     <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
 
+    <PunktePanel steuerung={projekt} q={winkel} {anfahren} />
+
     <section class="stellungen">
       <button onclick={() => stellung([0, 0, 0, 0, 0, 0])}>{t.nullstellung}</button>
       <button onclick={() => stellung([...ARBEIT])}>{t.arbeitsstellung}</button>
@@ -110,8 +185,8 @@
   </aside>
 
   <main>
-    <Viewport {winkel} onGrafik={(g) => (grafik = g)} onGriff={griff} />
-    <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; meldung = null }} />
+    <Viewport {winkel} punkte={projekt.projekt.punkte.map((p) => matrixAusLage(p.lage))} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={(s) => (szene = s)} />
+    <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
   </main>
 
   <footer>
@@ -147,7 +222,6 @@
     width: 316px;
   }
   .modus {
-    margin-left: auto;
     align-self: center;
     font: 500 13px var(--schrift-schmal);
     color: var(--text-leise);

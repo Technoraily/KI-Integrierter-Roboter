@@ -31,6 +31,8 @@ export interface Meldung {
   art: 'hinweis' | 'warnung' | 'fehler'
   was: string
   tun: string
+  /** Knöpfe in der Meldung, z. B. «Wiederherstellen» */
+  aktionen?: { text: string; tun: () => void }[]
 }
 
 /** Kartesische Kanäle 0..5: x, y, z (mm), Drehung um x, y, z (Grad). */
@@ -69,6 +71,8 @@ export class Jog {
   private folgeTempo = 0
   private warInRuhe = true
   private dt = 1 / 60
+  /** Fahrt zu einer Stellung (PTP: alle Gelenke starten und enden gleichzeitig) */
+  private ptp: { von: number[]; nach: number[]; dauer: number; t: number } | null = null
 
   constructor(q: number[]) {
     this.q = [...q]
@@ -84,7 +88,7 @@ export class Jog {
   }
 
   aktiv(): boolean {
-    return this.kanaele.some((k) => k.ist !== 0 || k.ziel !== 0) || this.auftrag !== null || this.folgeZiel !== null
+    return this.kanaele.some((k) => k.ist !== 0 || k.ziel !== 0) || this.auftrag !== null || this.folgeZiel !== null || this.ptp !== null
   }
 
   setzeModus(m: JogModus) {
@@ -137,7 +141,23 @@ export class Jog {
     }
     this.auftrag = null
     this.folgeZiel = null
+    this.ptp = null
     if (sofort) this.folgeTempo = 0
+  }
+
+  /**
+   * Gelenkfahrt (PTP) zu einer Stellung, z. B. «Punkt anfahren». Alle Gelenke starten und enden
+   * gleichzeitig; das langsamste Gelenk bestimmt die Dauer. Weicher Verlauf (Spitzentempo = 1,5 × Mittel,
+   * darum Dauer × 1,5, damit kein Gelenk schneller als erlaubt dreht).
+   */
+  fahreZu(nach: number[]) {
+    this.halt(true)
+    this.meldung = null
+    const dauer = Math.max(
+      ...nach.map((w, i) => (Math.abs(w - this.q[i]) * 1.5) / (Math.min(J.gelenk_max_grad_s, gelenkTempoMax(profil.gelenke[i])) * this.tempo)),
+    )
+    if (dauer < 1e-6) return
+    this.ptp = { von: [...this.q], nach: [...nach], dauer, t: 0 }
   }
 
   /** 3D-Griff: TCP fährt zu diesem Punkt (mm, Welt). null = loslassen. */
@@ -159,7 +179,17 @@ export class Jog {
     this.schrittBremsen()
 
     const vorher = [...this.q]
-    if (this.modus === 'gelenk') this.taktGelenk(dt)
+    if (this.ptp) {
+      const f = this.ptp
+      f.t = Math.min(f.dauer, f.t + dt)
+      const s = f.t / f.dauer
+      const glatt = s * s * (3 - 2 * s) // weich anfahren und bremsen
+      this.q = f.von.map((w, i) => w + (f.nach[i] - w) * glatt)
+      if (f.t >= f.dauer) {
+        this.q = [...f.nach]
+        this.ptp = null
+      }
+    } else if (this.modus === 'gelenk') this.taktGelenk(dt)
     else this.taktKartesisch(dt)
     this.schrittBeenden()
 

@@ -9,10 +9,6 @@
 </script>
 
 <div class="schild" aria-label="Typenschild">
-  <div class="typ">
-    <span class="klein">Typ</span>
-    <strong>{profil.id}</strong>
-  </div>
   <dl>
     <div><dt>Achsen</dt><dd>{profil.gelenke.length}</dd></div>
     <div><dt>Reichweite</dt><dd>{reichweite} mm</dd></div>
@@ -32,25 +28,11 @@
     font-family: var(--schrift-schmal);
     line-height: 1;
   }
-  .typ {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 10px;
-    background: var(--aktiv);
-    color: var(--auf-aktiv);
-  }
-  .typ strong {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  .klein, dt {
+  dt {
     font-size: 9px;
     font-weight: 500;
     color: var(--text-leise);
   }
-  .typ .klein { color: inherit; opacity: 0.7; }
   dl {
     display: flex;
     margin: 0;
@@ -64,6 +46,7 @@
     border-left: 1px solid var(--linie);
   }
   dl div:first-child { border-left: 0; }
+  dl div:first-child { padding-left: 10px; }
   dd {
     margin: 0;
     font-size: 13px;

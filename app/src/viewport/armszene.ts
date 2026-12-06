@@ -332,6 +332,24 @@ export class ArmSzene {
     this.flansch.getWorldPosition(this.griff.position)
   }
 
+  private punkteGruppe = new THREE.Group()
+
+  /** Gespeicherte Punkte als kleine Achsenkreuze (x rot, y grün, z blau), Matrix je Punkt (mm, Welt). */
+  setzePunkte(lagen: number[][][]) {
+    if (!this.punkteGruppe.parent) this.szene.add(this.punkteGruppe)
+    for (const k of [...this.punkteGruppe.children]) {
+      this.punkteGruppe.remove(k)
+      ;(k as THREE.AxesHelper).dispose()
+    }
+    for (const m of lagen) {
+      const kreuz = new THREE.AxesHelper(30)
+      kreuz.matrixAutoUpdate = false
+      kreuz.matrix.set(...(m.flat() as [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]))
+      this.punkteGruppe.add(kreuz)
+    }
+    this.zeichnen()
+  }
+
   /** Lage des Flansches in Weltkoordinaten, mm. */
   flanschLage(): [number, number, number] {
     this.szene.updateMatrixWorld(true)

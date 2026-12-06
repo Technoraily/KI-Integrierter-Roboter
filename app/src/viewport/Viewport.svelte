@@ -3,10 +3,13 @@
   import { ArmSzene, type Ansicht } from './armszene'
   import { t } from '../i18n/de-CH'
 
-  let { winkel, onGrafik, onGriff }: {
+  let { winkel, punkte = [], onGrafik, onGriff, onBereit }: {
     winkel: number[]
+    /** gespeicherte Punkte als 4×4-Matrizen (mm, Welt) */
+    punkte?: number[][][]
     onGriff: (p: [number, number, number] | null) => void
     onGrafik: (info: string) => void
+    onBereit?: (s: ArmSzene) => void
   } = $props()
 
   let behaelter: HTMLDivElement
@@ -19,6 +22,7 @@
       szene = new ArmSzene(behaelter, canvas)
       szene.onGriff = (p) => onGriff(p)
       onGrafik(szene.grafikInfo())
+      onBereit?.(szene)
     } catch {
       fehlt = true
       onGrafik('WebGL2 fehlt')
@@ -29,6 +33,9 @@
   $effect(() => {
     if (!szene) return
     szene.setzeWinkel(winkel)
+  })
+  $effect(() => {
+    szene?.setzePunkte(punkte)
   })
 
   const ansichten: Ansicht[] = ['iso', 'vorn', 'seite', 'oben']
