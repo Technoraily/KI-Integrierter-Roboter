@@ -65,7 +65,13 @@ MOTOR = dict(face=44.0, l=40.0, k=42.3, welle=24.0)
 KASTEN_P = dict(xa=-190.0, xb=-60.0, b=118.0, h=71.0, fase=12.0, boden=3.0)
 LASCHE = dict(x0=-118.0, x1=-62.0, y0=-46.0, y1=56.0)       # Verlängerung der Grundplatte für den Bock
 BOCK = dict(hx=15.0, y0=-15.0, wy=(30.0, 40.0), arm_u=(BODEN, 16.0), arm_o=(69.0, 79.0), ruecken=69.0)
-SCHALTER = dict(x0=50.0, x1=60.0, z0=38.5, h=6.4, rolle_r=2.4, rolle_frei=42.7)   # KW11 liegend, vor dem Kauf ausmessen
+# KW11 liegend, ausgemessen 07.12.2026 (docs/messung-kw11.html): Gehäuse 19,9 × 9,5 × 6,4, Rolle Ø 4,7,
+# Rolle 10,0 über der Oberkante (frei) bzw. 7,5 beim Klick (Vorlauf 2,5), Rollenmitte 0,6 vom Ende,
+# M2-Löcher 9,5 auseinander, Lochrand 4,0 / 13,5 vom Rollenende und 2,0 von der Fahnenseite.
+# Rolle genau auf y = 0 (Gutachten W17), Gehäuse darum nach -y. Rolle frei bei r 40,5: Klick bei r 43,0
+# = Mitte der Rampe 176–184° (also bei 180°), Halbmond r 44 drückt 3,5 mm (1,0 mm über den Klick).
+SCHALTER = dict(x0=50.5, x1=60.0, z0=39.5, h=6.4, rolle_r=2.35, rolle_frei=40.5, y0=-19.3, y1=0.6)   # z0 = 39,5: Rolle über dem Bordkegel der Nabe
+SW_YM = (SCHALTER["y0"] + SCHALTER["y1"]) / 2                                       # Gehäusemitte in y
 
 
 # ---------------------------------------------------------------- Temp-BRep-Grundkörper
@@ -269,18 +275,20 @@ def radial_quader(w, r0, r1, b, z0, z1):
 
 HALTER = dict(z0=sw["z0"] - 4.0, x1=sw["x1"] + 6.5)                               # Lasche 0,5 vor dem Absatz (1 Scheibe)
 ABSATZ_X1 = sw["x1"] + 6.0
-plus(gp, quader(sw["x0"], ABSATZ_X1, -12, 12, BODEN - 0.1, HALTER["z0"]),          # Absatz für den Halter
+plus(gp, quader(sw["x0"], ABSATZ_X1, SW_YM - 12, SW_YM + 12, BODEN - 0.1, HALTER["z0"]),          # Absatz für den Halter
      radial_quader(ANSCHLAG_W, 52.0, 70.0, 16.0, BODEN - 0.1, 53.0),               # Pfosten massiv
      radial_quader(ANSCHLAG_W, 46.0, 52.1, 6.0, 47.0, 53.0))                       # Fingerstummel
 _af = math.radians(ANSCHLAG_W)
 plus(gp, huellkoerper([(math.cos(_af) * r - math.sin(_af) * t, math.sin(_af) * r + math.cos(_af) * t, z)
                        for t in (-3.0, 3.0) for (r, z) in ((52.1, 41.0), (52.1, 47.0), (46.0, 47.0))]))  # 45°-Schräge
-SW_SCHR = [(55.0, -4.75), (55.0, 4.75)]
-HALTER_SCHR = (ABSATZ_X1, 0.0, HALTER["z0"] - 7.0)                                 # M3 waagrecht von vorne
-minus(gp, zyl_x(HALTER_SCHR[0] - 8, HALTER_SCHR[0] + 1, 0.0, HALTER_SCHR[2], INS))
+_hx, _hy = HOLZ_SCHR[0]                                                             # 07.12.: Absatz reicht bis zum Holzschraubenkopf (r 70, 340°)
+minus(gp, zyl(_hx, _hy, BODEN, HALTER["z0"] + 1, 4.5))                             # Kopf r 4 + 0,5, auch Zugang fürs Werkzeug
+SW_SCHR = [(sw["x1"] - 3.1, sw["y1"] - 5.1), (sw["x1"] - 3.1, sw["y1"] - 14.6)]      # Lochmitte = Rand + 1,1
+HALTER_SCHR = (ABSATZ_X1, SW_YM, HALTER["z0"] - 7.0)                                 # M3 waagrecht von vorne
+minus(gp, zyl_x(HALTER_SCHR[0] - 8, HALTER_SCHR[0] + 1, HALTER_SCHR[1], HALTER_SCHR[2], INS))
 for x, y in SW_SCHR:                                                                # Nuten für die Schraubenenden
     minus(gp, quader(sw["x0"] - 1, ABSATZ_X1 + 1, y - 2.2, y + 2.2, HALTER["z0"] - 3.0, HALTER["z0"] + 1))
-EINSAETZE.append(("Grundplatte", HALTER_SCHR[0] - 5, 0.0, HALTER_SCHR[2], HALTER_SCHR[0], 0.0, HALTER_SCHR[2]))
+EINSAETZE.append(("Grundplatte", HALTER_SCHR[0] - 5, HALTER_SCHR[1], HALTER_SCHR[2], HALTER_SCHR[0], HALTER_SCHR[1], HALTER_SCHR[2]))
 for x in (-20.0, -45.0):                                                            # Kabelbinder-Ösen (Niederhalter)
     for y in (37.0, 53.0):
         minus(gp, quader(x - 2, x + 2, y - 1, y + 1, -1, BODEN + 1))
@@ -318,7 +326,8 @@ plus(nabe, zyl(0, 0, n["z0"], Z3[0], 41.0, 37.4),                               
 # Halbmond (y < 0) und Mitnehmer für den Anschlag
 RAMPE = 12.0                                                                       # Grad, Rampe an jedem Ende
 rampen = []
-for a0, a1, r0, r1 in ((176.0, 184.0, 42.0, 44.0), (360.0 - RAMPE, 360.0, 44.0, 42.0)):
+# 07.12.: Rampen ab r 40 (Rolle frei bei r 40,5, sonst stösst sie an eine Stufe); 180°-Ende 174–186°, Klick bei r 43 ≈ 183°
+for a0, a1, r0, r1 in ((174.0, 186.0, 40.0, 44.0), (360.0 - RAMPE, 360.0, 44.0, 40.0)):
     pts = []
     for i in range(7):
         a = math.radians(a0 + (a1 - a0) * i / 6)
@@ -326,10 +335,10 @@ for a0, a1, r0, r1 in ((176.0, 184.0, 42.0, 44.0), (360.0 - RAMPE, 360.0, 44.0, 
         pts.append((r * math.cos(a), r * math.sin(a)))
     pts += [polar(37.5, a0), polar(37.5, a1)]
     rampen.append(prisma(pts, 39.0, 46.0))
-hm = ring(0, 0, 39.0, 46.0, 42.0, 37.0)
+hm = ring(0, 0, 39.0, 46.0, 40.0, 37.0)
 schnitt(hm, quader(-50, 50, -50, 0, 30, 50))
-hm_aussen = ring(0, 0, 39.0, 46.0, 44.0, 41.9)
-schnitt(hm_aussen, prisma([(0, 0)] + [polar(60, w) for w in range(184, 361 - int(RAMPE), 4)], 30, 50))
+hm_aussen = ring(0, 0, 39.0, 46.0, 44.0, 39.9)
+schnitt(hm_aussen, prisma([(0, 0)] + [polar(60, w) for w in list(range(186, 360 - int(RAMPE), 4)) + [360 - RAMPE]], 30, 50))
 plus(hm, hm_aussen, *rampen)
 kegel_hm = zyl(0, 0, 46.0, 52.5, 44.0, 37.4)                                       # 45°-Kegel über dem Halbmond
 schnitt(kegel_hm, quader(-50, 50, -50, 0, 30, 60))
@@ -429,16 +438,17 @@ ablegen(fest, "Motorplatte", mp, "PETG")
 
 ablegen(kauf, "Riemen_3M_318_15", riemen(0, d3_80 / 2, XZ, d3_16 / 2, Z3[0] + 0.5, Z3[1] - 0.5), "Riemen")
 ablegen(kauf, "Riemen_GT2_240_10", riemen(XZ, d2_80 / 2, XM, d2_20 / 2, Z2[0] + 0.5, Z2[1] - 0.5, 1.4), "Riemen")
-es = quader(sw["x0"], sw["x1"], -10, 10, sw["z0"], sw["z0"] + sw["h"])              # KW11 liegend
-plus(es, quader(sw["rolle_frei"] + sw["rolle_r"], sw["x0"], -1.0, 1.0, sw["z0"] + 1.5, sw["z0"] + 4.9))
+es = quader(sw["x0"], sw["x1"], sw["y0"], sw["y1"], sw["z0"], sw["z0"] + sw["h"])              # KW11 liegend
+_rx = sw["rolle_frei"] + sw["rolle_r"]                                              # Hebel: Gelenk am anderen Ende
+plus(es, prisma([(sw["x0"] + 0.1, sw["y0"] + 1.5), (sw["x0"] + 0.1, sw["y0"] + 2.5), (_rx, 0.5), (_rx, -0.5)], sw["z0"] + 1.5, sw["z0"] + 4.9))
 ablegen(kauf, "Endschalter_J1_KW11", es, "Motor")
 ablegen(kauf, "Endschalter_Rolle", zyl(sw["rolle_frei"] + sw["rolle_r"], 0, sw["z0"] + 1.0, sw["z0"] + 5.4, sw["rolle_r"]), "Stahl")
-ha = quader(sw["x0"], HALTER["x1"], -11, 11, HALTER["z0"], sw["z0"])                # Platte unter dem Schalter
-plus(ha, quader(HALTER["x1"], HALTER["x1"] + 4, -6, 6, HALTER_SCHR[2] - 5, sw["z0"]))  # Lasche vorne
+ha = quader(sw["x0"], HALTER["x1"], sw["y0"] - 1, sw["y1"] + 1, HALTER["z0"], sw["z0"])                # Platte unter dem Schalter
+plus(ha, quader(HALTER["x1"], HALTER["x1"] + 4, SW_YM - 6, SW_YM + 6, HALTER_SCHR[2] - 5, sw["z0"]))  # Lasche vorne
 for x, y in SW_SCHR:
-    minus(ha, zyl(x, y, HALTER["z0"] - 1, sw["z0"] + 1, 1.1),
+    minus(ha, zyl(x, y, HALTER["z0"] - 1, sw["z0"] + 1, 1.2),                          # Ø 2,4: Spiel fürs Messen
           prisma([(x + u, y + v) for u, v in vieleck(2.45, 6)], HALTER["z0"] - 1, HALTER["z0"] + 1.8))
-minus(ha, zyl_x(HALTER["x1"] - 1, HALTER["x1"] + 5, 0.0, HALTER_SCHR[2], 1.7))
+minus(ha, zyl_x(HALTER["x1"] - 1, HALTER["x1"] + 5, HALTER_SCHR[1], HALTER_SCHR[2], 1.7))
 ablegen(fest, "Schalterhalter", ha, "Grau")
 
 # ================================================================ Motorkasten (PLA grau)
@@ -535,7 +545,7 @@ for i, (x, y) in enumerate(SPANN_SCHR):
 for i, (x, y) in enumerate(HOLZ_SCHR):
     kopf(f"Kopf_Holz_{i}", x, y, BODEN, 4.0, 2.5)
 ablegen(hilfe, "Kopf_Spannschraube", zyl_x(KLOTZ[0] - 3, KLOTZ[0], SP_Y, SP_Z, 2.8), "Schraube")
-ablegen(hilfe, "Kopf_Halterschraube", zyl_x(HALTER["x1"] + 4, HALTER["x1"] + 7, 0.0, HALTER_SCHR[2], 2.8), "Schraube")
+ablegen(hilfe, "Kopf_Halterschraube", zyl_x(HALTER["x1"] + 4, HALTER["x1"] + 7, HALTER_SCHR[1], HALTER_SCHR[2], 2.8), "Schraube")
 kab = quader(-6, 6, 24.0, 48.0, BODEN + 0.5, 15.5)                                 # Bündel 10 + USB, Weg zum Kasten
 plus(kab, quader(-58, 6, 40.0, 50.0, BODEN + 0.5, 15.5), quader(-62, -54, 40.0, 50.0, BODEN + 0.5, 26.0),
      quader(-130, -56, 41.0, 51.0, 15.0, 26.0))

@@ -19,7 +19,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - Unten die **3M-Scheibe mit 80 Zähnen** (echtes Zahnprofil, Borde als 45°-Kegel), oben der 12-eckige Teller r 72.
   - Halbmond, Mitnehmer und oberer Bord haben 45°-Kegel bzw. -Keile. Die Nabe wird kopfüber ohne Stützen gedruckt.
   - Das untere Lager wird **von unten** eingepresst (Bohrung darunter Ø 66), das obere von oben.
-  - Dazu der **Halbmond** (halber Ring r 37–44) für den Endschalter und ein **Mitnehmer** für den festen Anschlag.
+  - Dazu der **Halbmond** (halber Ring r 37–44, Rampen ab r 40) für den Endschalter und ein **Mitnehmer** für den festen Anschlag.
 - **Schnittstelle zur Säule** (gleich bei jeder späteren Basis):
   - Lochbild 4 × M5 bei (45, ±20), (−50, 20) und (−60, −8) (geändert 04.12. und 05.12.2026, vorher Ø 120; hinten links wegen der Kabelrinne verschoben), die Muttern sitzen unten im Teller.
   - Zentrierzapfen der Säule **Ø 65,0 in der Nabenbohrung Ø 65,2, höchstens 8 mm tief, innen ≥ Ø 58 frei**. Darunter steht der feste Spannring (Schraubenköpfe bis z 94), und die drehende Säule darf ihn nicht berühren.
@@ -41,8 +41,10 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
 - **Endschalter J1:**
   - KW11 mit Rolle, **liegend** auf einem kleinen **Schalterhalter** vorne (+x). Der Schalter wird am Tisch mit 2 × M2 × 12 aufgeschraubt (Muttern unten im Halter).
   - Der Halter wird von vorne auf den Absatz der Grundplatte geschoben und mit 1 × M3 × 10 waagrecht festgeschraubt. Unter dem Teller kommt man von oben nicht an den Schalter, von vorne schon (Gehäuse ab).
-  - Die Rolle steht frei bei r 42,7. Der Halbmond (r 44) drückt sie 1,3 mm, und Rampen an seinen Enden fahren die Rolle sanft an.
-  - **Den gekauften KW11 vor dem Druck ausmessen.** Die Masse im Modell sind angenommen.
+  - **KW11 ausgemessen (07.12.2026, Anleitung `docs/messung-kw11.html`):** Gehäuse 19,9 × 9,5 × 6,4 mm, Rolle Ø 4,7, Rolle frei 10,0 mm über der Gehäusekante, Klick bei 7,5 mm (also nach 2,5 mm Weg), Rollenmitte 0,6 mm vom Gehäuseende, M2-Löcher 9,5 mm auseinander.
+  - Weil die Rolle am Ende sitzt, liegt das Gehäuse nach −y (y −19,3 bis +0,6), damit die Rolle genau auf 0° steht. Schalter 1 mm höher (z 39,5), damit die Rolle über dem Bordkegel der Nabe läuft (0,5 mm Luft).
+  - Die Rolle steht frei bei r 40,5. Der Halbmond (r 44) drückt sie 3,5 mm (Klick nach 2,5 mm, also 1,0 mm Reserve). Die Rampen beginnen bei r 40, damit die Rolle nie an eine Stufe stösst (174–186° und 348–360°, Steigung ca. 24°).
+  - Nachgerechnet (Rolle als Kreis, Rechnung 07.12.): Klick bei 8,5° (Referenzflanke) und bei 178° (also hinter dem Anschlag 173,1°, 4,9° Reserve). Bei ±173,1° ist der Zustand eindeutig. **Noch offen:** Hebel ganz durchgedrückt (H3) messen; er muss ≥ 3,8 mm Weg erlauben.
   - Der **Halbmond** drückt ihn, solange J1 auf der einen Seite steht (0° bis 180°). Aus dem Schalterzustand ist sofort klar, auf welcher Seite der Arm steht. Die **Referenz ist die Flanke bei 0°**, also in der Mitte des Bereichs. Die Referenzfahrt geht nie an den Rand.
   - **Fester Anschlag:** Der Mitnehmer an der Nabe trifft einen Finger bei 25°, seitlich vom Schalter.
     - Er greift zwischen ±171° (noch frei) und ±176° (greift), im CAD geprüft.

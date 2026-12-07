@@ -15,7 +15,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 3. Dezember 2026
+## Stand: 7. Dezember 2026
+
+**Endschalter J1 nach Messung angepasst:** Der gekaufte KW11 wurde mit einer [bebilderten Messanleitung](docs/messung-kw11.html) ausgemessen. Seine Rolle sitzt am Ende statt in der Mitte, und er schaltet erst nach 2,5 mm Weg. Mit den angenommenen Massen hätte er nie ausgelöst. Jetzt liegt der Schalter verschoben, sodass die Rolle genau auf 0° steht, und die Rampen am Halbmond-Nocken beginnen tiefer. Nachgerechnet schaltet er bei 8,5° (Referenz) und bei 178°, hinter dem Anschlag. Der Schalterhalter ist als STL fertig. Ausserdem: Der Sockel wird schwarz (PLA), und PETG gibt es nur noch, wo Wärme oder Dauerlast es verlangen. In der Säule sind dadurch vier Teile auf PLA zurückgestellt.
+
+### Stand: 3. Dezember 2026
 
 Die Schulter J2 hat ihre Form gefunden (**Schulter V6**). Der Motor liegt quer in der Mitte der Säule unter dem Riemen, die Bremse in der linken Wange, die Riemen in der rechten; beide Wangen sind gleich breit, und alles dreht mit J1 mit, nichts lehnt sich an den Kasten darunter. Der Antrieb ist «gefaltet»: Ein Doppelrad läuft lose auf der J2-Achse, darum gibt es nur noch zwei Achsen (J2 und Welle Z). Gleiche Kraft wie am Prüfstand (72:1), J2 schwenkt von −50° bis +90°. Die grosse Riemenscheibe ist hinter dunklen Seitenscheiben und einem festen Riemenschutz verborgen. Das tragende Gerüst ist begonnen (Seitenplatten 8 mm, Boden), dafür wurden die vier Schrauben zwischen Säule und Teller unter die Schale verlegt. Zuvor verglichen: Planeten- und Wellgetriebe sind an J2 zu schwach (11,8 Nm nötig).
 

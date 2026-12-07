@@ -6,24 +6,28 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 **Ordner `_nicht_drucken/`:** `Boden.stl` (enthält noch die Uhrfeder-Dose, **erst nach der Schleifring-Halterung drucken**, Gutachten R2 W-neu 2) und `Uhrfeder_Kern_Basis.stl` (entfällt, Schleifring statt Uhrfeder).
 
-**Warum PETG:** Nur wo es nötig ist (ca. 255 g PETG grau oder schwarz, neue Rolle; mit Toleranzstreifen, ohne Boden. Der Boden kommt später mit ca. 50 g dazu).
-- Die rechte Platte trägt den Motor. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich.
-- Die linke Platte trägt die Bremse, deren Spule im Betrieb dauernd Strom hat.
-- Lagerschieber, Doppelrad, Z80 und Hülsen stehen dauernd unter Riemenzug, PLA würde dort kriechen.
-- Der Boden trägt das ganze Schultermoment über 4 mm dicke Leisten und liegt nahe am Motor (Gutachten R1 W4).
+**Warum PETG:** Nur wo es zwingend ist (Regel des Nutzers 07.12.2026: PETG nur bei Wärme oder Kriechen unter Dauerlast, nie wegen der Farbe). Nach der Durchsicht vom 07.12. bleiben 6 Teile, ca. 220 g mit Toleranzstreifen, ohne Boden; der Boden kommt später mit ca. 50 g dazu.
+- **Platte_R:** Der Motor ist direkt angeschraubt. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich (gleicher Grund wie die Motorplatte der Basis).
+- **Platte_L:** trägt die Bremse; deren Spule hat bei jeder Bewegung Strom und wird warm. Datenblatt fehlt. Misst die Bremse später dauerhaft unter 45 °C, ginge PLA.
+- **Scheibe_3M_Z80:** sitzt mit der D-Bohrung auf der J2-Achse und hält das Schultermoment **dauernd** (Schwerkraft, auch im Stillstand). PLA würde an der D-Fläche kriechen, die Scheibe bekäme Spiel.
+- **Motorkeil:** liegt direkt am Bund des warmen Motors.
+- **Boden:** trägt das ganze Schultermoment dauernd über die Leisten (7–10 MPa) und liegt nahe am Motor (Gutachten R1 W4).
+- **Toleranzstreifen_PETG:** nur damit die PETG-Masse (D-Bohrung, Einsätze) stimmen.
 
-Farbe: PETG grau oder schwarz (Entscheid 03.12.), damit der Plattenrand zwischen Säule und Wange dunkel ist wie im Entwurf. Weisses PETG ginge technisch auch, dann wird dieser Streifen weiss.
+**Auf PLA zurückgestellt (07.12.):** Lagerschieber, Doppelrad, Bordscheibe, Hülsen. Sie sind weg vom Motor, und die Last ist klein: ein 608-Sitz unter ca. 100 N Riemenzug gibt unter 1 MPa. In der Basis tragen der Bock (608 unter Riemenzug) und die Scheibe GT2-80 das Gleiche in PLA. Vorteil: Für PLA sind die Passmasse gemessen (608 liegend Ø 22,20, Buchse Ø 10,10).
+
+Farbe: PETG schwarz (Entscheid 03.12./07.12.), damit der Plattenrand zwischen Säule und Wange dunkel ist wie im Entwurf. Weisses PETG (vorhanden) ginge technisch auch, dann wird dieser Streifen weiss. Die PLA-Teile oben: schwarz oder grau, sie liegen innen.
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Stützen | Lage (so exportiert) | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|
 | `Platte_R.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze (Füsse, von unten), 1 M5-Einschmelzmutter (Parkanschlag), 4 Magnete aussen |
 | `Platte_L.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 Nabe (Gewindestift), 1 M5-Einschmelzmutter, 4 Magnete |
-| `Lagerschieber_R.stl`, `_L.stl` | je 1 | PETG dunkel | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (Mass aus dem Toleranzstreifen), 1 M3-Einsatz in der Lasche |
-| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
+| `Lagerschieber_R.stl`, `_L.stl` | je 1 | **PLA** schwarz/grau | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (PLA-Standard Ø 22,20), 1 M3-Einsatz in der Lasche |
+| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | **PLA** schwarz/grau | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
 | `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, Mutter M3 von aussen in den Mutterschlitz schieben (für den Gewindestift M3 × 8) |
-| `Bordscheibe_Z80.stl` | 1 | PETG dunkel | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
+| `Bordscheibe_Z80.stl` | 1 | **PLA** schwarz/grau | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
 | `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 100 % | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
-| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | PETG dunkel | 3 | – | 100 % | keine | stehend | – |
+| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | **PLA** schwarz/grau | 3 | – | 100 % | keine | stehend | – |
 | `_nicht_drucken/Boden.stl` (**erst nach Schleifring-Halterung**) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
 | `Zentrierring_D65.stl` | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
 | `Querjoch.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |

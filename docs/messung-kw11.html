@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KW11 ausmessen</title>
+<meta name="claude:search" content="Bebilderte Messanleitung für einen Mikroschalter KW11 mit Rollenhebel. Eine technische Zeichnung zeigt alle Masse mit Buchstaben, ein zweites Bild zeigt den Lochabstand ohne Lochmitte. Darunter Eingabefelder für die Messwerte und ein Knopf zum Kopieren.">
+<style>
+/* VOICE: ruhig, technisch, wie eine Werkstattzeichnung mit Messauftrag
+   IDEA: ein Massblatt aus der Werkstatt, Zeichnung oben, Messprotokoll darunter
+   PICTURE: KW11 in Vorder- und Seitenansicht mit farbigen Masslinien, Detailbild Lochabstand
+   COLOUR and TYPE: weisses Blatt, schwarzer Schalter, Masse blau, wichtigste Masse magenta; Barlow
+   LAYOUT: Titel, grosse Zeichnung, Lochabstand-Bild neben Schritten, Messprotokoll mit Kopieren */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#10141a);--ink:light-dark(#14181f,#e8edf3);--mut:light-dark(#566170,#9aa6b4);--card:light-dark(#fff,#1a2029);--line:light-dark(#d9dee6,#2c3440);--blue:#0a5bd8;--mag:#c2006b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.5vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--mut);font-size:17px}
+.sheet{background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px}
+.sheet svg{display:block;width:100%;height:auto}
+svg text{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol{padding-left:22px;margin:0}li{margin-bottom:8px}
+.k{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 5px;background:var(--blue)}
+.k.m{background:var(--mag)}
+.note{border-left:4px solid var(--mag);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{white-space:nowrap}
+input{font:16px Barlow,sans-serif;width:7.5em;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);text-align:right}
+input:focus,button:focus{outline:3px solid var(--blue);outline-offset:2px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#out{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <h1>KW11-Endschalter ausmessen</h1>
+  <p class="lead">Leg den Schalter flach hin: Rolle oben, Anschlussfahnen unten. Jeder Buchstabe in der Zeichnung ist ein Mass. Die zwei <span class="k m">magenta</span> Masse sind am wichtigsten.</p>
+  <figure class="sheet" style="margin:18px 0 0">
+    <svg id="haupt" viewBox="0 0 860 640" role="img" aria-label="KW11 Vorderansicht und Seitenansicht mit den Massen A, B, D, G, H, H2, I und J"></svg>
+  </figure>
+</section>
+
+<section class="band">
+  <div class="two">
+    <div>
+      <h2>Lochabstand C ganz einfach</h2>
+      <p>Ja, so wie du vorschlägst: vom Rand aus messen und «M2-Loch» dazuschreiben reicht. Damit sich die Lochgrösse aufhebt, misst du zweimal <b>vom gleichen Gehäuserand zum gleichen (linken) Lochrand</b>:</p>
+      <ol>
+        <li><span class="k">a1</span> linker Gehäuserand bis linker Rand vom <b>ersten</b> Loch.</li>
+        <li><span class="k">a2</span> linker Gehäuserand bis linker Rand vom <b>zweiten</b> Loch.</li>
+        <li>Fertig. Den Lochabstand rechne ich: <b>C = a2 − a1</b>. Das Lochmass spielt dabei keine Rolle.</li>
+        <li><span class="k">F</span> Unterkante Gehäuse (Fahnenseite) bis unterer Lochrand.</li>
+      </ol>
+      <div class="note"><b>So geht es mit dem Messschieber:</b> Die Tiefenstange hinten am Messschieber auf den Gehäuserand stellen ist umständlich. Einfacher: Messschieber wie ein Lineal flach auf den Schalter legen, die Null genau an den Gehäuserand, und am Lochrand ablesen. Auf 0,2 mm genau reicht; ich mache die Löcher im Halter mit Ø 2,4 mm, dann passt es trotzdem.</div>
+      <p><b>Noch genauer (freiwillig):</b> Zwei M2-Schrauben oder zwei 2-mm-Bohrer in die Löcher stecken, mit den Aussenschnäbeln aussen über beide messen und den Schaft-Ø abziehen.</p>
+    </div>
+    <figure class="sheet" style="margin:0">
+      <svg id="loch" viewBox="0 0 560 330" role="img" aria-label="Lochabstand: a1 und a2 vom linken Gehäuserand zum linken Lochrand, F vom unteren Rand zum Lochrand"></svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Messprotokoll</h2>
+  <p>Werte in mm eintragen, dann «Werte kopieren» und mir in den Chat einfügen. Was du nicht messen kannst, leer lassen.</p>
+  <table class="stack">
+    <thead><tr><th>Mass</th><th>Was</th><th>Wie messen</th><th>Wert (mm)</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="row"><button id="copy" type="button">Werte kopieren</button><span id="out"></span></div>
+</section>
+
+<script>
+{
+const S = 18;                       // 18 px je mm
+const BLUE = '#0a5bd8', MAG = '#c2006b';
+const defs = `<defs>
+ <marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${BLUE}"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${MAG}"/></marker>
+ <linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset="1" stop-color="#9aa3ad"/></linearGradient>
+ <linearGradient id="kor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#16191d"/></linearGradient>
+ <radialGradient id="rol" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8d969f"/></radialGradient></defs>`;
+const pill = (x, y, t, c) => {
+  const w = t.length * 11 + 14;
+  return `<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="6" fill="${c}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" fill="#fff">${t}</text>`;
+};
+const ext = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1" stroke-dasharray="4 3"/>`;
+// waagrechtes Mass: x1..x2 auf Höhe y, Hilfslinien von ya bzw. yb
+const dimH = (x1, x2, y, ya, yb, t, m, tx) => {
+  const c = m ? MAG : BLUE, a = m ? 'am' : 'ab';
+  return ext(x1, ya, x1, y + 8, c) + ext(x2, yb, x2, y + 8, c) +
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="2" marker-start="url(#${a})" marker-end="url(#${a})"/>` +
+    pill(tx ?? (x1 + x2) / 2, y - 18, t, c);
+};
+// senkrechtes Mass: y1..y2 bei x, Hilfslinien von xa bzw. xb
+const dimV = (y1, y2, x, xa, xb, t, m, side) => {
+  const c = m ? MAG : BLUE, a = m ? 'am' : 'ab', d = x < xa ? -8 : 8;
+  return ext(xa, y1, x + d, y1, c) + ext(xb, y2, x + d, y2, c) +
+    `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="2" marker-start="url(#${a})" marker-end="url(#${a})"/>` +
+    pill(x + (side || -1) * (t.length * 5.5 + 16), (y1 + y2) / 2, t, c);
+};
+
+// ---------- Hauptbild: Vorderansicht
+const bx = 170, by = 280, bw = 20 * S, bh = 10 * S;            // Gehäuse 20 x 10 (Annahme, nur zum Zeigen)
+const h1 = bx + bw / 2 - 4.75 * S, h2 = bx + bw / 2 + 4.75 * S, hy = by + bh - 2.6 * S, hr = 1.1 * S;
+const rx = bx + 3 * S, rr = 2.4 * S, ry = by - 7.3 * S + rr;      // Rolle
+const ry2 = ry + 1.8 * S;                                         // Rolle beim Klick
+const px = bx + bw - 1.2 * S, py = by - 0.4 * S;                  // Drehpunkt Hebel
+let g = defs;
+// Fahnen
+for (const fx of [bx + 1.6 * S, bx + bw / 2, bx + bw - 1.6 * S]) {
+  g += `<rect x="${fx - 0.9 * S}" y="${by + bh - 2}" width="${1.8 * S}" height="${4 * S}" fill="url(#met)" stroke="#6b737c"/><circle cx="${fx}" cy="${by + bh + 2.6 * S}" r="${0.45 * S}" fill="#fff" stroke="#6b737c"/>`;
+}
+// Gehäuse mit Schatten
+g += `<rect x="${bx + 6}" y="${by + 8}" width="${bw}" height="${bh}" rx="6" fill="#000" opacity=".12"/>`;
+g += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="url(#kor)"/><line x1="${bx + 6}" y1="${by + 2}" x2="${bx + bw - 6}" y2="${by + 2}" stroke="#6d747d" stroke-width="2"/>`;
+for (const x of [h1, h2]) g += `<circle cx="${x}" cy="${hy}" r="${hr}" fill="#fff" stroke="#000"/>`;
+// Stössel, Hebel geklickt (gestrichelt), Hebel, Rolle
+const sx = bx + bw * 0.55;
+g += `<rect x="${sx - 0.8 * S}" y="${by - 0.9 * S}" width="${1.6 * S}" height="${0.9 * S}" fill="#c8102e"/>`;
+g += `<line x1="${px}" y1="${py}" x2="${rx}" y2="${ry2}" stroke="#8a929b" stroke-width="5" stroke-dasharray="7 5"/><circle cx="${rx}" cy="${ry2}" r="${rr}" fill="none" stroke="#8a929b" stroke-width="2" stroke-dasharray="6 4"/>`;
+g += `<line x1="${px}" y1="${py}" x2="${rx}" y2="${ry}" stroke="url(#met)" stroke-width="8" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${rx}" y2="${ry}" stroke="#6b737c" stroke-width="1"/>`;
+g += `<circle cx="${px}" cy="${py}" r="6" fill="#6b737c"/>`;
+g += `<circle cx="${rx}" cy="${ry}" r="${rr}" fill="url(#rol)" stroke="#5c646d" stroke-width="2"/><circle cx="${rx}" cy="${ry}" r="4" fill="#5c646d"/>`;
+g += `<text x="420" y="60" font-size="15" fill="#6b737c">gestrichelt: Hebel gedrückt, bis es klickt</text>`;
+// Masse
+g += dimH(bx, bx + bw, by + bh + 4 * S + 50, by + bh, by + bh, 'A', false);                 // Länge
+g += dimV(by, by + bh, bx + bw + 60, bx + bw, bx + bw, 'B', false, 1);                        // Höhe
+g += dimV(by + bh, by + bh + 4 * S, bx + bw + 60, bx + bw - 1.6 * S, bx + bw - 1.6 * S, 'J', false, 1); // Fahnen
+g += dimV(ry - rr, by, 70, rx - 10, bx, 'H', true);                                           // Rolle frei
+g += dimV(ry2 - rr, by, 128, rx - rr, bx, 'H2', true);                                        // Rolle beim Klick
+g += dimH(bx, rx, ry - rr - 50, by, ry, 'I', false, bx - 40);                                 // Rollenmitte
+g += `<line x1="${rx + rr * 0.7}" y1="${ry - rr * 0.7}" x2="${rx + 70}" y2="${ry - 70}" stroke="${BLUE}" stroke-width="1.5"/>` + pill(rx + 100, ry - 80, 'G = Ø Rolle', BLUE);
+// Seitenansicht
+const sx0 = 700, sw = 6.4 * S;
+g += `<text x="${sx0 + sw / 2}" y="${by - 30}" text-anchor="middle" font-size="16" fill="#566170">von der Seite</text>`;
+g += `<rect x="${sx0 + 6}" y="${by + 8}" width="${sw}" height="${bh}" rx="5" fill="#000" opacity=".12"/><rect x="${sx0}" y="${by}" width="${sw}" height="${bh}" rx="5" fill="url(#kor)"/>`;
+g += `<rect x="${sx0 + sw / 2 - 0.9 * S}" y="${by + bh - 2}" width="${1.8 * S}" height="${4 * S}" fill="url(#met)" stroke="#6b737c"/>`;
+g += `<rect x="${sx0 + sw / 2 - 2 * S}" y="${ry - rr}" width="${4 * S}" height="${2 * rr}" rx="6" fill="url(#rol)" stroke="#5c646d"/>`;
+g += `<rect x="${sx0 + sw / 2 - 0.4 * S}" y="${ry + rr}" width="${0.8 * S}" height="${by - ry - rr}" fill="url(#met)" stroke="#6b737c"/>`;
+g += dimH(sx0, sx0 + sw, by + bh + 4 * S + 50, by + bh, by + bh, 'D', false);
+document.getElementById('haupt').innerHTML = g;
+
+// ---------- Lochbild (grösser, 22 px je mm)
+const L = 22, lx = 50, ly = 60, lw = 20 * L, lh = 10 * L;
+const c1 = lx + lw / 2 - 4.75 * L, c2 = lx + lw / 2 + 4.75 * L, cy = ly + lh - 2.6 * L, cr = 1.1 * L;
+let k = defs;
+k += `<rect x="${lx + 6}" y="${ly + 8}" width="${lw}" height="${lh}" rx="6" fill="#000" opacity=".12"/><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="6" fill="url(#kor)"/>`;
+for (const x of [c1, c2]) k += `<circle cx="${x}" cy="${cy}" r="${cr}" fill="#fff" stroke="#000"/><text x="${x}" y="${cy + cr + 22}" text-anchor="middle" font-size="15" fill="#cfd5dc">M2</text>`;
+k += dimH(lx, c1 - cr, ly + 70, ly, cy, 'a1', false);
+k += dimH(lx, c2 - cr, ly + 28, ly, cy, 'a2', false, (lx + c2 - cr) / 2 + 60);
+k += dimV(cy + cr, ly + lh, lx + lw + 40, c2, lx + lw, 'F', false, 1);
+k += `<text x="${lx}" y="${ly + lh + 42}" font-size="20" fill="#14181f">C = a2 − a1   (Lochgrösse fällt weg)</text>`;
+document.getElementById('loch').innerHTML = k;
+
+// ---------- Messprotokoll
+const M = [
+  ['A', 'Länge Gehäuse', 'Aussenschnäbel, Kante zu Kante'],
+  ['B', 'Höhe Gehäuse (ohne Hebel, ohne Fahnen)', 'Aussenschnäbel'],
+  ['D', 'Dicke Gehäuse', 'Schalter flach, Aussenschnäbel'],
+  ['a1', 'Linker Rand bis linker Rand 1. Loch', 'wie ein Lineal anlegen'],
+  ['a2', 'Linker Rand bis linker Rand 2. Loch', 'wie ein Lineal anlegen'],
+  ['F', 'Unterkante bis unterer Lochrand', 'wie ein Lineal anlegen'],
+  ['G', 'Ø Rolle', 'Aussenschnäbel um die Rolle'],
+  ['H', 'Rolle über Gehäuse-Oberkante, Hebel frei', 'Tiefenstange auf das Gehäuse stellen oder anlegen'],
+  ['H2', 'Gleich wie H, Hebel gedrückt bis es klickt', 'Hebel mit dem Finger langsam drücken'],
+  ['H3', 'Gleich wie H, Hebel ganz hinunter bis Anschlag', 'Hebel ganz durchdrücken, nicht mit Gewalt'],
+  ['I', 'Linker Gehäuserand bis Rollenmitte', 'von oben schauen, anlegen'],
+  ['J', 'Länge der Fahnen unten', 'ab Gehäuse-Unterkante']
+];
+const wichtig = new Set(['H', 'H2', 'H3']);
+document.getElementById('tb').innerHTML = M.map(([id, was, wie]) =>
+  `<tr><td class="n"><span class="k${wichtig.has(id) ? ' m' : ''}">${id}</span></td><td>${was}</td><td>${wie}</td><td><input id="m-${id}" inputmode="decimal" aria-label="${id} in mm"></td></tr>`).join('');
+const KEY = 'kw11-messwerte';
+let gespeichert = {};
+try { gespeichert = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+for (const [id] of M) {
+  const el = document.getElementById('m-' + id);
+  el.value = gespeichert[id] || '';
+  el.addEventListener('input', () => { gespeichert[id] = el.value; try { localStorage.setItem(KEY, JSON.stringify(gespeichert)); } catch (e) {} });
+}
+const out = document.getElementById('out');
+document.getElementById('copy').addEventListener('click', async () => {
+  const z = M.map(([id]) => `${id} = ${document.getElementById('m-' + id).value.trim() || '–'}`);
+  const a1 = parseFloat((gespeichert.a1 || '').replace(',', '.')), a2 = parseFloat((gespeichert.a2 || '').replace(',', '.'));
+  if (!isNaN(a1) && !isNaN(a2)) z.push(`C = a2 − a1 = ${(a2 - a1).toFixed(2).replace('.', ',')}`);
+  const txt = 'KW11 Messwerte (mm), Löcher M2:\n' + z.join('\n');
+  try { await navigator.clipboard.writeText(txt); out.textContent = 'Kopiert. Jetzt in den Chat einfügen.'; }
+  catch (e) { out.textContent = txt.replace(/\n/g, ' · '); }
+});
+}
+</script>
+</body>
+</html>

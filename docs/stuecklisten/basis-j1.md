@@ -34,13 +34,15 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.8 | Distanzring_unten / _oben | je 1 | PLA grau | 3 | – | 100 % | keine | flach | – |
 | 1.9 | Scheibe_GT2_80Z | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **obere Bordscheibe unten**, Nabe oben | 2 Einsätze radial |
 | 1.10 | Motorplatte | 1 | **PETG weiss** | 4 | 5/5 | 40 % Gyroid | keine | flach | – |
-| 1.11 | Motorkasten | 1 | PLA grau | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel mit 45°-Stütze) | Boden unten | 4 Einsätze, 4 Magnete |
-| 1.12 | Sockelgehaeuse_links / _rechts | je 1 | PLA grau | 3 | 4/4 | 15 % Gyroid | keine (Buckel auf 60°-Konsolen, Tropfenlöcher) | **Deckel unten** (umgedreht) | Magnete |
+| 1.11 | Motorkasten | 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel mit 45°-Stütze) | Boden unten | 4 Einsätze, 4 Magnete |
+| 1.12 | Sockelgehaeuse_links / _rechts | je 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Buckel auf 60°-Konsolen, Tropfenlöcher) | **Deckel unten** (umgedreht) | Magnete |
 | 1.13 | Farbring_J1_links / _rechts | je 1 | PLA rot | 3 | 4/4 | 15 % Gyroid | keine | Taschen unten | Magnete |
-| 1.15 | Schalterhalter | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **Schalterauflage unten**, Lasche zeigt nach oben (Muttertaschen oben offen) | 2 M2-Muttern einlegen |
+| 1.15 | Schalterhalter | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **Schalterauflage unten**, Lasche zeigt nach oben (Muttertaschen oben offen) | 2 M2-Muttern einlegen; STL seit 07.12. (KW11 ausgemessen) |
 | 1.14 | Kastenkappe (massiv) | 1 | PLA weiss | 3 | 4/4 | 15 % Gyroid | keine | Rand unten | Magnete |
 
 Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). Geschätzt zusammen: **PLA grau ca. 600 g, PLA weiss ca. 60 g, PLA rot ca. 45 g, PETG weiss ca. 30 g.**
+
+**Farbe (Entscheid Nutzer 07.12.2026):** Sockel schwarz wie im CAD («Anthrazit») und in der Design-Vorgabe (dunkler Sockel): Sockelgehäuse und Motorkasten aus **PLA schwarz** (vorhanden). Farbring rot, Kastenkappe weiss. Teile innen: Farbe egal (PLA grau oder schwarz, was da ist). Die Mengen oben (PLA grau ca. 600 g) enthalten Gehäuse und Kasten noch; sie gehen jetzt aufs schwarze PLA.
 
 **Warum PETG für die Motorplatte:** Sie liegt direkt auf dem Motorflansch. Der Motor wird bis ca. 50–60 °C warm, und PLA wird ab ca. 55–60 °C weich. Unter der Riemenspannung würde sie sich langsam verziehen. Alle anderen Teile sind weit genug vom Motor weg.
 

@@ -10,7 +10,7 @@ Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), passend zum CAD `cad/s
 
 | Gruppe | Positionen | noch offen, ca. CHF |
 |---|---|---|
-| 1 Druckteile | 21 STL + 7 Motorkeile (Boden erst später) | Filament (PLA vorhanden, PETG grau oder schwarz ca. 255 g jetzt + 50 g Boden später, neue Rolle (Entscheid Nutzer 03.12.)) |
+| 1 Druckteile | 21 STL + 7 Motorkeile (Boden erst später) | Filament (PLA vorhanden, PETG ca. 220 g jetzt + 50 g Boden später; nur noch Platten, Z80, Motorkeile, Boden, Toleranzstreifen (Durchsicht 07.12., Gründe in den Druckeinstellungen)) |
 | 2 Lager, Wellen, Räder, Riemen | 12 | ca. 45 |
 | 3 Schrauben, Einsätze, Magnete | 18 | ca. 9 |
 | 4 Antrieb und Elektrik | 3 | ca. 25 + Bremse |
@@ -26,12 +26,12 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Platte_R | 1 | PETG dunkel | 68 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
 | 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 5 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
-| 1.3 | Lagerschieber_R / _L | je 1 | PETG dunkel | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
-| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | PETG dunkel | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
+| 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
+| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
 | 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
-| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | PETG dunkel | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
+| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
 | 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4/4 | 100 % | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
-| 1.6 | Huelse_WZ_links / _rechts | je 1 | PETG dunkel | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
+| 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
 | 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **erst nach der Schleifring-Halterung drucken**, liegt in `_nicht_drucken/`) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
 | 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
 | 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
@@ -45,7 +45,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4/4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
 | 1.18 | **Toleranzstreifen_PETG (Testteil, zuerst drucken)** | 1 | PETG dunkel | 38 | 3 | 4/4 | 100 % | keine | flach | 608, 688, Gleitbuchse, Welle Z (D) und 2 Einsätze probieren, beste Masse melden |
 
-Filament gesamt ca. **PETG dunkel 255 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 50 g Boden später**, **PLA grau 50 g**, **PLA weiss 210 g** (+ ca. 40 g Stützen).
+Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 50 g Boden später**, **PLA grau/schwarz 85 g** (07.12.: Lagerschieber, Doppelrad, Bordscheibe, Hülsen von PETG auf PLA), **PLA weiss 210 g** (+ ca. 40 g Stützen).
 
 ## 2 Lager, Wellen, Räder, Riemen
 
@@ -104,10 +104,10 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 1,5 (Gewindestifte) / 2,5 / 3
 |---|---|---|---|
 | 6.1 | Sekundenkleber | Magnete, Zentrierring, Gleitbuchse | da |
 | 6.2 | Lagerfett (wenig) | Gleitbuchse, J2-Achse | klären |
-| 6.3 | PETG grau oder schwarz, 1 Rolle (ca. CHF 20) | alle PETG-Teile, Plattenrand dunkel wie im Entwurf | offen (Entscheid Nutzer 03.12.: kaufen) |
+| 6.3 | PETG **schwarz**, 1 Rolle 1 kg (ca. CHF 20) | alle PETG-Teile der Säule (schwarz passt zum Sockel aus PLA schwarz) | offen (Entscheid Nutzer 03.12.: kaufen) |
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Gewindestift M3 × 8 (1), Blechschrauben 2,2 × 6,5 (3), GT2-Riemen 326 × 10 mm (gefunden, vorhandene 320/330 passen nicht), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG grau oder schwarz (1 Rolle).
+- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Gewindestift M3 × 8 (1), Blechschrauben 2,2 × 6,5 (3), GT2-Riemen 326 × 10 mm (gefunden, vorhandene 320/330 passen nicht), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG schwarz (1 Rolle).
 - **Gutachten Runde 3: 7/10, Gerüst baubar** (Auflagen eingearbeitet). Bestellen, sobald GT2-Länge und Gewindetiefe geklärt sind. **Klären:** Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
 - **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Gewindestift M3 × 6. (Sechskant M3 × 16 vorhanden, werden aber zu kurz, siehe 3.8.)

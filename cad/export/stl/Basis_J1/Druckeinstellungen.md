@@ -11,15 +11,16 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | `Passprobe_6810_Sitz_Magnet.stl` | 1 | PLA grau | 4 | 5 / 4 | 15 % Gyroid | wie exportiert (Bund unten) | – |
 | `Passprobe_6810_Zapfen.stl` | 1 | PLA grau | 4 | 5 / 4 | 15 % Gyroid | wie exportiert (Fuss unten) | **zuerst** 3 Einschmelzgewinde oben setzen |
 | `Spannring_fuer_Probe.stl` | 1 | PLA grau | 4 | 5 / 5 | 100 % | **umdrehen** (Nut oben) | O-Ring OD 53 × 1,5 einlegen |
-| `Motorkasten.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Boden unten) | 4 Einschmelzgewinde in den Auflagen, 4 Magnete oben |
+| `Motorkasten.stl` | 1 | **PLA schwarz** | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Boden unten) | 4 Einschmelzgewinde in den Auflagen, 4 Magnete oben |
 | `Motorplatte.stl` | 1 | **PETG weiss** | 4 | 5 / 5 | 40 % Gyroid | flach | – |
-| `Sockelgehaeuse_links.stl`, `_rechts.stl` | je 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Deckel unten) | Magnete, 1 Zylinderstift 3 × 12 je Hälfte einkleben |
+| `Sockelgehaeuse_links.stl`, `_rechts.stl` | je 1 | **PLA schwarz** | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Deckel unten) | Magnete, 1 Zylinderstift 3 × 12 je Hälfte einkleben |
 | `Farbring_J1_links.stl`, `_rechts.stl` | je 1 | PLA rot | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Magnettaschen unten) | Magnete |
 | `Kastenkappe.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Rand unten) | Magnete |
 | `Bock_unten.stl` | 1 | PLA grau | 5 | 5 / 5 | 40 % Gyroid | wie exportiert (Laschen unten) | 3 Einschmelzgewinde, unteres 608 einpressen |
 | `Bock_Deckel.stl` | 1 | PLA grau | 5 | 5 / 5 | 40 % Gyroid | **umdrehen** (Lagersitz oben) | oberes 608 einpressen |
 | `Distanzring_unten.stl`, `_oben.stl` | je 1 | PLA grau | 3 | – | 100 % | flach | – |
 | `Scheibe_GT2_80Z.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | **umdrehen** (obere Bordscheibe unten, Nabe oben) | 2 Einschmelzgewinde radial |
+| `Schalterhalter.stl` (Stand 07.12.2026, KW11 ausgemessen) | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | **umdrehen** (Schalterauflage unten, Lasche zeigt nach oben, Muttertaschen oben offen) | 2 Muttern M2 einlegen; das M3-Loch in der Lasche (Ø 3,4) ist eine kurze Brücke, keine Stützen |
 
 **Magnete:** Sekundenkleber in die Tasche, **Polung mit dem Gegenstück prüfen** (müssen sich anziehen).
 
@@ -29,9 +30,6 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 - `Nabe_Drehteller` (Lagersitze Ø 65,2)
 - `Spannring` (für den Arm, gleich wie die Probe)
 
-## Erst nach dem Ausmessen des gekauften KW11
-
-- `Schalterhalter`
 
 ## Passprobe: was prüfen und melden
 

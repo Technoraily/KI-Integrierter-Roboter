@@ -35,7 +35,7 @@ Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeul
 
 Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit Motor senkrecht, Platte L seitlich, Welle Z von rechts, J2-Achse von links. Ebenso der Werkzeugweg für die 4 M5 von oben und die Fussschrauben von unten. Nirgends stösst etwas an. Motor und Bremse sind in den Lagen +1, 0, −1 und −2 mm frei (05.12.).
 
-1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (608, 688, Buchse, D-Welle, Einsätze). Dann alle Einsätze einschmelzen, Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
+1. **Vorbereiten:** zuerst den **Toleranzstreifen in PETG** drucken und die Masse bestätigen (für die PETG-Teile wichtig: D-Welle und Einsätze; 608, 688 und Buchse sitzen seit 07.12. in PLA-Teilen). Dann alle Einsätze einschmelzen, Magnete einkleben (Polung!), 608 in die Lagerschieber und 688 ins Doppelrad pressen, Gleitbuchse einkleben, Zentrierring in die Nut des Bodens kleben.
 2. **Motor vorbereiten:**
    - **Gewindetiefe** in den Flanschlöchern messen (Messschieber-Tiefenmass). Bei 4,5 mm M3 × 8 nehmen, bei 6 mm oder mehr M3 × 10.
    - Die vordere Welle auf **höchstens 21 mm** ab Flansch kürzen (Trennscheibe, entgraten).
@@ -88,7 +88,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 **Änderungen nach Gutachten Runde 2 (05.12., Protokoll `docs/reviews/2026-12-03-saeule-j2.md`, Abschnitt Runde 2):**
 - **K4 GT2 ohne Spielraum:** Motorweg jetzt **+1 … −2 mm** (`HUB_MOTOR` 1,5, `MO_VERSATZ` −0,5). Mit 326 straff bei 0 und Auflegen bei +1 (2 mm Luft), mit 328 straff bei −1. Die gekürzte Welle (≤ 21 mm, Ende y 56) bleibt in allen Lagen vor der Z80 (ab y 58). Im CAD geprüft: Motor, Bremse und Ritzel in +1 / 0 / −1 / −2 ohne Berührung, Motor zum 5M-Ritzel 4,4 mm.
 - **Dabei gefunden (nicht im Gutachten):** Die Bremse streifte schon im alten Weg (−1 … −2) den Kragen der Platte L und die Wangenschale L. Jetzt Durchgang und hintere Öffnung auch im Kragen, Wangenschale L innen 0,5 mm frei um die Bremse in allen Lagen. Die Haut der Schale bleibt aussen ganz (geprüft, Restwand dort ca. 1,2 mm; die Bremse ist noch ein Platzhalter Ø 40 × 30).
-- **K5 3M auflegen:** Z80 ohne äusseren Kegelbord, dafür **Bordscheibe_Z80** (PETG, Ø 78,5 × 1,2, 3 Blechschrauben 2,2 × 6,5 in den Speichen bei r 21). 3M wird parallel auf Z16 und Z80 geschoben (Schritt 13).
+- **K5 3M auflegen:** Z80 ohne äusseren Kegelbord, dafür **Bordscheibe_Z80** (PLA seit 07.12., Ø 78,5 × 1,2, 3 Blechschrauben 2,2 × 6,5 in den Speichen bei r 21). 3M wird parallel auf Z16 und Z80 geschoben (Schritt 13).
 - **W-neu 2 Boden:** `Boden.stl` liegt in `_nicht_drucken/`, erst nach der Schleifring-Halterung drucken. `Uhrfeder_Kern_Basis.stl` ebenfalls dort.
 - **W-neu 3 Motor:** Senkung Ø 7,8; Schraubenlänge nach gemessener Gewindetiefe (M3 × 8 oder × 10); **Motorkeil** als Satz 1,0 … 4,0 mm (formschlüssig gegen Wandern). Keil im CAD in Lage 0 kollisionsfrei (0,3 mm zum Motor, 1,8 mm zum GT2-Riemen, 2,7 mm zum Ritzel). Zwischen Senkung und Schieberfenster bleiben in Lage +1 ca. 6,7 mm (die Fensterseite zum Motor ist gerade, nicht schräg; Gutachten R3 korrigiert).
 - **W-neu 4:** Ritzellage ab Motorflansch angegeben (Schritt 2).
@@ -135,7 +135,7 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
 | Platte, Achsloch | ca. 420 N auf Ø 8 × 9 mm (Platte + Bund) | 5,6 MPa (PETG, weit unter der Grenze) |
 | Welle Z, Lager 608 | Z80 aussen 25 mm über dem rechten Lager, 3M 177 N + 5M 330 N | rechter Schieber ca. 400 N (608 C0 1,37 kN) |
 | Spannschraube Schieber | senkrechter Anteil der Riemenzüge auf den rechten Schieber | ca. 260 N auf M3-Einsatz (Ausreissen ca. 500–1000 N) |
-| Gleitbuchse, Wand | 1,0 mm PETG zwischen Buchse und Zahngrund | **Testteil** (Doppelrad zuerst drucken) |
+| Gleitbuchse, Wand | 1,0 mm PLA (seit 07.12., vorher PETG) zwischen Buchse und Zahngrund | **Testteil** (Doppelrad zuerst drucken) |
 | Parkanschlag | Herkunft der 100 N (R2): Armmoment in Parklage 11,8 Nm · cos 47,5° = 8,0 Nm, auf 2 Stifte r 46 mm = 87 N je Stift, aufgerundet 100 N. Arm liegt auf, Strom aus, Getriebe-Reibung nicht abgezogen. M5, 6 mm Hebel | 87 MPa (8.8: 640 MPa) |
 | Anschlag mit vollem Strom (Fehlerfall, Gutachten R1 W5) | 0,64 Nm × 72 × 0,65…0,9 = 30–41 Nm, zwei Stifte r 46 | 330–450 N je Stift, 370–500 MPa: hält 8.8 knapp. **Darum Referenzfahrt nur mit reduziertem Strom**, Endschalter vor dem Anschlag |
 | Bock Spannschraube (R1 W3) | 260 N, 5,6 mm Hebel, Querschnitt 14 × 10 | ca. 6 MPa (PETG, Schichtfuge) |
@@ -163,4 +163,4 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
   - Gabel-Fuss innen bis 76 mm um J2 offen.
   - Bogennut für den Parkanschlag.
   - Kabelübergabe in den Arm und Endschalter J2.
-- **Optik:** entschieden 03.12.: PETG grau oder schwarz (neue Rolle), damit der Plattenrand dunkel bleibt.
+- **Optik:** entschieden 03.12.: PETG dunkel (neue Rolle), damit der Plattenrand dunkel bleibt; 07.12.: **schwarz**, passend zum Sockel (Basis: Sockelgehäuse und Motorkasten aus PLA schwarz).
