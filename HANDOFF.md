@@ -18,4 +18,4 @@
 ## Nächster Schritt
 Rückmeldung zum Druck Grundplatte/Nabe abwarten, Basis montieren. Konstruktion: Schleifring-Halterung, Oberarm.
 ## Dateien
-cad/skripte/basis_j1.py, montage_basis.py; saeule_j2*.py. docs/basis-j1.md, docs/saeule-j2.md, docs/stuecklisten/. Fusion: Basis_J1/Saeule_J2 entstehen per Skript (Dokument «J2 Arm»; am 08.12. war «J1 base Stand» offen, unverändert).
+cad/skripte/basis_j1.py, montage_basis.py; saeule_j2*.py. docs/basis-j1.md, docs/saeule-j2.md, docs/stuecklisten/. Fusion: Basis_J1/Saeule_J2 entstehen per Skript (am 08.12. in einem ungespeicherten «Untitled» gebaut; muss nicht gespeichert werden, basis_j1.py erzeugt alles neu).
