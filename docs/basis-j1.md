@@ -92,7 +92,7 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
    - Absatz vorne: 1 Einschmelzgewinde waagrecht für den Schalterhalter.
    - **4 M3-Muttern** von unten in die Lasche (Tropfen Kleber).
    - 4 M5-Muttern unten in den Teller.
-   - Welle: 2 D-Flächen 0,5 mm tief anfeilen, an den Stellen der beiden Scheiben.
+   - Welle: 2 D-Flächen 0,5 mm tief anfeilen. GT2-Scheibe: Mitte **42,5 mm** vom unteren Wellenende. 3M-Ritzel: seine Nabe liegt **28 bis 39 mm** vom unteren Ende; Welle trocken aufstecken, durch das Gewindeloch anzeichnen, dann feilen.
 2. Grundplatte (8 Holzschrauben) und Kasten (3 Holzschrauben) auf die Holzplatte schrauben, Holzplatte am Regal festmachen.
 3. Unteren Bockteil mit 608 auf die Lasche setzen (4 × M3 × 10 mit Scheibe, locker), Spannschraube M3 × 16 mit Scheibe durch den Klotz in den Rücken drehen.
 4. Unteres 6810 **von unten** in die Nabe drücken.
@@ -119,6 +119,7 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
   - Sitz Ø 65,2 (08.12. bestanden) und Zapfen Ø 50,25 (08.12.: Ø 49,9 war zu lose, kam als 49,55 heraus) mit 3 Einsätzen, dazu 3 Magnettaschen und der echte Spannring mit O-Ring.
   - Die Einsätze vor dem Messen setzen.
   - Danach die Masse im Skript nachführen.
-- Kaufritzel (3M-16, GT2-20) nach dem Kauf messen. Die Zähne müssen mit den gedruckten Scheiben fluchten, sonst mit Distanzringen ausgleichen.
+- **3M-16-Ritzel eingearbeitet (08.12.2026):** gemessen 29,0 mm (Bord 1,5, Zähne 15,6, Übergang 1,0, Nabe 10,9 Ø 18, kein oberer Bord). Einbau mit der Nabe oben: GT2-80 sitzt 0,5 mm höher, Distanzring_oben ist 2,0 mm, die 3M-Zähne der Nabe liegen 1,7 mm tiefer (z 17,8–33,8). Die Rippen sind ab r 31 nur noch 13,5 mm hoch (Nabe beginnt bei 15,3).
+- GT2-20-Ritzel: Die Zähne müssen mit der GT2-80 fluchten (z 55–66, also 11–22 mm über dem Motorflansch).
 - Steckerfeld konstruieren (mit der Säule, wenn die Kabelzahl feststeht). Kabelschlaufe für ±170° in der Säule.
 - Gutachten Runde 2.

@@ -33,10 +33,10 @@ WAND = 3.0
 DECK = (81.0, 85.0)
 RING_Z = (85.0, 90.0)           # Farbring 5 mm (Teller ab 91,5)
 RING_RI = 44.0
-L6810 = dict(d=50.0, D=65.0, B=7.0, sitz=65.2, welle=50.25)  # 08.12.: 49,9 kam als 49,55 heraus; neue Passprobe offen
+L6810 = dict(d=50.0, D=65.0, B=7.0, sitz=65.2, welle=50.25)  # 08.12.: 49,9 kam als 49,55 heraus; 50,25 mit Passprobe bestätigt
 LU, LO = 40.0, 80.0             # Unterkanten der 6810 (Mittenabstand 40)
 ZAPFEN = dict(r_bund=26.5, bohr=30.0, oben=87.0, fenster=(5.5, 16.0, 24.0))
-NABE = dict(z0=17.0, r_rohr=37.5, flansch=(91.5, 103.5), r_flansch=72.0, lochkreis=120.0)
+NABE = dict(z0=15.3, r_rohr=37.5, flansch=(91.5, 103.5), r_flansch=72.0, lochkreis=120.0)
 SPANN = dict(r=28.0, ri=16.0, h=4.0, schr_r=19.5)   # aussen Ø 56, Freistich 0,5 über dem Innenring
 ORING = dict(ri=25.0, ra=27.0, tiefe=0.6)          # O-Ring 50 × 1,5 NBR, Nut 2,0 × 0,6
 EINSAETZE = []                                        # (Teil, x0,y0,z0, x1,y1,z1) für die Wandprüfung
@@ -59,8 +59,10 @@ C2 = achsabstand(L3M, d3_16, d3_80)
 C1 = achsabstand(LGT2, d2_20, d2_80)
 XZ = -C2
 XM = XZ - C1
-Z3 = (19.5, 35.5)               # 3M-Zahnbreite
-Z2 = (54.5, 65.5)               # GT2-Zahnbreite
+Z3 = (17.8, 33.8)               # 3M-Zahnbreite, mittig auf dem gemessenen Kaufritzel
+Z2 = (55.0, 66.0)               # GT2-Zahnbreite (08.12.: 0,5 höher, das 3M-Ritzel ist 29 lang)
+# 3M-16 gemessen 10.11.2026: 29,0 = Bord 1,5 + Zähne 15,6 + Übergang 1,0 + Nabe 10,9 (Ø 18), KEIN oberer Bord.
+R3M = dict(unten=16.5, bord=1.5, zahn=15.6, gesamt=29.0, d=18.0)
 MOTOR = dict(face=44.0, l=40.0, k=42.3, welle=24.0)
 KASTEN_P = dict(xa=-190.0, xb=-60.0, b=118.0, h=71.0, fase=12.0, boden=3.0)
 LASCHE = dict(x0=-118.0, x1=-62.0, y0=-46.0, y1=56.0)       # Verlängerung der Grundplatte für den Bock
@@ -241,10 +243,11 @@ gp = prisma(okt(SO_R), 0, BODEN)
 plus(gp, quader(la["x0"], la["x1"], la["y0"], la["y1"], 0, BODEN))
 plus(gp, zyl(0, 0, BODEN, LU, zp["r_bund"]), zyl(0, 0, LU - 0.5, zp["oben"], L6810["welle"] / 2))
 RIPPEN = {0: 46.0, 45: 62.0, 135: 50.0, 180: 62.0, 225: 62.0, 270: 62.0, 315: 62.0}
-for w, r_end in RIPPEN.items():                                                    # 7 Rippen 5 × 10
+for w, r_end in RIPPEN.items():                                                    # 7 Rippen, 5 breit
     a = math.radians(w)
-    pts = [(math.cos(a) * r - math.sin(a) * s, math.sin(a) * r + math.cos(a) * s) for r in (20.0, r_end) for s in (-2.5, 2.5)]
-    plus(gp, prisma(pts, BODEN - 0.1, 15.0))
+    for r_aus, z_oben in ((31.0, 15.0), (r_end, 13.5)):                             # 08.12.: ab r 33 liegt die Nabe (ab 15,3)
+        pts = [(math.cos(a) * r - math.sin(a) * s, math.sin(a) * r + math.cos(a) * s) for r in (20.0, r_aus) for s in (-2.5, 2.5)]
+        plus(gp, prisma(pts, BODEN - 0.1, z_oben))
 minus(gp, zyl(0, 0, -1, zp["oben"] + 1, zp["bohr"] / 2))
 f0, f1, fb = zp["fenster"]
 minus(gp, quader(-fb / 2, fb / 2, 0, zp["r_bund"] + 3, f0, f1))                    # Kabelfenster nach +y
@@ -280,7 +283,7 @@ plus(gp, quader(sw["x0"], ABSATZ_X1, SW_YM - 12, SW_YM + 12, BODEN - 0.1, HALTER
      radial_quader(ANSCHLAG_W, 46.0, 52.1, 6.0, 47.0, 53.0))                       # Fingerstummel
 _af = math.radians(ANSCHLAG_W)
 plus(gp, huellkoerper([(math.cos(_af) * r - math.sin(_af) * t, math.sin(_af) * r + math.cos(_af) * t, z)
-                       for t in (-3.0, 3.0) for (r, z) in ((52.1, 41.0), (52.1, 47.0), (46.0, 47.0))]))  # 45°-Schräge
+                       for t in (-3.0, 3.0) for (r, z) in ((52.1, 36.4), (52.1, 47.5), (46.0, 47.5))]))  # 61°-Schräge, greift 0,5 in den Finger
 _hx, _hy = HOLZ_SCHR[0]                                                             # 07.12.: Absatz reicht bis zum Holzschraubenkopf (r 70, 340°)
 minus(gp, zyl(_hx, _hy, BODEN, HALTER["z0"] + 1, 4.5))                             # Kopf r 4 + 0,5, auch Zugang fürs Werkzeug
 SW_SCHR = [(sw["x1"] - 3.1, sw["y1"] - 5.1), (sw["x1"] - 3.1, sw["y1"] - 14.6)]      # Lochmitte = Rand + 1,1
@@ -317,7 +320,7 @@ ablegen(kauf, "O_Ring_50x1_5", ring(0, 0, zo, zo + 1.1, ORING["ra"] - 0.25, ORIN
 n = NABE
 fz0, fz1 = n["flansch"]
 nabe = zahnscheibe(0, 0, Z3[0], Z3[1], 80, 3.0, 0.381, 1.17, 0.95)
-plus(nabe, zyl(0, 0, n["z0"], Z3[0], 41.0, 37.4),                                  # Bord unten (Kegel)
+plus(nabe, zyl(0, 0, n["z0"], Z3[0], 39.9, 37.4),                                  # Bord unten (45°-Kegel, Druck kopfüber)
      zyl(0, 0, Z3[1], Z3[1] + 3.0, 37.4, 41.0),                                    # Bord oben (Kegel)
      zyl(0, 0, Z3[1] + 3.0, Z3[1] + 4.0, 41.0),
      zyl(0, 0, Z3[1] + 4.0, Z3[1] + 7.5, 41.0, 37.4),                              # 45°-Kegel (Druck kopfüber)
@@ -392,14 +395,17 @@ ablegen(kauf, "Welle_8x72", zyl(XZ, 0, 6.5, 78.5, 4), "Stahl")
 ablegen(kauf, "Lager_608_unten", ring(XZ, 0, 8, 15, 11, 4), "Stahl")
 ablegen(kauf, "Lager_608_oben", ring(XZ, 0, 69.5, 76.5, 11, 4), "Stahl")
 ablegen(fest, "Distanzring_unten", ring(XZ, 0, 15, 16.5, 6, 4.1), "Grau")
-r16 = zyl(XZ, 0, 16.5, 18.5, 8)
-plus(r16, zyl(XZ, 0, 18.5, Z3[0], 10.5), zyl(XZ, 0, Z3[0], Z3[1], d3_16 / 2 - 0.38), zyl(XZ, 0, Z3[1], Z3[1] + 1, 10.5))
+r3 = R3M
+z_zahn = r3["unten"] + r3["bord"]
+r16 = zyl(XZ, 0, r3["unten"], z_zahn, r3["d"] / 2)                                  # Bord unten
+plus(r16, zyl(XZ, 0, z_zahn, z_zahn + r3["zahn"], d3_16 / 2 - 0.38),
+     zyl(XZ, 0, z_zahn + r3["zahn"], r3["unten"] + r3["gesamt"], r3["d"] / 2))       # Übergang und Nabe oben
 ablegen(kauf, "Ritzel_3M_16Z", r16, "Alu")
 s80 = zahnscheibe(XZ, 0, Z2[0], Z2[1], 80, 2.0, 0.254, 0.75, 0.6)
-plus(s80, zyl(XZ, 0, 45.0, 52.0, 10), zyl(XZ, 0, 52.0, Z2[0], 28, 25.4), zyl(XZ, 0, Z2[1], Z2[1] + 1.5, 28))
-minus(s80, zyl(XZ, 0, 40, 70, 4.05), zyl_x(XZ - 11, XZ - 3, 0, 48.5, INS), zyl_y(XZ, 3, 11, 48.5, INS))
-EINSAETZE.append(("Scheibe_GT2_80Z", XZ - 9, 0, 48.5, XZ - 4, 0, 48.5))
-EINSAETZE.append(("Scheibe_GT2_80Z", XZ, 4, 48.5, XZ, 9, 48.5))
+plus(s80, zyl(XZ, 0, Z2[0] - 9.5, Z2[0] - 2.5, 10), zyl(XZ, 0, Z2[0] - 2.5, Z2[0], 28, 25.4), zyl(XZ, 0, Z2[1], Z2[1] + 1.5, 28))
+minus(s80, zyl(XZ, 0, 40, 70, 4.05), zyl_x(XZ - 11, XZ - 3, 0, Z2[0] - 6.0, INS), zyl_y(XZ, 3, 11, Z2[0] - 6.0, INS))
+EINSAETZE.append(("Scheibe_GT2_80Z", XZ - 9, 0, Z2[0] - 6.0, XZ - 4, 0, Z2[0] - 6.0))
+EINSAETZE.append(("Scheibe_GT2_80Z", XZ, 4, Z2[0] - 6.0, XZ, 9, Z2[0] - 6.0))
 ablegen(fest, "Scheibe_GT2_80Z", s80, "Grau")
 ablegen(fest, "Distanzring_oben", ring(XZ, 0, Z2[1] + 1.5, 69.5, 6, 4.1), "Grau")
 
@@ -546,8 +552,8 @@ for i, (x, y) in enumerate(HOLZ_SCHR):
     kopf(f"Kopf_Holz_{i}", x, y, BODEN, 4.0, 2.5)
 ablegen(hilfe, "Kopf_Spannschraube", zyl_x(KLOTZ[0] - 3, KLOTZ[0], SP_Y, SP_Z, 2.8), "Schraube")
 ablegen(hilfe, "Kopf_Halterschraube", zyl_x(HALTER["x1"] + 4, HALTER["x1"] + 7, HALTER_SCHR[1], HALTER_SCHR[2], 2.8), "Schraube")
-kab = quader(-6, 6, 24.0, 48.0, BODEN + 0.5, 15.5)                                 # Bündel 10 + USB, Weg zum Kasten
-plus(kab, quader(-58, 6, 40.0, 50.0, BODEN + 0.5, 15.5), quader(-62, -54, 40.0, 50.0, BODEN + 0.5, 26.0),
+kab = quader(-6, 6, 24.0, 48.0, BODEN + 0.5, 14.0)                                 # Bündel flach 8,5 hoch (Nabe ab 15,3), Weg zum Kasten
+plus(kab, quader(-58, 6, 40.0, 50.0, BODEN + 0.5, 14.0), quader(-62, -54, 40.0, 50.0, BODEN + 0.5, 26.0),
      quader(-130, -56, 41.0, 51.0, 15.0, 26.0))
 ablegen(hilfe, "Kabelweg_Platzhalter", kab, "Kabel")
 

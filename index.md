@@ -17,7 +17,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 8. Dezember 2026
 
-**Basis J1: Teile da, erste Passprobe:** Die Kaufteile sind angekommen und die meisten Druckteile der Basis gedruckt. Der Sitz für das grosse Lager (Ø 65,2) passt. Der Zapfen war zu locker (gezeichnet 49,9, gedruckt 49,55 mm) und wird mit 50,25 mm neu probiert. Danach folgen Grundplatte, Drehteller und Spannring. Offen ist ausserdem die Anpassung an das längere Zahnriemen-Ritzel aus dem J2-Prüfstand. Nebenbei läuft ein Arduino mit GRBL wieder und dreht einen Schrittmotor.
+**Basis J1: Passproben bestanden, alle STL fertig:** Die Kaufteile sind da und die meisten Druckteile gedruckt. Beide Passproben für das grosse Lager passen (Sitz Ø 65,2, Zapfen 50,25 mm). Das längere Zahnriemen-Ritzel aus dem J2-Prüfstand ist eingearbeitet, Grundplatte, Drehteller und Spannring sind exportiert. Nebenbei läuft ein Arduino mit GRBL wieder und dreht einen Schrittmotor.
 
 ### Stand: 7. Dezember 2026
 

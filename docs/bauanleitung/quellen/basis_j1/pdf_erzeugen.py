@@ -209,7 +209,7 @@ s += schritt(
      "<b>4 Muttern M5</b> von unten in den Teller der Nabe stecken (dort wird später die Säule angeschraubt). "
      "Die 4 Löcher liegen nicht auf einem Kreis (2 vorne, 2 hinten versetzt), so passt die Säule nur in einer Richtung.",
      "<b>608 einpressen:</b> eines unten in Bock_unten, eines in Bock_Deckel.",
-     "<b>Welle</b> auf 72 mm kürzen, Kanten entgraten. An den Stellen der GT2-Scheibe und des 3M-Ritzels je eine "
+     "<b>Welle</b> auf 72 mm kürzen, Kanten entgraten. Für GT2-Scheibe (Mitte 42,5 mm vom unteren Ende) und 3M-Ritzel (Nabe 28 bis 39 mm, durch das Gewindeloch anzeichnen) je eine "
      "<b>D-Fläche 0,5 mm tief</b> anfeilen (dort drücken die Madenschrauben).",
      "<b>Magnete</b> in Grundplatte, Gehäusehälften, Farbring, Kasten und Kappe einkleben. Vorher immer mit dem "
      "Gegenstück die <b>Polung</b> prüfen: Die Magnete müssen sich anziehen."],
@@ -297,7 +297,7 @@ s += schritt(
     "2 Madenschrauben M3 × 6, Inbus 1,5.",
     ["Den <b>GT2-Riemen</b> jetzt schon um die GT2-Scheibe legen (lose, er wird in Schritt 10 auf den Motor gelegt).",
      "Die Welle von oben durch das obere 608 schieben und dabei der Reihe nach aufreihen: "
-     "<b>Distanzring oben → GT2-Scheibe (mit Riemen) → 3M-Ritzel → Distanzring unten</b>, dann ins untere 608.",
+     "<b>Distanzring oben (2,0 mm) → GT2-Scheibe (mit Riemen) → 3M-Ritzel mit der Nabe nach oben → Distanzring unten (1,5 mm)</b>, dann ins untere 608.",
      "Das <b>3M-Ritzel muss im 3M-Riemen</b> liegen, den du in Schritt 5 nach hinten geführt hast.",
      "Madenschrauben der GT2-Scheibe (2 × M3 × 6) und des 3M-Ritzels auf die <b>D-Flächen</b> drehen und anziehen."],
     "Die Zähne von Ritzel und Nabe müssen auf gleicher Höhe liegen. Liegt der Riemen schräg, mit den "

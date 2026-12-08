@@ -33,7 +33,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.5 | Spannring | 1 | PLA grau | 4 | 5/5 | 100 % | keine | Nut oben | O-Ring einlegen |
 | 1.6 | Bock_unten | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | Laschen unten | 3 Einsätze, 608 unten einpressen |
 | 1.7 | Bock_Deckel | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | **Lagersitz oben** (umgedreht, flach) | 608 einpressen |
-| 1.8 | Distanzring_unten / _oben | je 1 | PLA grau | 3 | – | 100 % | keine | flach | – |
+| 1.8 | Distanzring_unten (1,5 hoch) / _oben (2,0 hoch, STL 08.12.) | je 1 | PLA grau | 3 | – | 100 % | keine | flach | – |
 | 1.9 | Scheibe_GT2_80Z | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **obere Bordscheibe unten**, Nabe oben | 2 Einsätze radial |
 | 1.10 | Motorplatte | 1 | **PETG weiss** | 4 | 5/5 | 40 % Gyroid | keine | flach | – |
 | 1.11 | Motorkasten | 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel mit 45°-Stütze) | Boden unten | 4 Einsätze, 4 Magnete |

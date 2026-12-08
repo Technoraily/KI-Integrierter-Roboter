@@ -24,12 +24,16 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 **Magnete:** Sekundenkleber in die Tasche, **Polung mit dem Gegenstück prüfen** (müssen sich anziehen).
 
-## Erst nach der Passprobe 6810 (folgen als STL)
+## Nach bestandener Passprobe (STL vom 08.12.2026, Zapfen Ø 50,25)
 
-- `Grundplatte` (Lagerzapfen Ø 50,25, erst nach bestandener Zapfenprobe)
-- `Nabe_Drehteller` (Lagersitze Ø 65,2)
-- `Spannring` (für den Arm, gleich wie die Probe)
+| Datei | Menge | Material | Wände | oben / unten | Infill | Lage auf dem Bett | Nacharbeit |
+|---|---|---|---|---|---|---|---|
+| `Grundplatte.stl` | 1 | PLA grau | 4 | 5 / 4 | 25 % Gyroid | wie exportiert (Platte unten) | 4 Einschmelzgewinde (Zapfen 3, Absatz 1), 4 M3-Muttern unten, 4 Magnete |
+| `Nabe_Drehteller.stl` | 1 | PLA grau | **6** | 6 / 6 | 40 % Gyroid | **umdrehen** (Teller unten) | 4 M5-Muttern; Lagersitze nicht nacharbeiten |
+| `Spannring.stl` | 1 | PLA grau | 4 | 5 / 5 | 100 % | **umdrehen** (Nut oben) | O-Ring einlegen |
+| `Distanzring_oben.stl` (neu, 2,0 statt 2,5 hoch) | 1 | PLA grau | 3 | – | 100 % | flach | ersetzt den bisher gedruckten, nichts schleifen |
 
+Alle ohne Stützen.
 
 ## Passprobe: was prüfen und melden
 
