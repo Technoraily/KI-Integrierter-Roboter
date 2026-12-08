@@ -12,7 +12,7 @@
 - Echte Teile müssen in die V6-Hülle passen, sonst fragen. Gestaltung nur aus Drehteil. Kabel J1: Schleifring. Sockel schwarz. PETG nur zwingend.
 ## Offen
 - D-Flächen der Welle: GT2 Mitte 42,5 mm vom unteren Ende; 3M-Nabe 28–39 mm, durchs Gewindeloch anzeichnen.
-- Nutzer: 4 neue Teile drucken (Druckeinstellungen.md im STL-Ordner); PETG-Farbe Säule (weiss oder schwarz CHF 20). Kabelfenster der Grundplatte: 24-mm-Brücke, Durchhang nach dem Druck ansehen.
+- Nutzer: 4 neue Teile drucken (Druckeinstellungen.md im STL-Ordner; **Stützen aus**, sonst setzt Bambu Bäume an die Nabe; Nabe jetzt 4 Wände, 20 %); PETG-Farbe Säule (weiss oder schwarz CHF 20). Kabelfenster der Grundplatte: 24-mm-Brücke, Durchhang nach dem Druck ansehen.
 - Säule: GT2 326 × 10, Blechschrauben 2,2×6,5, Gewindestift M3×8, Schleifring wählen, Bremse-Datenblatt, Motor 17HS24-2104D.
 - Einkauf: ab 16.12. Octopus Pro F446 + Pult; **nächste Bestellung: C14-Einbaubuchse mit Sicherungshalter und Netzschalter** (Ausschnitt EG-Gehäuse dann anpassen).
 ## Nächster Schritt
