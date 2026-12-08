@@ -2,6 +2,8 @@
 
 Stand 26.11.2026, passend zum CAD `cad/skripte/basis_j1.py` (**Bauraummodell V2.2**, Gutachten Runde 1: 5/10, Runde 2: 6/10, Runde 3: 7/10, alle eingearbeitet, Nachprüfung 8/10). Beschreibung und Montage: [basis-j1.md](../basis-j1.md). Die Stückzahlen sind gegen das Skript gezählt (Listen `HOLZ_SCHR`, `BOCK_SCHR`, `AUFLAGE`, `SPANN_SCHR`, `DECKEL_SCHR`, Magnetpositionen).
 
+**08.12.2026:** Nutzer hat die Kaufteile abgehakt, alles da (ausser Kabel/Stecker 4.3). Die Übersicht unten zeigt den Stand vor der Bestellung.
+
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen. Preise sind Schätzungen, keine geprüften Angebote.
 
 ## Übersicht
@@ -52,44 +54,44 @@ Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). 
 
 | Pos. | Teil | Menge | Suchbegriff | ca. CHF | Status |
 |---|---|---|---|---|---|
-| 2.1 | Dünnringlager **6810ZZ** oder 6810-2RS (50 × 65 × 7), nicht offen | 2 | `6810ZZ bearing` | 8 | offen (zuerst, für die Passprobe) |
-| 2.2 | Kugellager **608ZZ** oder 608-2RS (8 × 22 × 7) | 2 | `608ZZ bearing 10pcs` | 6 | offen |
-| 2.3 | Welle Ø 8 mm, auf 72 mm gekürzt, 2 D-Flächen anfeilen | 1 | `8mm linear shaft 100mm` | 3 | offen |
-| 2.4 | Zahnscheibe HTD 3M, 16 Zähne, für 15 mm Riemen, Bohrung 8 | 1 | `HTD 3M 16T 15mm bore 8` | 5 | offen |
-| 2.5 | Zahnscheibe GT2, 20 Zähne, für 10 mm Riemen, Bohrung 5 | 1 | `GT2 20T 10mm bore 5` | 3 | offen |
-| 2.6 | Riemen HTD 3M, geschlossen, **318 mm (106 Zähne)**, 15 mm (Ersatz: 315 mm, dann Lasche anpassen) | 1 | `HTD 3M 318 15mm closed belt` | 5 | offen, Lieferbarkeit prüfen |
-| 2.7 | Riemen GT2, geschlossen, **240 mm (120 Zähne)**, 10 mm | 1 | `GT2 240mm closed loop 10mm` | 3 | offen |
-| 2.8 | O-Ring NBR, Schnur 1,5 mm, **OD 52 (ID 49)**, gewählt 27.11.2026; OD 53 (ID 50) geht auch (2 Stück: Arm und Probe) | 1 (10 Stk.) | `NBR O-ring OD 52 CS 1.5` | 2 | offen, vom Nutzer ausgewählt |
-| 2.9 | Zylinderstift 3 × 12 mm, Stahl | 4 | Gehäuse 2, Bockdeckel 2; `dowel pin 3x12` | 2 (Set) | klären |
+| 2.1 | Dünnringlager **6810ZZ** oder 6810-2RS (50 × 65 × 7), nicht offen | 2 | `6810ZZ bearing` | 8 | da (Nutzer 08.12.) |
+| 2.2 | Kugellager **608ZZ** oder 608-2RS (8 × 22 × 7) | 2 | `608ZZ bearing 10pcs` | 6 | da (Nutzer 08.12.) |
+| 2.3 | Welle Ø 8 mm, auf 72 mm gekürzt, 2 D-Flächen anfeilen | 1 | `8mm linear shaft 100mm` | 3 | da (Nutzer 08.12.) |
+| 2.4 | Zahnscheibe HTD 3M, 16 Zähne, für 15 mm Riemen, Bohrung 8 | 1 | `HTD 3M 16T 15mm bore 8` | 5 | da (Nutzer 08.12.) |
+| 2.5 | Zahnscheibe GT2, 20 Zähne, für 10 mm Riemen, Bohrung 5 | 1 | `GT2 20T 10mm bore 5` | 3 | da (Nutzer 08.12.) |
+| 2.6 | Riemen HTD 3M, geschlossen, **318 mm (106 Zähne)**, 15 mm (Ersatz: 315 mm, dann Lasche anpassen) | 1 | `HTD 3M 318 15mm closed belt` | 5 | da (Nutzer 08.12.) |
+| 2.7 | Riemen GT2, geschlossen, **240 mm (120 Zähne)**, 10 mm | 1 | `GT2 240mm closed loop 10mm` | 3 | da (Nutzer 08.12.) |
+| 2.8 | O-Ring NBR, Schnur 1,5 mm, **OD 52 (ID 49)**, gewählt 27.11.2026; OD 53 (ID 50) geht auch (2 Stück: Arm und Probe) | 1 (10 Stk.) | `NBR O-ring OD 52 CS 1.5` | 2 | da (Nutzer 08.12.) |
+| 2.9 | Zylinderstift 3 × 12 mm, Stahl | 4 | Gehäuse 2, Bockdeckel 2; `dowel pin 3x12` | 2 (Set) | da (Nutzer 08.12.) |
 
 ## 3 Schrauben, Muttern, Einsätze, Magnete
 
 | Pos. | Teil | Menge | Verwendung | ca. CHF | Status |
 |---|---|---|---|---|---|
-| 3.1 | Holzschraube 4,0 × 16, Halbrundkopf | 11 | Grundplatte 8, Kasten 3 | 1 | klären |
+| 3.1 | Holzschraube 4,0 × 16, Halbrundkopf | 11 | Grundplatte 8, Kasten 3 | 1 | da (Nutzer 08.12.) |
 | 3.2 | Einschmelzgewinde M3, 5 mm lang | 16 | Zapfen 3, Bock 3, Kasten 4, GT2-80 2, Schalterhalter 1, Passprobe 3 | – | da |
-| 3.3 | Zylinderschraube M3 × 10, ISO 4762 | 19 | Spannring 3, Spannring der Probe 3, Bock 4, Motor 4, Motorplatte 4, Schalterhalter 1 | 2 | klären |
-| 3.4 | Senkschraube M3 × 16, ISO 10642 | 2 | Bockdeckel | 1 (Set) | klären |
-| 3.5 | Zylinderschraube M3 × 16, ISO 4762 | 1 | Spannschraube Bock | (Set) | klären |
-| 3.6 | Mutter M3, ISO 4032 | 4 | unten in der Lasche (Bock) | – | klären |
-| 3.7 | Unterlegscheibe M3, DIN 125 | 7 | Motorplatte 4, Spannschraube 1, Einstellscheiben Schalterhalter 2 | 1 | klären |
-| 3.7a | Unterlegscheibe M3 gross, **DIN 9021** (Langlöcher) | 8 | Bock 4, Motor 4 | 1 | offen |
-| 3.8 | Madenschraube M3 × 6, ISO 4029 | 2 | GT2-80 auf der Welle (die Kaufritzel bringen eigene mit) | 1 (Set) | klären |
-| 3.9 | Zylinderschraube M2 × 12 (und M2 × 10 als Reserve) | 2 | Endschalter auf dem Halter (Schalter 6,4 + Halter 4) | 1 (Set) | klären |
-| 3.10 | Mutter M2 | 2 | Endschalter, unten im Halter | (Set) | klären |
-| 3.11 | Mutter M5, ISO 4032 | 4 | Schnittstelle Säule, im Teller | – | klären |
+| 3.3 | Zylinderschraube M3 × 10, ISO 4762 | 19 | Spannring 3, Spannring der Probe 3, Bock 4, Motor 4, Motorplatte 4, Schalterhalter 1 | 2 | da (Nutzer 08.12.) |
+| 3.4 | Senkschraube M3 × 16, ISO 10642 | 2 | Bockdeckel | 1 (Set) | da (Nutzer 08.12.) |
+| 3.5 | Zylinderschraube M3 × 16, ISO 4762 | 1 | Spannschraube Bock | (Set) | da (Nutzer 08.12.) |
+| 3.6 | Mutter M3, ISO 4032 | 4 | unten in der Lasche (Bock) | – | da (Nutzer 08.12.) |
+| 3.7 | Unterlegscheibe M3, DIN 125 | 7 | Motorplatte 4, Spannschraube 1, Einstellscheiben Schalterhalter 2 | 1 | da (Nutzer 08.12.) |
+| 3.7a | Unterlegscheibe M3 gross, **DIN 9021** (Langlöcher) | 8 | Bock 4, Motor 4 | 1 | da (Nutzer 08.12.) |
+| 3.8 | Madenschraube M3 × 6, ISO 4029 | 2 | GT2-80 auf der Welle (die Kaufritzel bringen eigene mit) | 1 (Set) | da (Nutzer 08.12.) |
+| 3.9 | Zylinderschraube M2 × 12 (und M2 × 10 als Reserve) | 2 | Endschalter auf dem Halter (Schalter 6,4 + Halter 4) | 1 (Set) | da (Nutzer 08.12.) |
+| 3.10 | Mutter M2 | 2 | Endschalter, unten im Halter | (Set) | da (Nutzer 08.12.) |
+| 3.11 | Mutter M5, ISO 4032 | 4 | Schnittstelle Säule, im Teller | – | da (Nutzer 08.12.) |
 | 3.12 | M5 × 20 Zylinderkopf zur Säule | 4 | Säulenboden 8 mm + Teller 12 mm, Mutter unten im Teller (03.12.: Lochbild (45, ±20), (−50, 20), (−60, −8)); gleiche Schrauben wie Säule J2 Pos. 3.1, nicht doppelt kaufen | – | da |
 | 3.13 | Neodym-Magnet 6 × 3 mm | 31 | Grundplatte 4, Gehäuse 4 + Fuge 4, Deckel 4, Ring 4, Kasten 4, Kappe 4, Passprobe 3 | – | da (ca. 120) |
-| 3.14 | Kabelverschraubung M16 (Kabel ca. 5–10 mm) mit Mutter | 1 | Kabelaustritt hinten | 1 | klären |
-| 3.16 | Kabelbinder 2,5 mm | 2 | Niederhalter Kabel auf der Grundplatte | – | klären |
-| 3.15 | Sekundenkleber | – | Magnete, Muttern | – | klären |
+| 3.14 | Kabelverschraubung M16 (Kabel ca. 5–10 mm) mit Mutter | 1 | Kabelaustritt hinten | 1 | da (Nutzer 08.12.) |
+| 3.16 | Kabelbinder 2,5 mm | 2 | Niederhalter Kabel auf der Grundplatte | – | da (Nutzer 08.12.) |
+| 3.15 | Sekundenkleber | – | Magnete, Muttern | – | da (Nutzer 08.12.) |
 
 ## 4 Antrieb und Elektrik
 
 | Pos. | Teil | Menge | Suchbegriff | ca. CHF | Status |
 |---|---|---|---|---|---|
 | 4.1 | Schrittmotor 17CS04A-170E | 1 | – | – | da |
-| 4.2 | Mikroschalter KW11 **mit Rolle** (vor dem Druck ausmessen) | 1 | `KW11 micro switch roller lever` | 2 | klären |
+| 4.2 | Mikroschalter KW11 **mit Rolle** (vor dem Druck ausmessen) | 1 | `KW11 micro switch roller lever` | 2 | da (Nutzer 08.12.) |
 | 4.3 | Kabel Motor (JST-XH 4-polig) und Endschalter (JST-XH 2-polig) bis zum Steckerfeld | je 1 | laut `kabelkonzept.md` | folgt | folgt mit dem Steckerfeld |
 | 4.4 | Einstellung im Octopus/grblHAL: **Motorstrom J1 1,0 A** | – | Begründung in `basis-j1.md` | – | – |
 
@@ -97,7 +99,7 @@ Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). 
 
 | Pos. | Teil | Menge | ca. CHF | Status |
 |---|---|---|---|---|
-| 5.1 | Holzplatte mindestens 300 × 250 × 18 mm (Basis ca. 282 mm lang mit Kasten) | 1 | 0–5 | klären |
+| 5.1 | Holzplatte mindestens 300 × 250 × 18 mm (Basis ca. 282 mm lang mit Kasten) | 1 | 0–5 | da (Nutzer 08.12.) |
 | 5.2 | **Schraubzwinge** (Holzplatte am Regal festmachen, sonst kippt der Arm) | 2 | – | da |
 
 ## 6 Werkzeug
@@ -154,7 +156,7 @@ Geprüft in Chrome, nur gelesen, nichts geändert oder bestellt. Preise mit Raba
 - Ritzel 3M-16 und GT2-20, Scheiben M3 (DIN 125 und DIN 9021) und Muttern M3 hat der Nutzer schon, zum Teil vom J2-Prüfstand. Status: da.
 - Einschmelzgewinde im Korb: M3, **Aussen-Ø 5 mm**, Länge 5. Das ist **genau die Sorte aus dem Test vom 20.10.** (Messing Ø 5, Bohrung Ø 4,0, `parameter.md`), also ok. Die Variante «M3 (OD 4,2 mm)» passt **nicht** zur Bohrung Ø 4,0.
 
-## Bestellt am 27.11.2026 (vom Nutzer bestätigt, Lieferung offen)
+## Bestellt am 27.11.2026 (vom Nutzer bestätigt; angekommen laut Nutzer am 08.12., noch nicht einzeln geprüft)
 
 Geprüft in Chrome und anhand von Bildschirmaufnahmen. Abweichungen zum Abgleich oben:
 - O-Ring **OD 52 × 1,5** (10 Stk.), GT2 240 mm / 10 mm (anderer Händler).

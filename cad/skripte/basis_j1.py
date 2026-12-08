@@ -33,7 +33,7 @@ WAND = 3.0
 DECK = (81.0, 85.0)
 RING_Z = (85.0, 90.0)           # Farbring 5 mm (Teller ab 91,5)
 RING_RI = 44.0
-L6810 = dict(d=50.0, D=65.0, B=7.0, sitz=65.2, welle=49.9)   # Passprobe vorher!
+L6810 = dict(d=50.0, D=65.0, B=7.0, sitz=65.2, welle=50.25)  # 08.12.: 49,9 kam als 49,55 heraus; neue Passprobe offen
 LU, LO = 40.0, 80.0             # Unterkanten der 6810 (Mittenabstand 40)
 ZAPFEN = dict(r_bund=26.5, bohr=30.0, oben=87.0, fenster=(5.5, 16.0, 24.0))
 NABE = dict(z0=17.0, r_rohr=37.5, flansch=(91.5, 103.5), r_flansch=72.0, lochkreis=120.0)
@@ -559,12 +559,13 @@ for w in (0, 120, 240):                                                         
     x, y = polar(L6810["sitz"] / 2 + 1.5 + 3, w)
     plus(pp, zyl(x, y, 0, 5, 5.5))
     minus(pp, zyl(x, y, 5 - MAG[1], 6, MAG[0]))
+minus(pp, zyl(0, 0, 2, L6810["B"] + 3, L6810["sitz"] / 2))                          # 08.12.: Magnet-Buckel ragten 1 mm in den Sitz
 ablegen(test, "Passprobe_6810_Sitz_Magnet", pp, "Grau")
 pz = zyl(0, 90, 0, 3, 30)
-plus(pz, zyl(0, 90, 3, 3 + L6810["B"] + 2, L6810["welle"] / 2))
+plus(pz, zyl(0, 90, 3, 3 + L6810["B"], L6810["welle"] / 2))                          # 08.12.: bündig mit dem Lager (war 2 mm zu hoch)
 minus(pz, zyl(0, 90, -1, 20, ZAPFEN["bohr"] / 2))
 for x, y in [polar(SPANN["schr_r"], 90 + 120 * k) for k in range(3)]:
-    minus(pz, zyl(x, y + 90, 6, 13, INS))
+    minus(pz, zyl(x, y + 90, 4, 13, INS))
 ablegen(test, "Passprobe_6810_Zapfen", pz, "Grau")
 spt = tbm.copy(sp)                                                                   # Spannring für die Probe
 mt = adsk.core.Matrix3D.create()

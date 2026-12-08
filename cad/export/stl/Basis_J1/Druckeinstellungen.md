@@ -26,7 +26,7 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 ## Erst nach der Passprobe 6810 (folgen als STL)
 
-- `Grundplatte` (Lagerzapfen Ø 49,9)
+- `Grundplatte` (Lagerzapfen Ø 50,25, erst nach bestandener Zapfenprobe)
 - `Nabe_Drehteller` (Lagersitze Ø 65,2)
 - `Spannring` (für den Arm, gleich wie die Probe)
 
@@ -34,7 +34,7 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 ## Passprobe: was prüfen und melden
 
 1. **Ring (Ø 65,2):** Das 6810 von oben bis auf den Bund drücken. Fällt es hinein, geht es von Hand mit Druck (so soll es sein), oder klemmt es?
-2. **Zapfen (Ø 49,9):** Nach dem Setzen der Einsätze das 6810 aufschieben. Ist es lose oder kippelt es, ist es leicht schiebbar ohne Spiel (so soll es sein), oder klemmt es? Hat sich der Zapfen ausgebeult?
+2. **Zapfen (Ø 50,25 gezeichnet, Stand 08.12.2026):** Nach dem Setzen der Einsätze das 6810 aufschieben. Ist es lose oder kippelt es, ist es leicht schiebbar ohne Spiel (so soll es sein), oder klemmt es? Hat sich der Zapfen ausgebeult?
 3. **Spannring:** Mit O-Ring und 3 × M3 × 10 bis auf Block anziehen. Dreht das Lager danach noch leicht, aber ohne Spiel?
 4. **Magnete:** Fallen sie heraus, halten sie ohne Kleber, oder passen sie nicht hinein?
 5. Wenn möglich mit dem Messschieber an 2 Stellen messen: Innen-Ø Ring, Aussen-Ø Zapfen.

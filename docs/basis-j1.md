@@ -44,7 +44,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - **KW11 ausgemessen (07.12.2026, Anleitung `docs/messung-kw11.html`):** Gehäuse 19,9 × 9,5 × 6,4 mm, Rolle Ø 4,7, Rolle frei 10,0 mm über der Gehäusekante, Klick bei 7,5 mm (also nach 2,5 mm Weg), Rollenmitte 0,6 mm vom Gehäuseende, M2-Löcher 9,5 mm auseinander.
   - Weil die Rolle am Ende sitzt, liegt das Gehäuse nach −y (y −19,3 bis +0,6), damit die Rolle genau auf 0° steht. Schalter 1 mm höher (z 39,5), damit die Rolle über dem Bordkegel der Nabe läuft (0,5 mm Luft).
   - Die Rolle steht frei bei r 40,5. Der Halbmond (r 44) drückt sie 3,5 mm (Klick nach 2,5 mm, also 1,0 mm Reserve). Die Rampen beginnen bei r 40, damit die Rolle nie an eine Stufe stösst (174–186° und 348–360°, Steigung ca. 24°).
-  - Nachgerechnet (Rolle als Kreis, Rechnung 07.12.): Klick bei 8,5° (Referenzflanke) und bei 178° (also hinter dem Anschlag 173,1°, 4,9° Reserve). Bei ±173,1° ist der Zustand eindeutig. **Noch offen:** Hebel ganz durchgedrückt (H3) messen; er muss ≥ 3,8 mm Weg erlauben.
+  - Nachgerechnet (Rolle als Kreis, Rechnung 07.12.): Klick bei 8,5° (Referenzflanke) und bei 178° (also hinter dem Anschlag 173,1°, 4,9° Reserve). Bei ±173,1° ist der Zustand eindeutig. **H3 gemessen (08.12.2026): 6,0 mm**, also 4,0 mm Weg bis zum Anschlag (nötig ≥ 3,8 mm): ok.
   - Der **Halbmond** drückt ihn, solange J1 auf der einen Seite steht (0° bis 180°). Aus dem Schalterzustand ist sofort klar, auf welcher Seite der Arm steht. Die **Referenz ist die Flanke bei 0°**, also in der Mitte des Bereichs. Die Referenzfahrt geht nie an den Rand.
   - **Fester Anschlag:** Der Mitnehmer an der Nabe trifft einen Finger bei 25°, seitlich vom Schalter.
     - Er greift zwischen ±171° (noch frei) und ±176° (greift), im CAD geprüft.
@@ -116,7 +116,7 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
 ## Offen
 
 - **Passprobe 6810** zuerst:
-  - Sitz Ø 65,2 und Zapfen Ø 49,9 mit 3 Einsätzen, dazu 3 Magnettaschen und der echte Spannring mit O-Ring.
+  - Sitz Ø 65,2 (08.12. bestanden) und Zapfen Ø 50,25 (08.12.: Ø 49,9 war zu lose, kam als 49,55 heraus) mit 3 Einsätzen, dazu 3 Magnettaschen und der echte Spannring mit O-Ring.
   - Die Einsätze vor dem Messen setzen.
   - Danach die Masse im Skript nachführen.
 - Kaufritzel (3M-16, GT2-20) nach dem Kauf messen. Die Zähne müssen mit den gedruckten Scheiben fluchten, sonst mit Distanzringen ausgleichen.
