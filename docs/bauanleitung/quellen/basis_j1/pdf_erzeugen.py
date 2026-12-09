@@ -234,12 +234,12 @@ s += schritt(
 s += schritt(
     3, "Unteren Bock aufsetzen", "03_bock_unten.png",
     "Bock_unten (orange) mit dem unteren 608 steht auf der Lasche zwischen Zapfen und Kasten.",
-    "Bock_unten mit 608, 4 × M3 × 10 mit grossen Scheiben DIN 9021, Spannschraube M3 × 16 mit Scheibe "
+    "Bock_unten mit 608, 4 × M3 × 10 mit grossen Scheiben DIN 9021, Spannschraube M3 × 16 mit 4 Scheiben "
     "DIN 125, Inbus 2,5.",
     ["Bock_unten auf die Lasche stellen, die Langlöcher liegen über den 4 Muttern aus Schritt 1.",
      "4 × M3 × 10 mit grosser Scheibe eindrehen, aber <b>nur locker</b>. Den Bock <b>2–3 mm nach vorne</b> schieben, "
      "damit der Riemen später leicht aufgeht. Er muss sich noch nach hinten schieben lassen.",
-     "Spannschraube M3 × 16 mit Scheibe von hinten durch den festen Klotz in den Rücken des Bocks drehen "
+     "Spannschraube M3 × 16 mit <b>4 Scheiben DIN 125</b> unter dem Kopf (oder M3 × 14 mit 1 Scheibe) von hinten durch das Loch im festen Klotz (kein Gewinde) in den Rücken des Bocks drehen "
      "(Einschmelzgewinde). Noch nicht spannen."])
 
 s += schritt(

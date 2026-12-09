@@ -375,7 +375,9 @@ plus(bu, zyl(XZ, 0, b["arm_u"][0], b["arm_u"][1], 15),
 minus(bu, zyl(XZ, 0, 8, b["arm_u"][1] + 1, 11.1), zyl(XZ, 0, 0, 30, 6.5))           # Freigang Innenring
 for x, y in BOCK_SCHR:
     minus(bu, quader(x - 6.5, x + 6.5, y - 1.7, y + 1.7, 0, 20))
-minus(bu, zyl_x(XZ - hx - 1, XZ - hx + 6, SP_Y, SP_Z, INS))                       # Spannschraube im Rücken
+# 09.12.: Bohrung 6 -> 10 tief (GA R1 W): M3 × 16 mit 1 Scheibe sass 0,5 mm VOR der Spannlage (Spalt 1) am Grund auf.
+# Bereits gedruckter Bock: 4 Scheiben M3 (2 mm) unter den Kopf oder M3 × 14 mit 1 Scheibe.
+minus(bu, zyl_x(XZ - hx - 1, XZ - hx + 10, SP_Y, SP_Z, INS))                      # Spannschraube im Rücken (Klotz: nur Durchgang Ø 3,4)
 EINSAETZE.append(("Bock_unten", XZ - hx, SP_Y, SP_Z, XZ - hx + 5, SP_Y, SP_Z))
 DECKEL_SCHR = [(XZ - 5, 35.0), (XZ + 5, 35.0)]
 DECKEL_STIFT = [(XZ - 11, 35.0), (XZ + 11, 35.0)]
