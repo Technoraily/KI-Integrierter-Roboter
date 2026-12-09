@@ -24,12 +24,12 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 **Magnete:** Sekundenkleber in die Tasche, **Polung mit dem Gegenstück prüfen** (müssen sich anziehen).
 
-## Nach bestandener Passprobe (STL vom 08.12.2026, Zapfen Ø 50,25)
+## Nach bestandener Passprobe (STL vom 08.12.2026, Zapfen Ø 50,25; Grundplatte und Nabe neu vom 09.12.2026, Gutachten R2)
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|
-| `Grundplatte.stl` | 1 | PLA grau | 4 | 5 / 4 | 25 % Gyroid | wie exportiert (Platte unten) | 4 Einschmelzgewinde (Zapfen 3, Absatz 1), 4 M3-Muttern unten, 4 Magnete |
-| `Nabe_Drehteller.stl` | 1 | PLA grau | 4 | 5 / 5 | 20 % Gyroid | **umdrehen** (Teller unten) | 4 M5-Muttern; Lagersitze nicht nacharbeiten |
+| `Grundplatte.stl` (STL 09.12.2026: M3-Muttertaschen Eckmass 6,7) | 1 | PLA grau | 4 | 5 / 4 | 25 % Gyroid | wie exportiert (Platte unten) | 4 Einschmelzgewinde (Zapfen 3, Absatz 1), 4 M3-Muttern unten (Tropfen Kleber), 4 Magnete |
+| `Nabe_Drehteller.stl` (STL 09.12.2026: Riemenborde mit senkrechter Stufe, M5-Taschen 5,0 tief) | 1 | PLA grau | 4 | 5 / 5 | 20 % Gyroid | **umdrehen** (Teller unten) | 4 M5-Muttern **einkleben**; Lagersitze nicht nacharbeiten. Der untere Riemenbord steht 1 mm über die Zahnspitzen vor (kurzer Überhang, keine Stützen) |
 | `Spannring.stl` | 1 | PLA grau | 4 | 5 / 5 | 100 % | **umdrehen** (Nut oben) | O-Ring einlegen |
 | `Distanzring_oben.stl` (neu, 2,0 statt 2,5 hoch) | 1 | PLA grau | 3 | – | 100 % | flach | ersetzt den bisher gedruckten, nichts schleifen |
 

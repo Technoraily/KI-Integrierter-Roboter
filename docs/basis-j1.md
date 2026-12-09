@@ -1,6 +1,6 @@
-# Basis mit J1 (Bauraummodell V2.2, Stand 26.11.2026)
+# Basis mit J1 (Bauraummodell V2.2, Stand 09.12.2026, Gutachten Runde 2: 8/10)
 
-CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v1.py`). Prüfungen: `montage_basis.py` (Endzustand, Drehung ±170°, alle Einschiebewege, Werkzeugzugang) und `kollision.py`. Stückliste: [stuecklisten/basis-j1.md](stuecklisten/basis-j1.md). Gutachten: [reviews/2026-11-26-basis-j1.md](reviews/2026-11-26-basis-j1.md). Renders: `cad/renders/basis_j1_v2_*.png`.
+CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v1.py`). Prüfungen: `montage_basis.py` (Endzustand, Drehung ±170°, alle Einschiebewege, Werkzeugzugang) und `kollision.py`. Stückliste: [stuecklisten/basis-j1.md](stuecklisten/basis-j1.md). Gutachten: [Runde 1](reviews/2026-11-26-basis-j1.md), [Runde 2](reviews/2026-12-09-basis-j1-r2.md). Renders: `cad/renders/basis_j1_v2_*.png`.
 
 ## Aufbau
 
@@ -16,7 +16,7 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
   - Der Spannring wird mit 3 × M3 × 10 **auf Block** gegen die Zapfenoberkante gezogen. Über dem Lager hat er 0,5 mm Freistich und berührt das Lager nur über den O-Ring (ca. 27 % verpresst).
   - Die Kraft ist damit wiederholbar und nicht «nach Gefühl». Der Spannring ist Teil der Passprobe.
 - **Nabe = Drehteller** (ein Druckteil, grau):
-  - Unten die **3M-Scheibe mit 80 Zähnen** (echtes Zahnprofil, Borde als 45°-Kegel), oben der 12-eckige Teller r 72.
+  - Unten die **3M-Scheibe mit 80 Zähnen** (echtes Zahnprofil; Borde mit senkrechter Stufe für die Riemenkante, darüber Kegel, seit 09.12.), oben der 12-eckige Teller r 72.
   - Halbmond, Mitnehmer und oberer Bord haben 45°-Kegel bzw. -Keile. Die Nabe wird kopfüber ohne Stützen gedruckt.
   - Das untere Lager wird **von unten** eingepresst (Bohrung darunter Ø 66), das obere von oben.
   - Dazu der **Halbmond** (halber Ring r 37–44, Rampen ab r 40) für den Endschalter und ein **Mitnehmer** für den festen Anschlag.
@@ -51,13 +51,14 @@ CAD: `cad/skripte/basis_j1.py` (Fusion, Komponente `Basis_J1`; V1 in `basis_j1_v
     - Der Pfosten ist massiv (r 52–70, 16 mm breit). Bei 1,0 A Motorstrom (ca. 104 N am Finger) ergibt das ca. 6 MPa Biegung, PLA hält quer zu den Schichten 15–25 MPa.
     - Fällt der Schalter aus, reisst so trotzdem kein Kabel ab.
   - **Seitenerkennung im CAD geprüft:** Der Schalter ist gedrückt für J1 +5° bis +175° und frei für −5° bis −175°.
-  - **Schaltweg einstellen:** Zwischen der Halterlasche und dem Absatz liegt 1 Scheibe M3 (0,5 mm). Mit 0 oder 2 Scheiben verschiebt sich die Rolle um ±0,5 mm.
+  - **Schaltweg einstellen:** Zwischen der Halterlasche und dem Absatz liegt 1 Scheibe M3 (0,5 mm). **Nur 1 oder 2 Scheiben** verwenden: Mit 2 drückt der Halbmond 3,0 mm (0,5 über dem Klick), mit 1 sind es 3,5 mm. Mit 0 Scheiben wären es 4,0 mm, dann läuft der Hebel auf Block (H3 6,0 mm). Im CAD geprüft (`montage_basis.py` Punkt 6): 3,5 mm.
 - **Kabelweg:**
-  - Aus dem Zapfen durch das Fenster nach +y, unter der Nabe (11 mm frei bis zur Scheibe, das Bündel ist 10 mm), entlang y 40–50 nach hinten.
+  - Aus dem Zapfen durch das Fenster nach +y, unter der Nabe (10,3 mm frei, z 5,0 bis 15,3; das Bündel muss flach **höchstens 8,5 mm** hoch liegen), entlang y 40–50 nach hinten.
   - Mit **2 Kabelbindern durch die Ösen** in der Grundplatte flach niederhalten, damit nichts an der drehenden Nabe streift.
   - Über die Bocklasche (z 15–26) in den Kasten zum Steckerfeld.
   - Im CAD als Platzhalterkörper geprüft: Er wird bei keiner Drehlage berührt.
 - **Steckerfeld:** Platzhalter im Kasten (+y-Seite). Das Kabel zum Octopus führt hinten durch eine **Kabelverschraubung M16** (bei y 30).
+  - Bauraum an der +y-Wand (09.12.): bei y 51–54 nur bis **z 26**, darüber liegen die 60°-Keile der Motorplatten-Auflagen (bei y 54 ab z 26,6). Der Platzhalter ging vorher bis z 30 und schnitt die Keile.
 - **Schalen** (tragen nichts):
   - **Sockelgehäuse** und **Farbring** sind zweiteilig (links/rechts), weil der Teller grösser ist als ihr Loch.
   - Halt mit Magneten an der Grundplatte und an der vorderen Fuge, 2 Zylinderstifte richten aus.
@@ -91,13 +92,13 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
    - Einschmelzgewinde: Zapfen 3, Bock 3 (2 oben im Rücken, 1 hinten im Rücken für die Spannschraube), Kasten 4, GT2-80-Scheibe 2.
    - Absatz vorne: 1 Einschmelzgewinde waagrecht für den Schalterhalter.
    - **4 M3-Muttern** von unten in die Lasche (Tropfen Kleber).
-   - 4 M5-Muttern unten in den Teller.
+   - 4 M5-Muttern unten in den Teller **einkleben** (sonst drückt die Schraube sie heraus).
    - Welle: 2 D-Flächen 0,5 mm tief anfeilen. GT2-Scheibe: Mitte **42,5 mm** vom unteren Wellenende. 3M-Ritzel: seine Nabe liegt **28 bis 39 mm** vom unteren Ende; Welle trocken aufstecken, durch das Gewindeloch anzeichnen, dann feilen.
 2. Grundplatte (8 Holzschrauben) und Kasten (3 Holzschrauben) auf die Holzplatte schrauben, Holzplatte am Regal festmachen.
-3. Unteren Bockteil mit 608 auf die Lasche setzen (4 × M3 × 10 mit Scheibe, locker), Spannschraube M3 × 16 mit Scheibe durch den Klotz in den Rücken drehen.
+3. Unteren Bockteil mit 608 auf die Lasche setzen, **2–3 mm nach vorne (+x) geschoben** (4 × M3 × 10 mit Scheibe, locker). Die Spannschraube M3 × 16 mit Scheibe nur ansetzen; gespannt wird erst in Schritt 9.
 4. Unteres 6810 **von unten** in die Nabe drücken.
-5. **3M-Riemen um die Nabenscheibe legen**, Nabe mit dem Mitnehmer nach hinten (−x) von oben auf den Zapfen setzen. Den Riemen dabei nach hinten zum Bock führen.
-6. Oberes 6810 von oben in die Nabe und auf den Zapfen drücken. O-Ring in den Spannring legen, Spannring mit 3 × M3 × 10 **bis auf Block** anziehen. (Später mit der Säule J2: Kern der Kabel-Uhrfeder darauf, dann 3 × **M3 × 12**.)
+5. **3M-Riemen um die Nabenscheibe legen**, Nabe mit dem Mitnehmer **seitlich (−y)** von oben auf den Zapfen setzen (genau nach hinten bleiben bei vorgeschobenem Bock nur 0,25 mm zur GT2-80). Den Riemen dabei nach hinten zum Bock führen.
+6. Oberes 6810 von oben in die Nabe und auf den Zapfen drücken. **Vorher messen:** Oberkante Innenring zur Zapfenoberkante soll bündig sein (0 ± 0,1 mm, Messschieber-Tiefenmass); steht der Ring vor oder zurück, stimmt die O-Ring-Vorspannung nicht. O-Ring in den Spannring legen, Spannring mit 3 × M3 × 10 **bis auf Block** anziehen. (Später mit der Säule J2: Kern der Kabel-Uhrfeder darauf, dann 3 × **M3 × 12**.)
 7. Den oberen Bockarm (mit 608) **ca. 11 mm über dem Bock von hinten einschieben** und dann auf die 2 Stifte absenken. Von oben geht es nicht, weil der Teller darüber liegt. Mit 2 × M3 × 16 Senkkopf festschrauben.
 8. Die Welle von oben durch das obere 608 schieben und dabei der Reihe nach aufreihen:
    - Distanzring oben.
@@ -113,6 +114,14 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
 
 **Abnehmen der Schalen** (für Service): zuerst die Kappe, dann den Farbring, dann jede Gehäusehälfte 4 mm anheben (Stifte), 3 mm nach vorne und seitlich wegziehen. **Riemenwechsel 3M:** Der Riemen umschliesst den Zapfen. Dafür müssen Arm und Nabe herunter, das ist bei dieser Bauart normal.
 
+## Prüfung 09.12.2026 (Fusion, basis_j1.py + montage_basis.py + saeule_j2.py)
+
+- `montage_basis.py`: alle Punkte ok (Endzustand, Drehung ±170°, Anschlag ±176° greift, Montagewege 3a–3h, Werkzeugzugang, Wand um 13 Einsätze).
+  - Neu als gewollt eingetragen: Presssitz 6810 auf dem Zapfen (CAD Ø 50,25 gegen 50,0) und der KW11-Hebel, den der Halbmond wegdrückt (3,7 mm³, Grenze 5 mm³). Der Hebel ist in freier Lage modelliert.
+- **Säule J2 auf der Basis:** J1 gedreht −180…+180° (15°-Schritte) gegen alle festen Basisteile: keine Berührung. Zentrierring Ø 65 (innen Ø 59, 6 mm tief) und Lochbild M5 passen.
+- **Uhrfeder-Kern** (fest auf dem Spannring, M3 × 12): berührt keine drehenden Säulenteile. Die Köpfe der Spannringschrauben sitzen dann auf dem Kern, nicht mehr auf dem Spannring.
+- **Schalen:** Sockelgehäuse, Farbring und Kastenkappe gegen die drehende Hülle Schulter V6 (±180°): keine Berührung.
+
 ## Offen
 
 - **Passprobe 6810** zuerst:
@@ -120,6 +129,8 @@ Mit Bildern: [Bauanleitung Basis J1 (PDF)](bauanleitung/Bauanleitung_Basis_J1.pd
   - Die Einsätze vor dem Messen setzen.
   - Danach die Masse im Skript nachführen.
 - **3M-16-Ritzel eingearbeitet (08.12.2026):** gemessen 29,0 mm (Bord 1,5, Zähne 15,6, Übergang 1,0, Nabe 10,9 Ø 18, kein oberer Bord). Einbau mit der Nabe oben: GT2-80 sitzt 0,5 mm höher, Distanzring_oben ist 2,0 mm, die 3M-Zähne der Nabe liegen 1,7 mm tiefer (z 17,8–33,8). Die Rippen sind ab r 31 nur noch 13,5 mm hoch (Nabe beginnt bei 15,3).
-- GT2-20-Ritzel: Die Zähne müssen mit der GT2-80 fluchten (z 55–66, also 11–22 mm über dem Motorflansch).
+- GT2-20-Ritzel: Die Zähne müssen mit der GT2-80 fluchten (z 55–66, also 11–22 mm über dem Motorflansch). Im CAD angenommen: Nabe Ø 16 unten (5,5–11 mm über dem Flansch), Zähne 11 mm, Bord 0,8 oben. **Am echten Ritzel nicht gemessen.**
 - Steckerfeld konstruieren (mit der Säule, wenn die Kabelzahl feststeht). Kabelschlaufe für ±170° in der Säule.
-- Gutachten Runde 2.
+- **Gutachten R2 K1, Innenring 6810 auf dem Zapfen:** Die Last dreht mit dem Arm, der Innenring steht (Umfangslast). Üblich ist dann ein fester Sitz. Der Zapfen ist auf Schiebesitz ausgelegt. Bei 0,1 mm Spiel wären das ca. 0,14° Kippen, am Flansch (450 mm) ca. 1,1 mm. **Nutzer:** Wie sass das 6810 auf dem Probezapfen (stramm / schiebbar ohne Spiel / kippelt)? Bei Spiel: Zapfen auf Ø 50,40 und neue Probe (ca. 10 g PLA) oder Lagerkleber Loctite 641.
+- Motorschrauben M3 × 10: Gewindetiefe am Motor messen (ungeprüft).
+- Aus Gutachten R2 bewusst offen: Klotz der Spannschraube 12 mm lang (nur ca. 0,6 mm Spannweg nötig); Wand um die Einsätze im Zapfen innen 2,5 mm (seit Runde 1 so).

@@ -28,6 +28,11 @@ GEWOLLT = {frozenset(p) for p in [("Welle_8x72", "Ritzel_3M_16Z"), ("Welle_8x72"
                                   ("Welle_8x72", "Distanzring_oben"), ("Kabelweg_Platzhalter", "Grundplatte"),
                                   ("Welle_8x72", "Lager_608_oben"), ("Welle_8x72", "Lager_608_unten"),
                                   ("Nabe_Drehteller", "Endschalter_Rolle"), ("Endschalter_J1_KW11", "Endschalter_Rolle")]}
+# Kleine gewollte Überschneidungen mit Obergrenze (mm³): grösser = echter Fehler (09.12., Gutachten R2 W5).
+# KW11-Hebel ist in freier Lage modelliert, der Halbmond (r 44) drückt ihn bei J1 +5..+175° weg: 3,7 mm³.
+# 6810 auf dem Zapfen: CAD Ø 50,25 gegen Bohrung 50,0 = pi(25,125² - 25²) × 7 = 138 mm³ je Lager (druckt kleiner).
+TOLERIERT = {frozenset(("Nabe_Drehteller", "Endschalter_J1_KW11")): 5.0,
+             frozenset(("Grundplatte", "Lager_6810_unten")): 145.0, frozenset(("Grundplatte", "Lager_6810_oben")): 145.0}
 
 
 def verschoben(k, dx=0, dy=0, dz=0, rot_z=None):
@@ -64,7 +69,7 @@ def pruefe(titel, bewegt, feste, schritte):
                 if nf in bewegt or frozenset((nb, nf)) in GEWOLLT:
                     continue
                 v = vol(kb, K[nf])
-                if v > GRENZE or v < 0:
+                if v > TOLERIERT.get(frozenset((nb, nf)), GRENZE) or v < 0:
                     key = f"{nb} x {nf}"
                     fehler[key] = max(fehler.get(key, 0), v)
     bericht.append(f"{titel}: " + ("ok" if not fehler else "; ".join(f"{k} {v:.0f} mm3" for k, v in fehler.items())))
@@ -80,7 +85,7 @@ for i in range(len(alle)):
         if frozenset((alle[i], alle[j])) in GEWOLLT:
             continue
         v = vol(K[alle[i]], K[alle[j]])
-        if v > GRENZE or v < 0:
+        if v > TOLERIERT.get(frozenset((alle[i], alle[j])), GRENZE) or v < 0:
             fehler.append(f"{alle[i]} x {alle[j]} {v:.0f} mm3")
 bericht.append("1 Endzustand: " + ("ok" if not fehler else "; ".join(fehler)))
 # 2 Drehung ±170° (Nabe gegen alles Feste inkl. Kabel)
@@ -165,4 +170,16 @@ for teil, x0, y0, z0, x1, y1, z1 in EINSAETZE:
     if v > 0.5:
         wand.append(f"{teil} ({x0:.1f}/{y0:.1f}/{z0:.1f}): {v:.1f} mm3 fehlende Wand")
 bericht.append(f"5 Wand um {len(EINSAETZE)} Einsätze: " + ("ok" if not wand else "; ".join(wand)))
+# 6 Schaltweg KW11 (GA R2 W5): Eindringtiefe des Halbmonds in die freie Rolle, Soll Klick 2,5 <= t <= 3,7 (Block bei 4,0)
+tiefe = {}
+rb = K["Endschalter_Rolle"].boundingBox
+for w in (-90, 0, 90):
+    s = verschoben(K["Nabe_Drehteller"], rot_z=w)
+    try:
+        tbm.booleanOperation(s, tbm.copy(K["Endschalter_Rolle"]), adsk.fusion.BooleanTypes.IntersectionBooleanType)
+        tiefe[w] = round((s.boundingBox.maxPoint.x - rb.minPoint.x) / MM, 2) if s.volume > 0 else 0.0
+    except Exception:
+        tiefe[w] = 0.0
+ok6 = tiefe[-90] < 0.3 and 2.5 <= tiefe[90] <= 3.7
+bericht.append(f"6 Schaltweg KW11 (J1 -90/0/+90): {tiefe} mm: " + ("ok" if ok6 else "PRÜFEN"))
 print("\n".join(bericht))

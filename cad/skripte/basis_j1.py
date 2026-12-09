@@ -1,12 +1,12 @@
-"""Basis mit J1 - Bauraummodell V2 (Gutachten Runde 1 eingearbeitet, 26.11.2026).
+"""Basis mit J1 - Bauraummodell V2.2 (Gutachten Runde 2: 8/10, 09.12.2026).
 
 Grundplatte mit festem Lagerzapfen (Hohlschaft Ø 30 frei) und 7 Rippen, zwei 6810 in
-O-Anordnung (Vorspannung über O-Ring 49 × 2 im Spannring, Spannring auf Block gegen den
+O-Anordnung (Vorspannung über O-Ring 50 × 1,5 im Spannring, Spannring auf Block gegen den
 Zapfen), Nabe = Drehteller J1 mit angeformter 3M-80-Scheibe (echtes Zahnprofil),
 Halbmond-Nocken für den Endschalter und fester Anschlag bei ca. ±173°.
 Antrieb 20:1: GT2 20:80 (Riemen 240) und 3M 16:80 (Riemen 318, damit die Zwischenwelle
 ausserhalb des Tellers liegt). Bock zweiteilig (oberer Arm flach gedruckt), 4 Langlöcher
-mit Muttern in der Grundplatten-Lasche, Spannschraube M3 × 25.
+mit Muttern in der Grundplatten-Lasche, Spannschraube M3 × 16.
 Schalen: Sockelgehäuse und Farbring zweiteilig, Kappe auf dem Kasten, Magnete 6 × 3.
 Schnittstelle zur Säule: 4 × M5 bei (45, ±20), (-50, 20) und (-60, -8) (Muttern im Teller, Stand 05.12.), Zentrierzapfen der
 Säule Ø 65,0 in der Nabenbohrung Ø 65,2, höchstens 8 mm tief, innen ≥ Ø 58 frei.
@@ -261,7 +261,7 @@ for x, y in SPANN_SCHR:
 # Lasche: 4 Muttertaschen M3 von unten für den Bock, Spannklotz
 BOCK_SCHR = [(XZ + dx, y) for dx in (-8, 8) for y in (-36.0, 47.0)]
 for x, y in BOCK_SCHR:
-    minus(gp, zyl(x, y, -1, BODEN + 1, 1.7), prisma([(x + u, y + v) for u, v in vieleck(3.2, 6)], -1, 2.6))
+    minus(gp, zyl(x, y, -1, BODEN + 1, 1.7), prisma([(x + u, y + v) for u, v in vieleck(3.35, 6)], -1, 2.6))   # 09.12. (GA R2): 3,2 -> 3,35, M3-Mutter Eckmass 6,35
 KLOTZ = (XZ - 24.0, XZ - 16.0)                                                     # hinter dem Bockrücken
 SP_Y, SP_Z = 35.0, 12.0
 plus(gp, quader(KLOTZ[0], KLOTZ[1], 28, 40, BODEN - 0.1, 18.0))
@@ -320,9 +320,11 @@ ablegen(kauf, "O_Ring_50x1_5", ring(0, 0, zo, zo + 1.1, ORING["ra"] - 0.25, ORIN
 n = NABE
 fz0, fz1 = n["flansch"]
 nabe = zahnscheibe(0, 0, Z3[0], Z3[1], 80, 3.0, 0.381, 1.17, 0.95)
-plus(nabe, zyl(0, 0, n["z0"], Z3[0], 39.9, 37.4),                                  # Bord unten (45°-Kegel, Druck kopfüber)
-     zyl(0, 0, Z3[1], Z3[1] + 3.0, 37.4, 41.0),                                    # Bord oben (Kegel)
-     zyl(0, 0, Z3[1] + 3.0, Z3[1] + 4.0, 41.0),
+# 09.12. (GA R2 W3): Riemenkante soll an einer senkrechten Bordfläche laufen, nicht auf einer Schräge (Riemen steigt auf).
+# Bord oben: flache Stufe r 41 (im Druck kopfüber eine Oberseite, kostet nichts). Bord unten: 1,0 mm flache Stufe
+# von der Zahnspitze r 37,8 bis r 38,8 (Riemenrücken r 39,05; 1 mm Überhang im Druck), danach Kegel bis r 39,9 (24° steil).
+plus(nabe, zyl(0, 0, n["z0"], Z3[0], 39.9, 38.8),                                  # Bord unten (Kegel steil, Druck kopfüber)
+     zyl(0, 0, Z3[1], Z3[1] + 4.0, 41.0),                                          # Bord oben: senkrechte Stufe
      zyl(0, 0, Z3[1] + 4.0, Z3[1] + 7.5, 41.0, 37.4),                              # 45°-Kegel (Druck kopfüber)
      zyl(0, 0, Z3[1], fz0 + 0.1, n["r_rohr"]),
      prisma(vieleck(n["r_flansch"], 12, math.pi / 12), fz0, fz1))
@@ -359,7 +361,7 @@ minus(nabe, zyl(0, 0, n["z0"] - 1, LU, 33.0),                                   
 # Unsymmetrisch (vorn x 45, hinten x -50): die Säule passt nur in einer Richtung.
 M5_POS = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-60.0, -8.0)]   # 05.12.: hinten links verschoben (Kabelrinne)
 for x, y in M5_POS:
-    minus(nabe, zyl(x, y, fz0 - 1, fz1 + 1, 2.75), prisma([(x + u, y + v) for u, v in vieleck(4.7, 6)], fz0 - 1, fz0 + 4.5))
+    minus(nabe, zyl(x, y, fz0 - 1, fz1 + 1, 2.75), prisma([(x + u, y + v) for u, v in vieleck(4.8, 6)], fz0 - 1, fz0 + 5.0))   # 09.12.: Mutter M5 4,7 hoch, einkleben
 ablegen(dreh, "Nabe_Drehteller", nabe, "Anthrazit")
 
 # ================================================================ Zwischenwelle, Bock (zweiteilig)
@@ -493,7 +495,11 @@ for x, y in KASTEN_SCHR:
     minus(kas, zyl(x, y, -1, ka["boden"] + 1, 2.25))
 schnitt(kas, prisma(kp, 0, ka["h"]))                                               # Konsolen aussen bündig
 ablegen(fest, "Motorkasten", kas, "Anthrazit")
-ablegen(fest, "Steckerfeld_Platzhalter", quader(-174, -122, 51, 54, ka["boden"], 30), "Grau")
+# 09.12.: Platzhalter war bis z 30 und schnitt die 60°-Keile der Motorplatten-Auflagen (bei y 54 auf z 26,6, x -170..-123).
+# Bauraum Steckerfeld an der +y-Wand also: y 51..54 nur bis z 26 (darüber die Keile der Auflagen, durchgehend ab z 29,2).
+# GA R2 W2: Platzhalter = ganzer freier Bauraum (Stecker brauchen 15-25 mm Tiefe). Motor endet bei y 21,2,
+# Kabelweg beginnt bei x -130 (y 41-51): x -174..-132, y 25..54, z 3..26.
+ablegen(fest, "Steckerfeld_Platzhalter", quader(-174, -132, 25, 54, ka["boden"], 26.0), "Grau")
 
 # ================================================================ Schalen
 geh = prisma(okt(SO_R), BODEN, DECK[1])

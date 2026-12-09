@@ -206,7 +206,8 @@ s += schritt(
      "Motorkasten 4 (in den beiden Auflagen), Scheibe_GT2_80Z 2 (radial), Absatz vorne an der Grundplatte "
      "1 (waagrecht, für den Schalterhalter).",
      "<b>4 Muttern M3</b> von unten in die Lasche der Grundplatte stecken, je einen Tropfen Sekundenkleber.",
-     "<b>4 Muttern M5</b> von unten in den Teller der Nabe stecken (dort wird später die Säule angeschraubt). "
+     "<b>4 Muttern M5</b> von unten in den Teller der Nabe stecken und mit je einem Tropfen Sekundenkleber sichern "
+     "(dort wird später die Säule angeschraubt). "
      "Die 4 Löcher liegen nicht auf einem Kreis (2 vorne, 2 hinten versetzt), so passt die Säule nur in einer Richtung.",
      "<b>608 einpressen:</b> eines unten in Bock_unten, eines in Bock_Deckel.",
      "<b>Welle</b> auf 72 mm kürzen, Kanten entgraten. Für GT2-Scheibe (Mitte 42,5 mm vom unteren Ende) und 3M-Ritzel (Nabe 28 bis 39 mm, durch das Gewindeloch anzeichnen) je eine "
@@ -236,8 +237,8 @@ s += schritt(
     "Bock_unten mit 608, 4 × M3 × 10 mit grossen Scheiben DIN 9021, Spannschraube M3 × 16 mit Scheibe "
     "DIN 125, Inbus 2,5.",
     ["Bock_unten auf die Lasche stellen, die Langlöcher liegen über den 4 Muttern aus Schritt 1.",
-     "4 × M3 × 10 mit grosser Scheibe eindrehen, aber <b>nur locker</b>. Der Bock muss sich noch nach hinten "
-     "schieben lassen.",
+     "4 × M3 × 10 mit grosser Scheibe eindrehen, aber <b>nur locker</b>. Den Bock <b>2–3 mm nach vorne</b> schieben, "
+     "damit der Riemen später leicht aufgeht. Er muss sich noch nach hinten schieben lassen.",
      "Spannschraube M3 × 16 mit Scheibe von hinten durch den festen Klotz in den Rücken des Bocks drehen "
      "(Einschmelzgewinde). Noch nicht spannen."])
 
@@ -257,7 +258,8 @@ s += schritt(
     "zum Bock.",
     "Nabe mit unterem 6810, Riemen HTD-3M 318 × 15.",
     ["Den 3M-Riemen um die Zahnscheibe unten an der Nabe legen.",
-     "Die Nabe so drehen, dass der <b>Mitnehmer nach hinten</b> (zum Kasten) zeigt.",
+     "Die Nabe so drehen, dass der <b>Mitnehmer zur Seite (−y)</b> zeigt, nicht genau nach hinten: Dort bleiben bei "
+     "vorgeschobenem Bock nur 0,25 mm zur GT2-Scheibe.",
      "Nabe von oben über den Zapfen schieben, bis das Lager aufsitzt. Den Riemen dabei nach hinten zum Bock führen, "
      "er darf nicht unter der Nabe eingeklemmt werden."],
     "Das ist der wichtigste Schritt der Reihenfolge: Der 3M-Riemen umschliesst den Zapfen. Ist die Nabe ohne "
@@ -267,9 +269,11 @@ s += schritt(
     6, "Oberes Lager, O-Ring und Spannring", "06_lager_oben_spannring.png",
     "Spannring (orange) oben auf dem Zapfen. Er drückt über den O-Ring auf das obere Lager. Die Nabe ist "
     "durchsichtig gezeichnet.",
-    "1 Lager 6810, O-Ring OD 52 × 1,5, Spannring, 3 × M3 × 10, Inbus 2,5.",
+    "1 Lager 6810, O-Ring OD 53 × 1,5, Spannring, 3 × M3 × 10, Inbus 2,5.",
     ["Das obere 6810 von oben gleichzeitig in die Nabe und auf den Zapfen drücken, wieder nur am Aussenring "
      "bzw. gleichmässig.",
+     "<b>Messen:</b> Die Oberkante des Innenrings soll mit der Oberkante des Zapfens bündig sein (0 ± 0,1 mm, "
+     "Tiefenmass am Messschieber). Steht er vor oder zurück, stimmt die Vorspannung nicht: melden.",
      "O-Ring in die Nut des Spannrings legen.",
      "Spannring auflegen und mit 3 × M3 × 10 über Kreuz <b>bis auf Block</b> anziehen (bis er satt auf dem "
      "Zapfen aufliegt).",
@@ -347,8 +351,8 @@ s += schritt(
      "frei. Er schaltet genau bei 0°.",
      "Kabel anstecken, mit 2 Kabelbindern durch die Ösen flach auf die Grundplatte binden und nach hinten in den "
      "Kasten führen. Das Kabel zum Steuergerät geht hinten durch die Kabelverschraubung M16."],
-    "Das Kabel darf nirgends an der drehenden Nabe streifen. Schaltpunkt feinstellen: 0 oder 2 Scheiben statt "
-    "1 verschieben die Rolle um je 0,5 mm.")
+    "Das Kabel darf nirgends an der drehenden Nabe streifen. Schaltpunkt feinstellen: 2 Scheiben statt 1 "
+    "verschieben die Rolle um 0,5 mm. <b>Nie ohne Scheibe</b>, sonst läuft der Schalthebel auf Block.")
 
 s += schritt(
     "12a", "Gehäusehälften aufsetzen", "12a_gehaeuse.png",

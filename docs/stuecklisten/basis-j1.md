@@ -29,18 +29,18 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.2 | Passprobe_6810_Zapfen | 1 | PLA grau | 4 | 5/4 | 15 % Gyroid | keine | Fuss unten | **zuerst** 3 Einsätze setzen, dann 6810 aufschieben |
 | 1.2a | Spannring_fuer_Probe (gleich wie 1.5) | 1 | PLA grau | 4 | 5/5 | 100 % | keine | Nut oben | O-Ring einlegen, auf die Probe schrauben |
 | 1.3 | Grundplatte | 1 | PLA grau | 4 | 5/4 | 25 % Gyroid | keine | Platte unten | Einsätze, Muttern M3 (unten), Magnete |
-| 1.4 | Nabe_Drehteller | 1 | PLA grau | 4 | 5/5 | 20 % Gyroid | keine | **Teller unten** (Oberseite aufs Bett) | 4 × M5-Mutter; Sitze nicht nacharbeiten |
+| 1.4 | Nabe_Drehteller | 1 | PLA grau | 4 | 5/5 | 20 % Gyroid | keine | **Teller unten** (Oberseite aufs Bett) | 4 × M5-Mutter **einkleben**; Sitze nicht nacharbeiten; STL 09.12. (Riemenborde mit Stufe) |
 | 1.5 | Spannring | 1 | PLA grau | 4 | 5/5 | 100 % | keine | Nut oben | O-Ring einlegen |
 | 1.6 | Bock_unten | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | Laschen unten | 3 Einsätze, 608 unten einpressen |
 | 1.7 | Bock_Deckel | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | **Lagersitz oben** (umgedreht, flach) | 608 einpressen |
 | 1.8 | Distanzring_unten (1,5 hoch) / _oben (2,0 hoch, STL 08.12.) | je 1 | PLA grau | 3 | – | 100 % | keine | flach | – |
 | 1.9 | Scheibe_GT2_80Z | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **obere Bordscheibe unten**, Nabe oben | 2 Einsätze radial |
 | 1.10 | Motorplatte | 1 | **PETG weiss** | 4 | 5/5 | 40 % Gyroid | keine | flach | – |
-| 1.11 | Motorkasten | 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel mit 45°-Stütze) | Boden unten | 4 Einsätze, 4 Magnete |
+| 1.11 | Motorkasten | 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Auflagen und Buckel auf 60°-Keilen/Konsolen) | Boden unten | 4 Einsätze, 4 Magnete |
 | 1.12 | Sockelgehaeuse_links / _rechts | je 1 | **PLA schwarz** | 3 | 4/4 | 15 % Gyroid | keine (Buckel auf 60°-Konsolen, Tropfenlöcher) | **Deckel unten** (umgedreht) | Magnete |
 | 1.13 | Farbring_J1_links / _rechts | je 1 | PLA rot | 3 | 4/4 | 15 % Gyroid | keine | Taschen unten | Magnete |
-| 1.15 | Schalterhalter | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **Schalterauflage unten**, Lasche zeigt nach oben (Muttertaschen oben offen) | 2 M2-Muttern einlegen; STL seit 07.12. (KW11 ausgemessen) |
-| 1.14 | Kastenkappe (massiv) | 1 | PLA weiss | 3 | 4/4 | 15 % Gyroid | keine | Rand unten | Magnete |
+| 1.14 | Schalterhalter | 1 | PLA grau | 4 | 5/5 | 40 % Gyroid | keine | **Schalterauflage unten**, Lasche zeigt nach oben (Muttertaschen oben offen) | 2 M2-Muttern einlegen; STL seit 07.12. (KW11 ausgemessen) |
+| 1.15 | Kastenkappe (massiv) | 1 | PLA weiss | 3 | 4/4 | 15 % Gyroid | keine | Rand unten | Magnete |
 
 Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). Geschätzt zusammen: **PLA grau ca. 600 g, PLA weiss ca. 60 g, PLA rot ca. 45 g, PETG weiss ca. 30 g.**
 
@@ -83,8 +83,8 @@ Gramm und Volumen pro Teil: siehe Tabelle am Schluss («Volumen aus dem CAD»). 
 | 3.12 | M5 × 20 Zylinderkopf zur Säule | 4 | Säulenboden 8 mm + Teller 12 mm, Mutter unten im Teller (03.12.: Lochbild (45, ±20), (−50, 20), (−60, −8)); gleiche Schrauben wie Säule J2 Pos. 3.1, nicht doppelt kaufen | – | da |
 | 3.13 | Neodym-Magnet 6 × 3 mm | 31 | Grundplatte 4, Gehäuse 4 + Fuge 4, Deckel 4, Ring 4, Kasten 4, Kappe 4, Passprobe 3 | – | da (ca. 120) |
 | 3.14 | Kabelverschraubung M16 (Kabel ca. 5–10 mm) mit Mutter | 1 | Kabelaustritt hinten | 1 | da (Nutzer 08.12.) |
+| 3.15 | Sekundenkleber | – | Magnete, Muttern (auch die 4 M5-Muttern im Teller) | – | da (Nutzer 08.12.) |
 | 3.16 | Kabelbinder 2,5 mm | 2 | Niederhalter Kabel auf der Grundplatte | – | da (Nutzer 08.12.) |
-| 3.15 | Sekundenkleber | – | Magnete, Muttern | – | da (Nutzer 08.12.) |
 
 ## 4 Antrieb und Elektrik
 
@@ -112,10 +112,8 @@ Filament PLA grau/weiss/rot, PETG weiss (alles vorhanden), Sekundenkleber.
 
 ## Was noch zu bestellen ist
 
-**Noch nichts.** Erst das Gutachten Runde 2. Danach in dieser Reihenfolge:
-1. **2 × 6810** (ca. 8 CHF) bestellen und die Passproben drucken (`cad/export/stl/Basis_J1/`).
-2. Nach der Passprobe: 2.2 bis 2.8, also 608, Welle, Scheiben, Riemen und O-Ring (ca. 27 CHF).
-3. Dazu, was bei den *klären*-Positionen fehlt.
+**Nichts.** Alle Teile sind da (Nutzer 08.12.2026), Gutachten Runde 2 vom 09.12.2026: 8/10.
+Nur falls das 6810 auf dem Zapfen spürbar Spiel hat: Lagerkleber Loctite 641 (lösbar, ca. 10 CHF), siehe `docs/basis-j1.md`, Offen.
 
 ## Abgleich mit dem AliExpress-Warenkorb (26.11.2026, abends)
 
