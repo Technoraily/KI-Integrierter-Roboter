@@ -71,11 +71,23 @@ Weitere Teile an den Platten:
 
 - **J3-Achse fest**: Ø 8 × 133, links in der Nabe mit Gewindestift, rechts Anlaufbund für das Doppelrad.
 - **Unterarm-Fuss** (Platzhalter): gleiche Form wie der Oberarm-Fuss, aber:
-  - Dose r **41**;
-  - Bogennut r **50**;
+  - Dose r **40**;
+  - Bogennut r **48** (43…53), aussen davon die Nockenbahn des Endschalters;
   - keine Polster (die legt der Unterarm selbst fest).
-- **Anschlag J3**: M5 × 16 mit Gummiring 5 × 2 in beiden Platten bei r 50 und 295°, also vorn unter J3. Bei 270° bleibt der Kabelweg frei.
+- **Anschlag J3**: M5 × 16 mit Gummiring 5 × 2 in beiden Platten bei r 48 und **248°**, also hinten unter J3 (vorn sitzt der Endschalter, bei 270° läuft das Kabel).
   - Die Anschläge liegen bei **−111° / +136°** (Software −110…+135).
+
+### Endschalter J2 und J3 (09.12. abends, Entwurf)
+
+Prinzip wie J1 (`kabelkonzept.md`): Mikroschalter KW11 mit Rolle als **Öffner**, Referenz in der Mitte des Bereichs.
+Bild `oberarm_j3_endschalter_j3.png` und `oberarm_j3_endschalter_j2.png`.
+- Der Schalter liegt **aussen an der festen Platte L**. Die Rolle greift durch ein **Fenster** in der Platte auf eine **Nockenbahn** in der linken Fläche der drehenden Scheibe (r 55,5…60,5).
+- Nocke **hoch** (y −34,3) = Schalter gedrückt = Gelenk über 0°. **Mulde** (y −30,5) = frei = Gelenk unter 0°. Dazwischen eine Rampe über 9° (3,8 mm Hub auf 9 mm Bogen).
+- Weg an der Rolle: 3,3 mm (Klickpunkt nach 2,5 mm, also 0,8 mm Reserve).
+- Halter: eine **Wand** (3,6 dick) aussen auf der Platte, mit der Platte gedruckt; Schalter mit 2 × M2 × 12 und Mutter.
+- **J3**: Rolle bei 280° r 58 im Oberarm, neben dem Kabelbündel (ca. 4 mm Luft). Rund um das Fenster ist überall Plattenmaterial.
+- **J2**: Rolle bei 235° r 58 an der Säulenplatte L (Teil des Vorschlags unten). **Offen:** Schalter und Wand überschneiden den Kabelkanal der Wange (35 und 86 mm³), weil der Kanal genau dort hochläuft. Entweder den Kanal verlegen (er muss für den Schlitz sowieso verlängert werden) oder den Schalter verschieben.
+- Prüfung: beide Schalter sind **frei bis +2°** und **gedrückt ab +3°** über den ganzen Bereich (J2 −52…+92, J3 −111…+136).
 
 ## Kabel J2 und J3: Uhrfeder in der linken Gelenkscheibe
 
@@ -92,7 +104,7 @@ Hub (Formel aus Gutachten Säule R1 K1):
 | Gelenk | Kern / Dose | Hub praktisch | gebraucht | Reserve |
 |---|---|---|---|---|
 | J2 | r 16 / r 37 | ca. **309°** | 140° | 2,2-fach |
-| J3 | r 16 / r 41 | ca. **404°** | 245° | 1,65-fach |
+| J3 | r 16 / r 40 | ca. **379°** | 245° | 1,55-fach |
 
 Enden des Bandes:
 - **Innen** endet das Band in einer **Tasche im Kern** (r 9…16, ±27°). Von dort gehen die Litzen als loses Bündel durch einen **Schlitz in der Platte** (r 11,5…16,5) nach aussen.
@@ -140,7 +152,7 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 
 - Gabel. Die Mitte (|y| < 14,5) muss bis **r 76 um J3** frei bleiben, dort läuft der 5M-Riemen.
 - Seitenscheiben y ±14,5…33, r 62,5.
-- Dose links r 41, Bogennut r 45…55 aussen auf beiden Scheiben (Tiefe 6,5).
+- Dose links r 40, Bogennut r 43…53 aussen auf beiden Scheiben (Tiefe 6,5), links aussen die Nockenbahn r 55,5…60,5.
 - Hülle nahe J3 höchstens r 40 bei 70 mm und r 36 bei 170 mm vor J3. **Kein Rucksack hinter J3.**
 - **Hinter dem Anschlag mindestens 2° Luft** (der Gummiring federt ca. 1,5° nach): frei bis −113 / +138.
 
@@ -148,7 +160,7 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 
 - **Antwort Nutzer:** Ist die Säulenplatte L schon gedruckt? Darf sie Schlitz und Einsätze bekommen? Danach `saeule_j2.py` ändern und den Kanal der Wange (endet bei z 178) bis zum Schlitz verlängern.
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
-- **Endschalter J2 und J3** (Mikroschalter als Öffner, `kabelkonzept.md`): J2 an der Säule (fest), J3 an der Oberarm-Platte, Nocke am Unterarm-Fuss.
+- **Endschalter J2**: Kollision mit dem Kabelkanal der Wange lösen (Kanal verlegen oder Schalter verschieben). Prüfung fest gegen fest (Säule) ergänzen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
 - Überhangprüfung und Körperzählung, STL, Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).

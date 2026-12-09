@@ -49,6 +49,8 @@ ERWARTET = {frozenset(p) for p in (
     ("Scheibe_3M_Z80", "Welle_Z3_D8x124"),            # Welle als Rundstab gezeichnet, Z80 mit D-Bohrung (wie Säule)
     ("Motorkeil_2_0", "Motor_J3_17CS04A"),            # Quetschrippen 0,3 mm auf dem Bund (Presssitz, wie Säule)
     ("Anschlagschraube_M5_J3_R", "Gummiring_J3_R"), ("Anschlagschraube_M5_J3_L", "Gummiring_J3_L"),   # Ring auf Schraube
+    ("Endschalter_J2_Rolle", "Z72_J2_mit_Kabeldose"),                  # Rolle auf der Nocke (Schalten, siehe unten)
+    ("Endschalter_J3_Rolle", "Unterarm_Z72_Kabeldose_Platzhalter"),
 )}
 ANSCHLAG = ("Anschlagschraube_", "Gummiring_")
 AUS_FEST = {"Oberarm_Fuss_Scheibe_R", "Oberarm_Fuss_Scheibe_L", "Scheibe_5M_Z72_Oberarm", "Welle_J2_Platzhalter",
@@ -57,9 +59,13 @@ AUS_FEST = {"Oberarm_Fuss_Scheibe_R", "Oberarm_Fuss_Scheibe_L", "Scheibe_5M_Z72_
 oa = _occ("Oberarm_J3")
 ua = _occ("Unterarm_J3_Fuss_Platzhalter")
 kj2 = _occ("Kabelkern_J2_fest")
-OA_K = [(b.name, tbm.copy(b)) for b in oa.bRepBodies]
+PRUEF = {b.name: tbm.copy(b) for o in (oa, kj2) for b in o.bRepBodies if b.name.startswith("Pruef_")}
+OA_K = [(b.name, tbm.copy(b)) for b in oa.bRepBodies if not b.name.startswith("Pruef_")]
 UA_K = [(b.name, tbm.copy(b)) for b in ua.bRepBodies]
-FEST = [(b.name, tbm.copy(b)) for b in kj2.bRepBodies]
+FEST = [(b.name, tbm.copy(b)) for b in kj2.bRepBodies if not b.name.startswith("Pruef_")]
+_aend = _occ("Aenderung_Saeule_Platte_L")             # Vorschlag Säulenplatte L: Zusatzkörper zählen mit
+if _aend:
+    FEST += [(b.name, tbm.copy(b)) for b in _aend.bRepBodies if b.name.startswith("Zusatz_")]
 for n in ("Saeule_J2", "Schulter_V6", "Saeule_J2_Bauraum_gefaltet_mitte50"):
     o = _occ(n)
     if o:
@@ -132,7 +138,42 @@ frei_plus = min([p for p in _alle if p >= 0], default=999)
 frei_minus = max([p for p in _alle if p <= 0], default=-999)
 # ohne Anschlag (Stift und Gummiring): wie viel Luft bleibt hinter dem Anschlag?
 _ohne = sorted({p for (a, b), v in J3_KOLL.items() if not (a.startswith(ANSCHLAG) or b.startswith(ANSCHLAG)) for p in v})
+
+
+# ---------------------------------------------------------------- 3. Endschalter: wo drückt die Nocke über den Klickpunkt?
+def _bereiche(liste):
+    """[(winkel, gedrückt)] -> Text 'gedrückt a..b, frei c..d'."""
+    out, start, zust, letzt = [], None, None, None
+    for w, g in liste:
+        if g != zust:
+            if zust is not None:
+                out.append("%s %g..%g" % ("gedrückt" if zust else "frei", start, letzt))
+            start, zust = w, g
+        letzt = w
+    out.append("%s %g..%g" % ("gedrückt" if zust else "frei", start, letzt))
+    return ", ".join(out)
+
+
+SCHALTEN = {}
+_nk2 = [k for n, k in OA_K if n == "Z72_J2_mit_Kabeldose"]
+if "Pruef_Klickzone_J2" in PRUEF and _nk2:
+    _l = []
+    for w in [-52] + list(range(-50, -10, 10)) + list(range(-10, 16)) + list(range(20, 91, 10)) + [92]:
+        t = adsk.core.Matrix3D.create()
+        t.setToRotation(math.radians(w - W2_IST), adsk.core.Vector3D.create(0, 1, 0), adsk.core.Point3D.create(0, 0, 20.0))
+        kc = tbm.copy(_nk2[0]); tbm.transform(kc, t)
+        _l.append((w, _schnitt(kc, PRUEF["Pruef_Klickzone_J2"]) > 0.05))
+    SCHALTEN["J2"] = _bereiche(_l)
+_nk3 = [k for n, k in UA_K if n == "Unterarm_Z72_Kabeldose_Platzhalter"]
+if "Pruef_Klickzone_J3" in PRUEF and _nk3:
+    _l = []
+    for psi in [-111] + list(range(-110, -10, 10)) + list(range(-10, 16)) + list(range(20, 131, 10)) + [136]:
+        t = adsk.core.Matrix3D.create()
+        t.setToRotation(math.radians(psi - W3_IST), adsk.core.Vector3D.create(0, 1, 0), p3)
+        kc = tbm.copy(_nk3[0]); tbm.transform(kc, t)
+        _l.append((psi, _schnitt(kc, PRUEF["Pruef_Klickzone_J3"]) > 0.05))
+    SCHALTEN["J3"] = _bereiche(_l)
 ERGEBNIS = {"Stand": STAND, "J2": J2_ERG, "J3_erste_plus": frei_plus, "J3_erste_minus": frei_minus,
             "J3_ohne_Anschlag_plus": min([p for p in _ohne if p >= 0], default=999),
-            "J3_ohne_Anschlag_minus": max([p for p in _ohne if p <= 0], default=-999),
+            "J3_ohne_Anschlag_minus": max([p for p in _ohne if p <= 0], default=-999), "Schalten": SCHALTEN,
             "J3": {"%s / %s" % p: (min(v), max(v), len(v)) for p, v in J3_KOLL.items()}}

@@ -25,13 +25,17 @@ Die Teile:
 - Querjoch, Lagerschieber, Motorflansch.
 - Am Ellbogen dieselben Räder wie an J2.
 
-Die Kabel laufen über beide Gelenke durch eine «Uhrfeder». Das ist ein flaches Band aus Litzen in einer Dose im Zahnrad, wie die Wickelfeder im Lenkrad eines Autos. Gerechnet reicht sie an J2 für etwa 309°, gebraucht werden 140°. An J3 reicht sie für etwa 404°, gebraucht werden 245°.
+Die Kabel laufen über beide Gelenke durch eine «Uhrfeder». Das ist ein flaches Band aus Litzen in einer Dose im Zahnrad, wie die Wickelfeder im Lenkrad eines Autos. Gerechnet reicht sie an J2 für etwa 309°, gebraucht werden 140°. An J3 reicht sie für etwa 379°, gebraucht werden 245°.
 
 Im CAD geprüft:
 - Die Schulter schwenkt von −52° bis +92° ohne Berührung.
 - Am Ellbogen greift zuerst der gummigepufferte Anschlag (−111° / +136°), alles andere bleibt frei.
 
-Offen ist eine Rückfrage zur Säulenplatte L: Sie braucht zwei Gewindeeinsätze und einen Kabelschlitz für den Kern der Uhrfeder. Danach folgen ein Testteil der Uhrfeder, die Endschalter und die Schale ([Beschreibung](docs/oberarm-j3.md)).
+Neu als Entwurf: die **Endschalter für J2 und J3**. Ein kleiner Rollenschalter sitzt aussen an der festen Platte. Seine Rolle greift durch ein Fenster auf eine Nockenbahn in der drehenden Scheibe. Über 0° ist er gedrückt, unter 0° frei; das prüft das CAD über den ganzen Bereich. An J3 passt er. An J2 stösst er noch an den Kabelkanal der Säule; das löse ich als Nächstes.
+
+Offen ist eine Rückfrage zur Säulenplatte L: Sie braucht zwei Gewindeeinsätze, einen Kabelschlitz für den Kern der Uhrfeder und jetzt auch das Fenster für den Endschalter J2. Danach folgen ein Testteil der Uhrfeder und die Schale ([Beschreibung](docs/oberarm-j3.md)).
+
+![Endschalter J3 aussen an der Oberarm-Platte, neben dem Kabelbündel](cad/renders/oberarm_j3_endschalter_j3.png)
 
 ![Kabel-Uhrfeder im Zahnrad J2: Schnitt und Prinzip](cad/renders/j2_kabeldose_erklaerung.png)
 
@@ -117,7 +121,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Bauraum und Entscheide fertig, Gerüst mit Kabel-Uhrfeder geprüft (09.12.), Endschalter/Schale/STL folgen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Bauraum und Entscheide fertig, Gerüst mit Kabel-Uhrfeder geprüft (09.12.), Endschalter J2/J3 als Entwurf (J2 noch mit Kabelkanal abstimmen), Schale/STL folgen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
