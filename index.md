@@ -17,6 +17,26 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 9. Dezember 2026
 
+**Oberarm J3: Das tragende Gerüst steht.**
+
+Die Teile:
+- Zwei 8-mm-Platten aus PETG.
+- Der Oberarm-Fuss an der Schulter: grosses Zahnrad mit seitlichen Scheiben und zwei Kugellagern.
+- Querjoch, Lagerschieber, Motorflansch.
+- Am Ellbogen dieselben Räder wie an J2.
+
+Die Kabel laufen über beide Gelenke durch eine «Uhrfeder». Das ist ein flaches Band aus Litzen in einer Dose im Zahnrad, wie die Wickelfeder im Lenkrad eines Autos. Gerechnet reicht sie an J2 für etwa 309°, gebraucht werden 140°. An J3 reicht sie für etwa 404°, gebraucht werden 245°.
+
+Im CAD geprüft:
+- Die Schulter schwenkt von −52° bis +92° ohne Berührung.
+- Am Ellbogen greift zuerst der gummigepufferte Anschlag (−111° / +136°), alles andere bleibt frei.
+
+Offen ist eine Rückfrage zur Säulenplatte L: Sie braucht zwei Gewindeeinsätze und einen Kabelschlitz für den Kern der Uhrfeder. Danach folgen ein Testteil der Uhrfeder, die Endschalter und die Schale ([Beschreibung](docs/oberarm-j3.md)).
+
+![Kabel-Uhrfeder im Zahnrad J2: Schnitt und Prinzip](cad/renders/j2_kabeldose_erklaerung.png)
+
+![Gerüst Oberarm J3 von rechts vorn](cad/renders/oberarm_j3_geruest_iso.png)
+
 **Oberarm J3: Lage des Antriebs festgelegt.** Der Ellbogen wird gebaut wie die Schulter J2: gleiche Räder, Wellen und Riemen, 72:1. Der J3-Motor liegt hinten im Oberarm (ein Buckel auf der Rückseite), die Kabel laufen links in einer Uhrfeder-Dose über das Gelenk. Im CAD geprüft: Die Schulter schwenkt von −50° bis +90° frei. Der Unterarm klappt nach vorn bis +135° und nach hinten bis −110°, weiter hinten stossen Motor und Riemen an. Nächster Schritt sind die echten Teile ([Beschreibung](docs/oberarm-j3.md)).
 
 ![Oberarm J3: Lage des Antriebs und Breite am Ellbogen](cad/renders/oberarm_j3_entscheid.png)
@@ -97,7 +117,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Bauraum und Entscheide fertig (09.12.), Teile in Arbeit |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Bauraum und Entscheide fertig, Gerüst mit Kabel-Uhrfeder geprüft (09.12.), Endschalter/Schale/STL folgen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |

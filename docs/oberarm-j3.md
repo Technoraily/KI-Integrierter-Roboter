@@ -1,39 +1,123 @@
-# Oberarm und Ellbogen J3 (Stand 09.12.2026, Bauraum)
+# Oberarm und Ellbogen J3 (Stand 09.12.2026, tragendes Gerüst)
 
-CAD: `cad/skripte/oberarm_j3_bauraum.py` (Platzhalter, Komponente `Oberarm_J3_Bauraum_A`, Unterarm-Fuss darin um J3 drehbar), Prüfung `cad/skripte/oberarm_j3_pruefung.py`. Suche der Lage: 2D-Skripte im Scratchpad (Ergebnis unten). Bilder: `cad/renders/oberarm_j3_entscheid.png`, `cad/renders/j3_bereich_erklaerung.png` (Skripte `bild_oberarm_j3_bauraum.py`, `bild_j3_bereich.py`).
+CAD:
+- `cad/skripte/oberarm_j3.py`: echtes Gerüst, Komponente `Oberarm_J3`, darin der Unterarm-Fuss als Platzhalter (um J3 drehbar). Dazu `Kabelkern_J2_fest` und der Vorschlag `Aenderung_Saeule_Platte_L`.
+- `cad/skripte/oberarm_j3_geruest_pruefung.py`: Prüfung.
+- Vorstufe: `oberarm_j3_bauraum.py` und `oberarm_j3_pruefung.py` (Bauraum).
 
-Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, `saeule_j2_bauraum.py` (Variante `gefaltet_mitte50`), `saeule_j2.py`, `schulter_v6_gestaltung.py`, dann `oberarm_j3_bauraum.py` und `oberarm_j3_pruefung.py`.
+Bilder:
+- `cad/renders/oberarm_j3_geruest_*.png`: links, rechts, iso, links_iso.
+- `cad/renders/j2_kabeldose_erklaerung.png`: Kabel-Uhrfeder.
+- `oberarm_j3_entscheid.png`, `j3_bereich_erklaerung.png`.
+
+Reihenfolge im Fusion-Python:
+1. `basis_j1.py`
+2. `arm_gestaltung_v4.py`
+3. `saeule_j2_bauraum.py` (Variante `gefaltet_mitte50`)
+4. `saeule_j2.py`
+5. `schulter_v6_gestaltung.py`
+6. `W2 = 0.0; W3 = 0.0; exec(open(".../oberarm_j3.py").read())`
+7. `oberarm_j3_geruest_pruefung.py`
 
 ## Entscheide (Nutzer, 09.12.2026)
 
 | Frage | Entscheid | Folge |
 |---|---|---|
-| Breite am Ellbogen | **Variante A, 156 mm** (Schulter 158) | Platten y ±35…43 wie die Säule; **gleiche Teile wie J2**: Doppelrad, Welle Z, Lagerschieber, Z80 mit Bordscheibe, Ritzel 5M Z18, Z72, Riemen GT2 326, 3M 318, 5M 410 × 25. Untersetzung darum **72:1** (vorher 70:1). Unterarm-Fuss 66 mm breit. |
-| J3-Bereich | **−110° … +135°** (+ = Unterarm nach vorn, Richtung Tisch) | Software `GELENKBEREICH` und App `kira6.json` angepasst, die App rechnet 2° Reserve ab. Erklärung mit Bild: `j3_bereich_erklaerung.png`. Jede Lage bleibt mit «Ellbogen oben» erreichbar; nur «Ellbogen unten» fehlt für Punkte näher als 224 mm an der Schulterachse. |
-| Motor-Buckel | **Buckel hinten, dafür +135°** | Motor 60 mm hinter der Armachse, er steht ca. 20 mm über die Gelenkscheiben (r 62,5) hinaus. Die Schale formt den Buckel mit. Ohne Buckel ginge nur +125°. |
-| Kabel über J3 | **Uhrfeder-Dose links am Ellbogen** (wie J1) | Linke Seite des Ellbogens ist die Kabelseite (Gegenstück zu den Riemen rechts). |
+| Breite am Ellbogen | **Variante A, 156 mm** (Schulter 158) | Platten y ±35…43 wie an der Säule. **Gleiche Teile wie J2**: Doppelrad, Welle Z, Lagerschieber, Z80 mit Bordscheibe, Ritzel 5M Z18, Z72, Riemen GT2 326, 3M 318, 5M 410 × 25. Untersetzung darum **72:1** (vorher 70:1). |
+| J3-Bereich | **−110° … +135°** (+ = Unterarm nach vorn, Richtung Tisch) | Software `GELENKBEREICH` und App `kira6.json` sind angepasst (App mit 2° Reserve). Bild: `j3_bereich_erklaerung.png`. |
+| Motor-Buckel | **Buckel hinten, dafür +135°** | Motor 60 mm hinter der Armachse, ca. 20 mm über die Gelenkscheiben hinaus. Die Schale formt den Buckel mit. |
+| Kabel über J3 | **Uhrfeder-Dose links am Ellbogen** | Links ist die Kabelseite, rechts laufen die Riemen. |
 
-## Aufbau (Bauraum)
+## Aufbau des Gerüsts
 
-Rahmen: **a** entlang des Arms ab J2, **d** quer in der Armebene (+ = vorn, wenn der Arm senkrecht steht), **y** quer zur Armebene (+ = rechts, Riemenseite wie an der Säule).
+Rahmen:
+- **a**: entlang des Arms ab J2.
+- **d**: quer in der Armebene (+ = vorn, wenn der Arm senkrecht steht).
+- **y**: quer zur Armebene (+ = rechts, Riemenseite).
+- Im Bauteil (bei J2 = 0) gilt x = d und z = 200 + a.
 
-- **Antrieb 72:1, gefaltet wie J2** (nur zwei Achsen im Oberarm, J3 und Welle Z3):
-  - Motor 17CS04A-170E (40 mm, vorhanden) liegt quer zwischen den Platten, Flansch innen an der rechten Platte (y 35), Körper y −5 … 35. Lage **a 100,7 / d −59,7**.
-  - GT2 20:72 (326, 10 mm, y 45,5 … 55,5) vom Motor auf das **Doppelrad**, das lose auf der **festen J3-Achse Ø 8** dreht.
-  - 3M 16:80 (318, 15 mm, y 59,5 … 74,5) vom Doppelrad auf die Z80 der **Welle Z3**.
-  - 5M 18:72 (410, 25 mm, y ±12,5) vom Ritzel auf Welle Z3 zur **Scheibe Z72 am Unterarm-Fuss**.
-  - Welle Z3 in 2 × 608 in Lagerschiebern wie an der Säule, Lage **a 120,1 / d −14,1** (10° aus der Armachse nach hinten, 81,1 mm vor J3).
-- **Lage gesucht (2D, dann 3D geprüft):** Bedingungen waren Motor ausserhalb r 66,5 um J2 (Riemenschutz-Band r 62), Motor nicht über dem Lagerschieber-Fenster (≥ 24 mm), 5M-Riemen frei, GT2-Riemen klar neben Welle Z3, Säule beim J2-Schwenk frei. Der Winkel der Welle Z3 bestimmt den J3-Bereich nach vorn: 5° vorn → +120°, 0° → +125°, **−10° → +135°**, −15° → +140°. Nach hinten begrenzt der Motor.
-- **Bremse J3:** nur Platz (Ø 40 × 30, y −35 … −5 hinter dem Motor). Der vorhandene Motor hat keine hintere Welle (`konzept.md`); Entscheid erst nach dem Rücklauftest.
-- **Vorgabe Unterarm-Fuss** (wie der Oberarm-Fuss an J2): Gabel, Mitte (|y| < 14,5) bis **r 76 um J3 frei** (dort läuft der 5M-Riemen), Seitenscheiben y ±14,5 … 33, r 62,5; Hülle des Unterarms nahe J3 höchstens r 40 bei 70 mm und r 36 bei 170 mm vor J3 (sonst wird der J3-Bereich kleiner); **kein Rucksack hinter J3**.
+### Oberarm-Fuss an J2
 
-## Prüfungen (09.12.2026)
+Zwei Druckteile, beide drehen mit dem Arm:
+- **Z72_J2_mit_Kabeldose**: Scheibe 5M Z72, 28 mm breit (y −14…14), gedrucktes U-Profil wie die gemessene Z90. Links gehören dazu die Gelenkscheibe (24-Eck, r 62,5) und die **Kabeldose** (r 37). Ein 60°-Kegel verbindet Zahnkranz und Scheibe. Gedruckt wird mit der Fläche y +14 auf dem Bett.
+- **Gelenkscheibe_J2_R**: rechts, mit 6 × M3 × 20 (r 25) in Einsätzen der Z72 befestigt. Gedruckt mit der Innenseite (y 14) auf dem Bett, dann liegt die Fase oben.
+
+Armlager und Achse:
+- Zwei Armlager 608: links in der Nabe der Z72 (y −14…−7), rechts in der Gelenkscheibe (y 26…33).
+- **Stapel auf der festen J2-Achse** (Zuganker): Platte L | Kabelkern | 608 | Innenrohr 8,2/11,6 | 608 | Distanzring | Platte R.
+
+Bogennut für den Parkanschlag:
+- Auf beiden Aussenseiten, r 46, Anschläge bei J2 −52° und +92° (Software −50…+90).
+- Der Stift M5 sitzt fest in den Säulenplatten.
+
+### Platten
+
+- PETG, 8 mm, y ±35…43.
+- Gedruckt mit der Innenseite auf dem Bett. Bock und Nabe liegen aussen.
+- Die Platten liegen auf Polstern der Gelenkscheiben (r 48…59,5) und sind mit M3 befestigt:
+  - rechts 4 Schrauben (45/62/78/98°);
+  - links 3 Schrauben (46/61/76°), weil daneben bei 90° der Bandaustritt liegt.
+
+Umriss der Platten:
+- Hülle aus Polster, Lagerschieber Z3, J3, Querjoch und (nur rechts) Motorflansch.
+- Hinten ausgeschnitten, wo bei J2 = −52° die Wange der Säule liegt.
+
+Weitere Teile an den Platten:
+- Querjoch (a 78…98) mit 3 × M3 je Seite.
+- Lagerschieber Z3 mit Spannbock wie an der Säule, 10° gedreht.
+- Motor 17CS04A rechts: Flansch innen, 4 Schrauben in Langlöchern ±1,5, dazu der Motorkeil.
+
+### J3
+
+- **J3-Achse fest**: Ø 8 × 133, links in der Nabe mit Gewindestift, rechts Anlaufbund für das Doppelrad.
+- **Unterarm-Fuss** (Platzhalter): gleiche Form wie der Oberarm-Fuss, aber:
+  - Dose r **41**;
+  - Bogennut r **50**;
+  - keine Polster (die legt der Unterarm selbst fest).
+- **Anschlag J3**: M5 × 16 mit Gummiring 5 × 2 in beiden Platten bei r 50 und 295°, also vorn unter J3. Bei 270° bleibt der Kabelweg frei.
+  - Die Anschläge liegen bei **−111° / +136°** (Software −110…+135).
+
+## Kabel J2 und J3: Uhrfeder in der linken Gelenkscheibe
+
+Prinzip wie die Wickelfeder im Lenkrad eines Autos, Bild `j2_kabeldose_erklaerung.png`:
+- Der **Kern** steht fest. Er ist mit 2 × M3 × 20 in Einsätze der Platte L geschraubt (an J2 in die Säulenplatte, an J3 in die Oberarm-Platte).
+- Die **Dose** dreht mit.
+- Dazwischen liegt ein flaches **Band aus Litzen** 0,25 mm² (Ø 1,2): 13 Litzen nebeneinander, 3 Lagen, also ca. 16 × 3,6 mm.
+- J2 führt 37 Adern (Motoren J3…J6, Endschalter J3…J6, Bremse J3, Greifer, Wechsler, USB 4). J3 führt 29 Adern.
+
+Hub (Formel aus Gutachten Säule R1 K1):
+- (2·r_m − r_K − r_D) / t, mit r_m = √((r_K² + r_D²)/2).
+- Davon praktisch ca. 77 %, weil das Band Luft braucht.
+
+| Gelenk | Kern / Dose | Hub praktisch | gebraucht | Reserve |
+|---|---|---|---|---|
+| J2 | r 16 / r 37 | ca. **309°** | 140° | 2,2-fach |
+| J3 | r 16 / r 41 | ca. **404°** | 245° | 1,65-fach |
+
+Enden des Bandes:
+- **Innen** endet das Band in einer **Tasche im Kern** (r 9…16, ±27°). Von dort gehen die Litzen als loses Bündel durch einen **Schlitz in der Platte** (r 11,5…16,5) nach aussen.
+- **Aussen** tritt das Band bei 90° (zum Arm hin) aus der Dose. Das Bündel geht durch eine Kerbe (12 mm breit, erst ab r 48, also ausserhalb der Säule) auf die Aussenseite der Platte L. Dort läuft es gerade zum Schlitz unter J3.
+- Zugentlastung aussen mit Kabelbindern.
+- Prüfung: Ein Platzhalter des Bündels (10 × 10 mm) bleibt im ganzen J2-Bereich frei.
+
+**Vorschlag Säulenplatte L** (noch nicht in `saeule_j2.py`, Frage an den Nutzer offen):
+- 2 Einsätze M3 bei r 10 (115° und 295°) und ein Schlitz r 11,5…16,5 bei 205° ±27°. Die Tasche zeigt zum Kabelkanal der Wange (x −46, z 178).
+- Das Werkzeug liegt ganz im Vollmaterial der Platte, es trifft keine bestehende Bohrung.
+- Ist die Platte schon gedruckt, kann man die Löcher mit dem Kern als Bohrschablone bohren. Den Schlitz müsste man dann aussägen, darum ist Neudruck besser.
+
+Risiken:
+- USB 2.0 als 4 lose Litzen im Band ist ungeprüft. Besser ist ein flaches USB-Kabel als eine der Lagen.
+- Die Reibung des Bandes ist unbekannt.
+- Darum zuerst ein **Testteil**: Kern, Dose und Band als kleiner Druck, von Hand drehen.
+
+## Prüfungen
 
 | Prüfung | Ergebnis |
 |---|---|
-| J2-Schwenk −50 … +90° (5°-Schritte), alle Oberarm-Platzhalter gegen Säule J2, Schulter V6 und Bauraum J2 | **keine Überschneidung** |
-| J3-Schwenk, Unterarm-Platzhalter gegen Oberarm (1°-Schritte an den Enden) | frei von **−114° bis +137°**; erste Berührung −115° (Motor) und +138° (Hülle 5M-Riemen, 3,5 mm über Teilkreis). Endanschläge darum bei ca. −112° und +137°, Software −108 … +133. |
-| Lastrechnung (`software/roboterarm`, neues Massenmodell mit Motor hinten im Oberarm) | J2: 12,2 Nm bei 1 kg, Sicherheit **1,7** (Ziel ≥ 1,5); J3: 5,4 Nm, verfügbar 13,1 Nm, Sicherheit **2,4** |
+| Stand: alle Teile paarweise (Oberarm, Unterarm-Platzhalter, Kern, Säule J2, Schulter V6) | **keine Überschneidung** (erwartet nur Riemen auf Rädern, Z80/Welle wie Säule, Motorkeil mit Quetschrippen, Gummiring auf Schraube) |
+| J2-Schwenk −52 … +92° (Anschläge), Schritt 5° | **frei**. Vorher stiessen die Platten bei −50/−45 an die Säule. Behoben mit hinterem Ausschnitt und Polster bis 104°. |
+| J3-Schwenk, 1°-Schritte an den Enden | Zuerst greift der **Anschlag** (−112 / +137). Andere Teile berühren sich erst bei −113 / +138. |
+| Lastrechnung (`software/roboterarm`) | J2: 12,2 Nm bei 1 kg, Sicherheit **1,7**. J3: 5,4 Nm, verfügbar 13,1 Nm, Sicherheit **2,4**. |
 
 ## Lastrechnung J3 (Auslegung grosszügig)
 
@@ -43,16 +127,28 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 |---|---|---|
 | 5M 25 mm an Z72 (r 57,3) | 12 Nm / 0,0573 m | 209 N, zulässig ca. 447 N → **2,1-fach** |
 | 3M 15 mm an Z80 (r 38,2) | 12 / 4 = 3 Nm an Welle Z3 → 3 / 0,0382 | 79 N, zulässig 168 N → **2,1-fach** |
-| GT2 10 mm am Motorritzel (r 6,37) | Motor bei 12 Nm am Gelenk: 12 / 72 / 0,65 = 0,26 Nm → 40 N; Motor voll (0,42 Nm) 66 N | im Betrieb unter 44 N; nur der Fehlerfall (Motor voll gegen Anschlag) liegt darüber, wie an J2 |
-| J3-Achse Ø 8 zwischen den Platten | 5M-Zug 209 N + Unterarm und Last ca. 20 N über die Armlager im Unterarm-Fuss (ca. 15 mm neben den Platten) | M ≈ 1,7 Nm je Seite → σ ≈ 35 MPa (Silberstahl ≥ 400 MPa) |
+| GT2 10 mm am Motorritzel (r 6,37) | 12 / 72 / 0,65 = 0,26 Nm → 40 N; Motor voll (0,42 Nm) 66 N | im Betrieb unter 44 N; nur der Fehlerfall (Motor voll gegen Anschlag) liegt darüber, wie an J2 |
+| J3-Achse Ø 8 zwischen den Platten | 5M-Zug 209 N + ca. 20 N, ca. 15 mm neben den Platten | M ≈ 1,7 Nm je Seite → σ ≈ 35 MPa (Silberstahl ≥ 400 MPa) |
 | J3-Achse aussen (Doppelrad) | GT2 66 N + 3M 79 N, ca. 20 mm neben Platte R | σ ≈ 57 MPa, Durchbiegung < 0,01 mm |
 | Lochleibung Platte (8 mm) an der Achse | 230 N / 2 / (8 × 8 mm) | 1,8 MPa |
+| **Fuss J2 → Platten** (neu) | J2 höchstens ca. 21 Nm (12,2 × 1,7). Schlimmster Fall: alles über die 3 Schrauben links, r 55 → 21 / 0,055 / 3 = 125 N je Schraube | Lochleibung PETG 125 / (3 × 8) = 5,2 MPa (Fliessgrenze ca. 50 MPa); Einsatz Ø 4 × 6,5: 4,8 MPa → **ca. 10-fach** |
+| **Gelenkscheibe R an Z72** (neu) | halbes Moment 10,5 Nm über 6 × M3 bei r 25 | 70 N je Schraube, Lochleibung 70 / (3 × 6,5) = 3,6 MPa → ca. 14-fach |
 | Steifigkeit J3 | gleiche Riemen und Achsabstände wie J2 (gemessen ca. 17 Nm/°) | 5,4 Nm → ca. 0,3° → 1,4 mm am Flansch (250 mm), Ausgleich in der Software wie J2 |
 | Halten ohne Strom | Motor kleiner als an J2 (dort fällt der Arm ohne Strom ab 6,6 Nm) | J3 fällt mit 1 kg vermutlich ab, darum **Rücklauftest** am ersten Aufbau, danach Entscheid Bremse |
 
+## Vorgabe Unterarm-Fuss (für die nächste Baugruppe)
+
+- Gabel. Die Mitte (|y| < 14,5) muss bis **r 76 um J3** frei bleiben, dort läuft der 5M-Riemen.
+- Seitenscheiben y ±14,5…33, r 62,5.
+- Dose links r 41, Bogennut r 45…55 aussen auf beiden Scheiben (Tiefe 6,5).
+- Hülle nahe J3 höchstens r 40 bei 70 mm und r 36 bei 170 mm vor J3. **Kein Rucksack hinter J3.**
+- **Hinter dem Anschlag mindestens 2° Luft** (der Gummiring federt ca. 1,5° nach): frei bis −113 / +138.
+
 ## Offen (nächste Schritte)
 
-- **Oberarm-Fuss an J2:** Scheibe 5M Z72 mit Armlagern (2 × 608 in den Seitenscheiben, Abstand ca. 58 mm), Seitenscheiben (y ±14,5 … 33, r 62,5, einzeln anschraubbar) mit Bogennut für den Parkanschlag, Verbindung zu den Platten (y ±35 … 43) mit Schrauben im freien Sektor vorn (Platten erst ab r 50 um J2, hinten ab r 55), Endschalter J2, Kabelübergabe aus der linken Wange (z 178) in den Oberarm.
-- **Platten** (Umriss, Lagerschieber-Fenster Z3, Motorflansch mit Langlöchern und Keil wie J2, J3-Achse), **Querverbindungen** zwischen den Platten (wo der Unterarm nicht durchschwenkt), **Endanschläge J3**.
-- **Uhrfeder-Dose J3** links: Adern zählen (J4 bis J6, Greifer, Wechsler, Kamera), Windungen für 245° nachrechnen (an J1 reichte die Uhrfeder nur für ±97°, hier 245° gesamt).
-- Schale mit Buckel (fliessend aus dem Oberarm), Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, STL, Druckeinstellungen, Bauanleitung.
+- **Antwort Nutzer:** Ist die Säulenplatte L schon gedruckt? Darf sie Schlitz und Einsätze bekommen? Danach `saeule_j2.py` ändern und den Kanal der Wange (endet bei z 178) bis zum Schlitz verlängern.
+- **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
+- **Endschalter J2 und J3** (Mikroschalter als Öffner, `kabelkonzept.md`): J2 an der Säule (fest), J3 an der Oberarm-Platte, Nocke am Unterarm-Fuss.
+- Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
+- Überhangprüfung und Körperzählung, STL, Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.
+- Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).
