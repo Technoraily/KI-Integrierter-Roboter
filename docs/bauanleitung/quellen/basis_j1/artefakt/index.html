@@ -119,12 +119,13 @@ const S = [
    </tbody></table></div>`,
   warn:"Einsätze erst setzen, wenn das Teil ganz abgekühlt ist, und gerade halten. Ein schiefer Einsatz im Zapfen drückt später den Spannring schräg auf das Lager. Nabe, Spannring, Bock-Deckel und Schalterhalter haben <b>keine</b> Einsätze."},
 
- {id:"1b", nr:"1b", titel:"Muttern einlegen", bild:"01_einsaetze",
-  text:"Übersicht der vorbereiteten Teile. Die Muttern sitzen auf der Unterseite und sind im Bild nicht zu sehen.",
+ {id:"1b", nr:"1b", titel:"Muttern einlegen (10 Stück)", bild:"01_muttern_teile",
+  text:"Alle Teile von unten gesehen: orange = Mutter, roter Pfeil = Richtung zum Einlegen. Die Nummern gehören zu den Handgriffen rechts.",
   teile:["4 Muttern M3 (ISO 4032, Schlüsselweite 5,5)","4 Muttern M5 (ISO 4032, Schlüsselweite 8)","2 Muttern M2","Sekundenkleber"],
-  griffe:["<b>Grundplatte umdrehen.</b> In der Lasche hinten (zwischen Zapfen und Kasten) sind 4 Sechskanttaschen. Je eine <b>M3-Mutter</b> hineindrücken und mit einem kleinen Tropfen Sekundenkleber am Rand sichern. Kein Kleber ins Gewinde.",
-   "<b>Nabe umdrehen</b> (Teller nach oben, Unterseite des Tellers sichtbar). In die 4 Sechskanttaschen je eine <b>M5-Mutter</b> drücken und <b>festkleben</b>. Sonst drückt die Schraube der Säule sie später heraus. Die 4 Löcher liegen nicht auf einem Kreis: 2 vorne, 2 hinten versetzt, so passt die Säule nur in einer Richtung.",
-   "Die 2 <b>M2-Muttern</b> kommen erst in Schritt 11 in den Schalterhalter."],
+  griffe:["<b>Nr. 1–4, Grundplatte umdrehen.</b> In der Lasche hinten (zwischen Zapfen und Kasten) sind 4 Sechskanttaschen. Je eine <b>M3-Mutter</b> hineindrücken und mit einem kleinen Tropfen Sekundenkleber am Rand sichern. Kein Kleber ins Gewinde.",
+   "<b>Nr. 5–8, Nabe hinstellen</b>, so dass du unter den Teller siehst (Rohr nach oben). In die 4 Sechskanttaschen je eine <b>M5-Mutter</b> drücken und <b>festkleben</b>. Sonst drückt die Schraube der Säule sie später heraus. Die 4 Löcher liegen nicht auf einem Kreis: 2 vorne, 2 hinten versetzt, so passt die Säule nur in einer Richtung.",
+   "<b>Nr. 9–10:</b> Die 2 <b>M2-Muttern</b> kommen in die Taschen unten im Schalterhalter. Das kannst du jetzt oder erst in Schritt 11 machen.",
+   "<b>Tipp, wenn eine Mutter klemmt:</b> Schraube von der anderen Seite durchstecken, Mutter aufdrehen und mit der Schraube in die Tasche ziehen. Dann Schraube wieder heraus."],
   warn:"Kleber erst ganz trocknen lassen (ca. 10 min), bevor eine Schraube in die Mutter geht."},
 
  {id:"1c", nr:"1c", titel:"Kugellager 608 einpressen", bild:"03_bock_unten",
@@ -332,7 +333,7 @@ function zeige(k, fokus) {
     <div class="inhalt">
       <figure><div class="bild"><img src="bilder/${s.bild}.jpg" alt="${s.titel}"></div>
         <figcaption>${s.text}</figcaption>
-        ${s.bild === "01_einsaetze_teile" ? "" : `<div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen</span></div>`}</figure>
+        ${s.bild.endsWith("_teile") ? "" : `<div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen</span></div>`}</figure>
       <div class="text">${s.intro ? UEBERSICHT : teile + griffe + (s.extra || "") + warn + fertig}</div>
     </div>`;
   $("#zurueck").disabled = i === 0;
