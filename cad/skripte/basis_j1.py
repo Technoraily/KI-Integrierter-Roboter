@@ -323,9 +323,13 @@ nabe = zahnscheibe(0, 0, Z3[0], Z3[1], 80, 3.0, 0.381, 1.17, 0.95)
 # 09.12. (GA R2 W3): Riemenkante soll an einer senkrechten Bordfläche laufen, nicht auf einer Schräge (Riemen steigt auf).
 # Bord oben: flache Stufe r 41 (im Druck kopfüber eine Oberseite, kostet nichts). Bord unten: 1,0 mm flache Stufe
 # von der Zahnspitze r 37,8 bis r 38,8 (Riemenrücken r 39,05; 1 mm Überhang im Druck), danach Kegel bis r 39,9 (24° steil).
-plus(nabe, zyl(0, 0, n["z0"], Z3[0], 39.9, 38.8),                                  # Bord unten (Kegel steil, Druck kopfüber)
+# 09.12. abends (Druck abgebrochen am Lagerabsatz): ALLE Unterseiten im Druck kopfüber mind. 60° steil.
+# Bord unten jetzt 60°-Kegel ab der Zahnspitze r 37,8 bis r 39,24 (über die Zahnlücken nur kurze Brücken). Die Führung
+# nach unten übernimmt der Bord des 3M-16-Ritzels (Borde gegenüberliegend), oben führt die senkrechte Stufe r 41.
+T60 = math.tan(math.radians(61))   # 61° statt 60°: 1° Reserve, sonst meldet die Prüfung die Kegel als Grenzfall
+plus(nabe, zyl(0, 0, n["z0"], Z3[0], 37.8 + (Z3[0] - n["z0"]) / T60, 37.8),        # Bord unten: 60°-Kegel
      zyl(0, 0, Z3[1], Z3[1] + 4.0, 41.0),                                          # Bord oben: senkrechte Stufe
-     zyl(0, 0, Z3[1] + 4.0, Z3[1] + 7.5, 41.0, 37.4),                              # 45°-Kegel (Druck kopfüber)
+     zyl(0, 0, Z3[1] + 4.0, Z3[1] + 4.0 + 3.6 * T60, 41.0, 37.4),                  # 60°-Kegel (Druck kopfüber)
      zyl(0, 0, Z3[1], fz0 + 0.1, n["r_rohr"]),
      prisma(vieleck(n["r_flansch"], 12, math.pi / 12), fz0, fz1))
 # Halbmond (y < 0) und Mitnehmer für den Anschlag
@@ -345,18 +349,27 @@ schnitt(hm, quader(-50, 50, -50, 0, 30, 50))
 hm_aussen = ring(0, 0, 39.0, 46.0, 44.0, 39.9)
 schnitt(hm_aussen, prisma([(0, 0)] + [polar(60, w) for w in list(range(186, 360 - int(RAMPE), 4)) + [360 - RAMPE]], 30, 50))
 plus(hm, hm_aussen, *rampen)
-kegel_hm = zyl(0, 0, 46.0, 52.5, 44.0, 37.4)                                       # 45°-Kegel über dem Halbmond
-schnitt(kegel_hm, quader(-50, 50, -50, 0, 30, 60))
+kegel_hm = zyl(0, 0, 46.0, 46.0 + 6.6 * T60, 44.0, 37.4)                           # 60°-Kegel über dem Halbmond
+# 09.12.: auch über der Rampe 174–180° (y > 0), sonst lag deren Oberseite (z 46) im Druck frei
+schnitt(kegel_hm, prisma([(0, 0)] + [polar(60, w) for w in range(172, 370, 4)], 30, 70))
 MITN_W = 180.0 + ANSCHLAG_W
 mitn = radial_quader(MITN_W, 36.0, 50.0, 5.0, 47.0, 53.0)
 _a = math.radians(MITN_W)
 _rot = lambda r, t: (math.cos(_a) * r - math.sin(_a) * t, math.sin(_a) * r + math.cos(_a) * t)
-keil = huellkoerper([_rot(r, t) + (z,) for t in (-2.5, 2.5) for (r, z) in ((50.0, 53.0), (36.0, 53.0), (37.0, 66.0))])
+keil = huellkoerper([_rot(r, t) + (z,) for t in (-2.5, 2.5) for (r, z) in ((50.0, 53.0), (36.0, 53.0), (37.0, 53.0 + 13.0 * T60))])   # 60°
 plus(nabe, hm, kegel_hm, mitn, keil)
 minus(nabe, zyl(0, 0, n["z0"] - 1, LU, 33.0),                                     # K1: Lager von unten
       zyl(0, 0, LU - 0.01, LU + L6810["B"], L6810["sitz"] / 2),
       zyl(0, 0, LU, LO + 0.01, 31.0),                                             # Schulter Ø 62
+      # 09.12.: flacher Absatz Ø 62/65,2 war im Druck (kopfüber) ein 1,6-mm-Überhang -> Druck brach ab.
+      # Jetzt 60°-Kegel; den flachen Anschlag gibt der lose Anschlagring (unten), der im Kegel sitzt.
+      zyl(0, 0, LO - 1.6 * T60, LO + 0.01, 31.0, L6810["sitz"] / 2 + 0.01 / T60),
       zyl(0, 0, LO, fz1 + 1, L6810["sitz"] / 2))
+# Anschlagring unter dem oberen 6810 (lose, vor dem Lager einlegen): oben flach bei LO, aussen 60°-Kegel 0,05 Luft,
+# innen r 30,5 (berührt nur den Aussenring), 2 mm hoch. Druck: Oberseite aufs Bett.
+anr = zyl(0, 0, LO - 2.0, LO, L6810["sitz"] / 2 - 2.0 / T60 - 0.05, L6810["sitz"] / 2 - 0.05)   # r 31,40 unten, 32,55 oben
+minus(anr, zyl(0, 0, LO - 3, LO + 1, 30.5))
+ablegen(dreh, "Anschlagring_6810_oben", anr, "Grau")
 # 04.12.2026 (Entscheid Nutzer): Lochbild unter die Schale der Säule V6 verschoben, von oben erreichbar.
 # Unsymmetrisch (vorn x 45, hinten x -50): die Säule passt nur in einer Richtung.
 M5_POS = [(45.0, 20.0), (45.0, -20.0), (-50.0, 20.0), (-60.0, -8.0)]   # 05.12.: hinten links verschoben (Kabelrinne)

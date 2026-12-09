@@ -269,8 +269,9 @@ s += schritt(
     6, "Oberes Lager, O-Ring und Spannring", "06_lager_oben_spannring.png",
     "Spannring (orange) oben auf dem Zapfen. Er drückt über den O-Ring auf das obere Lager. Die Nabe ist "
     "durchsichtig gezeichnet.",
-    "1 Lager 6810, O-Ring OD 53 × 1,5, Spannring, 3 × M3 × 10, Inbus 2,5.",
-    ["Das obere 6810 von oben gleichzeitig in die Nabe und auf den Zapfen drücken, wieder nur am Aussenring "
+    "Anschlagring (2 mm), 1 Lager 6810, O-Ring OD 53 × 1,5, Spannring, 3 × M3 × 10, Inbus 2,5.",
+    ["<b>Zuerst den Anschlagring</b> (2 mm, grau) von oben in die Nabe fallen lassen, <b>breite, flache Seite nach oben</b>, schräge Kante nach unten. Er rutscht über den Zapfen hinunter und setzt sich in die Schräge unter dem Lagersitz. Mit dem Finger rundum andrücken, er muss gerade liegen.",
+     "Das obere 6810 von oben gleichzeitig in die Nabe und auf den Zapfen drücken, wieder nur am Aussenring "
      "bzw. gleichmässig.",
      "<b>Messen:</b> Die Oberkante des Innenrings soll mit der Oberkante des Zapfens bündig sein (0 ± 0,1 mm, "
      "Tiefenmass am Messschieber). Steht er vor oder zurück, stimmt die Vorspannung nicht: melden.",

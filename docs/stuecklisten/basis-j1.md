@@ -29,7 +29,8 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.2 | Passprobe_6810_Zapfen | 1 | PLA grau | 4 | 5/4 | 15 % Gyroid | keine | Fuss unten | **zuerst** 3 Einsätze setzen, dann 6810 aufschieben |
 | 1.2a | Spannring_fuer_Probe (gleich wie 1.5) | 1 | PLA grau | 4 | 5/5 | 100 % | keine | Nut oben | O-Ring einlegen, auf die Probe schrauben |
 | 1.3 | Grundplatte | 1 | PLA grau | 4 | 5/4 | 25 % Gyroid | keine | Platte unten | Einsätze, Muttern M3 (unten), Magnete |
-| 1.4 | Nabe_Drehteller | 1 | PLA grau | 4 | 5/5 | 20 % Gyroid | keine | **Teller unten** (Oberseite aufs Bett) | 4 × M5-Mutter **einkleben**; Sitze nicht nacharbeiten; STL 09.12. (Riemenborde mit Stufe) |
+| 1.4 | Nabe_Drehteller | 1 | PLA grau | 4 | 5/5 | 20 % Gyroid | keine | **Teller unten** (Oberseite aufs Bett) | 4 × M5-Mutter **einkleben**; Sitze nicht nacharbeiten; STL 09.12. abends: **alle Unterseiten ≥ 61°**, Lagerabsatz als Schräge (der flache Absatz brach im Druck ab), unterer Bord als Schräge |
+| 1.4a | Anschlagring_6810_oben (neu 09.12.) | 1 | PLA grau | 3 | 4/4 | 100 % | keine | **breite, flache Seite unten** | ersetzt den Absatz in der Nabe: vor dem oberen 6810 einlegen, flache Seite nach oben |
 | 1.5 | Spannring | 1 | PLA grau | 4 | 5/5 | 100 % | keine | Nut oben | O-Ring einlegen |
 | 1.6 | Bock_unten | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | Laschen unten | 3 Einsätze, 608 unten einpressen |
 | 1.7 | Bock_Deckel | 1 | PLA grau | 5 | 5/5 | 40 % Gyroid | keine | **Lagersitz oben** (umgedreht, flach) | 608 einpressen |
