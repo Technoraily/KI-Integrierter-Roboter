@@ -94,9 +94,12 @@ class Rueckwaerts(unittest.TestCase):
 
 class Lastrechnung(unittest.TestCase):
     def test_senkrecht_ohne_versatz_kein_moment(self):
-        # Nutzlast ist seitlich versetzt, daher nur die Eigenmassen prüfen
+        # Nutzlast ist seitlich versetzt, daher nur die Eigenmassen prüfen. Seit 09.12.2026 sitzt der
+        # J3-Motor hinten im Oberarm (x < 0): senkrecht bleibt nur an J2 das Moment g · Σ m·x der Glieder ab 2.
         momente = gelenkmomente([0] * 6, nutzlast=0.0)
-        np.testing.assert_allclose(momente, 0, atol=1e-12)
+        j2 = 9.81 * abs(sum(m.kg * m.ort[0] for m in p.MASSEN if m.glied >= 2))
+        np.testing.assert_allclose(momente, [0, j2, 0, 0, 0, 0], atol=1e-9)
+        self.assertGreater(j2, 0.0)
 
     def test_gestreckt_gegen_handrechnung(self):
         """Arm waagrecht: Moment an J2, J3 und J5 = g · Σ m · Abstand zur Achse."""

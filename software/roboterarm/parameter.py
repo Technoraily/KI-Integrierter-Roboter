@@ -15,7 +15,7 @@ L_HAND = 0.060  # Handgelenkmitte -> Flanschfläche
 GELENKBEREICH = (
     (-170.0, 170.0),  # J1
     (-50.0, 90.0),  # J2, Entscheid 06.12.2026 wegen Schulter V6 (vorher ±90)
-    (-135.0, 135.0),  # J3, Capstan-Vollscheibe
+    (-110.0, 135.0),  # J3, Entscheid 09.12.2026 (Oberarm J3 gefaltet wie J2; hinten Anschlag an Motor/Riemen)
     (-180.0, 180.0),  # J4
     (-110.0, 110.0),  # J5
     (-180.0, 180.0),  # J6
@@ -46,7 +46,7 @@ class Antrieb:
 ANTRIEBE = (
     Antrieb("J1", 20, 0.28, 0.85),
     Antrieb("J2", 72, 0.45, 0.65),  # drei Riemenstufen 3,6 x 4 x 5
-    Antrieb("J3", 70, 0.28, 0.65),  # Entscheid 26.11.2026: 70:1 statt 60:1
+    Antrieb("J3", 72, 0.28, 0.65),  # 09.12.2026: 72:1 mit den Teilen von J2 (3,6 x 5 x 4), vorher 70:1
     Antrieb("J4", 20, 0.28, 0.85),
     Antrieb("J5", 18.75, 0.18, 0.85),  # 5 x 3,75
     Antrieb("J6", 8, 0.08, 0.90),
@@ -66,8 +66,10 @@ class Masse:
 # Glied 5 = Handgelenkmitte, Glied 6 = Flanschfläche. z zeigt zum Werkzeug.
 MASSEN = (
     Masse("Oberarm Struktur", 2, (0, 0, 0.100), 0.30),
-    Masse("Motor J3 (nahe Schulter)", 2, (0, 0, 0.030), 0.30),
-    Masse("Vorstufe + Riemen J3", 2, (0, 0, 0.100), 0.10),
+    # 09.12.2026 Oberarm J3 (oberarm_j3_bauraum.py): Motor hinten im Oberarm, Welle Z3 und Doppelrad
+    Masse("Motor J3 (Oberarm hinten)", 2, (-0.060, 0, 0.101), 0.30),
+    Masse("Welle Z3, Z80, Z18, Lager", 2, (-0.014, 0, 0.120), 0.12),
+    Masse("Doppelrad J3 + Riemen", 2, (0, 0, 0.200), 0.08),
     Masse("Ellbogen Scheibe + Lager", 2, (0, 0, 0.200), 0.20),
     Masse("Unterarm Struktur", 3, (0, 0, 0.080), 0.20),
     Masse("Motor J4 + Stufe", 3, (0, 0, 0.030), 0.38),

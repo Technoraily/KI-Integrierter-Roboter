@@ -27,10 +27,12 @@ Zähnezahlen als Ritzel : Rad. GT2 = 2-mm-Teilung, 10 mm breit; 3M/5M = HTD mit 
 | J0 Schiene | 1000 mm | – | NEMA 17, 40 mm (neu) | GT2, Ritzel 20, offen | – | – | Startwert |
 | J1 | ±170° | 20 | 17CS04A-170E (vorhanden) | GT2 20 : 80 | 3M 16 : 80 | – | Startwert |
 | J2 | −50…+90° (Entscheid 06.12.2026 wegen Schulter V6, vorher ±90°) | 72 | NEMA 17, 60 mm (neu) | GT2 20 : 72 | 3M 16 : 80 | 5M 18 : 72, **25 mm breit** | Entscheid 26.11.2026 (Optik, kleinere Endscheibe Ø 115 statt 143); 3,6 × 5 × 4 = 72; Prüfstand lief mit 3M 16 : 64 / 5M 18 : 90 |
-| J3 | ±135° | 70 | 17CS04A-170E (vorhanden) | GT2 20 : 70 | 3M 16 : 80 | 5M 15 : 60 | Entscheid 26.11.2026 (vorher 60:1); 3,5 × 5 × 4 = 70; Zähnezahlen sind ein Vorschlag, Verfügbarkeit der 70er GT2-Scheibe ungeprüft |
+| J3 | −110…+135° (Entscheid 09.12.2026, Software mit 2° Reserve; + = Unterarm nach vorn; vorher ±135°) | 72 | 17CS04A-170E (vorhanden) | GT2 20 : 72 (Riemen 326) | 3M 16 : 80 (318) | 5M 18 : 72, **25 mm breit** (410) | Entscheid 09.12.2026: gleiche Teile wie J2 (Oberarm Variante A, `docs/oberarm-j3.md`); 3,6 × 5 × 4 = 72; vorher 70:1 mit 5M 15 : 60 |
 | J4 | ±180° | 20 | 17CS04A-170E (vorhanden) | GT2 20 : 100 | 3M 16 : 64 | – | Startwert |
 | J5 | ±110° | 18,75 | NEMA 17, 34 mm (neu) | GT2 16 : 80 | 3M 16 : 60 | – | Startwert |
 | J6 | ±180° | 8 | NEMA 14 (neu) | GT2 16 : 40 | GT2 16 : 50 | – | Startwert |
+
+Oberarm J3 (Bauraum 09.12.2026, Rahmen a entlang Arm ab J2, d quer, + = vorn): Welle Z3 bei a 120,1 / d −14,1 (10° aus der Armachse nach hinten, 81,1 mm vor J3), Motor J3 bei a 100,7 / d −59,7 (GT2 326 straff, Achsabstand 115,8 mm). Platten y ±35…43 wie die Säule. Massgebend: `cad/skripte/oberarm_j3_bauraum.py`.
 
 Riemenlängen J2 (Prüfstand, alte Stufen 2 und 3): 3M 252 mm, 5M 525 mm; Achsabstände im Prüfstand 51,3 / 61,3 / 111,5 mm (Stufen 2 und 3 mit Spannrolle). Massgebend für alle Masse des Prüfstands sind die Konstanten in `cad/skripte/j2_pruefstand.py`; Beschreibung in `docs/pruefstand-j2.md`. Die übrigen Längen legt das CAD fest.
 

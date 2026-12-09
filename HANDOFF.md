@@ -2,22 +2,17 @@
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
-- **Basis J1 V2.2: Gutachten Runde 2 = 8/10 (fertig)** (docs/reviews/2026-12-09-basis-j1-r2.md). Fusion-Prüfung 09.12.: montage_basis.py alles ok (neu Punkt 6 Schaltweg KW11 = 3,5 mm); Säule J2 auf der Basis bei J1 ±180° ohne Kollision, Uhrfeder-Kern und Schalen gegen V6-Hülle ok.
-- Umgesetzt 09.12.: Nabe Riemenborde mit senkrechter Stufe, M5-Taschen r 4,8 × 5,0 (Muttern einkleben); Grundplatte M3-Muttertaschen r 3,35; Steckerfeld-Bauraum x −174…−132, y 25…54, z ≤ 26. **STL Nabe_Drehteller und Grundplatte neu** (je 1 Körper), Druckeinstellungen, Stückliste, Bauanleitung-PDF nachgeführt.
-- Offen im Druck: Grundplatte, Nabe_Drehteller (neue STL!), Spannring, Distanzring_oben.
-- **Not-Aus (09.12.):** Block 1 in +24 V eingebaut; Block 2 → A0-Reset mit R1 1 kΩ (Skizze docs/schema/notaus-anschluss.png). Gehäuse notaus.py, STL neu.
-- Arduino Uno (COM10): GRBL 1.1h, Z-Motor läuft ($102=3200, $112=60, $122=0.5).
-- App «Roboter-Studio»: M0–M6b fertig; offen M6c, M7, M8, M9.
+- **Oberarm J3 (09.12.): Bauraum fertig, Entscheide Nutzer:** Variante A (Platten ±35…43 wie Säule, gleiche Teile wie J2, 72:1, Ellbogen 156 mm), J3 −110…+135 (Software/App angepasst, Tests grün), Motor-Buckel hinten (Motor a 100,7 / d −59,7), Welle Z3 a 120,1 / d −14,1, Kabel J3 als Uhrfeder-Dose links. Doku docs/oberarm-j3.md.
+- Prüfung: J2-Schwenk −50…+90 frei; J3 frei −114…+137 (Berührung −115 Motor, +138 5M-Riemen). Lastrechnung J2 Sicherheit 1,7, J3 2,4.
+- Basis J1 fertig (8/10); Nabe + Anschlagring neu (61°-Schräge, kein Überhang) – Nutzer druckt neu.
+- Not-Aus Block 1 eingebaut, Block 2 → A0-Reset (ungetestet). App «Roboter-Studio» M0–M6b fertig.
 ## Entscheidungen
-- Motor darf nach Not-Aus nicht von selbst weiterlaufen (A0-Reset-Schaltung, R ≤ 4,7 kΩ).
-- Endschalter J1: nur 1 oder 2 Scheiben (0 = Hebel auf Block).
+- J3 gefaltet wie J2; Unterarm-Fuss = Gabel, Mitte frei bis r 76, Seitenscheiben ±14,5…33 r 62,5, Hülle nahe J3 ≤ r 40 (s 70)/r 36 (s 170), kein Rucksack hinter J3.
+- Oberarm-Fuss J2: Seitenscheiben innen (±14,5…33) mit 2 × 608 (Armlager), Platten erst ab r 50 (vorn) / r 55 (hinten) um J2, verschraubt im freien Sektor vorn.
 ## Offen
-- 6810 auf Probezapfen Ø 50,25: sass perfekt (Nutzer 09.12.), Grundplatte freigegeben. Falls J1 nach dem Einlaufen Spiel zeigt: Loctite 641.
-- **Nutzer:** GT2-20-Ritzel ausmessen (Länge, Nabe Länge/Ø, Zahnbreite, Borde, Nabenseite), im CAD nur angenommen.
-- Steckerfeld: Steckertyp und Adernzahl entscheiden (Kauf), Bauraum steht.
-- Not-Aus: Block 2 verdrahten, A0-GND messen (ca. 5 V / gedrückt 0 V); dann Reset-Test per Serial, dann **Z-Motor 60 s** (`G91 G1 Z60 F60`, Skript bricht bei Alarm ab, neu schreiben).
-- QElectroTech-Plan und verdrahtung-j2.pdf noch ohne Not-Aus. Einkauf ab 16.12.: Octopus Pro F446 + Pult, C14-Buchse.
+- Oberarm-Teile konstruieren: Z72 J2 + Seitenscheiben + Bogennut Parkanschlag, Platten, Lagerschieber Z3, Motorflansch, Querverbindungen, Endanschläge J3, Endschalter J2/J3, Kabelübergabe J2, Uhrfeder-Dose J3, Schale mit Buckel; dann Gutachten, Stückliste, STL.
+- **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen (≥ 20,5 mm), Not-Aus Block 2 messen, Sperrholz 400×300×18 kaufen.
 ## Nächster Schritt
-Nutzer druckt Grundplatte und Nabe (STL 09.12.), misst GT2-20-Ritzel; Not-Aus-Messung.
+oberarm_j3.py: Oberarm-Fuss J2 (Z72 mit Armlagern, Seitenscheiben, Verbindung zu den Platten) und Platten mit Lagerschieber/Motor.
 ## Dateien
-cad/skripte/basis_j1.py, montage_basis.py, saeule_j2.py, notaus.py; docs/basis-j1.md; cad/export/stl/Basis_J1/. Fusion: Prüfaufbau = basis_j1.py, montage_basis.py, arm_gestaltung_v4.py, saeule_j2.py (Untitled, nicht gespeichert).
+cad/skripte/oberarm_j3_bauraum.py, oberarm_j3_pruefung.py, bild_oberarm_j3_bauraum.py, bild_j3_bereich.py; docs/oberarm-j3.md. Fusion (Untitled): basis_j1, saeule_j2, schulter_v6, saeule_j2_bauraum gefaltet_mitte50, oberarm_j3_bauraum.

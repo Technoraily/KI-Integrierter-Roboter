@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "kira6",
   "name": "KI-integrierter Roboterarm (6 Achsen)",
-  "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 06.12.2026)",
+  "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 09.12.2026)",
   "einheiten": {
     "laenge": "mm",
     "winkel": "grad"
@@ -34,9 +34,9 @@
     {
       "name": "J3",
       "achse": "y",
-      "min": -135,
+      "min": -110,
       "max": 135,
-      "untersetzung": 70,
+      "untersetzung": 72,
       "firmware": "Z"
     },
     {
