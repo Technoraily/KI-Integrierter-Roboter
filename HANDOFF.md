@@ -12,12 +12,12 @@
 - Motor darf nach Not-Aus nicht von selbst weiterlaufen (A0-Reset-Schaltung, R ≤ 4,7 kΩ).
 - Endschalter J1: nur 1 oder 2 Scheiben (0 = Hebel auf Block).
 ## Offen
-- **Nutzer, vor dem Druck der Grundplatte:** Wie sass das 6810 auf dem Probezapfen Ø 50,25 (stramm / schiebbar ohne Spiel / kippelt)? Gutachten K1: Umfangslast am Innenring. Bei Spiel: Zapfen Ø 50,40 + neue Probe oder Loctite 641.
+- 6810 auf Probezapfen Ø 50,25: sass perfekt (Nutzer 09.12.), Grundplatte freigegeben. Falls J1 nach dem Einlaufen Spiel zeigt: Loctite 641.
 - **Nutzer:** GT2-20-Ritzel ausmessen (Länge, Nabe Länge/Ø, Zahnbreite, Borde, Nabenseite), im CAD nur angenommen.
 - Steckerfeld: Steckertyp und Adernzahl entscheiden (Kauf), Bauraum steht.
 - Not-Aus: Block 2 verdrahten, A0-GND messen (ca. 5 V / gedrückt 0 V); dann Reset-Test per Serial, dann **Z-Motor 60 s** (`G91 G1 Z60 F60`, Skript bricht bei Alarm ab, neu schreiben).
 - QElectroTech-Plan und verdrahtung-j2.pdf noch ohne Not-Aus. Einkauf ab 16.12.: Octopus Pro F446 + Pult, C14-Buchse.
 ## Nächster Schritt
-Nutzer meldet Sitz 6810 auf dem Probezapfen → Grundplatte freigeben oder Zapfen anpassen; Not-Aus-Messung.
+Nutzer druckt Grundplatte und Nabe (STL 09.12.), misst GT2-20-Ritzel; Not-Aus-Messung.
 ## Dateien
 cad/skripte/basis_j1.py, montage_basis.py, saeule_j2.py, notaus.py; docs/basis-j1.md; cad/export/stl/Basis_J1/. Fusion: Prüfaufbau = basis_j1.py, montage_basis.py, arm_gestaltung_v4.py, saeule_j2.py (Untitled, nicht gespeichert).
