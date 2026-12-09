@@ -18,7 +18,7 @@
 - Claude: Endschalter axial (radial ging nicht: Unterarm-Schwenk, Welle Z3, Säulenplatte fehlt vorn).
 - 09.12. Nutzer: HANDOFF.md darf jetzt **40 Zeilen** haben (CLAUDE.md angepasst).
 ## Offen
-- **Frage an Nutzer (gestellt):** Säulenplatte L schon gedruckt? Vorschlag: 2 Einsätze M3 r 10 (115/295°), Schlitz r 11,5…16,5 bei 205° ±27°, **neu auch Fenster + Wand Endschalter J2**. Danach saeule_j2.py ändern.
+- **Antwort Nutzer 09.12.: von J2 ist noch nichts gedruckt (nur J1)** → Säulenplatte L frei änderbar: 2 Einsätze M3 r 10 (115/295°), Schlitz r 11,5…16,5 bei 205° ±27°, Fenster + Wand Endschalter J2 direkt in saeule_j2.py einbauen, STL neu.
 - Endschalter J2 gegen Kabelkanal: Kanal verlegen (muss sowieso bis zum Schlitz verlängert werden) oder Schalter verschieben (255° hat nur 48 % Platte). Prüfung um «fest gegen fest» (Schalter/Wand gegen Säule) und Abstand zur Schalenhaut erweitern.
 - Testteil Uhrfeder; Schale mit Buckel; Überhang/Körper, STL, Gutachten R1, Stückliste (inkl. KW11, M2 × 12, Muttern), Druckeinstellungen, Anleitung.
 - USB im Band ungeprüft (flaches USB-Kabel vorschlagen).
