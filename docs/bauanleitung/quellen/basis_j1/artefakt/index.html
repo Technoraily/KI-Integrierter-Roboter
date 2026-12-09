@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bauanleitung Basis J1</title>
+<meta name="claude:search" content="Schritt-für-Schritt-Bauanleitung für die gedruckte Basis mit Drehachse J1 eines Roboterarms. Man klickt sich durch die Montageschritte, jeder mit grossem CAD-Bild, abhakbarer Teileliste mit genauen Schraubengrössen und Werkzeug, Handgriffen und Warnhinweisen. Wirkt wie eine Montagekarte aus einem guten Bausatz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: Werkstatt-Anleitung, ruhig und genau
+   IDEA eine Montagekarte wie aus einem guten Bausatz: grosses Bild, Schrittnummer, Teile zum Abhaken, jede Schraube mit Mass
+   PICTURE das CAD-Bild des Schritts (grau = verbaut, orange = neu), gross auf dunklem Zeichengrund
+   COLOUR weisser Grund, Tinte #14181f, Zeichengrund #2e3442, Orange #ff7000 wie im Bild, Warnung #fff1e0
+   TYPE Inter Tight 700 + Inter; LAYOUT Laptop: Schrittleiste links, Bild 58 %, Text rechts; Telefon: Leiste oben, Bild, Text, Knöpfe unten fest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#14181f,#e8ebf0);--mute:light-dark(#5b6472,#9aa3b2);--line:light-dark(#dde2e9,#2a303b);--panel:light-dark(#f2f4f7,#1a1e26);--zeich:#2e3442;--or:#ff7000;--or-ink:light-dark(#b34e00,#ff9a4d);--warn:light-dark(#fff1e0,#3a2a17);--warn-rand:light-dark(#e0a050,#8a5a20);--neu:light-dark(#e8f3ff,#16263a);--neu-rand:light-dark(#7aa7d8,#3a5f8a);--ok:light-dark(#1f7a3e,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+nav{border-right:1px solid var(--line);padding:20px 0 20px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;height:100vh;overflow-y:auto}
+nav h1{font:700 20px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 16px 4px 4px}
+nav .sub{color:var(--mute);font-size:13px;margin:0 16px 14px 4px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr 16px;gap:6px;align-items:baseline;width:100%;padding:7px 12px 7px 4px;cursor:pointer;font-size:14px;line-height:1.3;border-radius:6px 0 0 6px}
+nav button:hover{background:var(--panel)}
+nav button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+nav button[aria-current=step]{background:var(--panel);font-weight:600;box-shadow:inset 3px 0 0 var(--or)}
+nav .nr{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+nav .hk{color:var(--ok);font-weight:700}
+main{padding:24px max(4vw,16px,env(safe-area-inset-right,0px)) 104px 32px}
+.kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.kopf .stufe{color:var(--or-ink);font-weight:600;font-size:15px;white-space:nowrap}
+.kopf h2{font:700 clamp(26px,3.2vw,38px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;flex:1 1 320px;text-wrap:balance}
+.inhalt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+figure{margin:0;position:sticky;top:20px}
+.bild{background:var(--zeich);border-radius:8px;overflow:hidden}
+.bild img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.box h3,.text h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 8px}
+.teile{list-style:none;margin:0;padding:0}
+.teile li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.teile li:first-child{border-top:0}
+.teile input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--or);flex:none}
+.teile label{cursor:pointer}
+.teile input:checked+label{color:var(--mute);text-decoration:line-through}
+.wz{font-size:14px;color:var(--mute);margin:8px 0 0}
+.wz b{color:var(--ink);font-weight:600}
+.griffe{margin:0 0 16px;padding:0;list-style:none;counter-reset:g}
+.griffe li{counter-increment:g;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.griffe li::before{content:counter(g);font:700 15px/1.55 "Inter Tight",sans-serif;color:var(--or-ink);text-align:right}
+.warn,.neu{border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.warn{background:var(--warn);border:1px solid var(--warn-rand)}
+.neu{background:var(--neu);border:1px solid var(--neu-rand)}
+.warn b,.neu b{display:block;margin-bottom:2px}
+.fertig{display:flex;align-items:center;gap:10px;font-weight:600;padding:10px 0}
+.fertig input{width:22px;height:22px;accent-color:var(--ok)}
+.tab{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600}
+td.z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.leiste{position:fixed;left:250px;right:0;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 32px;background:var(--bg);border-top:1px solid var(--line)}
+.leiste .pos{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.knopf{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.knopf.vor{background:var(--or);border-color:var(--or);color:#1a0d00}
+.knopf:hover{filter:brightness(.96)}
+.knopf:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.knopf:disabled{opacity:.35;cursor:default}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:1000px){.inhalt{grid-template-columns:minmax(0,1fr)}figure{position:static}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px max(5vw,16px) 10px}nav ol{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}nav li{flex:none}nav button{grid-template-columns:auto;padding:6px 10px;border-radius:6px;font-size:14px}nav button .tt,nav button .hk{display:none}nav button[aria-current=step]{box-shadow:inset 0 -3px 0 var(--or)}nav .nr{text-align:center}main{padding:16px max(5vw,16px) 104px}.leiste{left:0;padding-left:max(5vw,16px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}td.z{text-align:start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Schritte">
+    <h1>Basis J1</h1>
+    <p class="sub">Bauanleitung, Stand 09.12.2026</p>
+    <ol id="liste"></ol>
+  </nav>
+  <main id="haupt" tabindex="-1"></main>
+</div>
+<div class="leiste">
+  <button class="knopf" id="zurueck" type="button">Zurück</button>
+  <span class="pos" id="pos"></span>
+  <button class="knopf vor" id="weiter" type="button">Weiter</button>
+</div>
+
+<script>
+{
+/* Schlüssel: Zylinderschraube M3 (ISO 4762) = Inbus 2,5 · Senkschraube M3 (ISO 10642) = Inbus 2 ·
+   Madenschraube M3 (ISO 4029) = Inbus 1,5 · Zylinderschraube M2 = Inbus 1,5 · M5 = Inbus 4 */
+const S = [
+ {id:"start", nr:"", titel:"Übersicht", bild:"00_alles", intro:true,
+  text:"So sieht die fertige Basis aus. Oben auf den Teller kommt später die Säule mit der Schulter (4 × M5 × 20)."},
+
+ {id:"1", nr:"1a", titel:"Einschmelzgewinde setzen (13 Stück)", bild:"01_einsaetze_teile",
+  text:"Jedes Teil einzeln: orange = Einsatz, roter Pfeil = Richtung, in der er hineingeht. Die Nummern gehören zur Tabelle rechts.",
+  teile:["13 Einschmelzgewinde M3, 5 mm lang, aussen Ø 5","Grundplatte, Bock_unten, Motorkasten, Scheibe_GT2_80Z"],
+  wz:"Lötkolben mit Einsatzspitze, ca. 200–220 °C (Richtwert für PLA)",
+  griffe:["Teil so hinlegen, dass das Loch <b>nach oben</b> zeigt. Bei den waagrechten Einsätzen (4, 5, 12, 13) das Teil dafür auf die Seite legen.",
+   "Einsatz mit der schmalen Seite voran gerade ins Loch (Ø 4,0) stellen.",
+   "Lötkolben aufsetzen und den Einsatz <b>ohne Druck</b> einsinken lassen, bis er bündig mit der Oberfläche ist.",
+   "Lötkolben gerade abziehen. Solange das Plastik weich ist, kannst du den Einsatz mit einer flachen Metallfläche bündig nachdrücken."],
+  extra:`<div class="tab"><table class="stack"><thead><tr><th>Nr.</th><th>Teil</th><th>Wo</th><th>Richtung</th></tr></thead><tbody>
+   <tr><td>1–3</td><td>Grundplatte</td><td>oben im Zapfen, Ring um die Kabelbohrung (für den Spannring)</td><td>senkrecht von oben</td></tr>
+   <tr><td>4</td><td>Grundplatte</td><td>vorne im Absatz unter dem Endschalter (für den Schalterhalter)</td><td>waagrecht von vorne</td></tr>
+   <tr><td>5</td><td>Bock_unten</td><td>hinten unten im Rücken (für die Spannschraube)</td><td>waagrecht von hinten</td></tr>
+   <tr><td>6–7</td><td>Bock_unten</td><td>oben auf dem Rücken (für den Bock-Deckel)</td><td>senkrecht von oben</td></tr>
+   <tr><td>8–11</td><td>Motorkasten</td><td>in den 4 Auflagen an den Seitenwänden (für die Motorplatte)</td><td>senkrecht von oben</td></tr>
+   <tr><td>12–13</td><td>Scheibe_GT2_80Z</td><td>seitlich in der Nabe, 90° versetzt (für die Madenschrauben)</td><td>waagrecht zur Mitte</td></tr>
+   </tbody></table></div>`,
+  warn:"Einsätze erst setzen, wenn das Teil ganz abgekühlt ist, und gerade halten. Ein schiefer Einsatz im Zapfen drückt später den Spannring schräg auf das Lager. Nabe, Spannring, Bock-Deckel und Schalterhalter haben <b>keine</b> Einsätze."},
+
+ {id:"1b", nr:"1b", titel:"Muttern einlegen", bild:"01_einsaetze",
+  text:"Übersicht der vorbereiteten Teile. Die Muttern sitzen auf der Unterseite und sind im Bild nicht zu sehen.",
+  teile:["4 Muttern M3 (ISO 4032, Schlüsselweite 5,5)","4 Muttern M5 (ISO 4032, Schlüsselweite 8)","2 Muttern M2","Sekundenkleber"],
+  griffe:["<b>Grundplatte umdrehen.</b> In der Lasche hinten (zwischen Zapfen und Kasten) sind 4 Sechskanttaschen. Je eine <b>M3-Mutter</b> hineindrücken und mit einem kleinen Tropfen Sekundenkleber am Rand sichern. Kein Kleber ins Gewinde.",
+   "<b>Nabe umdrehen</b> (Teller nach oben, Unterseite des Tellers sichtbar). In die 4 Sechskanttaschen je eine <b>M5-Mutter</b> drücken und <b>festkleben</b>. Sonst drückt die Schraube der Säule sie später heraus. Die 4 Löcher liegen nicht auf einem Kreis: 2 vorne, 2 hinten versetzt, so passt die Säule nur in einer Richtung.",
+   "Die 2 <b>M2-Muttern</b> kommen erst in Schritt 11 in den Schalterhalter."],
+  warn:"Kleber erst ganz trocknen lassen (ca. 10 min), bevor eine Schraube in die Mutter geht."},
+
+ {id:"1c", nr:"1c", titel:"Kugellager 608 einpressen", bild:"03_bock_unten",
+  text:"Das untere 608 sitzt in Bock_unten, das obere später im Bock-Deckel.",
+  teile:["2 Kugellager 608 (8 × 22 × 7)","Bock_unten","Bock_Deckel","Schraubstock oder flaches Brettchen"],
+  griffe:["Lager gerade auf den Sitz Ø 22,2 setzen.",
+   "<b>Nur am Aussenring</b> eindrücken, bis es auf dem Absatz aufliegt: im Schraubstock mit einem Brettchen oder mit dem Daumen rundum.",
+   "Gleich beim Bock-Deckel: Das Lager kommt von der flachen Unterseite her hinein."],
+  warn:"Nie auf den Innenring drücken. Der Innenring muss sich danach frei drehen und darf nirgends schleifen."},
+
+ {id:"1d", nr:"1d", titel:"Welle kürzen und D-Flächen anfeilen", bild:"08_welle_scheiben",
+  text:"Die Welle (orange, senkrecht) trägt oben die GT2-Scheibe und unten das 3M-Ritzel.",
+  teile:["Welle Ø 8 (Linearwelle 150 mm)","3M-Ritzel 16 Zähne (Bohrung 8)","Scheibe_GT2_80Z"],
+  wz:"Metallsäge, Flachfeile, Messschieber, wasserfester Stift",
+  griffe:["Welle auf <b>72 mm</b> absägen, beide Enden entgraten (kleine Fase mit der Feile).",
+   "<b>D-Fläche oben</b> (GT2-Scheibe): Mitte bei <b>42,5 mm</b> vom unteren Wellenende, ca. 8 mm lang, <b>0,5 mm tief</b> flach feilen (Messschieber: Welle misst dort danach 7,5 mm).",
+   "<b>D-Fläche unten</b> (3M-Ritzel): Ritzel mit der Nabe nach oben trocken aufstecken, so dass seine Nabe <b>28 bis 39 mm</b> vom unteren Wellenende liegt. Durch das Gewindeloch der Madenschraube die Stelle anzeichnen, Ritzel abziehen und dort 0,5 mm tief feilen.",
+   "Beide D-Flächen auf derselben Seite der Welle machen, dann findest du sie beim Zusammenbau leichter."],
+  warn:"Ohne D-Fläche rutscht die Madenschraube auf der runden Welle durch, und J1 verliert die Lage."},
+
+ {id:"1e", nr:"1e", titel:"Magnete einkleben (28 Stück)", bild:"12a_gehaeuse",
+  text:"Die Magnete halten Gehäuse, Farbring und Kappe. Sie tragen keine Last.",
+  teile:["28 Neodym-Magnete 6 × 3 mm","Sekundenkleber","Grundplatte, 2 Gehäusehälften, 2 Farbring-Hälften, Motorkasten, Kastenkappe"],
+  griffe:["Zuerst einen Magneten auf das Gegenstück legen und die <b>Polung</b> prüfen: Die beiden müssen sich anziehen. Mit dem Stift die Seite markieren, die nach aussen zeigt.",
+   "Tropfen Kleber in die Tasche (Ø 6,2), Magnet bündig hineindrücken.",
+   "Verteilung: <b>Grundplatte 4</b> (Rand, gegen die Gehäuse-Unterseite) · <b>Gehäuse 12</b> (je Hälfte 2 unten, 2 oben gegen den Farbring, 2 in der vorderen Fuge quer) · <b>Farbring 4</b> · <b>Motorkasten 4</b> (oben am Rand) · <b>Kastenkappe 4</b>."],
+  warn:"Ein falsch gepolter Magnet stösst ab und lässt sich nach dem Kleben kaum mehr herausholen. Immer zuerst mit dem Gegenstück prüfen."},
+
+ {id:"2", nr:"2", titel:"Grundplatte und Motorkasten auf die Holzplatte", bild:"02_grundplatte_kasten",
+  text:"Grundplatte mit dem festen Lagerzapfen (Mitte) und Motorkasten (hinten). Die kleinen Zylinder sind die Köpfe der Holzschrauben.",
+  teile:["Holzplatte, mind. 300 × 250 × 18 mm","8 Holzschrauben 4,0 × 16 Halbrundkopf (Grundplatte)","3 Holzschrauben 4,0 × 16 Halbrundkopf (Kasten)","2 Schraubzwingen"],
+  wz:"Kreuzschraubendreher (meist PH2), Akkubohrer mit <b>2,5-mm-Bohrer</b> zum Vorbohren",
+  griffe:["Grundplatte auf die Holzplatte legen, das Kabelfenster im Zapfen zeigt zur Seite. Die Löcher mit dem Stift anzeichnen und Ø 2,5 ca. 12 mm tief vorbohren.",
+   "Mit <b>8 Holzschrauben 4,0 × 16</b> festschrauben: 4 aussen (Radius 70 mm) und 4 innen (Radius 40 mm). Die inneren liegen später unter der Nabe, sie müssen <b>jetzt</b> hinein.",
+   "Motorkasten hinten an die Grundplatte schieben: Die Lasche der Grundplatte liegt in der Aussparung im Kastenboden. Anzeichnen, vorbohren und mit <b>3 Holzschrauben 4,0 × 16</b> festschrauben.",
+   "Holzplatte mit <b>2 Schraubzwingen</b> am Regal festmachen."],
+  warn:"Ohne Schraubzwingen kippt der Arm später. Ausgestreckt mit 1 kg Last drückt er mit ca. 7,8 Nm über die Vorderkante, die Basis allein hält nur 3 bis 4 Nm dagegen."},
+
+ {id:"3", nr:"3", titel:"Unteren Bock aufsetzen", bild:"03_bock_unten",
+  text:"Bock_unten (orange) mit dem unteren 608 steht auf der Lasche zwischen Zapfen und Kasten.",
+  teile:["Bock_unten mit 608","4 × Zylinderschraube M3 × 10 (ISO 4762)","4 × grosse Scheibe M3, DIN 9021 (aussen Ø 9)","1 × Zylinderschraube M3 × 16 (ISO 4762) = Spannschraube","1 × Scheibe M3, DIN 125"],
+  wz:"Inbus <b>2,5</b>, kurzer Winkelschlüssel 2,5 für die Spannschraube",
+  griffe:["Bock_unten auf die Lasche stellen. Die 4 Langlöcher in seinen Laschen liegen über den 4 M3-Muttern aus Schritt 1b.",
+   "Bock <b>2–3 mm nach vorne</b> (zum Zapfen) schieben: Dann geht der 3M-Riemen später leicht auf.",
+   "4 × M3 × 10 mit <b>grosser Scheibe DIN 9021</b> von oben in die Muttern drehen, <b>nur locker</b>: Der Bock muss sich noch schieben lassen.",
+   "Spannschraube <b>M3 × 16 mit Scheibe DIN 125</b> von hinten durch den festen Klotz in den Einsatz Nr. 5 im Rücken des Bocks drehen. Nur ansetzen (2–3 Umdrehungen), <b>gespannt wird erst in Schritt 9</b>."]},
+
+ {id:"4", nr:"4", titel:"Unteres Dünnringlager in die Nabe", bild:"04_lager_unten_in_nabe",
+  text:"Nabe von unten gesehen: Das untere 6810 (orange) wird von unten in die Bohrung gedrückt.",
+  teile:["Nabe_Drehteller","1 Dünnringlager 6810 (50 × 65 × 7)"],
+  griffe:["Nabe umdrehen (Teller nach unten auf den Tisch).",
+   "Das 6810 gerade ansetzen und <b>nur am Aussenring</b> gleichmässig bis zur Schulter eindrücken (Daumen rundum oder ein flaches Brett darauf)."],
+  warn:"Nie auf den Innenring drücken, sonst werden die Kugeln beschädigt. Den Lagersitz Ø 65,2 nicht nacharbeiten: Er ist nach der Passprobe auf das Lager abgestimmt."},
+
+ {id:"5", nr:"5", titel:"3M-Riemen einlegen und Nabe aufsetzen", bild:"05_nabe_riemen_3m",
+  text:"Nabe (orange) auf dem Zapfen, der 3M-Riemen liegt um die Zahnscheibe unten an der Nabe und führt nach hinten zum Bock.",
+  teile:["Nabe mit unterem 6810","Riemen HTD-3M, geschlossen, 318 mm (106 Zähne), 15 mm breit"],
+  griffe:["Den 3M-Riemen um die Zahnscheibe unten an der Nabe legen.",
+   "Die Nabe so drehen, dass der <b>Mitnehmer</b> (der kleine Klotz neben dem Halbmond) <b>zur Seite</b> zeigt, nicht genau nach hinten zum Kasten: Dort bleiben bei vorgeschobenem Bock nur 0,25 mm zur GT2-Scheibe.",
+   "Nabe von oben über den Zapfen schieben, bis das Lager aufsitzt. Den Riemen dabei nach hinten zum Bock führen, er darf nicht unter der Nabe eingeklemmt werden."],
+  warn:"Das ist der wichtigste Schritt der Reihenfolge: Der 3M-Riemen umschliesst den Zapfen. Ist die Nabe ohne Riemen drauf, muss sie wieder herunter."},
+
+ {id:"6", nr:"6", titel:"Oberes Lager, O-Ring und Spannring", bild:"06_lager_oben_spannring",
+  text:"Spannring (orange) oben auf dem Zapfen. Er drückt über den O-Ring auf das obere Lager. Die Nabe ist durchsichtig gezeichnet.",
+  teile:["1 Dünnringlager 6810","O-Ring NBR OD 53 × 1,5 (innen Ø 50)","Spannring","3 × Zylinderschraube M3 × 10 (ISO 4762)"],
+  wz:"Inbus <b>2,5</b>, Messschieber (Tiefenmass)",
+  griffe:["Das obere 6810 von oben gleichzeitig in die Nabe und auf den Zapfen drücken, wieder nur am Aussenring bzw. gleichmässig.",
+   "<b>Messen:</b> Die Oberkante des Innenrings soll mit der Oberkante des Zapfens <b>bündig</b> sein (0 ± 0,1 mm, Tiefenmass am Messschieber). Steht er vor oder zurück, stimmt die Vorspannung nicht: Wert notieren und melden.",
+   "O-Ring in die Nut auf der Unterseite des Spannrings legen.",
+   "Spannring auflegen (Löcher über den Einsätzen 1–3) und mit <b>3 × M3 × 10</b> über Kreuz <b>bis auf Block</b> anziehen, bis er satt auf dem Zapfen aufliegt.",
+   "Nabe von Hand drehen: Sie soll leicht laufen, aber <b>ohne Spiel</b>, also nicht wackeln, wenn du am Tellerrand kippst."],
+  warn:"Die Vorspannung kommt allein vom O-Ring. «Bis auf Block» heisst: Die Kraft ist durch die Masse festgelegt, nicht durch Gefühl. Nicht weiterdrehen, wenn der Ring aufliegt, sonst reisst das Gewinde aus. <b>Später mit der Säule J2:</b> Auf den Spannring kommt der Kern der Kabel-Uhrfeder, dann werden die 3 Schrauben durch <b>M3 × 12</b> ersetzt."},
+
+ {id:"7", nr:"7", titel:"Bock-Deckel von hinten einschieben", bild:"07_bock_deckel",
+  text:"Bock_Deckel (orange) mit dem oberen 608 auf dem Bock. Teller und Kasten sind durchsichtig gezeichnet.",
+  teile:["Bock_Deckel mit 608","2 Zylinderstifte 3 × 12","2 × Senkschraube M3 × 16 (ISO 10642)"],
+  wz:"Inbus <b>2</b>",
+  griffe:["Die 2 Zylinderstifte in die Löcher oben im Rücken von Bock_unten stecken (sie stehen ca. 6 mm vor).",
+   "Den Deckel etwa <b>11 mm höher</b> als seine Endlage halten und <b>von hinten</b> waagrecht über den Bock schieben. Von oben geht es nicht, weil der Teller darüber liegt.",
+   "Über den 2 Stiften absenken, bis er aufliegt.",
+   "Mit <b>2 × Senkschraube M3 × 16</b> in die Einsätze 6 und 7 festschrauben."]},
+
+ {id:"8", nr:"8", titel:"Welle mit Scheiben und Ritzel", bild:"08_welle_scheiben",
+  text:"Orange von oben nach unten: Distanzring oben, GT2-Scheibe 80 Z, 3M-Ritzel 16 Z, Distanzring unten, Welle. Kasten, Bock und Teller sind durchsichtig.",
+  teile:["Welle Ø 8 × 72 mit 2 D-Flächen","Distanzring_oben (2,0 mm hoch)","Distanzring_unten (1,5 mm hoch)","Scheibe_GT2_80Z","3M-Ritzel 16 Zähne mit eigener Madenschraube","Riemen GT2, geschlossen, 240 mm, 10 mm breit","2 × Madenschraube M3 × 6 (ISO 4029)"],
+  wz:"Inbus <b>1,5</b> (GT2-Scheibe), Schlüssel passend zur Madenschraube des 3M-Ritzels",
+  griffe:["Die 2 Madenschrauben M3 × 6 schon ein Stück in die Einsätze 12 und 13 der GT2-Scheibe drehen, sie dürfen innen noch nicht vorstehen.",
+   "Den <b>GT2-Riemen</b> jetzt schon um die GT2-Scheibe legen (lose, er kommt in Schritt 10 auf den Motor).",
+   "Die Welle von oben durch das obere 608 schieben und dabei der Reihe nach aufreihen: <b>Distanzring oben → GT2-Scheibe (mit Riemen, Nabe nach unten) → 3M-Ritzel mit der Nabe nach oben → Distanzring unten</b>, dann ins untere 608.",
+   "Das <b>3M-Ritzel muss im 3M-Riemen</b> liegen, den du in Schritt 5 nach hinten geführt hast.",
+   "Welle so drehen, dass die D-Flächen unter den Madenschrauben liegen. Erst das 3M-Ritzel, dann die GT2-Scheibe auf die D-Flächen anziehen (fest, aber nicht mit Gewalt: Das Gewinde in der GT2-Scheibe ist ein Einsatz)."],
+  warn:"Die Zähne von Ritzel und Nabe müssen auf gleicher Höhe liegen. Liegt der Riemen schräg, die Lage des Ritzels auf der Welle anpassen."},
+
+ {id:"9", nr:"9", titel:"Stufe 2 spannen (3M-Riemen)", bild:"09_stufe2_spannen",
+  text:"Die Spannschraube (orange) hinten am Bock zieht den ganzen Bock nach hinten und spannt so den 3M-Riemen.",
+  teile:["Spannschraube M3 × 16 aus Schritt 3","4 Bockschrauben M3 × 10 aus Schritt 3"],
+  wz:"Kurzer Winkelschlüssel <b>2,5</b>, Handy mit App «belt tension» oder Gitarrenstimmer",
+  griffe:["Spannschraube langsam anziehen, der Bock wandert in den Langlöchern nach hinten.",
+   "Messen: Riemen in der Mitte des freien Stücks (ca. 75 mm lang) anzupfen. Ziel ca. <b>270 Hz</b>, das entspricht ca. 70 N.",
+   "Wenn die Spannung stimmt: die 4 Bockschrauben M3 × 10 festziehen. Danach nochmals messen."],
+  warn:"Weniger als ca. 50 N ist zu wenig: Dann kann der Riemen bei einem Stoss überspringen. Die Werte sind gerechnet, nicht gemessen."},
+
+ {id:"10", nr:"10", titel:"Motor, Motorplatte und GT2-Riemen", bild:"10_motor_gt2",
+  text:"Motorplatte (PETG) mit Motor darunter liegt auf den beiden Auflagen im Kasten. Der GT2-Riemen geht vom 20er-Ritzel zur 80er-Scheibe.",
+  teile:["Motor 17CS04A-170E","Motorplatte (PETG)","GT2-Ritzel 20 Zähne mit eigener Madenschraube","4 × Zylinderschraube M3 × 10 (ISO 4762) für den Motor","4 × grosse Scheibe M3, DIN 9021 (Motor, Langlöcher)","4 × Zylinderschraube M3 × 10 (ISO 4762) für die Platte","4 × Scheibe M3, DIN 125 (Platte)"],
+  wz:"Inbus <b>2,5</b>, Schlüssel passend zur Madenschraube des GT2-Ritzels",
+  griffe:["Motor von unten an die Motorplatte halten (Welle durch das Langloch nach oben). Die <b>4 × M3 × 10 mit grosser Scheibe DIN 9021</b> von oben durch die 4 Langlöcher in den Motor drehen, <b>nur leicht</b>: Der Motor muss noch gleiten.",
+   "GT2-Ritzel auf die Motorwelle stecken. Die Zähne müssen auf der Höhe der Zähne der 80er-Scheibe liegen (11 bis 22 mm über dem Motorflansch). Madenschraube auf die flache Stelle der Motorwelle anziehen.",
+   "Platte mit Motor von oben in den Kasten setzen und mit <b>4 × M3 × 10 mit Scheibe DIN 125</b> in die Einsätze 8–11 der Auflagen festschrauben. Die Platte bewegt sich danach nicht mehr.",
+   "Motor ganz nach vorne schieben, GT2-Riemen aus Schritt 8 auf das Ritzel legen.",
+   "Motor nach hinten ziehen, bis der Riemen gespannt ist: ca. <b>300 Hz</b> auf 64,5 mm freier Länge (ca. 20 N). Dann die 4 Motorschrauben festziehen."],
+  warn:"Im Steuergerät den Motorstrom für J1 auf <b>1,0 A</b> begrenzen. Mit vollem Strom wären beide Riemen überlastet. So verliert der Motor bei einem Zusammenstoss Schritte, bevor ein Riemen Schaden nimmt."},
+
+ {id:"11", nr:"11", titel:"Endschalter", bild:"11_endschalter",
+  text:"Schalterhalter mit Endschalter KW11 (orange) vorne auf dem Absatz der Grundplatte. Die Rolle wird vom Halbmond an der Nabe gedrückt.",
+  teile:["Endschalter KW11 mit Rolle","Schalterhalter","2 × Zylinderschraube M2 × 12","2 × Mutter M2","1 × Zylinderschraube M3 × 10 (ISO 4762)","1 Scheibe M3, DIN 125 (Einstellscheibe), eine zweite als Reserve","2 Kabelbinder 2,5 mm","Kabelverschraubung M16"],
+  wz:"Inbus <b>1,5</b> (M2) und <b>2,5</b> (M3), Spitzzange, Seitenschneider",
+  griffe:["Am Tisch: die 2 <b>M2-Muttern</b> in die Taschen unten im Halter legen. Schalter auf den Halter legen, die Rolle zeigt nach hinten zur Nabe (weg von der Lasche), und mit <b>2 × M2 × 12</b> festschrauben.",
+   "Halter mit der <b>Rolle voran von vorne</b> auf den Absatz der Grundplatte schieben. <b>1 Scheibe M3</b> zwischen Halterlasche und Absatz legen.",
+   "Mit <b>1 × M3 × 10</b> waagrecht von vorne in den Einsatz Nr. 4 festschrauben.",
+   "Prüfen: Nabe langsam drehen. Auf der einen Seite (0° bis 180°) ist der Schalter gedrückt, auf der anderen frei. Er schaltet bei 0°.",
+   "Kabel anstecken, mit 2 Kabelbindern durch die Ösen flach auf die Grundplatte binden (Bündel höchstens <b>8,5 mm</b> hoch) und nach hinten in den Kasten führen. Das Kabel zum Steuergerät geht hinten durch die Kabelverschraubung M16."],
+  warn:"Schaltpunkt feinstellen: Mit 2 Scheiben statt 1 rückt die Rolle 0,5 mm weg. <b>Nie ohne Scheibe</b> montieren, sonst läuft der Schalthebel auf Block. Das Kabel darf nirgends an der drehenden Nabe streifen."},
+
+ {id:"12a", nr:"12a", titel:"Gehäusehälften aufsetzen", bild:"12a_gehaeuse",
+  text:"Die beiden Sockelgehäuse-Hälften (orange) umschliessen Grundplatte und Antrieb. Der Teller schaut oben heraus.",
+  teile:["Sockelgehäuse links und rechts (PLA schwarz)","je 1 Zylinderstift 3 × 12 (im Gehäuse festgeklebt)"],
+  griffe:["Den Zylinderstift in die Gehäusehälfte kleben (er steht unten ca. 4 mm vor), Kleber trocknen lassen.",
+   "Jede Hälfte von der Seite heranführen, 3 mm vor der Endlage und 4 mm höher.",
+   "Auf den Stift absenken, die Magnete ziehen sie fest.",
+   "Die zweite Hälfte genauso. Die vordere Fuge schliesst mit Magneten."],
+  warn:"Die Zylinderstifte werden im <b>Gehäuse</b> festgeklebt, nicht in der Grundplatte."},
+
+ {id:"12b", nr:"12b", titel:"Farbring aufsetzen", bild:"12b_farbring",
+  text:"Der rote Farbring (hier orange) liegt in zwei Hälften auf dem Gehäusedeckel unter dem Teller.",
+  teile:["Farbring links und rechts (PLA rot)"],
+  griffe:["Beide Hälften von der Seite unter den Teller schieben und auf den Deckel legen. Die Magnete halten sie.",
+   "Nabe einmal ganz drehen: Der Teller darf den Ring nicht berühren."]},
+
+ {id:"12c", nr:"12c", titel:"Kastenkappe aufsetzen", bild:"12c_kastenkappe",
+  text:"Die weisse Kastenkappe (hier orange) schliesst den Motorkasten oben.",
+  teile:["Kastenkappe (PLA weiss)"],
+  griffe:["Kappe auf den Kasten setzen, die 4 Magnete halten sie.",
+   "Fertig. Als Nächstes kommt die Säule mit der Schulter auf den Teller: <b>4 × M5 × 20</b> von oben in die M5-Muttern im Teller (Inbus 4)."]},
+
+ {id:"wartung", nr:"", titel:"Wartung und Riemenwechsel", bild:"12c_kastenkappe", text:"Zum Abnehmen der Schalen in umgekehrter Reihenfolge vorgehen.",
+  griffe:["Zuerst die Kastenkappe abheben, dann den Farbring.",
+   "Jede Gehäusehälfte 4 mm anheben (von den Stiften), 3 mm nach vorne und seitlich wegziehen.",
+   "<b>GT2-Riemen wechseln:</b> 4 Motorschrauben lösen, Motor nach vorne, Riemen tauschen, neu spannen (Schritt 10).",
+   "<b>3M-Riemen wechseln:</b> Der Riemen umschliesst den Zapfen. Dafür müssen Arm, Spannring und Nabe herunter (Schritte 11 bis 5 rückwärts). Das ist bei dieser Bauart normal."]}
+];
+
+const SCHRAUBEN = [
+ ["Holzschraube 4,0 × 16, Halbrundkopf","11","Grundplatte 8, Kasten 3","2","Kreuz (meist PH2)"],
+ ["Zylinderschraube M3 × 10, ISO 4762","16","Bock 4, Spannring 3, Motor 4, Motorplatte 4, Schalterhalter 1","3, 6, 10, 11","Inbus 2,5"],
+ ["Zylinderschraube M3 × 16, ISO 4762","1","Spannschraube Bock","3, 9","Inbus 2,5"],
+ ["Senkschraube M3 × 16, ISO 10642","2","Bock-Deckel","7","Inbus 2"],
+ ["Madenschraube M3 × 6, ISO 4029","2","GT2-Scheibe auf der Welle","8","Inbus 1,5"],
+ ["Zylinderschraube M2 × 12","2","Endschalter auf den Halter","11","Inbus 1,5"],
+ ["Mutter M3, ISO 4032","4","unten in der Lasche (Bock)","1b","SW 5,5"],
+ ["Mutter M5, ISO 4032","4","unten im Teller (Säule), eingeklebt","1b","SW 8"],
+ ["Mutter M2","2","unten im Schalterhalter","11","–"],
+ ["Scheibe M3, DIN 9021 (gross, aussen Ø 9)","8","Bock 4, Motor 4 (Langlöcher)","3, 10","–"],
+ ["Scheibe M3, DIN 125","7","Motorplatte 4, Spannschraube 1, Schalterhalter 1 + 1 Reserve","3, 10, 11","–"],
+ ["Einschmelzgewinde M3 × 5","13","siehe Schritt 1a","1a","Lötkolben"],
+ ["Zylinderstift 3 × 12","4","Bock-Deckel 2, Gehäuse 2","7, 12a","–"],
+ ["später: Zylinderschraube M5 × 20","4","Säule auf den Teller","Säule J2","Inbus 4"]
+];
+
+const UEBERSICHT = `
+ <div class="warn"><b>Reihenfolge einhalten.</b>Die beiden Riemen sind geschlossen (ohne Ende). Sie lassen sich nur einlegen, solange die Teile darüber noch nicht montiert sind. Die Reihenfolge ist im CAD mit der Montageprüfung nachgefahren.</div>
+ <div class="neu"><b>Neu am 09.12.2026</b>Grundplatte und Nabe sind neu exportiert (Riemenborde mit Stufe, grössere Muttertaschen): bitte diese STL drucken. Vorbereitung ist in 1a bis 1e aufgeteilt, jede Schraube steht mit Norm, Länge, Scheibe und Schlüssel im Schritt. Neu: Bock 2–3 mm vor (3), Mitnehmer zur Seite (5), Tiefenmessung am Lager (6), Endschalter nie ohne Scheibe (11). Die Bilder zeigen das gemessene 3M-Ritzel.</div>
+ <h3>Alle Schrauben, Muttern und Scheiben</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th><th>Werkzeug</th></tr></thead><tbody>
+ ${SCHRAUBEN.map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td><td class="nw">${r[4]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <h3>Sonst noch</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Gruppe</th><th>Teil</th><th>Menge</th></tr></thead><tbody>
+ <tr><td>Druckteile</td><td>Grundplatte, Nabe, Spannring, Bock unten und Deckel, 2 Distanzringe, GT2-Scheibe 80 Z, Motorplatte (PETG), Motorkasten, Schalterhalter, Gehäuse L/R, Farbring L/R (rot), Kastenkappe (weiss). STL und Druckeinstellungen: <code>cad/export/stl/Basis_J1/</code></td><td class="z">16</td></tr>
+ <tr><td>Lager</td><td>Dünnringlager 6810 (50 × 65 × 7) · Kugellager 608 (8 × 22 × 7)</td><td class="z">2 · 2</td></tr>
+ <tr><td>Antrieb</td><td>Welle Ø 8 (auf 72 mm) · 3M-Ritzel 16 Z, Bohrung 8 · GT2-Ritzel 20 Z, Bohrung 5 · Riemen 3M 318 × 15 · Riemen GT2 240 × 10 · Motor 17CS04A-170E</td><td class="z">je 1</td></tr>
+ <tr><td>Sonstiges</td><td>O-Ring NBR OD 53 × 1,5 · 28 Magnete 6 × 3 · KW11 mit Rolle · Kabelverschraubung M16 · 2 Kabelbinder 2,5 mm · Sekundenkleber · Holzplatte · 2 Schraubzwingen</td><td class="z">–</td></tr>
+ </tbody></table></div>
+ <p><b>Werkzeug:</b> Lötkolben mit Einsatzspitze, Inbus 1,5 / 2 / 2,5 / 4 (dazu kurzer Winkelschlüssel 2,5), Kreuzschraubendreher PH2, Akkubohrer mit 2,5-mm-Bohrer, Metallsäge, Flachfeile, Messschieber, Seitenschneider, Spitzzange, Handy mit App zum Messen der Riemenspannung.</p>`;
+
+const $ = q => document.querySelector(q);
+let erledigt = {}, abgehakt = {};
+try { erledigt = JSON.parse(localStorage.getItem("bj1-fertig") || "{}"); abgehakt = JSON.parse(localStorage.getItem("bj1-teile") || "{}"); } catch (e) {}
+const speichern = () => { try { localStorage.setItem("bj1-fertig", JSON.stringify(erledigt)); localStorage.setItem("bj1-teile", JSON.stringify(abgehakt)); } catch (e) {} };
+let i = 0;
+
+function liste() {
+  $("#liste").innerHTML = S.map((s, k) => `<li><button type="button" data-k="${k}" ${k === i ? 'aria-current="step"' : ""}><span class="nr">${s.nr || (k ? "W" : "0")}</span><span class="tt">${s.titel}</span><span class="hk">${erledigt[s.id] ? "✓" : ""}</span></button></li>`).join("");
+}
+function zeige(k, fokus) {
+  i = Math.max(0, Math.min(S.length - 1, k));
+  const s = S[i];
+  const stufe = s.intro ? "Bevor du anfängst" : s.nr ? `Schritt ${s.nr} von 12` : "Nach dem Bau";
+  const teile = s.teile ? `<div class="box"><h3>Du brauchst</h3><ul class="teile">${s.teile.map((t, n) => { const key = s.id + "-" + n; return `<li><input type="checkbox" id="t-${key}" data-t="${key}" ${abgehakt[key] ? "checked" : ""}><label for="t-${key}">${t}</label></li>`; }).join("")}</ul>${s.wz ? `<p class="wz"><b>Werkzeug:</b> ${s.wz}</p>` : ""}</div>` : "";
+  const griffe = s.griffe ? `<h3>So geht es</h3><ol class="griffe">${s.griffe.map(g => `<li><span>${g}</span></li>`).join("")}</ol>` : "";
+  const warn = s.warn ? `<div class="warn"><b>Achtung</b>${s.warn}</div>` : "";
+  const fertig = s.intro ? "" : `<label class="fertig"><input type="checkbox" id="fertig" ${erledigt[s.id] ? "checked" : ""}> Schritt erledigt</label>`;
+  $("#haupt").innerHTML = `
+    <div class="kopf"><span class="stufe">${stufe}</span><h2>${s.titel}</h2></div>
+    <div class="inhalt">
+      <figure><div class="bild"><img src="bilder/${s.bild}.jpg" alt="${s.titel}"></div>
+        <figcaption>${s.text}</figcaption>
+        ${s.bild === "01_einsaetze_teile" ? "" : `<div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen</span></div>`}</figure>
+      <div class="text">${s.intro ? UEBERSICHT : teile + griffe + (s.extra || "") + warn + fertig}</div>
+    </div>`;
+  $("#zurueck").disabled = i === 0;
+  $("#weiter").textContent = i === S.length - 1 ? "Zum Anfang" : i === 0 ? "Los geht's" : "Weiter";
+  $("#pos").textContent = `${i + 1} / ${S.length}`;
+  liste();
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let n = 0, p = c; while ((p = p.previousElementSibling)) n += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[n]?.textContent || ""; }
+  if (location.hash.slice(1) !== "schritt-" + s.id) history.replaceState(null, "", "#schritt-" + s.id);
+  window.scrollTo(0, 0);
+  if (fokus) $("#haupt").focus({ preventScroll: true });
+}
+const ausHash = () => { const h = location.hash.replace("#schritt-", ""); const k = S.findIndex(s => s.id === h); return k < 0 ? 0 : k; };
+
+$("#liste").addEventListener("click", e => { const b = e.target.closest("button"); if (b) zeige(+b.dataset.k, true); });
+$("#zurueck").addEventListener("click", () => zeige(i - 1, true));
+$("#weiter").addEventListener("click", () => zeige(i === S.length - 1 ? 0 : i + 1, true));
+$("#haupt").addEventListener("change", e => {
+  if (e.target.id === "fertig") { erledigt[S[i].id] = e.target.checked; speichern(); liste(); }
+  else if (e.target.dataset.t) { abgehakt[e.target.dataset.t] = e.target.checked; speichern(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowRight") zeige(i + 1, true);
+  if (e.key === "ArrowLeft") zeige(i - 1, true);
+});
+window.addEventListener("hashchange", () => { const k = ausHash(); if (k !== i) zeige(k); });
+zeige(ausHash());
+}
+</script>
+</body>
+</html>
