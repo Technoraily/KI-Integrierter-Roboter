@@ -154,8 +154,8 @@ const S = [
    "Verteilung: <b>Grundplatte 4</b> (Rand, gegen die Gehäuse-Unterseite) · <b>Gehäuse 12</b> (je Hälfte 2 unten, 2 oben gegen den Farbring, 2 in der vorderen Fuge quer) · <b>Farbring 4</b> · <b>Motorkasten 4</b> (oben am Rand) · <b>Kastenkappe 4</b>."],
   warn:"Ein falsch gepolter Magnet stösst ab und lässt sich nach dem Kleben kaum mehr herausholen. Immer zuerst mit dem Gegenstück prüfen."},
 
- {id:"2", nr:"2", titel:"Grundplatte und Motorkasten auf die Holzplatte", bild:"02_grundplatte_kasten",
-  text:"Grundplatte mit dem festen Lagerzapfen (Mitte) und Motorkasten (hinten). Die kleinen Zylinder sind die Köpfe der Holzschrauben.",
+ {id:"2", nr:"2", titel:"Grundplatte und Motorkasten auf die Holzplatte", bild:"02_holzschrauben",
+  text:"Blick von oben, vorne = Endschalter. Orange 1–4 innen (zuerst!), blau 5–8 aussen, grün 9–11 im Motorkasten.",
   teile:["Holzplatte, mind. 300 × 250 × 18 mm","8 Holzschrauben 4,0 × 16 Halbrundkopf (Grundplatte)","3 Holzschrauben 4,0 × 16 Halbrundkopf (Kasten)","2 Schraubzwingen"],
   wz:"Kreuzschraubendreher (meist PH2), Akkubohrer mit <b>2,5-mm-Bohrer</b> zum Vorbohren",
   griffe:["Grundplatte auf die Holzplatte legen, das Kabelfenster im Zapfen zeigt zur Seite. Die Löcher mit dem Stift anzeichnen und Ø 2,5 ca. 12 mm tief vorbohren.",
@@ -334,7 +334,7 @@ function zeige(k, fokus) {
     <div class="inhalt">
       <figure><div class="bild"><img src="bilder/${s.bild}.jpg" alt="${s.titel}"></div>
         <figcaption>${s.text}</figcaption>
-        ${s.bild.endsWith("_teile") ? "" : `<div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen</span></div>`}</figure>
+        ${/_teile|holzschrauben/.test(s.bild) ? "" : `<div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen</span></div>`}</figure>
       <div class="text">${s.intro ? UEBERSICHT : teile + griffe + (s.extra || "") + warn + fertig}</div>
     </div>`;
   $("#zurueck").disabled = i === 0;
