@@ -21,6 +21,7 @@
 - **Antwort Nutzer 09.12.: von J2 ist noch nichts gedruckt (nur J1)** → Säulenplatte L frei änderbar: 2 Einsätze M3 r 10 (115/295°), Schlitz r 11,5…16,5 bei 205° ±27°, Fenster + Wand Endschalter J2 direkt in saeule_j2.py einbauen, STL neu.
 - Endschalter J2 gegen Kabelkanal: Kanal verlegen (muss sowieso bis zum Schlitz verlängert werden) oder Schalter verschieben (255° hat nur 48 % Platte). Prüfung um «fest gegen fest» (Schalter/Wand gegen Säule) und Abstand zur Schalenhaut erweitern.
 - Testteil Uhrfeder; Schale mit Buckel; Überhang/Körper, STL, Gutachten R1, Stückliste (inkl. KW11, M2 × 12, Muttern), Druckeinstellungen, Anleitung.
+- Idee Nutzer 09.12. (kein Entscheid): Arm länger? Grob geschätzt: +50 mm (z.B. Unterarm 240) geht ohne neue Teile (J2-Sicherheit ca. 1,5), 600 mm wie Arctos zu knapp (ca. 1,25, J2 bräuchte mehr Untersetzung). Vor dem Abschluss des Oberarms mit der Lastrechnung prüfen und den Nutzer fragen.
 - USB im Band ungeprüft (flaches USB-Kabel vorschlagen).
 - **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen, Not-Aus Block 2 messen, Sperrholz kaufen.
 ## Nächster Schritt
