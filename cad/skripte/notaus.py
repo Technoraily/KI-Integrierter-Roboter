@@ -1,12 +1,16 @@
-"""Not-Aus-Gehäuse für einen Pilztaster Ø 22 mm (Typ LAY37 / XB2, 1 Öffner + 1 Schliesser, beide gedruckt).
+"""Not-Aus-Gehäuse für den Pilztaster Sweideer LA155A (Ø 22 mm, 2 Kontaktblöcke je 1 Öffner).
 
-  NotAus_Gehaeuse  offene Box 66 x 66 mm, Innentiefe 58 mm, vier Eckdome für Einschmelzgewinde M3,
+  NotAus_Gehaeuse  offene Box 66 x 66 mm, Innentiefe 60 mm, vier Eckdome für Einschmelzgewinde M3,
                    zwei Kabelöffnungen Ø 9 mm in der linken Wand, zwei Befestigungsohren mit M4-Langlöchern.
-  NotAus_Deckel    Platte 66 x 66 x 4 mm mit Montagebohrung Ø 22,3 mm (Taster), vier Senklöcher M3.
+  NotAus_Deckel    Platte 66 x 66 x 4 mm mit Montagebohrung Ø 22,2 mm (Taster), vier Senklöcher M3.
 
-Der Öffnerkontakt (NC) trennt die Motorspannung bzw. gibt der Firmware das Signal (docs/konzept.md 3.4,
-docs/verdrahtung.md). Der Taster hat hinten ein Kontaktblock-Paket von ca. 45 mm Tiefe: vor dem Druck die
-Tiefe am gekauften Taster nachmessen und H_INNEN anpassen.
+Beide Öffnerkontakte (NC): einer trennt die Motorspannung, der andere gibt der Firmware das Signal
+(docs/konzept.md 3.4, docs/verdrahtung.md, docs/schema/verdrahtung-j2.md).
+
+Taster gemessen am 09.12.2026: Gewinde Ø 21,4 und 11,4 lang, Haltering Ø 28,8, Pilz Ø 38,6; Kontaktblöcke
+zusammen 29,9 (Breite) x 33,7 (Länge); Strecke Gewindeanfang bis Unterkante Blöcke 49 mm.
+Hinter dem 4 mm dicken Deckel bleiben also 45 mm Taster, dazu ca. 15 mm Luft für die Kabel: H_INNEN = 60.
+Die Blöcke liegen mit der Breite in x, die Klemmenreihen laufen in y (Kabelöffnungen bei y = +-12).
 
 Ausführen im Fusion-Python (MCP-Add-in):
     exec(open(pfad, encoding="utf-8").read())
@@ -21,13 +25,15 @@ MM = 0.1
 # ---------------------------------------------------------------- Masse
 B_INNEN = 60.0                        # Innenmass x = y
 T_WAND, T_BODEN, T_DECKEL = 3.0, 3.0, 4.0
-H_INNEN = 58.0                        # Startwert, Taster mit Kontaktblöcken nachmessen
+H_TASTER_HINTEN = 49.0 - T_DECKEL     # gemessen: Gewindeanfang bis Unterkante Blöcke 49 mm, minus Deckeldicke
+H_KABEL = 15.0                        # Luft unter den Blöcken für Aderendhülsen und Biegung
+H_INNEN = H_TASTER_HINTEN + H_KABEL   # = 60
 B_AUSSEN = B_INNEN + 2 * T_WAND
-D_TASTER = 22.3                       # Montagebohrung (22 mm + 0,3 Spiel; Wert nach Toleranztest)
+D_TASTER = 22.2                       # Montagebohrung: Gewinde gemessen Ø 21,4 (Nennmass 22), Loch 22,2; Deckel flach gedruckt
 D_DOM, D_EINSCHMELZ_M3, T_EINSCHMELZ_TIEFE = 8.0, 4.0, 9.0
 D_M3, D_KOPF_M3, T_KOPF = 3.4, 6.4, 2.0
 D_KABEL = 9.0
-Z_KABEL, Y_KABEL = 22.0, 12.0
+Z_KABEL, Y_KABEL = 14.0, 12.0         # Höhe über Aussenboden: unter den Klemmen (Blockunterkante bei z = 3 + 60 - 45 = 18)
 OHR_L, OHR_B, OHR_LANG, D_OHR = 16.0, 22.0, 10.0, 4.5
 
 app = adsk.core.Application.get()
@@ -110,8 +116,12 @@ for sx in (-1, 1):
     for sy in (-1, 1):
         plus(g, zylinder((sx * dom, sy * dom, T_BODEN - 0.01), (sx * dom, sy * dom, h_aussen), D_DOM / 2))
         minus(g, zylinder((sx * dom, sy * dom, h_aussen - T_EINSCHMELZ_TIEFE), (sx * dom, sy * dom, h_aussen + 1), D_EINSCHMELZ_M3 / 2))
-for sy in (-1, 1):                                       # Kabel durch die linke Wand
+for sy in (-1, 1):                                       # Kabel durch die linke Wand, als Tropfen (stützfrei)
     minus(g, zylinder((-a - 1, sy * Y_KABEL, Z_KABEL), (-i_ + 1, sy * Y_KABEL, Z_KABEL), D_KABEL / 2))
+    quad45 = adsk.core.OrientedBoundingBox3D.create(     # um 45° gedrehtes Quadrat: Spitze oben, Flanken 45°
+        P((-a - i_) / 2, sy * Y_KABEL, Z_KABEL), V(1, 0, 0), V(0, 0.70710678, 0.70710678),
+        (a - i_ + 2) * MM, D_KABEL * MM, D_KABEL * MM)
+    minus(g, tbm.createBox(quad45))
 for sx in (-1, 1):                                       # Befestigungsohren links/rechts am Boden
     plus(g, quader(sx * a, sx * (a + OHR_L), -OHR_B / 2, OHR_B / 2, 0, T_BODEN))
     xl = sx * (a + OHR_L / 2)

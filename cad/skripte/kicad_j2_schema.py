@@ -29,7 +29,9 @@ SYMBOLS = {
     "X1": (10.16, [], ["L", "N", "PE"], False),
     "FUSE": (5.08, ["1"], ["2"], True),
     "T1": (10.16, ["L", "N", "FG"], ["+V", "-V"], False),
-    "A2": (10.16, ["VIN", "GND"], ["1B", "1A", "2A", "2B"], False),
+    "R": (5.08, ["1"], ["2"], True),
+    "S1": (10.16, ["21", "11"], ["22", "12"], False),
+    "A2": (10.16, ["A0 Abort", "VIN", "GND", "5V"], ["1B", "1A", "2A", "2B"], False),
     "M1": (10.16, ["Sp.1 a", "Sp.1 b", "Sp.2 a", "Sp.2 b"], [], False),
     "A1": (10.16, ["USB"], [], False),
     "PC": (10.16, [], ["USB"], False),
@@ -41,16 +43,20 @@ PARTS = [
     ("F1", "FUSE", 88.9, 63.5, "T 3,15 A 250 V"),
     ("T1", "T1", 127.0, 68.58, "Mean Well LRS-350-24"),
     ("F2", "FUSE", 167.64, 63.5, "Kfz 3 A"),
-    ("A2", "A2", 205.74, 71.12, "CNC-Shield V3 + TMC2209 (X)"),
-    ("M1", "M1", 256.54, 71.12, "NEMA 17, 60 mm"),
-    ("A1", "A1", 205.74, 119.38, "Arduino Uno"),
-    ("PC1", "PC", 154.94, 119.38, "PC"),
+    ("S1", "S1", 208.28, 60.96, "Not-Aus-Pilz 22 mm"),
+    ("R1", "R", 222.0, 80.0, "1 kΩ"),
+    ("A2", "A2", 255.74, 66.04, "CNC-Shield V3 + TMC2209 (X)"),
+    ("M1", "M1", 306.54, 66.04, "NEMA 17, 60 mm"),
+    ("A1", "A1", 255.74, 119.38, "Arduino Uno"),
+    ("PC1", "PC", 205.74, 119.38, "PC"),
 ]
 
 RED = (200, 0, 0)
 BROWN = (130, 70, 0)
 BLUE = (0, 70, 200)
 GREEN = (0, 140, 0)
+VIOLET = (120, 0, 160)
+ORANGE = (230, 120, 0)
 BLACK = None
 
 
@@ -106,7 +112,8 @@ def instance(ref, sym, cx, cy, value):
          ' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)',
          f' (uuid "{uid("sym/" + ref)}")',
          f' (property "Reference" "{ref}" (at {fmt(cx)} {fmt(cy - h / 2 - 1.8)} 0) {eff})',
-         f' (property "Value" "{value}" (at {fmt(cx)} {fmt(cy + h / 2 + 1.8)} 0) {eff})',
+         # S1: Wert über das Symbol, sonst liegt er auf der Leitung W3
+         f' (property "Value" "{value}" (at {fmt(cx)} {fmt(cy - h / 2 - 4.0 if ref == "S1" else cy + h / 2 + 1.8)} 0) {eff})',
          f' (property "Footprint" "" (at {fmt(cx)} {fmt(cy)} 0) {eff_h})',
          f' (property "Datasheet" "" (at {fmt(cx)} {fmt(cy)} 0) {eff_h})']
     for i in range(len(pins)):
@@ -134,8 +141,10 @@ WIRES = [
     ("W12", ("X1", "N"), ("T1", "N"), BLUE),
     ("W13", ("X1", "PE"), ("T1", "FG"), GREEN),
     ("W1", ("T1", "+V"), ("F2", "1"), RED),
-    ("W2", ("F2", "2"), ("A2", "VIN"), RED),
+    ("W2a", ("F2", "2"), ("S1", "11"), RED),
+    ("W2b", ("S1", "12"), ("A2", "VIN"), RED),
     ("W3", ("T1", "-V"), ("A2", "GND"), BLACK),
+    ("W6", ("S1", "22"), ("A2", "A0 Abort"), VIOLET),
     ("W4a", ("A2", "1B"), ("M1", "Sp.1 a"), BLACK),
     ("W4b", ("A2", "1A"), ("M1", "Sp.1 b"), BLACK),
     ("W4c", ("A2", "2A"), ("M1", "Sp.2 a"), BLACK),
@@ -147,30 +156,65 @@ WIRES = [
 LABELS = [
     ("w10", 65.0, 62.0, "W10"), ("w11", 100.0, 62.0, "W11"),
     ("w12", 80.0, 67.0, "W12"), ("w13", 80.0, 72.0, "W13"),
-    ("w1", 144.0, 62.0, "W1 rot"), ("w2", 179.0, 62.0, "W2 rot"),
+    ("w1", 144.0, 62.0, "W1 rot"), ("w2a", 179.0, 62.0, "W2a rot"),
+    ("w2b", 225.0, 62.0, "W2b rot"),
     ("w3", 144.0, 67.0, "W3 schwarz"),
-    ("w4", 223.0, 61.5, "W4 Motorkabel"),
-    ("w5", 172.0, 117.5, "W5 USB"),
+    ("w4", 273.0, 61.5, "W4 Motorkabel"),
+    ("w5", 222.0, 117.5, "W5 USB"),
+    ("w6", 225.0, 57.0, "W6 A0"),
+    ("w7", 188.0, 57.0, "W7 5 V"),
+    ("r1", 202.0, 89.0, "R1: A0 nach GND (zieht A0 bei offenem Kontakt auf 0 V)"),
     ("h1", 40.0, 50.0, "230-V-SEITE (Entwurf, Opa prüft und gibt frei)"),
     ("h2", 140.0, 50.0, "24-V-SEITE (rot = +24 V, schwarz = 0 V, 1,0 mm²)"),
     ("h3", 140.0, 108.0, "PC-ANSCHLUSS (Logik; Motorstrom nur über die 24-V-Klemme)"),
-    ("n1", 40.0, 150.0, "Stand 25.10.2026, Entwurf. Quelle: docs/schema/verdrahtung-j2.md"),
+    ("n1", 40.0, 150.0, "Stand 09.12.2026, Entwurf (Not-Aus S1 ergänzt). Quelle: docs/schema/verdrahtung-j2.md"),
     ("n2", 40.0, 154.0, "Netzteil auf 24,0 V einstellen und 115/230-V-Umschalter auf 230 V, bevor das Shield angeschlossen wird."),
     ("n3", 40.0, 158.0, "Motor nie unter Spannung ein- oder ausstecken. Spulenpaare 1A/1B und 2A/2B mit Multimeter bestimmen."),
     ("n4", 40.0, 162.0, "F1 T 3,15 A reicht für den Prüfstand (ca. 30 W), nicht für den ganzen Arm (Netzteil zieht bis 3,4 A)."),
+    ("n5", 40.0, 166.0, "Not-Aus S1 (Sweideer LA155A, 2 Öffner, beide gemessen 09.12.): Kontakt 11-12 trennt +24 V zum Shield."),
+    ("n6", 40.0, 170.0, "Kontakt 21-22 hält A0 (GRBL-Reset) auf 5 V. Pilz gedrückt: Kontakt offen, R1 zieht A0 auf 0 V, GRBL setzt sich zurück und vergisst den Fahrbefehl."),
+    ("n7", 40.0, 174.0, "Der Motor läuft nach dem Entriegeln nicht von selbst weiter. Kabelbruch löst ebenfalls aus. W7 kreuzt W2a, W3 und die R1-Leitungen ohne Verbindung (Knoten nur mit Punkt)."),
+    ("n8", 40.0, 178.0, "Mit dem Octopus später: Kontakt 21-22 als Öffner zwischen GND und PF3 (docs/verdrahtung.md). Belegung A0/5V/GND am Shield vor dem Anschluss prüfen."),
 ]
+
+
+def extra():
+    """Leitungen mit Knickpunkten und Knoten. Rückgabe: (Leitungen, Knoten)."""
+    p21 = pin_xy("S1", "21")
+    p5v = pin_xy("A2", "5V")
+    r1a, r1b = pin_xy("R1", "1"), pin_xy("R1", "2")
+    gnd_y = pin_xy("A2", "GND")[1]
+    a0_y = pin_xy("A2", "A0 Abort")[1]
+    leit = [
+        ("W7", [p21, (185.42, p21[1]), (185.42, p5v[1]), p5v], ORANGE),
+        ("R1a", [r1a, (r1a[0], gnd_y)], VIOLET),
+        ("R1b", [r1b, (r1b[0], a0_y)], VIOLET),
+    ]
+    knoten = [(r1a[0], gnd_y), (r1b[0], a0_y)]
+    return leit, knoten
+
+
+def junction(key, x, y):
+    return (f'(junction (at {fmt(x)} {fmt(y)}) (diameter 0) (color 0 0 0 0) '
+            f'(uuid "{uid("junction/" + key)}"))')
 
 
 def build():
     lines = ['(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")',
-             f'(uuid "{ROOT_UUID}")', '(paper "A4")',
-             '(title_block (title "J2-Prüfstand: Verdrahtung") (date "2026-10-25") (rev "Entwurf")'
+             f'(uuid "{ROOT_UUID}")', '(paper "A3")',
+             '(title_block (title "J2-Prüfstand: Verdrahtung") (date "2026-12-09") (rev "Entwurf 2")'
              ' (comment 1 "24-V-Seite und Motor; 230-V-Seite nur Entwurf"))',
              '(lib_symbols']
     lines += [lib_symbol(s) for s in SYMBOLS]
     lines.append(')')
     for key, a, b, col in WIRES:
         lines.append(wire(key, pin_xy(*a), pin_xy(*b), col))
+    leit, knoten = extra()
+    for key, pts, col in leit:
+        for i in range(len(pts) - 1):
+            lines.append(wire(f"{key}_{i}", pts[i], pts[i + 1], col))
+    for i, (x, y) in enumerate(knoten):
+        lines.append(junction(str(i), x, y))
     for ref, sym, cx, cy, val in PARTS:
         lines.append(instance(ref, sym, cx, cy, val))
     for key, x, y, t in LABELS:

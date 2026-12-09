@@ -15,7 +15,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 8. Dezember 2026
+## Stand: 9. Dezember 2026
+
+**Not-Aus für den Prüfstand:** Der Pilztaster ist ausgemessen (zwei Öffner-Kontaktblöcke), das Gehäuse ist an seine Masse angepasst und als STL neu exportiert. Ein Block trennt die 24 V, der zweite setzt über den Reset-Eingang des Arduino die Steuerung zurück, damit der Motor nach dem Entriegeln nicht von selbst weiterläuft. Schema und Verdrahtungsliste sind nachgeführt ([Liste](docs/schema/verdrahtung-j2.md), [Skizze](docs/schema/notaus-anschluss.png)). Noch ungetestet am Gerät.
+
+### Stand: 8. Dezember 2026
 
 **Basis J1: Passproben bestanden, alle STL fertig:** Die Kaufteile sind da und die meisten Druckteile gedruckt. Beide Passproben für das grosse Lager passen (Sitz Ø 65,2, Zapfen 50,25 mm). Das längere Zahnriemen-Ritzel aus dem J2-Prüfstand ist eingearbeitet, Grundplatte, Drehteller und Spannring sind exportiert. Nebenbei läuft ein Arduino mit GRBL wieder und dreht einen Schrittmotor.
 

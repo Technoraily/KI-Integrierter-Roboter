@@ -12,7 +12,7 @@ Stand 17.10.2026, passend zu `cad/skripte/toleranztest.py` und `cad/skripte/stan
 | 1.2 | `Toleranz_Stehend` (100 × 8 × 42 mm) | `Toleranztest/` | 1 | 24 | stehend, Brim |
 | 1.3 | `Passzapfen` (Ø 10 mm) | `Toleranztest/` | 1 | 2 | Bund unten |
 | 1.4 | `Endschalter_Halter` | `Standardteile/` | 1 zum Testen, später 1 je Achse (8: J1–J6, Schiene 2) | 17 | Fuss unten |
-| 1.6 | `NotAus_Gehaeuse` (66 × 66 × 61 mm plus Ohren) | `NotAus/` | 1 | 69 | Boden unten, offen |
+| 1.6 | `NotAus_Gehaeuse` (66 × 66 × 63 mm plus Ohren, Innentiefe 60; Stand 09.12.2026, STL neu erzeugt) | `NotAus/` | 1 | 69 | Boden unten, offen |
 | 1.7 | `NotAus_Deckel` (66 × 66 × 4 mm) | `NotAus/` | 1 | 16 | flach |
 | 1.5 | `Kabelhalter` | `Standardteile/` | 4 zum Testen, später ca. 1 je Gelenk | 2 | flach |
 
@@ -47,7 +47,7 @@ Druckeinstellungen vollständig in `cad/export/stl/Toleranztest/`, `Standardteil
 | Pos. | Teil | Menge | Status |
 |---|---|---|---|
 | 3.1 | Mikroschalter KW11-3Z oder KW12-3 (Hebel, 3 Pins) | 1 zum Testen, später 8 | offen |
-| 3.2 | Not-Aus-Pilztaster Ø 22 mm, 1 Öffner + 1 Schliesser (Typ LAY37 / XB2), Pilz Ø 40 mm | 1 | offen |
+| 3.2 | Not-Aus-Pilztaster Sweideer LA155A, 2 Öffner, Gewinde Ø 21,4, Haltering Ø 28,8, Pilz Ø 38,6, Gewinde 11,4 lang (gemessen 09.12.2026) | 1 | da |
 
 Suchbegriff: «KW12-3 Mikroschalter 3 Pin» (AliExpress, ca. CHF 0,30–0,60 je Stück). **Vor dem Druck des Halters den Lochabstand der Schalterbohrungen am gekauften Teil messen** und `SW_LOCH` in `standardteile.py` anpassen (Startwert 9,5 mm).
 
@@ -70,5 +70,5 @@ PLA ca. 130 g gesamt (alle Teile, Testmenge).
 
 - Mikroschalter KW12-3 (Test: 1 Stück; Bedarf später 8 Stück), unter CHF 5 inkl. Versand.
 - Falls nicht vorhanden: Einschmelzgewinde M3 und M4 (Testsatz), Kugellager 608 (3 Stück).
-- Not-Aus-Pilztaster 22 mm (ca. CHF 4–8). **Vor dem Druck die Gesamttiefe hinter der Lochplatte messen** (Kontaktblöcke, Startwert 58 mm Innentiefe in `notaus.py`).
+- Not-Aus-Pilztaster 22 mm (ca. CHF 4–8). Tiefe gemessen am 09.12.2026 (49 mm ab Gewindeanfang, Innentiefe jetzt 60 mm in `notaus.py`).
 - Kein Kauf nötig, bevor die Passungen gemessen sind.
