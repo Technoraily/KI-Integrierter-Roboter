@@ -7,6 +7,7 @@
   - Paket (Z72, Scheibe R, 2 × 608, Rohr, Distanzring 1,8 mit Fett) gerade von oben, bei J2 = +20°; Spiel mit Passscheiben 8 × 12 auf der Kernspitze. Einbau im Prüfskript (Abschnitt 5): frei.
   - Ausserdem: Polster r 53,5, Lippe Dose, 2 Ösen, Passlöcher Ø 3,2, Nockenbahn r 55…61, Motorkabel J3 durch Loch Ø 6 unter dem Querjoch, Montagefolge (Kern J3 vor Platte L anschrauben).
   - Alle Prüfungen frei, 11 Druckteile 1 Körper stützfrei; Säulen-STL Platte_L neu.
+- **STL + Druckeinstellungen Oberarm** in cad/export/stl/Oberarm_J3/ (Drucklage, 13 Dateien, je 1 Körper; oberarm_j3_stl.py). Projektseite index.md nachgeführt.
 - **Testteil Uhrfeder** gezeichnet (testteil_uhrfeder.py): Grundplatte mit Kern, Dose J2/J3 auf 608, Skala; STL + Druckeinstellungen in cad/export/stl/Testteil_Uhrfeder/. Zuerst drucken.
 - **Unterarm 240 mm** umgesetzt (Software, App-Tests 97/97). Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Basis J1 fertig (8/10); Nabe + Anschlagring neu – Nutzer druckt neu. Not-Aus Block 2 ungetestet.
@@ -17,12 +18,12 @@
 ## Offen
 - Offen aus R3: zweites Testteil (Platte mit Loch + Kassette) nach dem Bandtest; Klemmscheibe links evtl. Stellring.
 - App 3D-Modell/Kollisionsboxen noch Unterarm 190.
-- Nutzer: Testteil Uhrfeder drucken + Hub/Reibung melden. Claude: STL Oberarm, Druckeinstellungen, Anleitung; Schale mit Buckel.
+- Nutzer: Testteil Uhrfeder drucken + Hub/Reibung melden. Claude: Anleitung; Schale mit Buckel.
 - Bestand erfragen: KW11, M2 × 12 + Muttern, Kabelbinder, M3 × 12, Passscheiben 8 × 12, O-Ringe 5 × 2 (8 + Reserve), 608, Einsätze, Motor 17CS04A.
 - USB im Band ungeprüft. Bremse J3 nach Rücklauftest.
 - **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen, Not-Aus Block 2 messen, Sperrholz kaufen.
 ## Nächster Schritt
-STL Oberarm + Druckeinstellungen (Oberarm-Ordner), dann Bauanleitung; Nutzer druckt Testteil Uhrfeder.
+Nutzer druckt Testteil Uhrfeder und meldet Hub/Reibung/Litzen. Claude: Bauanleitung Oberarm (Artefakt), danach Schale mit Buckel.
 ## Dateien
 cad/skripte/oberarm_j3.py, kw11_kern_j2.py, oberarm_j3_geruest_pruefung.py, oberarm_j3_ueberhang.py, saeule_j2.py, testteil_uhrfeder.py; docs/oberarm-j3.md, docs/reviews/2026-12-10-oberarm-j3.md.
 Fusion (Untitled): basis_j1, arm_gestaltung_v4, saeule_j2 (+ saeule_j2_schalen), oberarm_j3. Jeder execute_code-Aufruf hat eigenen Namensraum: saeule_j2 + schalen + stl in EINEM Aufruf; oberarm: `W2 = 0.0; W3 = 0.0; exec(...)`, Timeout 600.

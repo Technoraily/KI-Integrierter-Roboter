@@ -23,7 +23,7 @@ Stand 10.12.2026 (Gutachten R1 6/10 eingearbeitet, siehe `docs/reviews/2026-12-1
 
 ## 1 Druckteile
 
-Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, **Stützen aus**, kein Brim (ausser Motorkeil). Alle Teile ohne Stützen geprüft (`oberarm_j3_ueberhang.py`, 10.12.): nur kurze Brücken (Zahnlücken 3 mm, Lochdecken Ø 4, Tasche im Kern ca. 8 mm) und Tropfenlöcher mit 45°-Spitze. Gramm geschätzt aus dem CAD-Volumen. **STL folgen nach dem Gutachten** (`cad/export/stl/Oberarm_J3/`).
+Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, **Stützen aus**, kein Brim (ausser Motorkeil). Alle Teile ohne Stützen geprüft (`oberarm_j3_ueberhang.py`, 10.12.): nur kurze Brücken (Zahnlücken 3 mm, Lochdecken Ø 4, Tasche im Kern ca. 8 mm) und Tropfenlöcher mit 45°-Spitze. Gramm geschätzt aus dem CAD-Volumen. **STL in Drucklage** in `cad/export/stl/Oberarm_J3/` (10.12., `oberarm_j3_stl.py`, je 1 Körper), Einstellungen dort in `Druckeinstellungen.md`. Säulenplatten und Oberarm-Platten heissen dort `Platte_R_Oberarm` / `Platte_L_Oberarm`.
 
 **Entscheid Nutzer 10.12. (Gutachten R1 W5):** PETG nur für die Platte R (Motor J3 sitzt darauf, Wärme bis ca. 50 °C) und die Kopien aus der Säule (Z80, Motorkeile). Z72, Gelenkscheibe R und Platte L in **PLA** (Lochleibung 9,3 MPa, PLA hält ca. 50 MPa).
 

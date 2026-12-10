@@ -15,7 +15,18 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 9. Dezember 2026
+## Stand: 10. Dezember 2026
+
+**Oberarm J3: Gerüst fertig zum Drucken (Gutachten nach 3 Runden 8/10).** Die STL liegen in Drucklage bereit, mit Stückliste und Druckeinstellungen.
+
+- **Uhrfeder J2 als Kassette:** Der Kern der Kabel-Uhrfeder an der Schulter wird von aussen durch ein Loch in die Säule gesteckt und angeschraubt, wie die Wickelfeder im Lenkrad eines Autos. So kann man den Oberarm von oben einsetzen und die Litzen danach seitlich einlegen. Die Einbaubewegung prüft das CAD jedes Mal mit.
+- **Unterarm 240 mm** (vorher 190): Reichweite jetzt 500 mm. Die Lastrechnung reicht noch (Sicherheit J2 ca. 1,6, J3 ca. 2,0 bei 1 kg Nutzlast).
+- **Endschalter J2 und J3** sind eingebaut, auch an der Säule, ohne Kollision. Kabelweg des J3-Motors und Zugentlastungen festgelegt.
+- **Testteil Uhrfeder:** Kern und Dose in Originalgrösse zum Drehen von Hand. Es wird zuerst gedruckt, damit Hub und Reibung des Kabelbands gemessen sind, bevor die grossen Teile kommen.
+
+![Testteil Uhrfeder: Grundplatte mit Kern und Dose auf einem Kugellager](cad/renders/testteil_uhrfeder.png)
+
+### Stand: 9. Dezember 2026
 
 **Oberarm J3: Das tragende Gerüst steht.**
 
@@ -121,7 +132,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Bauraum und Entscheide fertig, Gerüst mit Kabel-Uhrfeder geprüft (09.12.), Endschalter J2/J3 als Entwurf (J2 noch mit Kabelkanal abstimmen), Schale/STL folgen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Gerüst mit Kabel-Uhrfeder und Endschaltern fertig, Gutachten 8/10, STL + Stückliste + Druckeinstellungen (10.12.); zuerst Testteil Uhrfeder; Schale und Bauanleitung folgen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
