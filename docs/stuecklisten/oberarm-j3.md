@@ -3,7 +3,7 @@
 Stand 10.12.2026 (Gutachten R1 6/10 eingearbeitet, siehe `docs/reviews/2026-12-10-oberarm-j3.md`), passend zum CAD `cad/skripte/oberarm_j3.py` und `kw11_kern_j2.py`. Beschreibung: [oberarm-j3.md](../oberarm-j3.md). Die Stückzahlen sind gegen das Skript gezählt (Listen `W_SCHRAUBEN_FUSS` 4, `W_SCHRAUBEN_FUSS_L` 3, `QJ_SCHRAUBEN` 3 je Seite, 6 Einsätze r 25 in der Z72, `W_KERN_J3["schrauben"]` 2, Stifte Kern J2 2, Motor 4 Langlöcher, Anschlag J3 je Seite 1).
 
 **Nicht in dieser Liste:**
-- Säulenplatte L mit Schlitz, Einsätzen für den Kabelkern J2, Endschalter J2 und Kabelbinder: in `saeule-j2.md`. J2-Achse ebenfalls dort.
+- Säulenplatte L mit Loch Ø 32,5 und 3 Einsätzen für die Kern-Kassette J2, Endschalter J2 und Kabelbinder: in `saeule-j2.md`. J2-Achse ebenfalls dort.
 - Unterarm-Fuss mit den Armlagern J3 (2 × 608), Nockenbahn J3 und Kabeldose J3: kommt mit dem Unterarm.
 - Schale des Oberarms (mit Motor-Buckel) und ihre Magnete: folgt.
 

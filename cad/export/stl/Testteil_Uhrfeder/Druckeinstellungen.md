@@ -19,6 +19,7 @@ Drucker BambuLab A1, Düse 0,4, Basis «0.20mm Standard @BBL A1». Material PLA 
 ## Ablauf
 1. Inneres Bandende in die Tasche des Kerns, die Litzen unten durch die Platte in die Rille, mit dem Kabelbinder durch die 2 Schlitze festbinden (Klemmsteg).
 2. Band locker um den Kern wickeln, äusseres Ende durch den Bandaustritt der Dose, mit dem zweiten Kabelbinder an der Öse aussen festbinden.
-3. Dose mit dem 608 auf den Zapfen setzen. Zeiger auf die Mitte stellen.
-4. Dose langsam in beide Richtungen drehen, bis das Band am Kern bzw. an der Dosenwand ganz anliegt. Winkel an der Skala ablesen (Striche alle 30°, 0° lang).
-5. **Melden:** Hub gesamt in Grad (Ziel J2 ≥ 140° + Reserve, gerechnet ca. 309°; J3 ≥ 245°, gerechnet ca. 379°), ob das Band irgendwo klemmt oder nach oben herausdrückt, wie schwer es dreht, und ob 37 Litzen durch die Tasche passen.
+3. Dose mit dem 608 auf den Zapfen setzen. Das Band so wickeln, dass es bei **Zeiger auf 0°** (langer Strich) halb zwischen Kern und Dose liegt: 0° entspricht im Arm J2 = +20° bzw. der Mitte von J3.
+4. **Reibung:** Kofferwaage mit einer Schnur am Zeiger (r ca. 42) einhängen, Kraft beim langsamen Drehen ablesen (Drehmoment = Kraft × 0,042 m). Grenze: unter ca. 5 N (0,2 Nm), das ist weniger als 1 % des Moments am Gelenk (Motor 0,64 Nm × 72).
+5. Dose langsam in beide Richtungen drehen, bis das Band am Kern bzw. an der Dosenwand ganz anliegt. Winkel an der Skala ablesen (Striche alle 30°, 0° lang).
+6. **Melden:** Hub gesamt in Grad (Ziel J2 ≥ 140° + Reserve, gerechnet ca. 309°; J3 ≥ 245°, gerechnet ca. 379°), ob das Band irgendwo klemmt oder nach oben herausdrückt, wie schwer es dreht, und ob 37 Litzen durch die Tasche passen.

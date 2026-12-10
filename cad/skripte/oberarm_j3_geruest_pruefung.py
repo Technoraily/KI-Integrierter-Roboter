@@ -193,6 +193,10 @@ SCHALTER_K = [(b.name, tbm.copy(b)) for b in kj2.bRepBodies if not b.name.starts
 if _aend:
     SCHALTER_K += [(b.name, tbm.copy(b)) for b in _aend.bRepBodies if b.name.startswith("Zusatz_")]
 FEST_FEST = paare(SCHALTER_K, SAEULE_K)
+# Gutachten R3 Befund 4: Kassette, Schrauben, Klemmscheibe und Bündel J2 auch gegen die echten Schalen der Säule
+# (Saeule_J2_Schalen; Schulter_V6 ist nur ein gefüllter Formplatzhalter, dort zählt nur der Hautabstand unten)
+_sch = _occ("Saeule_J2_Schalen")
+FEST_FEST += paare(SCHALTER_K, [(b.name, tbm.copy(b)) for b in (_sch.bRepBodies if _sch else [])])
 HAUT = None
 _v6 = _occ("Schulter_V6")
 _sl = [b for b in _v6.bRepBodies if b.name == "Wange_Schale_L"] if _v6 else []

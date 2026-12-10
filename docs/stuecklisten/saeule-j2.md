@@ -1,8 +1,8 @@
 # Vollständige Stückliste: Säule J2 (Schulter V6)
 
-Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
+Stand 10.12.2026 (Gutachten R2–R4 Säule; Kassette J2 nach Gutachten Oberarm R2/R3), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
 
-**Nicht in dieser Liste** (kommen mit dem Oberarm, `stuecklisten/oberarm-j3.md`): Scheibe 5M Z72 mit Armlagern und Kabeldose, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Kabelkern J2 (Kassette) mit 3 × M3 × 12 und Klemmscheibe. **Neu hier (10.12.):** Endschalter J2 an der Platte L (Pos. 3.12, 4.5) und Kabelbinder am Schlitz (3.13).
+**Nicht in dieser Liste** (kommen mit dem Oberarm, `stuecklisten/oberarm-j3.md`): Scheibe 5M Z72 mit Armlagern und Kabeldose, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Kabelkern J2 (Kassette) mit 3 × M3 × 12 und Klemmscheibe. **Neu hier (10.12.):** Endschalter J2 an der Platte L (Pos. 3.12, 4.5) und Kabelbinder neben dem Loch der Kassette (3.13).
 
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen. Preise sind Schätzungen, keine geprüften Angebote.
 
@@ -36,7 +36,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
 | 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
 | 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4/4 | 20 % Gyroid | keine | flach | 1 Magnet |
-| 1.11 | ~~Uhrfeder_Kern_Basis~~ **nicht drucken** (Schleifring statt Uhrfeder, Gutachten R1 K1) | 0 | – | – | – | – | – | – | – | – |
+| 1.11 | ~~Uhrfeder_Kern_Basis~~ **nicht drucken** (alte Idee; die Uhrfeder J2 ist jetzt die Kern-Kassette im Oberarm, `stuecklisten/oberarm-j3.md`) | 0 | – | – | – | – | – | – | – | – |
 | 1.12 | Deckel_Rinne_Boden | 1 | PLA grau | 2 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
 | 1.13 | Kabelkanal_Wange | 1 | PLA grau | 6 | 3 | 4/4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
 | 1.14 | Deckel_Kabelkanal_Wange | 1 | PLA grau | 3 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
@@ -54,7 +54,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 2 | Welle Z in den Lagerschiebern | `608ZZ bearing` | 2 | da |
 | 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J2-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
 | 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10, PTFE-beschichtet) | 1 | Doppelrad aussen, im 3M-Teil | `SF-1 0810 bushing 8x10x10` | 2 (10 Stk.) | offen |
-| 2.4 | Silberstahl Ø 8 h9, **129 mm** (10.12.: links 4 mm kürzer, Nabe L entfällt) | 1 | J2-Achse (fest). Links **Fläche 0,5 mm tief, 20 mm lang feilen** (für die D-Bohrung der Kern-Kassette J2, wie Welle Z) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
+| 2.4 | Silberstahl Ø 8 h6, **129 mm** (10.12.: links 4 mm kürzer, Nabe L entfällt) | 1 | J2-Achse (fest). Links **Fläche 0,5 mm tief, 20 mm lang feilen** (für die D-Bohrung der Kern-Kassette J2, wie Welle Z) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
 | 2.5 | D-Welle Ø 8 (Abflachung 0,5 mm), **124 mm** (links 2 mm Überstand für die Klemmscheibe) | 1 | Welle Z | `D shaft 8mm` oder Silberstahl Ø 8 + Fläche 0,5 mm feilen | 5 | offen |
 | 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8 | 3 (+2 Reserve, nur einmal verwendbar) | J2-Achse rechts 1 (2,1 mm Welle dahinter) und **links 1 auf dem Flansch der Kern-Kassette** (10.12.), Welle Z links 1. **An der Z80 keine mehr** (R2 W-neu 6: Gewindestift) | `Klemmscheibe 8 mm Starlock` | 2 | offen |
 | 2.6a | Anlaufscheibe 8 × 14 × 0,5 (Messing oder PTFE) | 1 | zwischen Doppelrad und Klemmscheibe (Klemmscheibe steht still, Rad dreht) | `Passscheibe 8x14x0,5` | 1 | offen |
@@ -77,7 +77,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 3.5 | M3 × 8, Zylinderkopf | 1 | Riemenschutz oben ins Querjoch | da (Sortiment) |
 | 3.6 | M3 × 10, Zylinderkopf | 8 | Kabelkanal an Platte L 2, **Querjoch durch die Platten 2** (versenkt), **Füsse von unten 4** (mit Scheibe; R2: 5,5 mm im Einsatz statt 3,5) | da (Sortiment) |
 | 3.6a | M3 × 8 **oder** M3 × 10, Zylinderkopf | 2 | **Motor an Platte R** (versenkt Ø 7,8, mit Scheibe). **Standard M3 × 8** (3 mm im Motor, passt bei jeder Gewindetiefe ab 4,5 mm; vergleichbare Datenblätter: «M3 Tiefe 4,5 min»). Hat der gekaufte 17HS24-2104D 6 mm oder mehr, M3 × 10 nehmen (5 mm Eingriff). Gemessen 05.12. am vorhandenen 17CS04A-170E: ca. 7 mm (anderer Motor) | da (Sortiment) |
-| 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (Schleifring statt Uhrfeder) | – |
+| 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (alte Idee; Kassette J2 mit 3 × M3 × 12 steht in der Oberarm-Liste) | – |
 | 3.8 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5). R1 W3: Bock jetzt 10 mm hoch, darum 20 statt 16 mm | offen (ca. CHF 1; die vorhandenen M3 × 16 sind zu kurz) |
 | 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (in der Mutter, Inbus 1,5 mit dem langen Schenkel durch das Fenster). Suchbegriff `Gewindestift M3x8 Innensechskant ISO 4026` | offen (Nutzer 05.12.: nicht vorhanden, kaufen, ca. CHF 0.50) |
 | 3.9 | ~~Gewindestift M3 × 6~~ | 0 | entfällt (10.12.): die J2-Achse wird jetzt von der D-Bohrung der Kern-Kassette gegen Drehen gehalten | da (bleibt Reserve) |

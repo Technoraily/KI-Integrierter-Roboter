@@ -115,7 +115,7 @@ Enden des Bandes:
 - Prüfung: Ein Platzhalter des Bündels (10 × 10 mm) bleibt im ganzen J2-Bereich frei.
 
 **Säulenplatte L** (10.12. in `saeule_j2.py` übernommen, Masse und Werkzeuge gemeinsam in `kw11_kern_j2.py`; J2 war noch nicht gedruckt):
-- Loch Ø 32,5 für die Kern-Kassette (Nabe L entfällt) und 3 Einsätze M3 von aussen bei r 24 (25°, 115°, 295°). Der Flansch der Kassette ist beim Bündel (165…245°) ausgespart, die Tasche zeigt zum Kabelkanal der Wange (205°).
+- Loch Ø 32,5 für die Kern-Kassette (Nabe L entfällt) und 3 Einsätze M3 von aussen bei r 24 (45°, 115°, 295°). Der Flansch der Kassette ist beim Bündel (165…245°) ausgespart und vorn bei x +25,5 flach (Wangenschale), die Tasche zeigt zum Kabelkanal der Wange (205°).
 - Fenster und Wand für den Endschalter J2 (Löcher M2 als Tropfen).
 - **Kabelweg J2:** Das Bündel kommt oben aus dem Wangenkanal (x −46,5 / z 178), läuft frei (Ø 10) schräg zur Platte und liegt die letzten 18 mm flach (10 × 4,8) aussen auf der Platte bis in den Schlitz. Prüfkörper `Kabel_Platzhalter_J2_Saeule`: berührt nichts, im ganzen J2-Schwenk frei, 5 mm Luft zur Anschlagschraube M5, 8 mm zur Wangenschale. Bild `cad/renders/saeule_platte_l_kabel_j2.png`.
 - **Zugentlastung:** Kabelbinder-Öse aussen auf der Platte neben dem Bündel (r 22, Tunnel 4 × 1,8, mitgedruckt). Der Binder geht durch den Tunnel und um das Bündel.
@@ -126,7 +126,7 @@ Risiken:
 - Die Reibung des Bandes ist unbekannt.
 - Darum zuerst ein **Testteil** (`testteil_uhrfeder.py`, Bilder `cad/renders/testteil_uhrfeder.png` und `testteil_uhrfeder_kern.png`): Grundplatte mit Kern r 16 (Tasche wie Kassette J2, Rille und Kabelbinder-Schlitze unten = Klemmsteg für das innere Bandende, Gutachten R2 N9), Dose J2 (r 37) oder J3 (r 40) auf einem 608, Fenster im Boden, Zeiger und Skala alle 30°. Von Hand drehen und den Hub ablesen.
 
-**Kabelweg Motor J3 und Endschalter J3** (Gutachten klein 8, 10.12.): Das Motorkabel (4 Adern) geht vom hinteren Motordeckel innen schräg unter dem Querjoch durch zum **Loch Ø 6** in der Platte L (x −14 / z 272, ringsum ≥ 3,5 mm Material), aussen kurz hoch und über der Öse r 70 ins Bündel. Prüfkörper `Kabel_Platzhalter_Motor_J3`: 1,3 mm Luft zum Querjoch, berührt sonst nichts. Der Stecker am Motor wird nach dem Durchfädeln aufgesteckt. Der Endschalter J3 sitzt schon aussen, seine 2 Adern gehen direkt ins Bündel.
+**Kabelweg Motor J3 und Endschalter J3** (Gutachten klein 8, 10.12.): Das Motorkabel (4 Adern) geht vom hinteren Motordeckel innen schräg unter dem Querjoch durch zum **Loch Ø 6** in der Platte L (x −14 / z 272, ringsum ≥ 3,5 mm Material), aussen kurz hoch und über der Öse r 70 ins Bündel. Prüfkörper `Kabel_Platzhalter_Motor_J3`: 1,3 mm Luft zum Querjoch, berührt sonst nichts. Das Kabel wird vor dem Crimpen des Steckers durchgezogen (ein JST-Stecker passt nicht durch Ø 6, Gutachten R3). Der Endschalter J3 sitzt schon aussen, seine 2 Adern gehen direkt ins Bündel.
 
 ## Prüfungen
 
@@ -185,7 +185,7 @@ Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → 
 1. Einsätze einschmelzen (Z72 9, Platten, Querjoch; Säulenplatte L 3 von aussen für die Kassette). Fläche an der J2-Achse feilen (0,5 tief, 20 lang).
 2. **Paket ausserhalb der Säule**: 608 in die Z72, 5M-Riemen und Riemenschutz auf, Innenrohr, Gelenkscheibe R mit 608; 6 × M3 × 20 handfest, Stab Ø 8 durch beide Lager, dann über Kreuz anziehen (später kein Zugang mehr). Distanzring J2 (1,8) mit Fett an den Innenring des rechten Lagers kleben.
 3. Uhrfeder J2: Band in die Dose legen (aussen durch den Bandaustritt, Kabelbinder an der Öse); das innere Ende kommt in Schritt 4 in die Tasche der Kassette. Zuerst am **Testteil Uhrfeder** üben.
-4. Arm auf J2 = +20° (Mitte des Bereichs, Marken auf Z72 und Säulenplatte L), Paket **gerade von oben** in die Säule senken. Kern-Kassette J2 von aussen einschieben (Litzen seitlich in die Tasche, inneres Bandende in die Tasche, 3 × M3 × 12), Achse J2 durch die D-Bohrung, Klemmscheibe. Danach Parkanschlag M5 und Endschalter J2 (siehe `saeule-j2.md`, Schritt 8–9a).
+4. Arm auf J2 = +20° (Mitte des Bereichs, Marken auf Z72 und Säulenplatte L), Paket **gerade von oben** in die Säule senken. **Zuerst die Achse J2** von links durch das leere Loch Ø 32,5 (Fläche auf 25°), **dann** die Kern-Kassette über das gefeilte Ende schieben (Litzen seitlich in die Tasche, inneres Bandende in die Tasche, 3 × M3 × 12), Klemmscheibe. Danach Parkanschlag M5 und Endschalter J2 (siehe `saeule-j2.md`, Schritt 8–9a).
 5. J3 vormontieren an der **Platte R**: Motor J3, Riemen 3M/GT2, Z80 auf der Welle, Lager J3 (Zugang unter der Z80 nur jetzt).
 6. Querjoch an die Platte R (3 × M3 × 10), Platte R an die Polster der **Gelenkscheibe R** (4 × M3 × 10, Passlöcher).
 7. Unterarm-Fuss mit Uhrfeder-Band J3 (in der Dose) auf die Achse J3, danach Anschlag M5 J3 mit 2 O-Ringen.

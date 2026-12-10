@@ -9,13 +9,13 @@ YP, TP = Y_PLATTE, T_PLATTE
 UNION = adsk.fusion.BooleanTypes.UnionBooleanType
 DIFF = adsk.fusion.BooleanTypes.DifferenceBooleanType
 
-W_KERN_J2 = dict(schrauben=(25.0, 115.0, 295.0), tasche=205.0, kassette=True)   # Tasche zeigt zum Kabelkanal der Wange
+W_KERN_J2 = dict(schrauben=(45.0, 115.0, 295.0), tasche=205.0, kassette=True)   # Tasche zeigt zum Kabelkanal der Wange
 # Gutachten Oberarm R1 K1 / R2 (10.12.): Kern J2 als Einsteck-Kassette VON AUSSEN (wie die Wickelfeder im Lenkrad):
 # Säulenplatte L mit Loch Ø 32,5; der Kern geht nach dem Oberarm-Paket durch das Loch in die Dose, Litzen seitlich in
 # die offene Tasche gelegt. Flansch aussen (C-Form, frei beim Bündel 165..245°), 3 x M3 x 12 bei r 24 in Einsätze der
 # Platte (von aussen). Die Achse J2 hat eine gefeilte Fläche (0,5 tief), der Kern eine D-Bohrung (ersetzt Nabe L und
-# Gewindestift); aussen hält eine Klemmscheibe die Achse.
-KASSETTE = dict(r_loch=16.25, r_flansch=29.0, t_flansch=6.0, r_schr=24.0, frei=(165.0, 245.0), w_flach=25.0, flach=3.6)
+# Gewindestift); aussen hält eine Klemmscheibe die Achse. Flansch vorn bei x +25,5 flach (Wangenschale L, Gutachten R3).
+KASSETTE = dict(r_loch=16.25, r_flansch=29.5, t_flansch=6.0, r_schr=24.0, x_vorn=25.5, frei=(165.0, 245.0), w_flach=25.0, flach=3.6)
 W_KERN_J3 = dict(schrauben=(0.0, 180.0), tasche=270.0)      # Tasche zeigt zu J2 (Kabel aussen auf Platte L)
 R_TASCHE, W_TASCHE = (9.0, 16.5), 27.0             # Tasche im Kern r 9..16 (aussen offen), +-27°
 R_SCHLITZ = (11.5, 16.5)                           # Schlitz in der Platte (innen davon die Nabe r 11 aussen)
@@ -103,6 +103,9 @@ def platte_l_j2_werkzeug(c):
     """Alles, was aus der Säulenplatte L (y -35..-43) entfernt wird: Loch Ø 32,5 für die Kern-Kassette (nimmt auch
     die alte Nabe L weg), 3 Löcher Ø 4 x 6,5 von aussen für die Einsätze des Flanschs, Fenster des Endschalters J2."""
     k = zyl_y(*c, -YP + 0.5, -(YP + TP) - 13.0, KASSETTE["r_loch"])
+    # Gutachten Oberarm R3: Lochkante aussen 0,8 x 45° (Litzen schaben beim Einschieben nicht an der Kante)
+    tbm.booleanOperation(k, tbm.createCylinderOrCone(P(c[0], -(YP + TP) - 0.01, c[1]), (KASSETTE["r_loch"] + 0.81) * MM,
+                                                     P(c[0], -(YP + TP) + 0.8, c[1]), KASSETTE["r_loch"] * MM), UNION)
     for w in W_KERN_J2["schrauben"]:
         tbm.booleanOperation(k, zyl_y(*armpunkt(c, KASSETTE["r_schr"], w), -(YP + TP) - 0.5, -(YP + TP) + 6.5, 2.0), UNION)
     tbm.booleanOperation(k, schalter_fenster(c, W_SCHALTER_J2), UNION)

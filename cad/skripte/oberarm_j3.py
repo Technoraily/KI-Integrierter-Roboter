@@ -380,6 +380,7 @@ def kabelkern(c, w):
         tbm.booleanOperation(k, zyl_y(*c, -YP + 0.02, -(YP + TP), R_KERN), UNION)              # Zapfen im Loch der Platte
         fl = zyl_y(*c, -(YP + TP) + 0.01, ya, ka["r_flansch"])
         tbm.booleanOperation(fl, sektor(c, 10.0, ka["r_flansch"] + 1.0, ka["frei"][0], ka["frei"][1], ya - 1, -(YP + TP) + 1, 8), DIFF)
+        tbm.booleanOperation(fl, quader(c[0] + ka["x_vorn"], c[0] + 60, ya - 1, -(YP + TP) + 1, c[1] - 60, c[1] + 60), DIFF)
         tbm.booleanOperation(k, fl, UNION)
         tbm.booleanOperation(k, zyl_y(*c, -(YP + TP) - 0.01, ya, R_KERN), UNION)              # Kern auch beim Bündel bis aussen
         for ws in w["schrauben"]:      # M3 x 12 von aussen, Kopf liegt auf dem Flansch
