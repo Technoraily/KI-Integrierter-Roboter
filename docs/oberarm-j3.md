@@ -152,6 +152,19 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 | Steifigkeit J3 | gleiche Riemen und Achsabstände wie J2 (gemessen ca. 17 Nm/°) | 5,4 Nm → ca. 0,3° → 1,4 mm am Flansch (250 mm), Ausgleich in der Software wie J2 |
 | Halten ohne Strom | Motor kleiner als an J2 (dort fällt der Arm ohne Strom ab 6,6 Nm) | J3 fällt mit 1 kg vermutlich ab, darum **Rücklauftest** am ersten Aufbau, danach Entscheid Bremse |
 
+### Arm länger? (Idee Nutzer 09.12., gerechnet 10.12., noch kein Entscheid)
+
+`software/roboterarm/lastrechnung.py` mit geänderten Längen; Masse von Struktur und Verkleidung mit der Länge hochgerechnet. Sicherheit (Soll ≥ 1,5) mit 1 kg / 0,5 kg im ganzen Arbeitsraum:
+
+| Variante | Reichweite Flansch | J2 | J3 |
+|---|---|---|---|
+| heute: Oberarm 200, Unterarm 190 | 449 mm | 1,73 / 2,2 | 2,42 / 3,45 |
+| **Unterarm 240** | 499 mm | **1,58** / 2,0 | **2,05** / 2,9 |
+| Oberarm 250 + Unterarm 240 | 549 mm | 1,39 / 1,75 (zu knapp bei 1 kg) | 2,05 / 2,9 |
+| Unterarm 290 | 549 mm | 1,45 / 1,84 (zu knapp bei 1 kg) | 1,76 / 2,5 |
+
+Folge: +50 mm am Unterarm geht **ohne Änderung am Oberarm** (der Unterarm ist noch nicht gezeichnet). Mehr geht nur mit 0,5 kg Nutzlast oder mehr Untersetzung an J2.
+
 ## Vorgabe Unterarm-Fuss (für die nächste Baugruppe)
 
 - Gabel. Die Mitte (|y| < 14,5) muss bis **r 76 um J3** frei bleiben, dort läuft der 5M-Riemen.
