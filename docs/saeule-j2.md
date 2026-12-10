@@ -45,8 +45,13 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 5. **Querjoch** von oben zwischen die Platten, je 1 × M3 × 10 von aussen in die Senkung der Platten.
 6. **Säule auf den Teller:** Zentrierring in die Nabe setzen (Kabel durch die Mitte, siehe Schleifring), dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
 7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 20 von unten nur ansetzen, Schieber **ganz oben**.
-8. **Oberarm-Paket** (folgt mit dem Oberarm): Scheibe 5M Z72, 5M-Riemen und Riemenschutz **ausserhalb zusammenstecken** (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben) und als Paket von oben zwischen die Platten setzen. Danach die Seitenscheiben des Oberarms einzeln anschrauben. Vorgabe Oberarm.
-9. **J2-Achse von links** durch Nabe L, Platte L, Oberarm, Platte R. Gewindestift M3 × 6 in der Nabe L eindrehen, bis er auf der Achse ansteht (ca. 1 mm versenkt).
+8. **Oberarm-Paket** (Gutachten Oberarm R1 K1, im CAD als Bewegung geprüft 10.12.): **ausserhalb der Säule** vormontieren:
+   - Z72 mit Kabeldose: 608 in die Nabe, 5M-Riemen und Riemenschutz auf den Zahnkranz (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben).
+   - Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen. Die 6 × M3 × 20 **erst handfest**, dann einen Ø-8-Stab (oder die J2-Achse) durch beide Lager stecken, damit die Lager fluchten, und dann über Kreuz anziehen (Gutachten W3). **Später kommt man nicht mehr an diese Schrauben** (sie liegen hinter der Säulenplatte R).
+   - Kabelkern J2 mit den 2 eingepressten Zylinderstiften 3 × 8 in die Dose legen, das Band ist schon gewickelt (Testteil Uhrfeder). Mit Klebeband sichern.
+   - Paket **1,5 mm nach rechts versetzt** (an der Säulenplatte R entlang) von oben zwischen die Platten senken, dann nach links schieben, bis die Stifte in die Löcher der Platte L fallen. Klebeband ab.
+   - Die **Anschlagschrauben M5** (Parkanschlag) und der **Endschalter J2** (KW11 durch das Fenster von aussen, 2 × M2 × 12) kommen erst jetzt, vorher stehen sie im Weg.
+9. **J2-Achse von links** durch Nabe L, Platte L, Kern, Oberarm, Platte R; vorher den Distanzring (passende Dicke aus 1,8 / 2,0 / 2,2, Spiel ≈ 0) rechts zwischen Lager und Platte R einlegen. Gewindestift M3 × 6 in der Nabe L eindrehen, bis er auf der Achse ansteht (ca. 1 mm versenkt).
 10. **Doppelrad** (ohne Riemen) aussen auf die Achse. **Anlaufscheibe und Klemmscheibe noch nicht** (der 3M-Riemen muss darüber).
 11. **GT2-Riemen:** um das Motorritzel legen und von aussen axial auf die Z72 schieben (das Doppelrad hat aussen keinen Bord). Motor steht dabei ganz vorn (+1): mit 326 bleiben 2 mm Riemenlänge Luft, mit 328 4 mm.
     - **Gleich jetzt spannen** (Gutachten R3 K6: ab Schritt 12 deckt die Z80 die Motorschrauben und den Keil zu): Motor nach hinten (weg von J2) schieben, die 2 Motorschrauben anziehen.

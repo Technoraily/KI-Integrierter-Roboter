@@ -9,7 +9,10 @@ YP, TP = Y_PLATTE, T_PLATTE
 UNION = adsk.fusion.BooleanTypes.UnionBooleanType
 DIFF = adsk.fusion.BooleanTypes.DifferenceBooleanType
 
-W_KERN_J2 = dict(schrauben=(115.0, 295.0), tasche=205.0)    # Tasche zeigt zum Kabelkanal der Wange (x -46, z 178)
+W_KERN_J2 = dict(schrauben=(115.0, 295.0), tasche=205.0, stifte=True)   # Tasche zeigt zum Kabelkanal der Wange
+# Gutachten R1 K1 (10.12.): Kern J2 nicht verschraubt (sonst geht das Oberarm-Paket nicht mehr von oben hinein), sondern
+# 2 Zylinderstifte 3 x 8 bei r 10: 7 mm im Kern (Loch Ø 3,0, einpressen), 1 mm in der Säulenplatte L (Loch Ø 3,2 x 3)
+STIFT_KERN = dict(loch=3.0, tief=7.0, platte_loch=3.2, platte_tief=3.0)
 W_KERN_J3 = dict(schrauben=(0.0, 180.0), tasche=270.0)      # Tasche zeigt zu J2 (Kabel aussen auf Platte L)
 R_TASCHE, W_TASCHE = (9.0, 16.5), 27.0             # Tasche im Kern r 9..16 (aussen offen), +-27°
 R_SCHLITZ = (11.5, 16.5)                           # Schlitz in der Platte (innen davon die Nabe r 11 aussen)
@@ -20,7 +23,7 @@ R_SCHLITZ = (11.5, 16.5)                           # Schlitz in der Platte (inne
 # Der Schalter liegt aussen an einer Wand, die mit der Platte gedruckt wird; M2 x 12 von aussen, Muttern innen.
 KW11 = dict(l=19.9, h=9.5, t=6.4, rolle_r=2.35, rolle_b=4.4, rolle_frei=10.0, rolle_ende=0.6, loch=(5.1, 14.6),
             loch_kante=3.1, vorlauf=2.5)        # ausgemessen 07.12.2026 (docs/messung-kw11.html, basis_j1.py)
-R_ROLLE, R_NOCKE = 58.0, (55.5, 60.5)          # Rollenmitte (Rolle 4,4 breit: r 55,8..60,2)
+R_ROLLE, R_NOCKE = 58.0, (55.0, 61.0)          # Rollenmitte (Rolle 4,4 breit: r 55,8..60,2); Bahn ±0,8 breiter (Gutachten R1)
 Y_HOCH, Y_TIEF, Y_ROLLE = -34.3, -30.5, -31.0  # Nocke hoch / Mulde / Rollenspitze frei -> Weg 3,3 (Klick 2,5, Ende 4,0)
 Y_KANTE = Y_ROLLE - KW11["rolle_frei"]          # -41: Hebelkante des Gehäuses, 2 mm in der Platte
 R_WAND = (R_ROLLE + KW11["t"] / 2, R_ROLLE + KW11["t"] / 2 + 3.6)    # Wand aussen am Gehäuse (r 61,2..64,8)
@@ -94,11 +97,12 @@ def tropfen_radial(c, w, r0, r1, t, y, rad):
 
 
 def platte_l_j2_werkzeug(c):
-    """Alles, was aus der Säulenplatte L (y -35..-43) entfernt wird: Kabelschlitz, 2 Löcher Ø 4 für die Einsätze
-    des Kerns (6,5 tief von innen), Fenster des Endschalters J2."""
+    """Alles, was aus der Säulenplatte L (y -35..-43) entfernt wird: Kabelschlitz, 2 Löcher Ø 3,2 x 3 für die
+    Zylinderstifte des Kerns (von innen), Fenster des Endschalters J2."""
     k = schlitz_platte(c, W_KERN_J2, -(YP + TP) - 0.5, -YP + 0.5)
-    for w in W_KERN_J2["schrauben"]:
-        tbm.booleanOperation(k, zyl_y(*armpunkt(c, 10.0, w), -YP + 0.5, -YP - 6.5, 2.0), UNION)
+    for w in W_KERN_J2["schrauben"]:     # Löcher für die Zylinderstifte des Kerns (K1)
+        tbm.booleanOperation(k, zyl_y(*armpunkt(c, 10.0, w), -YP + 0.5, -YP - STIFT_KERN["platte_tief"],
+                                      STIFT_KERN["platte_loch"] / 2), UNION)
     tbm.booleanOperation(k, schalter_fenster(c, W_SCHALTER_J2), UNION)
     return k
 

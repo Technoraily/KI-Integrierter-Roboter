@@ -83,7 +83,7 @@ Weitere Teile an den Platten:
 
 Prinzip wie J1 (`kabelkonzept.md`): Mikroschalter KW11 mit Rolle als **Öffner**, Referenz in der Mitte des Bereichs.
 Bild `oberarm_j3_endschalter_j3.png` und `oberarm_j3_endschalter_j2.png`.
-- Der Schalter liegt **aussen an der festen Platte L**. Die Rolle greift durch ein **Fenster** in der Platte auf eine **Nockenbahn** in der linken Fläche der drehenden Scheibe (r 55,5…60,5).
+- Der Schalter liegt **aussen an der festen Platte L**. Die Rolle greift durch ein **Fenster** in der Platte auf eine **Nockenbahn** in der linken Fläche der drehenden Scheibe (r 55…61, Gutachten R1: ±0,8 mm breiter als die Rolle).
 - Nocke **hoch** (y −34,3) = Schalter gedrückt = Gelenk über 0°. **Mulde** (y −30,5) = frei = Gelenk unter 0°. Dazwischen eine Rampe über 9° (3,8 mm Hub auf 9 mm Bogen).
 - Weg an der Rolle: 3,3 mm (Klickpunkt nach 2,5 mm, also 0,8 mm Reserve).
 - Halter: eine **Wand** (3,6 dick) aussen auf der Platte, mit der Platte gedruckt; Schalter mit 2 × M2 × 12 und Mutter.
@@ -135,6 +135,7 @@ Risiken:
 | J3-Schwenk, 1°-Schritte an den Enden | Zuerst greift der **Anschlag** (−112 / +137). Andere Teile berühren sich erst bei −113 / +138. |
 | Fest gegen fest (10.12.): Kern J2, Schalter J2 und Zusatzwand gegen die Säule (Platte L mit Fenster) | **keine Überschneidung**; Abstand Schalter zur Aussenhaut 7,4 mm |
 | Überhang und Körper (10.12., `oberarm_j3_ueberhang.py`) | alle 11 neuen Druckteile **1 Körper**, **ohne Stützen**: Z72 mit Dose auf der rechten Fläche (+y unten), nur Brücken 3 mm über den Zahnlücken und Lochdecken Ø 4; Platten innen unten, nur Tropfenlöcher (45°-Spitze) und eine 5-mm-Brücke am Bock; Kabelkerne mit der Plattenseite unten, Decke der Tasche als Brücke ca. 8 mm; Rohre, Ringe, Gelenkscheibe R, Querjoch nur Lochdecken. Kopien aus der Säule sind dort geprüft. |
+| Nach Gutachten R1 (10.12.): Kern J2 auf Stiften, Polster r 53,5, Lippe Dose, Ösen, Passlöcher | Stand, J2-Schwenk, Fest gegen fest **frei**; Schalter unverändert frei bis +2° / gedrückt ab +3°; alle 11 Teile 1 Körper, stützfrei. **Einbau-Bewegung** des Pakets (Z72, Scheibe R, beide 608, Rohr, Kern mit Stiften): 1,5 mm nach rechts versetzt von oben 150 mm abgesenkt, **keine Berührung** mit der Säule (2 mm Versatz streift Platte R) |
 | Lastrechnung (`software/roboterarm`) | J2: 12,2 Nm bei 1 kg, Sicherheit **1,7**. J3: 5,4 Nm, verfügbar 13,1 Nm, Sicherheit **2,4**. |
 
 ## Lastrechnung J3 (Auslegung grosszügig)
@@ -177,9 +178,22 @@ Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → 
 - Hülle nahe J3 höchstens r 40 bei 70 mm und r 36 bei 170 mm vor J3. **Kein Rucksack hinter J3.**
 - **Hinter dem Anschlag mindestens 2° Luft** (der Gummiring federt ca. 1,5° nach): frei bis −113 / +138.
 
+## Montage Oberarm (Gutachten R1 W6)
+
+1. Einsätze einschmelzen (Z72 9, Scheibe R –, Platten, Querjoch, Kern J3), Zylinderstifte 3 × 8 in den Kern J2 pressen (1 mm vorstehend).
+2. **Paket ausserhalb der Säule**: 608 in die Z72, 5M-Riemen und Riemenschutz auf, Innenrohr, Gelenkscheibe R mit 608; 6 × M3 × 20 handfest, Stab Ø 8 durch beide Lager, dann über Kreuz anziehen (später kein Zugang mehr).
+3. Uhrfeder J2: Band am Kern befestigen, wickeln, Kern in die Dose, mit Klebeband sichern.
+4. Paket 1,5 mm nach rechts versetzt von oben in die Säule senken, nach links schieben, Stifte in die Platte L. Achse J2 mit Distanzring (Dicke wählen, Spiel ≈ 0). Danach Parkanschlag M5 und Endschalter J2 (siehe `saeule-j2.md`, Schritt 8–9).
+5. J3 vormontieren an der **Platte R**: Motor J3, Riemen 3M/GT2, Z80 auf der Welle, Lager J3 (Zugang unter der Z80 nur jetzt).
+6. Querjoch an die Platte R (3 × M3 × 10), Platte R an die Polster der Z72 (4 × M3 × 10, Passlöcher).
+7. Unterarm-Fuss mit Kern J3 und Uhrfeder J3 auf die Achse J3, danach Anschlag M5 J3 mit 2 O-Ringen.
+8. **Platte L zuletzt** axial aufsetzen (Kern J3 mit 2 × M3 × 20, Polster 3 × M3 × 10, Querjoch 3 × M3 × 10), Bündel mit Kabelbindern an den 2 Ösen.
+
 ## Offen (nächste Schritte)
 
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
-- STL (Überhang und Körper erledigt 10.12.), Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.
+- STL (Überhang und Körper erledigt 10.12.), Druckeinstellungen, Bauanleitung. Gutachten R1 6/10 eingearbeitet, Runde 2 offen.
+- Entscheid Nutzer (Gutachten W5): Z72, Scheibe R, Platte L in PLA statt PETG?
+- Kabelweg Motor J3 und Endschalter J3 zum Bündel (Gutachten klein 8).
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).

@@ -64,7 +64,9 @@ Y_ZAHN = (-14.0, 14.0)                            # Z72 J2: Zahnbreite 28 (Rieme
 Y_SCHEIBE = (14.0, 33.0)                          # Gelenkscheiben |y|, Fase aussen 31..33
 # Kabeldose (Uhrfeder) in der linken Gelenkscheibe: Kern fest r 16, Dose r 37, Band 16 hoch (y -17..-33)
 R_KERN, R_DOSE, Y_DOSE = 16.0, 37.0, (-16.5, -33.1)
-R_POLSTER = (48.0, 59.5)                          # Polster |y| 33..35 für die Platten (Schrauben r 55)
+R_POLSTER = (48.0, 59.5)                          # Polster |y| 33..35 für die Platten
+R_SCHR_FUSS = 53.5                                # Gutachten R1 K2: Schraubenkreis 55 -> 53,5 (Einsatz ringsum >= 3,5 mm)
+R_LOCH_FUSS = 1.6                                 # Gutachten R1 W4: Passloch Ø 3,2 in den Platten (Schraube trägt mit, nicht nur Reibung)
 # Hinten (Armrahmen > ca. 95°) liegt bei J2 = -52° die Wange der Säule (Kante oben hinten): dort keine Platte.
 W_POLSTER = (40.0, 104.0)
 W_SCHRAUBEN_FUSS = (45.0, 62.0, 78.0, 98.0)       # rechts (Gelenkscheibe R)
@@ -284,7 +286,7 @@ def polster(c, s, mit_kerbe):
     ya, yb = sorted((s * Y_SCHEIBE[1] - s * 0.01, s * YP))
     k = sektor(c, R_POLSTER[0], R_POLSTER[1], W_POLSTER[0], W_POLSTER[1], ya, yb, 8)
     for w in (W_SCHRAUBEN_FUSS if s > 0 else W_SCHRAUBEN_FUSS_L):   # Einsätze M3 (Ø 4, 6,5 tief), Plattenschrauben
-        tbm.booleanOperation(k, zyl_y(*armpunkt(c, 55.0, w), s * (YP + 1.0), s * (YP - 6.5), 2.0), DIFF)
+        tbm.booleanOperation(k, zyl_y(*armpunkt(c, R_SCHR_FUSS, w), s * (YP + 1.0), s * (YP - 6.5), 2.0), DIFF)
     return k
 
 
@@ -311,7 +313,14 @@ def fuss(c, mit_bogennut=True, park=PARK_W, r_dose=R_DOSE, park_r=PARK_R, mit_po
     bx = [armpunkt(c, rr, W_BAND_AUS) for rr in (r_dose - 1.0, 61.0)]
     nrm = (-math.sin(math.radians(W_BAND_AUS)), math.cos(math.radians(W_BAND_AUS)))
     q = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in bx for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
-    tbm.booleanOperation(z72, prisma_xz(q, -YP - 1.0, -17.0), DIFF)
+    # Gutachten R1 W1: innen (bis r 48) nur bis y -33,5 offen, erst ab r 48 (Kerbe der Platte) bis zur Platte
+    bx2 = [armpunkt(c, rr, W_BAND_AUS) for rr in (48.0, 61.0)]
+    q2 = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in bx2 for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
+    lippe = zyl_y(*c, -Y_SCHEIBE[1] + 0.01, -YP + 0.5, r_dose + 2.0)          # Lippe r_dose..+2 bis y -34,5
+    tbm.booleanOperation(lippe, zyl_y(*c, -Y_SCHEIBE[1] + 1.0, -YP - 1.0, r_dose), DIFF)
+    tbm.booleanOperation(z72, lippe, UNION)
+    tbm.booleanOperation(z72, prisma_xz(q, -Y_SCHEIBE[1] - 0.5, -17.0), DIFF)
+    tbm.booleanOperation(z72, prisma_xz(q2, -YP - 1.0, -17.0), DIFF)
     # Einsätze M3 für die Gelenkscheibe R (6 x r 25, von der Fläche y +14, 6 tief)
     for i in range(6):
         tbm.booleanOperation(z72, zyl_y(*armpunkt(c, 25.0, 30.0 + 60.0 * i), Y_ZAHN[1] + 1.0, Y_ZAHN[1] - 6.0, 2.0), DIFF)
@@ -360,10 +369,13 @@ def kabelkern(c, w):
     k = zyl_y(*c, Y_LAGER_L[0] - 0.6, -YP + 0.01, R_KERN)
     tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] - 0.01, Y_LAGER_L[0] - 0.6, 6.0), UNION)
     tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, -YP - 1, 4.1), DIFF)
-    for ws in w["schrauben"]:   # 2 x M3 x 20 von der Spitze in Einsätze der Platte L, Senkung Ø 6,5 x 6
+    for ws in w["schrauben"]:
         p = armpunkt(c, 10.0, ws)
-        tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0], -YP - 1, 1.7), DIFF)
-        tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0] + 1, Y_LAGER_L[0] - 6.6, 3.25), DIFF)
+        if w.get("stifte"):     # Gutachten R1 K1: Kern J2 lose im Paket, 2 Zylinderstifte 3 x 8 (1 mm vor) in die Säulenplatte
+            tbm.booleanOperation(k, zyl_y(*p, -YP - 1.0, -YP + STIFT_KERN["tief"], STIFT_KERN["loch"] / 2), DIFF)
+        else:                   # 2 x M3 x 20 von der Spitze in Einsätze der Platte L, Senkung Ø 6,5 x 6
+            tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0], -YP - 1, 1.7), DIFF)
+            tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0] + 1, Y_LAGER_L[0] - 6.6, 3.25), DIFF)
     tbm.booleanOperation(k, sektor(c, R_TASCHE[0], R_TASCHE[1] + 1.0, w["tasche"] - W_TASCHE, w["tasche"] + W_TASCHE,
                                    -YP - 1.0, Y_DOSE[0], 6), DIFF)
     return k
@@ -372,6 +384,8 @@ def kabelkern(c, w):
 stapel(OA, J2C, "_J2")
 rohr_ring(OA, J2C, "_J2")
 ablegen(KJ2, "Kabelkern_J2", kabelkern(J2C, W_KERN_J2), "Grau")
+for _ws in W_KERN_J2["schrauben"]:       # Zylinderstifte ISO 8734 3 x 8 (Stahl), 7 im Kern, 1 in der Säulenplatte L
+    ablegen(KJ2, "Zylinderstift_3x8_%d" % int(_ws), zyl_y(*armpunkt(J2C, 10.0, _ws), -YP + 7.0, -YP - 1.0, 1.5), "Stahl")
 kw11(KJ2, J2C, W_SCHALTER_J2, "Endschalter_J2")         # fest an der Säulenplatte L (Fenster und Wand in saeule_j2.py)
 # 10.12.: Bündel J2 vom oberen Ende des Wangenkanals (x -46,5, y -66, z 178) zum Schlitz: flach (10 x 4,8) aussen auf
 # der Platte L von r 15 bis r 30, durch den Schlitz (r 12..16) bis an den Kern, dazwischen rund Ø 10 (Prüfkörper)
@@ -434,6 +448,9 @@ for s, s_ in ((1, "R"), (-1, "L")):
         # Endschalter J3: Fenster für Rolle und Gehäuse, Wand aussen
         tbm.booleanOperation(k, schalter_wand(J3C, W_SCHALTER_J3), UNION)
         tbm.booleanOperation(k, schalter_fenster(J3C, W_SCHALTER_J3), DIFF)
+        # Gutachten R1 W2: Zugentlastung mit Kabelbinder am Bandaustritt J2 (r 70 über der Kerbe) und am Schlitz J3
+        tbm.booleanOperation(k, kabelbinder_oese(J2C, W_BAND_AUS, 70.0, (6.5, 11.5)), UNION)
+        tbm.booleanOperation(k, kabelbinder_oese(J3C, W_KERN_J3["tasche"], 24.0, (6.5, 11.5)), UNION)
         # Bandkerbe am Fuss J2 (B_BAND_AUS breit, von r 46 bis 63)
         bx = [armpunkt(J2C, rr, W_BAND_AUS) for rr in (46.0, 63.0)]
         q = [(p[0] + t, p[1]) for p in bx for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
@@ -449,8 +466,9 @@ for s, s_ in ((1, "R"), (-1, "L")):
     tbm.booleanOperation(k, bock, UNION)
     # Schrauben: Querjoch (3) und Fuss (4), M3 mit Senkung Ø 6,2 x 3,5 aussen
     _ya = y1 if s > 0 else y0
-    for p in QJ_SCHRAUBEN + [armpunkt(J2C, 55.0, w) for w in (W_SCHRAUBEN_FUSS if s > 0 else W_SCHRAUBEN_FUSS_L)]:
-        tbm.booleanOperation(k, zyl_y(*p, y0 - 1, y1 + 1, 1.7), DIFF)
+    _fp = [armpunkt(J2C, R_SCHR_FUSS, w) for w in (W_SCHRAUBEN_FUSS if s > 0 else W_SCHRAUBEN_FUSS_L)]
+    for p in QJ_SCHRAUBEN + _fp:
+        tbm.booleanOperation(k, zyl_y(*p, y0 - 1, y1 + 1, R_LOCH_FUSS if p in _fp else 1.7), DIFF)
         tbm.booleanOperation(k, zyl_y(*p, _ya - s * 3.5, _ya + s * 1.0, 3.1), DIFF)
     if s > 0:   # Motor: Bund Ø 22 im Langloch Ø 24, 4 Schrauben in Langlöchern (+-1,5 entlang der Spannrichtung)
         tbm.booleanOperation(k, langloch_y(MOC, U_MO3, 12.0, y0 - 1, y1 + 1, 1.5, -0.5), DIFF)
@@ -515,8 +533,8 @@ def _kab(r0, r1):
     return [(p[0] + t, p[1]) for p in (armpunkt(J2C, rr, W_BAND_AUS) for rr in (r0, r1)) for t in (-5.0, 5.0)]
 
 
-_kb = prisma_xz(_kab(38.0, 58.0), -YP + 0.2, -18.0)
-tbm.booleanOperation(_kb, prisma_xz(_kab(48.0, 58.0), -(YP + TP + 0.2), -YP + 0.21), UNION)
+_kb = prisma_xz(_kab(38.0, 58.0), -Y_SCHEIBE[1] - 0.4, -18.0)           # Gutachten R1 W1: innen nur bis y -33,4
+tbm.booleanOperation(_kb, prisma_xz(_kab(48.0, 58.0), -(YP + TP + 0.2), -Y_SCHEIBE[1] - 0.39), UNION)
 ablegen(OA, "Kabel_Platzhalter_Austritt_J2", _kb, "RiemenGT2")
 ablegen(OA, "Kabel_Platzhalter_Platte_L",
         prisma_xz([(t, zz) for t in (-5.0, 5.0) for zz in (J2C[1] + 48.0, J3C[1] - R_SCHLITZ[0] - 0.5)],
