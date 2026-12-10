@@ -1,0 +1,105 @@
+# Vollständige Stückliste: Oberarm und Ellbogen J3
+
+Stand 10.12.2026 (Gerüst geprüft, **noch ohne Gutachten**), passend zum CAD `cad/skripte/oberarm_j3.py` und `kw11_kern_j2.py`. Beschreibung: [oberarm-j3.md](../oberarm-j3.md). Die Stückzahlen sind gegen das Skript gezählt (Listen `W_SCHRAUBEN_FUSS` 4, `W_SCHRAUBEN_FUSS_L` 3, `QJ_SCHRAUBEN` 3 je Seite, 6 Einsätze r 25 in der Z72, `W_KERN_J3["schrauben"]` 2, Motor 4 Langlöcher, Anschlag J3 je Seite 1).
+
+**Nicht in dieser Liste:**
+- Säulenplatte L mit Schlitz, Einsätzen für den Kabelkern J2, Endschalter J2 und Kabelbinder: in `saeule-j2.md`. J2-Achse ebenfalls dort.
+- Unterarm-Fuss mit den Armlagern J3 (2 × 608), Nockenbahn J3 und Kabeldose J3: kommt mit dem Unterarm.
+- Schale des Oberarms (mit Motor-Buckel) und ihre Magnete: folgt.
+
+**Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen (Bestand). Preise sind Schätzungen, keine geprüften Angebote.
+
+## Übersicht
+
+| Gruppe | Positionen | noch offen, ca. CHF |
+|---|---|---|
+| 1 Druckteile | 9 neue STL + 8 Kopien aus der Säule | Filament: PETG ca. 520 g, PLA ca. 90 g |
+| 2 Lager, Wellen, Räder, Riemen | 13 | ca. 45 |
+| 3 Schrauben, Einsätze | 13 | ca. 6 |
+| 4 Antrieb und Elektrik | 4 | 0 bis 25 (Motor klären) |
+| 5 Werkzeug | – | wie Säule |
+| 6 Verbrauchsmaterial | 2 | 0 |
+| **Summe noch offen** | | **rund 50 bis 75 CHF** plus PETG, je nach Bestand |
+
+## 1 Druckteile
+
+Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, **Stützen aus**, kein Brim (ausser Motorkeil). Alle Teile ohne Stützen geprüft (`oberarm_j3_ueberhang.py`, 10.12.): nur kurze Brücken (Zahnlücken 3 mm, Lochdecken Ø 4, Tasche im Kern ca. 8 mm) und Tropfenlöcher mit 45°-Spitze. Gramm geschätzt aus dem CAD-Volumen. **STL folgen nach dem Gutachten** (`cad/export/stl/Oberarm_J3/`).
+
+PETG nur bei den tragenden Teilen, die das Armgewicht dauernd halten (Kriechen, wie die Säulenplatten): Platten, Z72 und Gelenkscheibe R.
+
+| Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PETG schwarz | 200 | 5 | 5/5 | 25 % Gyroid | keine | Zahnfläche y +14 unten | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
+| 1.2 | Gelenkscheibe_J2_R | 1 | PETG schwarz | 110 | 5 | 5/5 | 25 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
+| 1.3 | Platte_R (Oberarm) | 1 | PETG schwarz | 80 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
+| 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PETG schwarz | 62 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter |
+| 1.5 | Querjoch_Oberarm | 1 | PLA grau | 35 | 4 | 5/5 | 20 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch | 6 M3-Einsätze (3 je Seite) |
+| 1.6 | Kabelkern_J2 | 1 | PLA grau | 8 | 4 | 4/4 | 20 % Gyroid | keine | Plattenseite unten | – |
+| 1.7 | Kabelkern_J3 | 1 | PLA grau | 8 | 4 | 4/4 | 20 % Gyroid | keine | Plattenseite unten | – |
+| 1.8 | Innenrohr_J2 / _J3 (8,2 / 11,6 × 33) | je 1 | PLA grau | 2 | 3 | – | 100 % | keine | stehend | – |
+| 1.9 | Distanzring_J2 / _J3 (8,2 / 11,6 × 2) | je 1 | PLA grau | 0,2 | 3 | – | 100 % | keine | flach | – |
+| 1.10 | **Kopien aus der Säule** (gleiche STL in `cad/export/stl/Saeule_J2/`, Druckeinstellungen dort): Lagerschieber_R + _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links + _rechts, Motorkeil (Satz, einer wird gebraucht) | je 1 | wie Säule | ca. 90 | – | – | – | keine | wie Säule | wie Säule |
+
+Filament gesamt ca. **PETG 520 g** (Z72 200, Scheibe R 110, Platten 142, Z80 45, Motorkeile 3 + Reserve) und **PLA ca. 90 g** (Querjoch, Kerne, Rohre, Lagerschieber, Doppelrad, Bordscheibe, Hülsen).
+
+## 2 Lager, Wellen, Räder, Riemen
+
+| Pos. | Teil | Menge | Verwendung | Suchbegriff | ca. CHF | Status |
+|---|---|---|---|---|---|---|
+| 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 4 | 2 Armlager J2 (Z72-Nabe, Gelenkscheibe R), 2 Welle Z3 in den Lagerschiebern | `608ZZ bearing` | 4 | klären (Bestand) |
+| 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J3-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
+| 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10) | 1 | Doppelrad aussen | `SF-1 0810 bushing` | – | offen (aus der 10er-Packung der Säule) |
+| 2.4 | Silberstahl Ø 8 h9, 133 mm | 1 | J3-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden fasen) |
+| 2.5 | D-Welle Ø 8, 124 mm | 1 | Welle Z3 | `D shaft 8mm` | 5 | offen |
+| 2.6 | Klemmscheibe für Welle Ø 8 | 2 (+2 Reserve) | J3-Achse aussen 1, Welle Z3 links 1 | `Klemmscheibe 8 mm Starlock` | 2 | offen |
+| 2.7 | Anlaufscheibe 8 × 14 × 0,5 | 1 | zwischen Doppelrad und Klemmscheibe | `Passscheibe 8x14x0,5` | 1 | offen |
+| 2.8 | Ritzel HTD-5M, 18 Zähne, Bohrung 8, 25 mm | 1 | Welle Z3 | `HTD 5M pulley 18 teeth bore 8 width 25` | 8 | offen (nach Lieferung messen wie Säule) |
+| 2.9 | Ritzel GT2, 20 Zähne, Bohrung 5, 10 mm | 1 | Motor J3 | `GT2 pulley 20 teeth bore 5mm width 10mm` | 3 | klären |
+| 2.10 | Zahnriemen GT2 geschlossen 326 mm, 10 mm | 1 | Stufe 1 J3 | `GT2 closed loop belt 326mm 10mm` | 3 | offen (gleich wie Säule) |
+| 2.11 | Zahnriemen HTD-3M 318 mm, 15 mm | 1 | Stufe 2 J3 | `HTD 3M 318 15mm` | 4 | offen |
+| 2.12 | Zahnriemen HTD-5M 410 mm, 25 mm | 1 | Stufe 3 zum Unterarm | `HTD 5M 410 25mm` | 8 | offen |
+| 2.13 | O-Ring 5 × 2 (NBR) | 2 (+2 Reserve) | Puffer Anschlag J3 | `O-Ring 5x2 NBR` | 1 | offen (zusammen mit der Säule) |
+
+## 3 Schrauben, Einsätze
+
+| Pos. | Teil | Menge | Verwendung | Status |
+|---|---|---|---|---|
+| 3.1 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Anschlag J3 (ragt 8 mm nach innen in die Bogennut) | klären |
+| 3.2 | M5-Einschmelzmutter (Loch Ø 6,4) | 2 | Anschlag J3 in den Platten | offen (ca. CHF 2) |
+| 3.3 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | **24** | Z72: 6 Gelenkscheibe + 3 Polster; Gelenkscheibe R: 4 Polster; Querjoch 6; Lagerschieber 2; Nabe J3 1; Kern J3 2 (Platte L) | klären (Menge) |
+| 3.4 | M3 × 10, Zylinderkopf | 13 | Platten auf die Polster 7 (rechts 4, links 3), Querjoch 6; alle versenkt (Ø 6,2 × 3,5) | klären |
+| 3.5 | M3 × 10, Zylinderkopf, mit Scheibe M3 | 4 | Motor J3 in den Langlöchern der Platte R (versenkt Ø 7,8). Motor 17CS04A: Gewindetiefe ca. 7 mm gemessen (05.12.) | klären |
+| 3.6 | M3 × 20, Zylinderkopf | 10 | Gelenkscheibe R an die Z72 6 (Senkung Ø 6,5 × 3,5), Kabelkern J2 2 und J3 2 (Senkung Ø 6,5 × 6) | offen |
+| 3.7 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber Z3 | offen |
+| 3.8 | Unterlegscheibe M3 (DIN 125) | 4 | Motorschrauben | klären |
+| 3.9 | Gewindestift M3 × 8 + Mutter M3 | je 1 | Z80 auf der D-Fläche | offen |
+| 3.10 | Gewindestift M3 × 6 | 1 | J3-Achse in der Nabe der Platte L | klären |
+| 3.11 | Blechschraube 2,2 × 6,5, Linsenkopf | 3 | Bordscheibe an die Z80 | offen |
+| 3.12 | M2 × 12, Zylinderkopf, mit Mutter M2 | je 2 | Endschalter J3 an der Wand der Platte L | klären |
+| 3.13 | Kabelbinder 2,5 × 100 | 2 | Bündel aussen auf der Platte L (Zugentlastung J3) | klären |
+
+## 4 Antrieb und Elektrik
+
+| Pos. | Teil | Menge | Verwendung | ca. CHF | Status |
+|---|---|---|---|---|---|
+| 4.1 | Schrittmotor NEMA 17, 40 mm, 17CS04A-170E (Welle 24 mm) | 1 | J3 | 0–20 | klären: ist der gemessene Motor (Prüfstand) frei für J3? |
+| 4.2 | Mikroschalter KW11 mit Rolle | 1 | Endschalter J3 (Öffner) | 0.50 | klären |
+| 4.3 | Litzen 0,25 mm² für die Uhrfeder-Bänder (J2 37 Adern, J3 29 Adern) | nach Kabelkonzept | Band 16 × 3,6 in den Dosen | – | klären (erst nach dem Testteil Uhrfeder) |
+| 4.4 | Haltebremse J3 | 0–1 | nur wenn der Rücklauftest es verlangt (Platz Ø 40 × 30 hinter dem Motor) | ? | später |
+
+## 5 Werkzeug
+
+Wie Säule: Lötkolben mit Einschmelzspitze (M3, M5), Inbus 1,5 / 2,5 / 3 / 4, Kreuzschlitz klein, Gabelschlüssel 5,5, Messschieber, Säge und Feile für Silberstahl.
+
+## 6 Verbrauchsmaterial
+
+| Pos. | Teil | Verwendung | Status |
+|---|---|---|---|
+| 6.1 | Sekundenkleber | Gleitbuchse, Motorkeil | da |
+| 6.2 | Lagerfett (wenig) | Gleitbuchse, Achsen | klären |
+
+## Was noch zu bestellen ist
+
+- **Sicher offen:** 688ZZ (2), Silberstahl Ø 8 (133), D-Welle Ø 8 (124), Klemmscheiben (2 + 2), Anlaufscheibe, Ritzel 5M Z18, Riemen GT2 326, 3M 318, 5M 410 × 25, O-Ringe, M5-Einschmelzmuttern (2), M3 × 20 Zylinderkopf (10), M3 × 20 Sechskant (2), Gewindestift M3 × 8 mit Mutter, Blechschrauben 2,2 × 6,5 (3), PETG schwarz (zusätzlich ca. 0,5 kg zur Säule).
+- **Am besten zusammen mit der Säule bestellen** (gleiche Teile doppelt): Riemen, Ritzel, 688ZZ, Achsen, Klemmscheiben.
+- **Erst nach dem Gutachten bestellen.** **Klären (Bestand):** 608ZZ (4), M3-Einsätze (24), M3 × 10 (17), M5 × 16 (2), M2 × 12 mit Mutter (2), KW11, Motor 17CS04A, Ritzel GT2 Z20, Kabelbinder.
