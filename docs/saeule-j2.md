@@ -48,10 +48,11 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 8. **Oberarm-Paket** (Gutachten Oberarm R1 K1, im CAD als Bewegung geprüft 10.12.): **ausserhalb der Säule** vormontieren:
    - Z72 mit Kabeldose: 608 in die Nabe, 5M-Riemen und Riemenschutz auf den Zahnkranz (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben).
    - Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen. Die 6 × M3 × 20 **erst handfest**, dann einen Ø-8-Stab (oder die J2-Achse) durch beide Lager stecken, damit die Lager fluchten, und dann über Kreuz anziehen (Gutachten W3). **Später kommt man nicht mehr an diese Schrauben** (sie liegen hinter der Säulenplatte R).
-   - Kabelkern J2 mit den 2 eingepressten Zylinderstiften 3 × 8 in die Dose legen, das Band ist schon gewickelt (Testteil Uhrfeder). Mit Klebeband sichern.
-   - Paket **1,5 mm nach rechts versetzt** (an der Säulenplatte R entlang) von oben zwischen die Platten senken, dann nach links schieben, bis die Stifte in die Löcher der Platte L fallen. Klebeband ab.
+   - Uhrfeder-Band in die Dose legen (aussen durch den Bandaustritt, innen lose; Testteil Uhrfeder), Distanzring J2 (1,8) mit etwas Fett an den Innenring des rechten Lagers kleben.
+   - Arm auf **J2 = +20°** (Mitte des Bereichs −52…+92) stellen: Marke auf der Z72 zur Marke der Säulenplatte L. Paket **gerade von oben** zwischen die Platten senken (im CAD als Bewegung geprüft: frei, 0,2 mm Luft am Distanzring).
    - Die **Anschlagschrauben M5** (Parkanschlag) und der **Endschalter J2** (KW11 durch das Fenster von aussen, 2 × M2 × 12) kommen erst jetzt, vorher stehen sie im Weg.
-9. **J2-Achse von links** durch Nabe L, Platte L, Kern, Oberarm, Platte R; vorher den Distanzring (passende Dicke aus 1,8 / 2,0 / 2,2, Spiel ≈ 0) rechts zwischen Lager und Platte R einlegen. Gewindestift M3 × 6 in der Nabe L eindrehen, bis er auf der Achse ansteht (ca. 1 mm versenkt).
+9. **Kern-Kassette J2 von aussen** (Gutachten Oberarm R2, wie die Wickelfeder im Auto-Lenkrad): Litzen seitlich in die offene Tasche des Kerns legen, Kern durch das Loch Ø 32,5 der Platte L in die Dose schieben, inneres Bandende in die Tasche, 3 × M3 × 12 anziehen. Die Tasche zeigt dann von selbst zum Kabelkanal (205°).
+9a. **J2-Achse von links** durch die D-Bohrung der Kassette, beide Armlager, Distanzring und Platte R (Fläche nach 25° drehen, bis sie in die D-Bohrung gleitet); links Klemmscheibe auf den Flansch. Axialspiel des Arms prüfen: über 0,2 mm → Achse und Kassette wieder heraus, Passscheibe 8 × 12 × 0,1 oder 0,2 auf die Kernspitze, wieder einsetzen.
 10. **Doppelrad** (ohne Riemen) aussen auf die Achse. **Anlaufscheibe und Klemmscheibe noch nicht** (der 3M-Riemen muss darüber).
 11. **GT2-Riemen:** um das Motorritzel legen und von aussen axial auf die Z72 schieben (das Doppelrad hat aussen keinen Bord). Motor steht dabei ganz vorn (+1): mit 326 bleiben 2 mm Riemenlänge Luft, mit 328 4 mm.
     - **Gleich jetzt spannen** (Gutachten R3 K6: ab Schritt 12 deckt die Z80 die Motorschrauben und den Keil zu): Motor nach hinten (weg von J2) schieben, die 2 Motorschrauben anziehen.
@@ -167,5 +168,5 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
   - Seitenscheiben einzeln anschraubbar (wegen des Riemenschutzes).
   - Gabel-Fuss innen bis 76 mm um J2 offen.
   - Bogennut für den Parkanschlag.
-  - ~~Kabelübergabe in den Arm und Endschalter J2~~ erledigt 10.12. (`oberarm-j3.md`): Platte L hat jetzt Kabelschlitz, 2 Einsätze für den Kabelkern J2 (Uhrfeder), Fenster und Wand für den Endschalter J2 und eine Kabelbinder-Öse; untere Lasche des Wangenkanals auf z 130. Bild `cad/renders/saeule_platte_l_kabel_j2.png`.
+  - ~~Kabelübergabe in den Arm und Endschalter J2~~ erledigt 10.12. (`oberarm-j3.md`): Platte L hat jetzt das Loch Ø 32,5 und 3 Einsätze (von aussen) für die Kern-Kassette J2 (Uhrfeder, seit Gutachten Oberarm R2; Nabe L entfällt), Fenster und Wand für den Endschalter J2 und eine Kabelbinder-Öse; untere Lasche des Wangenkanals auf z 130. Bild `cad/renders/saeule_platte_l_kabel_j2.png`.
 - **Optik:** entschieden 03.12.: PETG dunkel (neue Rolle), damit der Plattenrand dunkel bleibt; 07.12.: **schwarz**, passend zum Sockel (Basis: Sockelgehäuse und Motorkasten aus PLA schwarz).

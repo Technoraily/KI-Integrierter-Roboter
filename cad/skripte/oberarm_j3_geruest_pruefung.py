@@ -7,6 +7,9 @@
 3. Endschalter: Winkelbereiche, in denen die Nocke den Klickpunkt überschreitet.
 4. Fest gegen fest (10.12.): Kabelkern J2 mit Endschalter und Zusatzwand gegen die Säule J2 (Platte L mit dem Werkzeug
    aus Aenderung_Saeule_Platte_L ausgeschnitten) und Abstand aller Ecken des Schalters zur Haut der Wangenschale L.
+5. Einbau (Gutachten R2 N8, 10.12.): Paket (Z72, Gelenkscheibe R, 2 x 608, Innenrohr, Distanzring) senkrecht von oben 150 mm in die
+   Säule senken (Schritt 5 mm), danach die Kern-Kassette J2 von aussen 60 mm axial einschieben. Gegen die Säule ohne
+   Teile, die erst danach kommen (Achse, Klemmscheiben, Anschlagschrauben M5 mit Gummiring, Riemen 5M auf der Z72).
 Erwartete Berührungen (Riemen auf ihren Rädern) stehen in ERWARTET und werden nicht gemeldet.
 """
 import math
@@ -209,7 +212,28 @@ if _sl:
                 if d < HAUT:
                     HAUT, HAUT_WO = d, (n, round(v.geometry.x * 10, 1), round(v.geometry.y * 10, 1), round(v.geometry.z * 10, 1))
     HAUT = (round(HAUT, 1), HAUT_WO)
-ERGEBNIS = {"Fest_gegen_fest": FEST_FEST, "Abstand_Haut_mm": HAUT, "Stand": STAND, "J2": J2_ERG, "J3_erste_plus": frei_plus, "J3_erste_minus": frei_minus,
+# ---------------------------------------------------------------- 5. Einbau
+_spaeter = ("Achse_J2", "Klemmscheibe", "Anlaufscheibe", "Anschlagschraube", "Gummiring", "Riemen_5M", "Riemenschutz")
+_saeule_einbau = [(n, k) for n, k in SAEULE_K if not n.startswith(_spaeter)]
+_paket = [(b.name, tbm.copy(b)) for b in oa.bRepBodies
+          if b.name in ("Z72_J2_mit_Kabeldose", "Gelenkscheibe_J2_R", "Lager_608_L_J2", "Lager_608_R_J2", "Innenrohr_J2",
+                        "Distanzring_J2")]
+_kass = [(b.name, tbm.copy(b)) for b in kj2.bRepBodies if b.name.startswith(("Kabelkern_J2", "Schraube_M3x12_Kern"))]
+EINBAU = {}
+for _art, _teile, _wege in (("Paket_runter", _paket, [(0, 0, d) for d in range(5, 151, 5)]),
+                            ("Kassette_aussen", _kass, [(0, -d, 0) for d in range(5, 61, 5)])):
+    for dx, dy, dz in _wege:
+        m = adsk.core.Matrix3D.create()
+        m.translation = adsk.core.Vector3D.create(dx / 10.0, dy / 10.0, dz / 10.0)
+        _bew = []
+        for n, k in _teile:
+            kc = tbm.copy(k)
+            tbm.transform(kc, m)
+            _bew.append((n, kc))
+        for n1, n2, v in paare(_bew, _saeule_einbau):
+            EINBAU.setdefault("%s: %s / %s" % (_art, n1, n2), []).append(dz or -dy)
+EINBAU = {k: (min(v), max(v)) for k, v in EINBAU.items()}
+ERGEBNIS = {"Einbau": EINBAU, "Fest_gegen_fest": FEST_FEST, "Abstand_Haut_mm": HAUT, "Stand": STAND, "J2": J2_ERG, "J3_erste_plus": frei_plus, "J3_erste_minus": frei_minus,
             "J3_ohne_Anschlag_plus": min([p for p in _ohne if p >= 0], default=999),
             "J3_ohne_Anschlag_minus": max([p for p in _ohne if p <= 0], default=-999), "Schalten": SCHALTEN,
             "J3": {"%s / %s" % p: (min(v), max(v), len(v)) for p, v in J3_KOLL.items()}}

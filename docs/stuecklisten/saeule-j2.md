@@ -2,7 +2,7 @@
 
 Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
 
-**Nicht in dieser Liste** (kommen mit dem Oberarm, `stuecklisten/oberarm-j3.md`): Scheibe 5M Z72 mit Armlagern und Kabeldose, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Kabelkern J2 mit seinen 2 Zylinderstiften. **Neu hier (10.12.):** Endschalter J2 an der Platte L (Pos. 3.12, 4.5) und Kabelbinder am Schlitz (3.13).
+**Nicht in dieser Liste** (kommen mit dem Oberarm, `stuecklisten/oberarm-j3.md`): Scheibe 5M Z72 mit Armlagern und Kabeldose, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Kabelkern J2 (Kassette) mit 3 × M3 × 12 und Klemmscheibe. **Neu hier (10.12.):** Endschalter J2 an der Platte L (Pos. 3.12, 4.5) und Kabelbinder am Schlitz (3.13).
 
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen. Preise sind Schätzungen, keine geprüften Angebote.
 
@@ -25,7 +25,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Platte_R | 1 | PETG dunkel | 68 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
-| 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 5 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete; Schalterwand J2, Kabelbinder-Öse und 2 Löcher Ø 3,2 für die Stifte des Kabelkerns J2 sind mitgedruckt (10.12.) |
+| 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 7 M3-Einsätze (davon 3 von **aussen** bei r 24 für den Flansch der Kern-Kassette J2), 1 M5-Einschmelzmutter, 4 Magnete; Loch Ø 32,5 für die Kassette (Nabe L entfällt), Schalterwand J2 und Kabelbinder-Öse mitgedruckt (10.12.) |
 | 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
 | 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
 | 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
@@ -54,9 +54,9 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 2 | Welle Z in den Lagerschiebern | `608ZZ bearing` | 2 | da |
 | 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J2-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
 | 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10, PTFE-beschichtet) | 1 | Doppelrad aussen, im 3M-Teil | `SF-1 0810 bushing 8x10x10` | 2 (10 Stk.) | offen |
-| 2.4 | Silberstahl Ø 8 h9, **133 mm** (R2: +1,2 mm, Schale innen getascht) | 1 | J2-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
+| 2.4 | Silberstahl Ø 8 h9, **129 mm** (10.12.: links 4 mm kürzer, Nabe L entfällt) | 1 | J2-Achse (fest). Links **Fläche 0,5 mm tief, 20 mm lang feilen** (für die D-Bohrung der Kern-Kassette J2, wie Welle Z) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden entgraten/fasen) |
 | 2.5 | D-Welle Ø 8 (Abflachung 0,5 mm), **124 mm** (links 2 mm Überstand für die Klemmscheibe) | 1 | Welle Z | `D shaft 8mm` oder Silberstahl Ø 8 + Fläche 0,5 mm feilen | 5 | offen |
-| 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8 | 2 (+2 Reserve, nur einmal verwendbar) | J2-Achse aussen 1 (jetzt 2,1 mm Welle dahinter), Welle Z links 1. **An der Z80 keine mehr** (R2 W-neu 6: Gewindestift) | `Klemmscheibe 8 mm Starlock` | 2 | offen |
+| 2.6 | Klemmscheibe (Schnellbefestigung) für Welle Ø 8 | 3 (+2 Reserve, nur einmal verwendbar) | J2-Achse rechts 1 (2,1 mm Welle dahinter) und **links 1 auf dem Flansch der Kern-Kassette** (10.12.), Welle Z links 1. **An der Z80 keine mehr** (R2 W-neu 6: Gewindestift) | `Klemmscheibe 8 mm Starlock` | 2 | offen |
 | 2.6a | Anlaufscheibe 8 × 14 × 0,5 (Messing oder PTFE) | 1 | zwischen Doppelrad und Klemmscheibe (Klemmscheibe steht still, Rad dreht) | `Passscheibe 8x14x0,5` | 1 | offen |
 | 2.7 | Ritzel HTD-5M, 18 Zähne, **Bohrung 8, für 25-mm-Riemen**, mit Nabe und 2 Gewindestiften | 1 | Welle Z, Mitte | `HTD 5M pulley 18 teeth bore 8 width 25` | 8 | offen. **Nach Lieferung messen** (Gesamtlänge, Nabe, Borde): das CAD nimmt Nabe Ø 20 × 8 und Borde 1,5 an. Die Hülsen 1.6 werden danach angepasst. |
 | 2.8 | Ritzel GT2, 20 Zähne, Bohrung 5, für 10-mm-Riemen, mit Borden | 1 | Motor J2 | `GT2 pulley 20 teeth bore 5mm width 10mm` | 3 | da (vom Prüfstand J2, Entscheid Nutzer 03.12.) |
@@ -72,7 +72,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 3.1 | M5 × 20, Zylinderkopf ISO 4762 | 4 | Säule auf den Teller (Muttern im Teller, Basis Pos. 3.11). **Gleiche Schrauben wie Basis Pos. 3.12**, nicht doppelt zählen | da |
 | 3.2 | M5 × 16, Zylinderkopf ISO 4762 | 2 | Parkanschlag (ragt 8 mm nach innen) | da |
 | 3.3 | M5-Einschmelzmutter (Ø 6,4-Loch, ca. 8 mm lang) | 2 | Parkanschlag in den Platten | offen (ca. CHF 2) |
-| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 12 | Füsse 4, Kabelkanal 2, Nabe L 1, Lagerschieber 2, Querjoch 3 (Kabelkern J2 sitzt seit Gutachten Oberarm R1 K1 auf Stiften, keine Einsätze) | da |
+| 3.4 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 14 | Füsse 4, Kabelkanal 2, Lagerschieber 2, Querjoch 3, **Kern-Kassette J2 3** (Platte L von aussen, 10.12.; Nabe L entfällt) | da |
 | 3.4a | Sechskantmutter M3 (DIN 934, SW 5,5) | 1 | Z80, im Mutterschlitz für den Gewindestift (R4 K7) | da (Nutzer 05.12.: SW 5,3 mm, Dicke 2,4 mm gemessen, passt in den Schlitz 5,9 × 2,6) |
 | 3.5 | M3 × 8, Zylinderkopf | 1 | Riemenschutz oben ins Querjoch | da (Sortiment) |
 | 3.6 | M3 × 10, Zylinderkopf | 8 | Kabelkanal an Platte L 2, **Querjoch durch die Platten 2** (versenkt), **Füsse von unten 4** (mit Scheibe; R2: 5,5 mm im Einsatz statt 3,5) | da (Sortiment) |
@@ -80,7 +80,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 3.7 | ~~M3 × 12 für den Uhrfederkern~~ | 0 | entfällt (Schleifring statt Uhrfeder) | – |
 | 3.8 | M3 × 20, **Sechskantkopf** ISO 4017 | 2 | Spannschrauben der Lagerschieber (Gabelschlüssel 5,5). R1 W3: Bock jetzt 10 mm hoch, darum 20 statt 16 mm | offen (ca. CHF 1; die vorhandenen M3 × 16 sind zu kurz) |
 | 3.9b | Gewindestift M3 × 8 | 1 | Z80 auf der D-Fläche (in der Mutter, Inbus 1,5 mit dem langen Schenkel durch das Fenster). Suchbegriff `Gewindestift M3x8 Innensechskant ISO 4026` | offen (Nutzer 05.12.: nicht vorhanden, kaufen, ca. CHF 0.50) |
-| 3.9 | Gewindestift M3 × 6 | 1 | J2-Achse in der Nabe der Platte L. Weg Nabenoberfläche → Achse 7 mm: der M3 × 6 steht dann ca. 1 mm versenkt und greift ca. 4 mm im Einsatz (reicht) | da |
+| 3.9 | ~~Gewindestift M3 × 6~~ | 0 | entfällt (10.12.): die J2-Achse wird jetzt von der D-Bohrung der Kern-Kassette gegen Drehen gehalten | da (bleibt Reserve) |
 | 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5). Suchbegriff `Blechschraube 2,2x6,5 Linsenkopf` (2,2–2,5 × 6–8 geht auch) | offen (Nutzer 05.12.: nicht vorhanden, kaufen, ca. CHF 1) |
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |
 | 3.12 | M2 × 12, Zylinderkopf, mit Mutter M2 | je 2 | Endschalter J2 (KW11) an der Wand der Platte L, radial von aussen, Mutter innen im Fenster | klären (Bestand?) |
@@ -111,6 +111,6 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 1,5 (Gewindestifte) / 2,5 / 3
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (133 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (2 + 2 Reserve), Gewindestift M3 × 8 (1), Blechschrauben 2,2 × 6,5 (3), GT2-Riemen 326 × 10 mm (gefunden, vorhandene 320/330 passen nicht), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG schwarz (1 Rolle).
+- **Sicher offen:** 688ZZ (2), SF-1 0810 (1), Silberstahl Ø 8 (129 mm), D-Welle Ø 8 (124 mm), Klemmscheiben Ø 8 (3 + 2 Reserve), Gewindestift M3 × 8 (1), Blechschrauben 2,2 × 6,5 (3), GT2-Riemen 326 × 10 mm (gefunden, vorhandene 320/330 passen nicht), Anlaufscheibe 8 × 14 × 0,5, Sechskantschrauben M3 × 20 (2), Ritzel 5M Z18 B8 25 mm, Riemen 3M-318-15 und 5M-410-25, O-Ringe 5 × 2, M5-Einschmelzmuttern (2), Motor 17HS24-2104D, PETG schwarz (1 Rolle).
 - **Gutachten Runde 3: 7/10, Gerüst baubar** (Auflagen eingearbeitet). Bestellen, sobald GT2-Länge und Gewindetiefe geklärt sind. **Klären:** Bremse (Datenblatt), **Schleifring für J1** (Nutzer sucht; Masse in `docs/saeule-j2.md`).
 - **Vorhanden (Nutzer 03.12.):** 608ZZ, GT2-Ritzel Z20 (vom Prüfstand), Gewindestift M3 × 6. (Sechskant M3 × 16 vorhanden, werden aber zu kurz, siehe 3.8.)

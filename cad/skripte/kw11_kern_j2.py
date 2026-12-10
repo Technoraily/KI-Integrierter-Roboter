@@ -9,10 +9,13 @@ YP, TP = Y_PLATTE, T_PLATTE
 UNION = adsk.fusion.BooleanTypes.UnionBooleanType
 DIFF = adsk.fusion.BooleanTypes.DifferenceBooleanType
 
-W_KERN_J2 = dict(schrauben=(115.0, 295.0), tasche=205.0, stifte=True)   # Tasche zeigt zum Kabelkanal der Wange
-# Gutachten R1 K1 (10.12.): Kern J2 nicht verschraubt (sonst geht das Oberarm-Paket nicht mehr von oben hinein), sondern
-# 2 Zylinderstifte 3 x 8 bei r 10: 7 mm im Kern (Loch Ø 3,0, einpressen), 1 mm in der Säulenplatte L (Loch Ø 3,2 x 3)
-STIFT_KERN = dict(loch=3.0, tief=7.0, platte_loch=3.2, platte_tief=3.0)
+W_KERN_J2 = dict(schrauben=(25.0, 115.0, 295.0), tasche=205.0, kassette=True)   # Tasche zeigt zum Kabelkanal der Wange
+# Gutachten Oberarm R1 K1 / R2 (10.12.): Kern J2 als Einsteck-Kassette VON AUSSEN (wie die Wickelfeder im Lenkrad):
+# Säulenplatte L mit Loch Ø 32,5; der Kern geht nach dem Oberarm-Paket durch das Loch in die Dose, Litzen seitlich in
+# die offene Tasche gelegt. Flansch aussen (C-Form, frei beim Bündel 165..245°), 3 x M3 x 12 bei r 24 in Einsätze der
+# Platte (von aussen). Die Achse J2 hat eine gefeilte Fläche (0,5 tief), der Kern eine D-Bohrung (ersetzt Nabe L und
+# Gewindestift); aussen hält eine Klemmscheibe die Achse.
+KASSETTE = dict(r_loch=16.25, r_flansch=29.0, t_flansch=6.0, r_schr=24.0, frei=(165.0, 245.0), w_flach=25.0, flach=3.6)
 W_KERN_J3 = dict(schrauben=(0.0, 180.0), tasche=270.0)      # Tasche zeigt zu J2 (Kabel aussen auf Platte L)
 R_TASCHE, W_TASCHE = (9.0, 16.5), 27.0             # Tasche im Kern r 9..16 (aussen offen), +-27°
 R_SCHLITZ = (11.5, 16.5)                           # Schlitz in der Platte (innen davon die Nabe r 11 aussen)
@@ -97,12 +100,11 @@ def tropfen_radial(c, w, r0, r1, t, y, rad):
 
 
 def platte_l_j2_werkzeug(c):
-    """Alles, was aus der Säulenplatte L (y -35..-43) entfernt wird: Kabelschlitz, 2 Löcher Ø 3,2 x 3 für die
-    Zylinderstifte des Kerns (von innen), Fenster des Endschalters J2."""
-    k = schlitz_platte(c, W_KERN_J2, -(YP + TP) - 0.5, -YP + 0.5)
-    for w in W_KERN_J2["schrauben"]:     # Löcher für die Zylinderstifte des Kerns (K1)
-        tbm.booleanOperation(k, zyl_y(*armpunkt(c, 10.0, w), -YP + 0.5, -YP - STIFT_KERN["platte_tief"],
-                                      STIFT_KERN["platte_loch"] / 2), UNION)
+    """Alles, was aus der Säulenplatte L (y -35..-43) entfernt wird: Loch Ø 32,5 für die Kern-Kassette (nimmt auch
+    die alte Nabe L weg), 3 Löcher Ø 4 x 6,5 von aussen für die Einsätze des Flanschs, Fenster des Endschalters J2."""
+    k = zyl_y(*c, -YP + 0.5, -(YP + TP) - 13.0, KASSETTE["r_loch"])
+    for w in W_KERN_J2["schrauben"]:
+        tbm.booleanOperation(k, zyl_y(*armpunkt(c, KASSETTE["r_schr"], w), -(YP + TP) - 0.5, -(YP + TP) + 6.5, 2.0), UNION)
     tbm.booleanOperation(k, schalter_fenster(c, W_SCHALTER_J2), UNION)
     return k
 

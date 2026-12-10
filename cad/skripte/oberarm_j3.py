@@ -8,10 +8,11 @@ Antrieb J3 wie J2, 72:1, mit denselben Teilen (Kopien der Körper aus der Kompon
 Gerüst (09.12.2026):
   Oberarm-Fuss an J2: Scheibe 5M Z72 und linke Gelenkscheibe als EIN Druckteil mit Kabeldose (Uhrfeder), rechte
   Gelenkscheibe angeschraubt (6 x M3). Armlager 2 x 608 (rechts aussen in der Scheibe, links in der Nabe der Z72),
-  Innenrohr zwischen den Innenringen, Distanzring rechts, Kabelkern links fest an der Säulenplatte L: die
-  J2-Achse spannt so Platte - Kern - Lager - Rohr - Lager - Ring - Platte (Zuganker wie in saeule_j2.py vorgesehen).
+  Innenrohr zwischen den Innenringen, Distanzring rechts, Kabelkern links (J2: Kassette von aussen durch die
+  Säulenplatte L, 10.12.): Stapel Kern - Lager - Rohr - Lager - Ring - Platte R auf der festen Achse, ohne Vorspannung
+  (Achse mit Klemmscheiben gegen Wandern, Spiel mit Passscheiben auf der Kernspitze; kein Zuganker).
   Kabel J2 und J3: flaches Band in einer Uhrfeder in der linken Gelenkscheibe, Kern fest, Dose dreht mit.
-  Platten (8 mm, R PETG, L PLA, y +-35..43) innen flach auf den Polstern der Gelenkscheiben (4 x M3 je Seite, r 55).
+  Platten (8 mm, R PETG, L PLA, y +-35..43) innen flach auf den Polstern der Gelenkscheiben (rechts 4, links 3 x M3, r 53,5, Passlöcher Ø 3,2).
   Querjoch zwischen den Platten, J3 wie J2 (Achse 8 x 133, Nabe L mit Gewindestift, Anlaufbund rechts).
 
 Rahmen wie oberarm_j3_bauraum.py: Bauteil-Koordinaten bei J2 = 0: x = d (+ vorn), z = 200 + a, y quer (+ rechts).
@@ -82,6 +83,7 @@ T_BAND = 3.6
 R_DOSE_J3, PARK_R_J3 = 40.0, 48.0                 # J3 braucht 245°: grössere Dose; Nut r 43..53, aussen die Nockenbahn
 J3_ANSCHLAG = (-111.0, 136.0)                     # Software -110..+135 (App 2° innen), erste Berührung -113 / +138
 W_STIFT_J3 = 248.0                                # Anschlagstift J3 hinten unter J3 (vorn der Endschalter, 270° Kabel)
+LOCH_MOTORKABEL = (-14.0, 272.0)                  # Durchgang Motorkabel J3 in der Platte L (Arm bei J2 = 0, x / z), unter dem Querjoch
 exec(open(os.path.join(_ORDNER, "kw11_kern_j2.py"), encoding="utf-8").read())   # Kern, Schlitz, Endschalter (gemeinsam mit saeule_j2.py)
 
 
@@ -356,36 +358,60 @@ def stapel(comp, c, suffix):
 
 
 def rohr_ring(comp, c, suffix):
-    for nm, yy in (("Innenrohr", (Y_LAGER_L[1], Y_LAGER_R[0])), ("Distanzring", (Y_LAGER_R[1], YP))):
+    # Gutachten R2 N1 (10.12.): Distanzring J2 1,8 dick, vor dem Absenken mit Fett an den Innenring des Lagers R
+    # geklebt (0,2 Luft zur Säulenplatte R beim Absenken, blind einlegen entfällt); Spiel mit Passscheiben 8 x 12 x 0,1
+    # bzw. 0,2 auf der Spitze der Kern-Kassette (von aussen)
+    d_ring = 0.2 if suffix == "_J2" else 0.0
+    for nm, yy in (("Innenrohr", (Y_LAGER_L[1], Y_LAGER_R[0])), ("Distanzring", (Y_LAGER_R[1], YP - d_ring))):
         k = zyl_y(*c, yy[0] + 0.02, yy[1] - 0.02, R_ROHR[1])
         tbm.booleanOperation(k, zyl_y(*c, yy[0] - 1, yy[1] + 1, R_ROHR[0]), DIFF)
         ablegen(comp, nm + suffix, k, "Grau")
 
 
 def kabelkern(c, w):
-    """Kern der Uhrfeder, fest an der Innenseite der Platte L: Spitze r 6 drückt nur auf den Innenring des Lagers L.
-    Tasche (r 9..16, aussen offen, zur Platte offen): dort endet das Band, die Litzen gehen als Bündel durch den
-    Schlitz der Platte nach aussen (Zugentlastung aussen mit Kabelbinder)."""
+    """Kern der Uhrfeder: Spitze r 6 drückt nur auf den Innenring des Lagers L. Tasche (r 9..16, aussen offen): dort
+    endet das Band, die Litzen gehen als Bündel nach aussen. J3: an die Platte L geschraubt (vor dem Aufsetzen der
+    Platte). J2 (Kassette): von aussen durch die Säulenplatte L gesteckt, Flansch aussen, Tasche durchgehend."""
     k = zyl_y(*c, Y_LAGER_L[0] - 0.6, -YP + 0.01, R_KERN)
     tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] - 0.01, Y_LAGER_L[0] - 0.6, 6.0), UNION)
-    tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, -YP - 1, 4.1), DIFF)
-    for ws in w["schrauben"]:
-        p = armpunkt(c, 10.0, ws)
-        if w.get("stifte"):     # Gutachten R1 K1: Kern J2 lose im Paket, 2 Zylinderstifte 3 x 8 (1 mm vor) in die Säulenplatte
-            tbm.booleanOperation(k, zyl_y(*p, -YP - 1.0, -YP + STIFT_KERN["tief"], STIFT_KERN["loch"] / 2), DIFF)
-        else:                   # 2 x M3 x 20 von der Spitze in Einsätze der Platte L, Senkung Ø 6,5 x 6
+    if w.get("kassette"):
+        ka = KASSETTE
+        ya = -(YP + TP) - ka["t_flansch"]
+        tbm.booleanOperation(k, zyl_y(*c, -YP + 0.02, -(YP + TP), R_KERN), UNION)              # Zapfen im Loch der Platte
+        fl = zyl_y(*c, -(YP + TP) + 0.01, ya, ka["r_flansch"])
+        tbm.booleanOperation(fl, sektor(c, 10.0, ka["r_flansch"] + 1.0, ka["frei"][0], ka["frei"][1], ya - 1, -(YP + TP) + 1, 8), DIFF)
+        tbm.booleanOperation(k, fl, UNION)
+        tbm.booleanOperation(k, zyl_y(*c, -(YP + TP) - 0.01, ya, R_KERN), UNION)              # Kern auch beim Bündel bis aussen
+        for ws in w["schrauben"]:      # M3 x 12 von aussen, Kopf liegt auf dem Flansch
+            tbm.booleanOperation(k, zyl_y(*armpunkt(c, ka["r_schr"], ws), -(YP + TP) + 1, ya - 1, 1.7), DIFF)
+        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, ya - 1, 4.1), DIFF)
+        # D-Bohrung: Fläche bei w_flach im Abstand 3,6 (Achse 0,5 tief abgefeilt), im Zapfen und Flansch (y -35..-49)
+        tbm.booleanOperation(k, _block(c, ka["w_flach"], ka["flach"], 4.6, -4.6, 4.6, -YP, ya), UNION)
+        tasche_y = (ya - 1.0, Y_DOSE[0])
+    else:
+        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, -YP - 1, 4.1), DIFF)
+        for ws in w["schrauben"]:   # 2 x M3 x 20 von der Spitze in Einsätze der Platte L, Senkung Ø 6,5 x 6
+            p = armpunkt(c, 10.0, ws)
             tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0], -YP - 1, 1.7), DIFF)
             tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0] + 1, Y_LAGER_L[0] - 6.6, 3.25), DIFF)
+        tasche_y = (-YP - 1.0, Y_DOSE[0])
     tbm.booleanOperation(k, sektor(c, R_TASCHE[0], R_TASCHE[1] + 1.0, w["tasche"] - W_TASCHE, w["tasche"] + W_TASCHE,
-                                   -YP - 1.0, Y_DOSE[0], 6), DIFF)
+                                   *tasche_y, 6), DIFF)
     return k
 
 
 stapel(OA, J2C, "_J2")
 rohr_ring(OA, J2C, "_J2")
 ablegen(KJ2, "Kabelkern_J2", kabelkern(J2C, W_KERN_J2), "Grau")
-for _ws in W_KERN_J2["schrauben"]:       # Zylinderstifte ISO 8734 3 x 8 (Stahl), 7 im Kern, 1 in der Säulenplatte L
-    ablegen(KJ2, "Zylinderstift_3x8_%d" % int(_ws), zyl_y(*armpunkt(J2C, 10.0, _ws), -YP + 7.0, -YP - 1.0, 1.5), "Stahl")
+_ya = -(YP + TP) - KASSETTE["t_flansch"]       # Klemmscheibe 8 aussen auf dem Flansch hält die Achse J2 gegen Wandern
+_ks = zyl_y(*J2C, _ya - 0.1, _ya - 1.1, 8.0)
+tbm.booleanOperation(_ks, zyl_y(*J2C, _ya, _ya - 2, 4.0), DIFF)
+ablegen(KJ2, "Klemmscheibe_J2_L", _ks, "Stahl")
+for _ws in W_KERN_J2["schrauben"]:
+    _p = armpunkt(J2C, KASSETTE["r_schr"], _ws)
+    _sk = zyl_y(*_p, _ya, -(YP + TP) + 6.0, 1.5)
+    tbm.booleanOperation(_sk, zyl_y(*_p, _ya - 0.01, _ya - 3.0, 2.75), UNION)
+    ablegen(KJ2, "Schraube_M3x12_Kern_J2_%d" % int(_ws), _sk, "Stahl")
 kw11(KJ2, J2C, W_SCHALTER_J2, "Endschalter_J2")         # fest an der Säulenplatte L (Fenster und Wand in saeule_j2.py)
 # 10.12.: Bündel J2 vom oberen Ende des Wangenkanals (x -46,5, y -66, z 178) zum Schlitz: flach (10 x 4,8) aussen auf
 # der Platte L von r 15 bis r 30, durch den Schlitz (r 12..16) bis an den Kern, dazwischen rund Ø 10 (Prüfkörper)
@@ -451,6 +477,8 @@ for s, s_ in ((1, "R"), (-1, "L")):
         # Gutachten R1 W2: Zugentlastung mit Kabelbinder am Bandaustritt J2 (r 70 über der Kerbe) und am Schlitz J3
         tbm.booleanOperation(k, kabelbinder_oese(J2C, W_BAND_AUS, 70.0, (6.5, 11.5)), UNION)
         tbm.booleanOperation(k, kabelbinder_oese(J3C, W_KERN_J3["tasche"], 24.0, (6.5, 11.5)), UNION)
+        # Gutachten R1 klein 8: Durchgang Motorkabel J3 (Ø 6, senkrecht gedruckt, keine Brücke), unter dem Querjoch
+        tbm.booleanOperation(k, zyl_y(*LOCH_MOTORKABEL, y0 - 1, y1 + 1, 3.0), DIFF)
         # Bandkerbe am Fuss J2 (B_BAND_AUS breit, von r 46 bis 63)
         bx = [armpunkt(J2C, rr, W_BAND_AUS) for rr in (46.0, 63.0)]
         q = [(p[0] + t, p[1]) for p in bx for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
@@ -493,7 +521,7 @@ for nm in ("Lagerschieber_R", "Lagerschieber_L", "Scheibe_3M_Z80", "Bordscheibe_
            "Ritzel_5M_Z18_Kauf", "Huelse_WZ_links", "Huelse_WZ_rechts"):
     ablegen_kopie(OA, nm.replace("Welle_Z_", "Welle_Z3_").replace("_WZ_", "_WZ3_"), kopie(nm, T_Z),
                   "Stahl" if nm.startswith(("Welle", "Klemm", "Ritzel", "Blech")) else "Grau")
-for nm in ("Doppelrad_GT2Z72_3MZ16", "Gleitbuchse_SF1_0810", "Lager_688ZZ_1", "Lager_688ZZ_2", "Achse_J2_8x133",
+for nm in ("Doppelrad_GT2Z72_3MZ16", "Gleitbuchse_SF1_0810", "Lager_688ZZ_1", "Lager_688ZZ_2", "Achse_J2_8x129",
            "Anlaufscheibe_8x14x0_5", "Klemmscheibe_J2"):
     ablegen_kopie(OA, nm.replace("J2", "J3"), kopie(nm, T_J), "Grau" if nm.startswith("Doppel") else "Stahl")
 ablegen_kopie(OA, "Motorkeil_2_0", kopie("Motorkeil_2_0", T_M), "Grau")
@@ -539,6 +567,18 @@ ablegen(OA, "Kabel_Platzhalter_Austritt_J2", _kb, "RiemenGT2")
 ablegen(OA, "Kabel_Platzhalter_Platte_L",
         prisma_xz([(t, zz) for t in (-5.0, 5.0) for zz in (J2C[1] + 48.0, J3C[1] - R_SCHLITZ[0] - 0.5)],
                   -(YP + TP + 10.2), -(YP + TP + 0.2)), "RiemenGT2")
+
+# Gutachten R1 klein 8 (10.12.): Motorkabel J3 (4 Adern, Ø 5) vom hinteren Motordeckel innen schräg unter dem Querjoch
+# durch zum Loch Ø 6 in der Platte L (x -14 / z 272), aussen kurz hoch und über der Öse r 70 ins Bündel (x 0). Der Stecker
+# (JST-PH am Motor) wird erst nach dem Durchfädeln aufgesteckt. Endschalter J3 liegt schon aussen: 2 Adern direkt ins Bündel.
+_mk = [(MOC[0], -7.6, MOC[1]), (MOC[0], -12.0, MOC[1]), (-35.0, -25.0, 276.0),
+       (LOCH_MOTORKABEL[0], -31.0, LOCH_MOTORKABEL[1]), (LOCH_MOTORKABEL[0], -(YP + TP) - 3.0, LOCH_MOTORKABEL[1]),
+       (LOCH_MOTORKABEL[0], -(YP + TP) - 3.0, 280.0), (-6.0, -(YP + TP) - 3.0, 282.0)]
+_kb = tbm.createSphere(P(*_mk[0]), 2.5 * MM)
+for _a, _b in zip(_mk, _mk[1:]):
+    tbm.booleanOperation(_kb, tbm.createCylinderOrCone(P(*_a), 2.5 * MM, P(*_b), 2.5 * MM), UNION)
+    tbm.booleanOperation(_kb, tbm.createSphere(P(*_b), 2.5 * MM), UNION)
+ablegen(OA, "Kabel_Platzhalter_Motor_J3", _kb, "RiemenGT2")
 
 kw11(OA, J3C, W_SCHALTER_J3, "Endschalter_J3")
 _u72, _usr = fuss(J3C, True, (W_STIFT_J3 + J3_ANSCHLAG[0], W_STIFT_J3 + J3_ANSCHLAG[1]), R_DOSE_J3, PARK_R_J3,

@@ -105,7 +105,7 @@ def schieber_form(sgn, sp, b, k, z0, z1, y_aus):
 
 # 5. Querverbindung: Suche im CAD (04.12.) ergab zwischen den Platten innerhalb der Schale nur direkt über dem Boden
 # freien Platz (sonst Motor, Riemen, Lagerschieber oder Oberarm -50..+90°). Darum: unten Boden mit 2 Füssen je Platte,
-# oben die J2-Achse als Zuganker (Distanzhülsen innen bis zu den Armlagern, Klemmringe aussen).
+# oben die J2-Achse (Distanzhülsen innen bis zu den Armlagern, Klemmscheiben aussen; kein Zuganker, ohne Vorspannung).
 QUER = []
 # Querjoch hinten oben (04.12.): einziger Platz für eine Verbindung oben liegt hinter dem roten Riemen über dem
 # Säulenkörper; trägt zugleich den Riemenschutz. Sichtbar (dunkel) zwischen den Wangen.
@@ -194,22 +194,17 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
             tbm.booleanOperation(k, langloch_y((MO[0] + 15.5, MO[1] + dz), U_MO, 1.7, y0 - 1, y1 + 1), DIFF)
             tbm.booleanOperation(k, langloch_y((MO[0] + 15.5, MO[1] + dz), U_MO, R_SENK_MOTOR, y1 - 3.5, y1 + 1), DIFF)
         VERSATZ = 0.0
-    else:         # 4. Bremse: Durchgang ±1,5 wie der Motor; 2. J2-Achse links mit langem Sitz (Nabe 12 mm aussen)
+    else:         # 4. Bremse: Durchgang ±1,5 wie der Motor; 2. J2-Achse links mit langem Sitz (10.12.: Achse in der Kern-Kassette)
         HUB, VERSATZ = HUB_MOTOR, MO_VERSATZ
         tbm.booleanOperation(k, langloch_y(MO, U_MO, R_BREMSE + 1.5, y0 - 1, y1 + 1), DIFF)
         VERSATZ = 0.0
         # der Plattenrand um den Motor ist schmaler als das Bremsloch: hinten offen lassen (sonst loser Splitter)
         tbm.booleanOperation(k, quader(-150, MO[0], y0 - 1, y1 + 1, MO[1] - R_BREMSE - 3, MO[1] + R_BREMSE + 3), DIFF)
-        nabe = zyl_y(*J2, -(y_a + 12.0), -y_a + 1.0, 11.0)
-        tbm.booleanOperation(nabe, zyl_y(*J2, -(y_a + 13.0), -y_a + 1, 4.05), DIFF)
-        tbm.booleanOperation(k, nabe, UNION)
+        # 10.12.: Nabe L entfällt, die Achse J2 sitzt in der D-Bohrung der Kern-Kassette J2 (kw11_kern_j2.py)
     if sgn > 0:   # Anlaufbund aussen für den Innenring des Doppelrad-Lagers (Doppelrad läuft nicht an der Platte)
         tbm.booleanOperation(k, zyl_y(*J2, y_a - 1.0, Y_DR[0], 5.0), UNION)   # Ø 10 (Gutachten R1: Ø 11 streift die Deckscheibe des 688)
         tbm.booleanOperation(k, zyl_y(*J2, y0 - 1, Y_DR[0] + 1, 4.05), DIFF)
-    else:         # J2-Achse gegen Drehen/Wandern: Gewindestift M3x6 radial von oben in der Nabe (Einsatz M3; Oberfläche r 11 -> Achse r 4 = 7 mm, Stift sitzt ca. 1 mm versenkt, greift ca. 4 mm im Einsatz)
-        _yg = -(y_a + 6.0)
-        tbm.booleanOperation(k, tropfen_z(J2[0], _yg, J2[1] + 5.3, J2[1] + 11.5, 2.0, -1), DIFF)   # R3: Tropfen (im Druck waagrecht)
-        tbm.booleanOperation(k, tropfen_z(J2[0], _yg, J2[1] + 3.0, J2[1] + 6.0, 1.7, -1), DIFF)
+    # links: Achse J2 gegen Drehen/Wandern jetzt über die D-Bohrung des Kerns J2 und eine Klemmscheibe (10.12.)
     _pk = (J2[0] + PARK["r"] * math.cos(math.radians(PARK["phi"])), J2[1] + PARK["r"] * math.sin(math.radians(PARK["phi"])))
     tbm.booleanOperation(k, zyl_y(*_pk, y0 - 1, y1 + 1, 3.2), DIFF)                 # Einschmelzmutter M5 (Ø 6,4)
     tbm.booleanOperation(k, zyl_y(*JOCH_S, y0 - 1, y1 + 1, 1.7), DIFF)              # Querjoch, M3 von aussen
@@ -235,7 +230,7 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
         VERSATZ = 0.0
         tbm.booleanOperation(kr, quader(-150, MO[0], y0 - 3, y1 + 3, MO[1] - R_BREMSE - 3, MO[1] + R_BREMSE + 3), DIFF)
     tbm.booleanOperation(k, kr, UNION)
-    if sgn < 0:   # 10.12.: Kabelkern J2 (Uhrfeder, oberarm_j3.py): Schlitz r 11,5..16,5 bei 205°, 2 Einsätze M3 r 10;
+    if sgn < 0:   # 10.12.: Kern-Kassette J2 (Uhrfeder, oberarm_j3.py): Loch Ø 32,5, 3 Einsätze M3 von aussen r 24;
         # Endschalter J2 (KW11, Rolle bei 235° r 58): Fenster durch die Platte und Wand aussen (mit der Platte gedruckt)
         tbm.booleanOperation(k, platte_l_j2_werkzeug(J2), DIFF)
         tbm.booleanOperation(k, schalter_wand(J2, W_SCHALTER_J2), UNION)
@@ -353,8 +348,11 @@ for i in range(2):
     ablegen(G, "Lager_688ZZ_%d" % (i + 1), l, "Stahl")
 
 # Achse J2: Silberstahl Ø 8 h6, von der linken Nabe bis hinter das Doppelrad
-_aj = (-(Y_PLATTE + T_PLATTE + 12.0), Y_DR[1] + 3.7)                         # R2 W-neu 6: 2,1 mm hinter der Klemmscheibe (Schale innen Ø 18 getascht, Restwand >= 0,9)
-ablegen(G, "Achse_J2_8x%d" % round(_aj[1] - _aj[0]), zyl_y(*J2, _aj[0], _aj[1], 4.0), "Stahl")
+_aj = (-(Y_PLATTE + T_PLATTE + 8.0), Y_DR[1] + 3.7)   # 10.12.: links bis 0,9 hinter die Klemmscheibe auf dem Flansch des Kerns J2 (Nabe L entfällt); R2 W-neu 6: 2,1 mm hinter der Klemmscheibe (Schale innen Ø 18 getascht, Restwand >= 0,9)
+_ac = zyl_y(*J2, _aj[0], _aj[1], 4.0)
+# 10.12.: Fläche 0,5 tief, 20 lang am linken Ende (von Hand gefeilt) für die D-Bohrung des Kerns J2 (Kassette)
+tbm.booleanOperation(_ac, _block(J2, KASSETTE["w_flach"], KASSETTE["flach"], 5.0, -5.0, 5.0, _aj[0] - 1.0, _aj[0] + 20.0), DIFF)
+ablegen(G, "Achse_J2_8x%d" % round(_aj[1] - _aj[0]), _ac, "Stahl")
 _an = zyl_y(*J2, Y_DR[1] + 0.1, Y_DR[1] + 0.6, 7.0)                           # R1: Anlaufscheibe 8x14x0,5 (Messing/PTFE)
 tbm.booleanOperation(_an, zyl_y(*J2, Y_DR[1], Y_DR[1] + 1, 4.0), DIFF)
 ablegen(G, "Anlaufscheibe_8x14x0_5", _an, "Stahl")
