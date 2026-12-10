@@ -7,7 +7,8 @@ const ARBEIT = [0, 30, 60, 0, 60, 0]
 const DT = 1 / 60
 
 function laufe(j: Jog, sekunden: number) {
-  for (let t = 0; t < sekunden; t += DT) j.takt(DT)
+  // ganze Zahl Takte (t += DT bis t < s liefe wegen Rundung einen Takt zu viel)
+  for (let n = Math.round(sekunden / DT); n > 0; n--) j.takt(DT)
 }
 const pos = (q: number[]) => {
   const m = vorwaerts(q)

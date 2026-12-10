@@ -8,7 +8,7 @@ from dataclasses import dataclass
 # Geometrie
 H_SCHULTER = 0.200  # Tischfläche -> Achse J2 (Entscheid 26.11.2026, vorher 0,170)
 L_OBERARM = 0.200  # Achse J2 -> Achse J3
-L_UNTERARM = 0.190  # Achse J3 -> Handgelenkmitte
+L_UNTERARM = 0.240  # Achse J3 -> Handgelenkmitte (Entscheid Nutzer 10.12.2026, vorher 0,190)
 L_HAND = 0.060  # Handgelenkmitte -> Flanschfläche
 
 # Gelenkbereiche (min, max) in Grad; Nullstellung = Arm senkrecht nach oben
@@ -71,7 +71,7 @@ MASSEN = (
     Masse("Welle Z3, Z80, Z18, Lager", 2, (-0.014, 0, 0.120), 0.12),
     Masse("Doppelrad J3 + Riemen", 2, (0, 0, 0.200), 0.08),
     Masse("Ellbogen Scheibe + Lager", 2, (0, 0, 0.200), 0.20),
-    Masse("Unterarm Struktur", 3, (0, 0, 0.080), 0.20),
+    Masse("Unterarm Struktur", 3, (0, 0, 0.101), 0.25),  # 10.12.2026: Unterarm 240 statt 190, Masse und Lage x 1,26
     Masse("Motor J4 + Stufe", 3, (0, 0, 0.030), 0.38),
     Masse("Motor J5", 4, (0, 0, 0.060), 0.22),
     Masse("Stufe J5", 4, (0, 0, 0.150), 0.08),
@@ -80,7 +80,7 @@ MASSEN = (
     Masse("Reserve Wechsler + Kamera", 6, (0, 0, 0.000), 0.15),
     Masse("Greifer", 6, (0, 0, 0.040), 0.15),
     Masse("Verkleidung + Kabel Oberarm", 2, (0, 0, 0.100), 0.18),
-    Masse("Verkleidung + Kabel Unterarm", 3, (0, 0, 0.090), 0.15),
+    Masse("Verkleidung + Kabel Unterarm", 3, (0, 0, 0.114), 0.19),  # 10.12.2026: x 1,26
     Masse("Verkleidung + Kabel Hand", 5, (0, 0, 0.010), 0.07),
 )
 

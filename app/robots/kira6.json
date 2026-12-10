@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "kira6",
   "name": "KI-integrierter Roboterarm (6 Achsen)",
-  "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 09.12.2026)",
+  "quelle": "docs/parameter.md, software/roboterarm/parameter.py (Stand 10.12.2026)",
   "einheiten": {
     "laenge": "mm",
     "winkel": "grad"
@@ -10,7 +10,7 @@
   "masse_mm": {
     "h_schulter": 200,
     "l_oberarm": 200,
-    "l_unterarm": 190,
+    "l_unterarm": 240,
     "l_hand": 60
   },
   "reserve_grad": 2,

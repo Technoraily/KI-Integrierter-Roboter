@@ -27,6 +27,8 @@ Reihenfolge im Fusion-Python:
 | J3-Bereich | **−110° … +135°** (+ = Unterarm nach vorn, Richtung Tisch) | Software `GELENKBEREICH` und App `kira6.json` sind angepasst (App mit 2° Reserve). Bild: `j3_bereich_erklaerung.png`. |
 | Motor-Buckel | **Buckel hinten, dafür +135°** | Motor 60 mm hinter der Armachse, ca. 20 mm über die Gelenkscheiben hinaus. Die Schale formt den Buckel mit. |
 | Kabel über J3 | **Uhrfeder-Dose links am Ellbogen** | Links ist die Kabelseite, rechts laufen die Riemen. |
+| Kabel über J2 (10.12.) | **Uhrfeder auch an J2**, Kern fest an der Säulenplatte L | Schlitz und Einsätze in der Säulenplatte L |
+| Armlänge (10.12.) | **Unterarm 240** (Reichweite 500) | Oberarm unverändert; J2-Sicherheit 1,6 bei 1 kg |
 
 ## Aufbau des Gerüsts
 
@@ -152,7 +154,7 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 | Steifigkeit J3 | gleiche Riemen und Achsabstände wie J2 (gemessen ca. 17 Nm/°) | 5,4 Nm → ca. 0,3° → 1,4 mm am Flansch (250 mm), Ausgleich in der Software wie J2 |
 | Halten ohne Strom | Motor kleiner als an J2 (dort fällt der Arm ohne Strom ab 6,6 Nm) | J3 fällt mit 1 kg vermutlich ab, darum **Rücklauftest** am ersten Aufbau, danach Entscheid Bremse |
 
-### Arm länger? (Idee Nutzer 09.12., gerechnet 10.12., noch kein Entscheid)
+### Arm länger? (Idee Nutzer 09.12., gerechnet 10.12.; **Entscheid Nutzer 10.12.: Unterarm 240**)
 
 `software/roboterarm/lastrechnung.py` mit geänderten Längen; Masse von Struktur und Verkleidung mit der Länge hochgerechnet. Sicherheit (Soll ≥ 1,5) mit 1 kg / 0,5 kg im ganzen Arbeitsraum:
 
@@ -165,6 +167,8 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 
 Folge: +50 mm am Unterarm geht **ohne Änderung am Oberarm** (der Unterarm ist noch nicht gezeichnet). Mehr geht nur mit 0,5 kg Nutzlast oder mehr Untersetzung an J2.
 
+Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → J2 1,6, J3 2,0 bei 1 kg), `docs/parameter.md`, App-Profil `kira6.json`, Testdaten neu (`app/tools/gen_fixtures.py`, neu `app/tools/gen_last.py`), Demo-Regal 40 mm weiter vorn (bei x 360 hätte J3 über 134° gebraucht). **Offen:** 3D-Modell der App (`public/modelle/kira6.*`) und Kollisionsboxen zeigen noch den Unterarm 190.
+
 ## Vorgabe Unterarm-Fuss (für die nächste Baugruppe)
 
 - Gabel. Die Mitte (|y| < 14,5) muss bis **r 76 um J3** frei bleiben, dort läuft der 5M-Riemen.
@@ -175,7 +179,6 @@ Folge: +50 mm am Unterarm geht **ohne Änderung am Oberarm** (der Unterarm ist n
 
 ## Offen (nächste Schritte)
 
-- **Bestätigung Nutzer:** Uhrfeder auch für J2 (Kern fest an der Säulenplatte L) – im CAD jetzt so umgesetzt.
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
 - STL (Überhang und Körper erledigt 10.12.), Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.

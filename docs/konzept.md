@@ -17,7 +17,7 @@ Ziel ist ein selbst konstruierter, vollwertiger 6-Achs-Desktop-Roboterarm – au
 | Grösse | Ziel |
 |---|---|
 | Freiheitsgrade | 6 (Knickarm mit Zentralhand → geschlossene inverse Kinematik) |
-| Reichweite Schulter → Flansch | 450 mm (Oberarm 200, Unterarm 190, Hand 60) – in Phase 1 per Simulation bestätigt |
+| Reichweite Schulter → Flansch | **500 mm** (Oberarm 200, Unterarm **240**, Hand 60; Entscheid Nutzer 10.12.2026, vorher 450 mit Unterarm 190) |
 | Nutzlast | **1 kg im ganzen Arbeitsraum** (Entscheid 11.10.2026, durch Lastrechnung bestätigt). Zusätzlich 150 g Reserve am Flansch für Werkzeugwechsler + Kamera |
 | Wiederholgenauigkeit | ≤ ±0,5 mm, **unidirektional nach Referenzfahrt, bei gleichbleibender Last**; Wunsch ±0,3 mm |
 | Gelenkgeschwindigkeit | J2/J3 ≥ 25°/s, Handachsen ≥ 90°/s (Grenze ist die Momentenkurve der Motoren, nicht die Schrittrate) |

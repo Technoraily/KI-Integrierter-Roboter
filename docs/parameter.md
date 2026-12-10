@@ -9,7 +9,7 @@ Status: **Startwert** = aus dem Konzept, noch nicht geprüft · **gerechnet** = 
 | Name | Wert | Bedeutung | Status |
 |---|---|---|---|
 | `L_oberarm` | 200 mm | Achse J2 → Achse J3 | gerechnet |
-| `L_unterarm` | 190 mm | Achse J3 → Handgelenkmitte (J5) | gerechnet |
+| `L_unterarm` | 240 mm | Achse J3 → Handgelenkmitte (J5) | Entscheid Nutzer 10.12.2026 (vorher 190; Lastrechnung: J2 1,58, J3 2,05 bei 1 kg) |
 | `L_hand` | 60 mm | Handgelenkmitte → Flanschfläche | gerechnet |
 | `H_schulter` | 200 mm | Tischfläche → Achse J2 | Entscheid 26.11.2026 (vorher Startwert 170 mm; Bildvorlage, mehr Platz für Basis, Steckerfeld und Bremse) |
 | `D_flansch_lochkreis` | 31,5 mm | Werkzeugflansch ISO 9409-1, 4× M5 | fix |

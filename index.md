@@ -7,7 +7,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 | | |
 |---|---|
 | Achsen | 6 (Knickarm mit Zentralhand) + Schiene als 7. Achse |
-| Reichweite | 450 mm (Schulter → Flansch) |
+| Reichweite | 500 mm (Schulter → Flansch; Unterarm 240, Entscheid 10.12.2026) |
 | Nutzlast | 1 kg im ganzen Arbeitsraum |
 | Wiederholgenauigkeit (Ziel) | ≤ ±0,5 mm |
 | Steuerung | BTT Octopus + grblHAL, 7 synchrone Achsen, TMC2209, 24 V |
