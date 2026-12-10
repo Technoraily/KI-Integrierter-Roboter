@@ -13,28 +13,28 @@ Stand 10.12.2026 (Gutachten R1 6/10 eingearbeitet, siehe `docs/reviews/2026-12-1
 
 | Gruppe | Positionen | noch offen, ca. CHF |
 |---|---|---|
-| 1 Druckteile | 9 neue STL + 8 Kopien aus der Säule | Filament: PETG ca. 520 g, PLA ca. 90 g |
+| 1 Druckteile | 9 neue STL + 8 Kopien aus der Säule | Filament: PLA ca. 460 g, PETG ca. 130 g |
 | 2 Lager, Wellen, Räder, Riemen | 13 | ca. 45 |
 | 3 Schrauben, Einsätze | 13 | ca. 6 |
 | 4 Antrieb und Elektrik | 4 | 0 bis 25 (Motor klären) |
 | 5 Werkzeug | – | wie Säule |
 | 6 Verbrauchsmaterial | 2 | 0 |
-| **Summe noch offen** | | **rund 50 bis 75 CHF** plus PETG, je nach Bestand |
+| **Summe noch offen** | | **rund 50 bis 75 CHF** je nach Bestand (PETG nur ca. 130 g) |
 
 ## 1 Druckteile
 
 Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, **Stützen aus**, kein Brim (ausser Motorkeil). Alle Teile ohne Stützen geprüft (`oberarm_j3_ueberhang.py`, 10.12.): nur kurze Brücken (Zahnlücken 3 mm, Lochdecken Ø 4, Tasche im Kern ca. 8 mm) und Tropfenlöcher mit 45°-Spitze. Gramm geschätzt aus dem CAD-Volumen. **STL folgen nach dem Gutachten** (`cad/export/stl/Oberarm_J3/`).
 
-PETG nur bei den tragenden Teilen, die das Armgewicht dauernd halten (Kriechen, wie die Säulenplatten): Platten, Z72 und Gelenkscheibe R. **Offen (Gutachten R1 W5, Entscheid Nutzer):** nur Platte R (Motorwärme) in PETG, Z72, Scheibe R und Platte L in PLA.
+**Entscheid Nutzer 10.12. (Gutachten R1 W5):** PETG nur für die Platte R (Motor J3 sitzt darauf, Wärme bis ca. 50 °C) und die Kopien aus der Säule (Z80, Motorkeile). Z72, Gelenkscheibe R und Platte L in **PLA** (Lochleibung 9,3 MPa, PLA hält ca. 50 MPa).
 
 5 Wände und 40 % nur bei den Platten: dort sitzen die tragenden Einsätze und Achsbohrungen (Lochleibung); sonst 4 Wände, 20–25 %.
 
 | Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PETG schwarz | 200 | 5 | 5/5 | 25 % Gyroid | keine | Zahnfläche y +14 unten, **Elefantenfuss-Ausgleich 0,15 mm** (Zähne beginnen auf dem Bett) | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
-| 1.2 | Gelenkscheibe_J2_R | 1 | PETG schwarz | 110 | 5 | 5/5 | 25 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
+| 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PLA schwarz | 200 | 5 | 5/5 | 25 % Gyroid | keine | Zahnfläche y +14 unten, **Elefantenfuss-Ausgleich 0,15 mm** (Zähne beginnen auf dem Bett) | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
+| 1.2 | Gelenkscheibe_J2_R | 1 | PLA schwarz | 110 | 5 | 5/5 | 25 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
 | 1.3 | Platte_R (Oberarm) | 1 | PETG schwarz | 80 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
-| 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PETG schwarz | 62 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
+| 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PLA schwarz | 62 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
 | 1.5 | Querjoch_Oberarm | 1 | PLA grau | 35 | 4 | 5/5 | 20 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
 | 1.6 | Kabelkern_J2 | 1 | PLA grau | 8 | 4 | 4/4 | 20 % Gyroid | keine | Plattenseite unten | 2 Zylinderstifte 3 × 8 einpressen (1 mm vorstehend) |
 | 1.7 | Kabelkern_J3 | 1 | PLA grau | 8 | 4 | 4/4 | 20 % Gyroid | keine | Plattenseite unten | – |
@@ -42,7 +42,7 @@ PETG nur bei den tragenden Teilen, die das Armgewicht dauernd halten (Kriechen, 
 | 1.9 | Distanzring_J2 / _J3 (8,2 / 11,6 × 2) | je 3 (Dicken 1,8 / 2,0 / 2,2) | PLA grau | 0,2 | 3 | – | 100 % | keine | flach | den mit Spiel ≈ 0 nehmen (Gutachten R1 W3) |
 | 1.10 | **Kopien aus der Säule** (gleiche STL in `cad/export/stl/Saeule_J2/`, Druckeinstellungen dort): Lagerschieber_R + _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links + _rechts, Motorkeil (Satz, einer wird gebraucht) | je 1 | wie Säule | ca. 90 | – | – | – | keine | wie Säule | wie Säule |
 
-Filament gesamt ca. **PETG 520 g** (Z72 200, Scheibe R 110, Platten 142, Z80 45, Motorkeile 3 + Reserve) und **PLA ca. 90 g** (Querjoch, Kerne, Rohre, Lagerschieber, Doppelrad, Bordscheibe, Hülsen).
+Filament gesamt ca. **PLA 460 g** (Z72 200, Scheibe R 110, Platte L 62, Querjoch, Kerne, Rohre, Lagerschieber, Doppelrad, Bordscheibe, Hülsen) und **PETG ca. 130 g** (Platte R 80, Z80 45, Motorkeile 3).
 
 ## 2 Lager, Wellen, Räder, Riemen
 
@@ -103,6 +103,6 @@ Wie Säule: Lötkolben mit Einschmelzspitze (M3, M5), Inbus 1,5 / 2,5 / 3 / 4, K
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), Silberstahl Ø 8 (133), D-Welle Ø 8 (124), Klemmscheiben (2 + 2), Anlaufscheibe, Ritzel 5M Z18, Riemen GT2 326, 3M 318, 5M 410 × 25, O-Ringe, M5-Einschmelzmuttern (2), M3 × 20 Zylinderkopf (8), M3 × 20 Sechskant (2), Gewindestift M3 × 8 mit Mutter, Blechschrauben 2,2 × 6,5 (3), Zylinderstifte 3 × 8 (2), O-Ringe 5 × 2 (4 + 2), PETG schwarz (zusätzlich ca. 0,5 kg zur Säule).
+- **Sicher offen:** 688ZZ (2), Silberstahl Ø 8 (133), D-Welle Ø 8 (124), Klemmscheiben (2 + 2), Anlaufscheibe, Ritzel 5M Z18, Riemen GT2 326, 3M 318, 5M 410 × 25, O-Ringe, M5-Einschmelzmuttern (2), M3 × 20 Zylinderkopf (8), M3 × 20 Sechskant (2), Gewindestift M3 × 8 mit Mutter, Blechschrauben 2,2 × 6,5 (3), Zylinderstifte 3 × 8 (2), O-Ringe 5 × 2 (4 + 2), PETG schwarz ca. 130 g (Platte R, Z80, Motorkeile).
 - **Am besten zusammen mit der Säule bestellen** (gleiche Teile doppelt): Riemen, Ritzel, 688ZZ, Achsen, Klemmscheiben.
 - **Erst nach dem Gutachten bestellen.** **Klären (Bestand):** 608ZZ (4), M3-Einsätze (24), M3 × 10 (17), M5 × 16 (2), M2 × 12 mit Mutter (2), KW11, Motor 17CS04A, Ritzel GT2 Z20, Kabelbinder.

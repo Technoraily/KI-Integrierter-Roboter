@@ -12,10 +12,9 @@
 - Basis J1 fertig (8/10); Nabe + Anschlagring neu – Nutzer druckt neu. Not-Aus Block 2 ungetestet.
 ## Entscheidungen
 - 09.12. Nutzer: Variante A 156 mm, 72:1, J3 −110…+135, Motor-Buckel hinten, Uhrfeder links.
-- 10.12. Nutzer: Uhrfeder J2 ok (Kern fest an Säulenplatte L); Unterarm 240 mm.
+- 10.12. Nutzer: Uhrfeder J2 ok (Kern fest an Säulenplatte L); Unterarm 240 mm; Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Claude: Kern J2 auf Stiften statt Schrauben (Montage von oben).
 ## Offen
-- **Nutzer (Gutachten W5):** Z72, Gelenkscheibe R, Platte L in PLA statt PETG (nur Platte R PETG wegen Motorwärme)?
 - Gutachten R2 abwarten, Befunde einarbeiten (max. 3 Runden, ab 8 fertig).
 - Kabelweg Motor J3 + Endschalter J3; App 3D-Modell/Kollisionsboxen noch Unterarm 190.
 - Testteil Uhrfeder (Kern, Dose, Band 486/586 mm, Schlitz für 37 Litzen); Schale Oberarm mit Buckel; STL Oberarm, Druckeinstellungen, Anleitung.

@@ -54,7 +54,7 @@ Bogennut für den Parkanschlag:
 
 ### Platten
 
-- PETG, 8 mm, y ±35…43.
+- 8 mm, y ±35…43. Platte R **PETG** (Motor J3), Platte L **PLA** (Entscheid Nutzer 10.12.).
 - Gedruckt mit der Innenseite auf dem Bett. Bock und Nabe liegen aussen.
 - Die Platten liegen auf Polstern der Gelenkscheiben (r 48…59,5) und sind mit M3 befestigt:
   - rechts 4 Schrauben (45/62/78/98°);
@@ -194,6 +194,5 @@ Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → 
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
 - STL (Überhang und Körper erledigt 10.12.), Druckeinstellungen, Bauanleitung. Gutachten R1 6/10 eingearbeitet, Runde 2 offen.
-- Entscheid Nutzer (Gutachten W5): Z72, Scheibe R, Platte L in PLA statt PETG?
 - Kabelweg Motor J3 und Endschalter J3 zum Bündel (Gutachten klein 8).
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).

@@ -11,7 +11,7 @@ Gerüst (09.12.2026):
   Innenrohr zwischen den Innenringen, Distanzring rechts, Kabelkern links fest an der Säulenplatte L: die
   J2-Achse spannt so Platte - Kern - Lager - Rohr - Lager - Ring - Platte (Zuganker wie in saeule_j2.py vorgesehen).
   Kabel J2 und J3: flaches Band in einer Uhrfeder in der linken Gelenkscheibe, Kern fest, Dose dreht mit.
-  Platten (PETG 8 mm, y +-35..43) innen flach auf den Polstern der Gelenkscheiben (4 x M3 je Seite, r 55).
+  Platten (8 mm, R PETG, L PLA, y +-35..43) innen flach auf den Polstern der Gelenkscheiben (4 x M3 je Seite, r 55).
   Querjoch zwischen den Platten, J3 wie J2 (Achse 8 x 133, Nabe L mit Gewindestift, Anlaufbund rechts).
 
 Rahmen wie oberarm_j3_bauraum.py: Bauteil-Koordinaten bei J2 = 0: x = d (+ vorn), z = 200 + a, y quer (+ rechts).
