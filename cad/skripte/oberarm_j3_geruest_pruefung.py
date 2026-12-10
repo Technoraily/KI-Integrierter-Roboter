@@ -4,6 +4,9 @@
 1. J2-Schwenk -52..+92° (Anschläge; Schritt 5°): alles, was mit dem Oberarm dreht, gegen Säule J2, Schulter V6, Bauraum J2
    und den festen Kabelkern J2.
 2. J3-Schwenk -180..+180° (Schritt 5°, an den Grenzen 1°): Unterarm-Platzhalter gegen den Oberarm.
+3. Endschalter: Winkelbereiche, in denen die Nocke den Klickpunkt überschreitet.
+4. Fest gegen fest (10.12.): Kabelkern J2 mit Endschalter und Zusatzwand gegen die Säule J2 (Platte L mit dem Werkzeug
+   aus Aenderung_Saeule_Platte_L ausgeschnitten) und Abstand aller Ecken des Schalters zur Haut der Wangenschale L.
 Erwartete Berührungen (Riemen auf ihren Rädern) stehen in ERWARTET und werden nicht gemeldet.
 """
 import math
@@ -173,7 +176,40 @@ if "Pruef_Klickzone_J3" in PRUEF and _nk3:
         kc = tbm.copy(_nk3[0]); tbm.transform(kc, t)
         _l.append((psi, _schnitt(kc, PRUEF["Pruef_Klickzone_J3"]) > 0.05))
     SCHALTEN["J3"] = _bereiche(_l)
-ERGEBNIS = {"Stand": STAND, "J2": J2_ERG, "J3_erste_plus": frei_plus, "J3_erste_minus": frei_minus,
+# ---------------------------------------------------------------- 4. Fest gegen fest, Abstand zur Schalenhaut
+_sae = _occ("Saeule_J2")
+SAEULE_K = []
+for b in _sae.bRepBodies:
+    k = tbm.copy(b)
+    if b.name == "Platte_L" and _aend:
+        for wz in _aend.bRepBodies:
+            if wz.name.startswith("Werkzeug_"):
+                tbm.booleanOperation(k, tbm.copy(wz), adsk.fusion.BooleanTypes.DifferenceBooleanType)
+    SAEULE_K.append((b.name, k))
+SCHALTER_K = [(b.name, tbm.copy(b)) for b in kj2.bRepBodies if not b.name.startswith("Pruef_")]
+if _aend:
+    SCHALTER_K += [(b.name, tbm.copy(b)) for b in _aend.bRepBodies if b.name.startswith("Zusatz_")]
+FEST_FEST = paare(SCHALTER_K, SAEULE_K)
+HAUT = None
+_v6 = _occ("Schulter_V6")
+_sl = [b for b in _v6.bRepBodies if b.name == "Wange_Schale_L"] if _v6 else []
+if _sl:
+    _mm = app.measureManager
+    HAUT = 999.0
+    _aussen = []                                  # nur die Aussenhaut: die flache Innenseite (Normale +y) zählt nicht
+    for f in _sl[0].faces:
+        ok, nv = f.evaluator.getNormalAtPoint(f.pointOnFace)
+        if nv.y < 0.9:
+            _aussen.append(f)
+    for n, b in [(b.name, b) for b in kj2.bRepBodies if b.name.startswith("Endschalter_J2")] + \
+            ([(b.name, b) for b in _aend.bRepBodies if b.name.startswith("Zusatz_")] if _aend else []):
+        for v in b.vertices:
+            for f in _aussen:
+                d = _mm.measureMinimumDistance(v.geometry, f).value * 10.0
+                if d < HAUT:
+                    HAUT, HAUT_WO = d, (n, round(v.geometry.x * 10, 1), round(v.geometry.y * 10, 1), round(v.geometry.z * 10, 1))
+    HAUT = (round(HAUT, 1), HAUT_WO)
+ERGEBNIS = {"Fest_gegen_fest": FEST_FEST, "Abstand_Haut_mm": HAUT, "Stand": STAND, "J2": J2_ERG, "J3_erste_plus": frei_plus, "J3_erste_minus": frei_minus,
             "J3_ohne_Anschlag_plus": min([p for p in _ohne if p >= 0], default=999),
             "J3_ohne_Anschlag_minus": max([p for p in _ohne if p <= 0], default=-999), "Schalten": SCHALTEN,
             "J3": {"%s / %s" % p: (min(v), max(v), len(v)) for p, v in J3_KOLL.items()}}

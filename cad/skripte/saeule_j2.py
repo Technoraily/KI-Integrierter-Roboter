@@ -217,7 +217,7 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
     for qx, qz in QUER:                                 # 5. Querrohre: M3 von aussen
         tbm.booleanOperation(k, zyl_y(qx, qz, y0 - 1, y1 + 1, 1.7), DIFF)
     if sgn < 0:   # Einsätze M3 (Ø 4, 6 tief) für die Laschen des Kabelkanals, von aussen
-        for sx, sz in ((-50.3, 172.0), (-36.0, 149.0)):
+        for sx, sz in ((-50.3, 172.0), (-36.0, 130.0)):   # 10.12.: untere Lasche unter den Endschalter J2
             tbm.booleanOperation(k, zyl_y(sx, sz, -(y_a + 1.0), -(y_a - 6.0), 2.0), DIFF)
     if sgn < 0:   # 9. Kabelweg: Kerbe unten (32 breit, Stecker passen flach durch); 3,5 mm Steg unter dem Schieberfenster
         tbm.booleanOperation(k, quader(KW_X - 6.5, KW_X + 8.0, y0 - 1, y1 + 1, Z_BODEN[1] - 1, SB_Z[0] - SB_TIEF - 0.2 - 3.5), DIFF)
@@ -579,7 +579,7 @@ for sd in (1, -1):        # Rastrillen aussen an den Wänden (y/z-Seiten), 1 mm 
     tbm.booleanOperation(kw, _koerper(_streifen(_bw2, sd * (RA - 0.6), sd * (RA + 1)), prisma_yz_x, XB - 3.0, XB - 2.0), DIFF)
 _y0 = -(Y_PLATTE + T_PLATTE)
 tbm.booleanOperation(kw, prisma_yz_x([(_y0 - 0.2, 124.0), (_y0 - 0.2, 176.0), (-60.0, 176.0), (-60.0, 140.0)], XA, XA + KW_W), UNION)   # Steg
-KW_LA = [(-50.3, 172.0, (XA, -47.0, 168.0, 176.0)), (-36.0, 149.0, (XA, -33.0, 145.0, 153.0))]   # Schraube (x, z), Lasche
+KW_LA = [(-50.3, 172.0, (XA, -47.0, 168.0, 176.0)), (-36.0, 130.0, (XA, -33.0, 126.0, 134.0))]   # Schraube (x, z), Lasche; 10.12.: untere von z 149 auf 130 (Endschalter J2, über dem Klipsdeckel)
 for sx, sz, (lx0, lx1, lz0, lz1) in KW_LA:
     tbm.booleanOperation(kw, quader(lx0, lx1, _y0 - 6.0, _y0 - 0.2, lz0, lz1), UNION)
     tbm.booleanOperation(kw, tropfen_y(sx, sz, _y0 - 7.0, _y0 + 1.0, 1.7, 1), DIFF)

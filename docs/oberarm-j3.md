@@ -86,7 +86,7 @@ Bild `oberarm_j3_endschalter_j3.png` und `oberarm_j3_endschalter_j2.png`.
 - Weg an der Rolle: 3,3 mm (Klickpunkt nach 2,5 mm, also 0,8 mm Reserve).
 - Halter: eine **Wand** (3,6 dick) aussen auf der Platte, mit der Platte gedruckt; Schalter mit 2 × M2 × 12 und Mutter.
 - **J3**: Rolle bei 280° r 58 im Oberarm, neben dem Kabelbündel (ca. 4 mm Luft). Rund um das Fenster ist überall Plattenmaterial.
-- **J2**: Rolle bei 235° r 58 an der Säulenplatte L (Teil des Vorschlags unten). **Offen:** Schalter und Wand überschneiden den Kabelkanal der Wange (35 und 86 mm³), weil der Kanal genau dort hochläuft. Entweder den Kanal verlegen (er muss für den Schlitz sowieso verlängert werden) oder den Schalter verschieben.
+- **J2**: Rolle bei 235° r 58 an der Säulenplatte L (Teil des Vorschlags unten). Die untere Lasche des Kabelkanals der Wange sass genau dort (x −36 / z 149). **10.12.: Lasche nach z 130 verschoben** (`saeule_j2.py`, Einsatz M3 in der Platte mit), 3 mm über dem Klipsdeckel des Kanals, 8,2 mm unter der Schalterwand, ringsum ≥ 5,9 mm Plattenmaterial. Schalter, Rolle und Wand berühren jetzt nichts mehr von der Säule; Abstand zur Aussenhaut der Wangenschale (Platzhalter) 7,4 mm.
 - Prüfung: beide Schalter sind **frei bis +2°** und **gedrückt ab +3°** über den ganzen Bereich (J2 −52…+92, J3 −111…+136).
 
 ## Kabel J2 und J3: Uhrfeder in der linken Gelenkscheibe
@@ -129,6 +129,8 @@ Risiken:
 | Stand: alle Teile paarweise (Oberarm, Unterarm-Platzhalter, Kern, Säule J2, Schulter V6) | **keine Überschneidung** (erwartet nur Riemen auf Rädern, Z80/Welle wie Säule, Motorkeil mit Quetschrippen, Gummiring auf Schraube) |
 | J2-Schwenk −52 … +92° (Anschläge), Schritt 5° | **frei**. Vorher stiessen die Platten bei −50/−45 an die Säule. Behoben mit hinterem Ausschnitt und Polster bis 104°. |
 | J3-Schwenk, 1°-Schritte an den Enden | Zuerst greift der **Anschlag** (−112 / +137). Andere Teile berühren sich erst bei −113 / +138. |
+| Fest gegen fest (10.12.): Kern J2, Schalter J2 und Zusatzwand gegen die Säule (Platte L mit Fenster) | **keine Überschneidung**; Abstand Schalter zur Aussenhaut 7,4 mm |
+| Überhang und Körper (10.12., `oberarm_j3_ueberhang.py`) | alle 11 neuen Druckteile **1 Körper**, **ohne Stützen**: Z72 mit Dose auf der rechten Fläche (+y unten), nur Brücken 3 mm über den Zahnlücken und Lochdecken Ø 4; Platten innen unten, nur Tropfenlöcher (45°-Spitze) und eine 5-mm-Brücke am Bock; Kabelkerne mit der Plattenseite unten, Decke der Tasche als Brücke ca. 8 mm; Rohre, Ringe, Gelenkscheibe R, Querjoch nur Lochdecken. Kopien aus der Säule sind dort geprüft. |
 | Lastrechnung (`software/roboterarm`) | J2: 12,2 Nm bei 1 kg, Sicherheit **1,7**. J3: 5,4 Nm, verfügbar 13,1 Nm, Sicherheit **2,4**. |
 
 ## Lastrechnung J3 (Auslegung grosszügig)
@@ -160,7 +162,6 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 
 - **Antwort Nutzer:** Ist die Säulenplatte L schon gedruckt? Darf sie Schlitz und Einsätze bekommen? Danach `saeule_j2.py` ändern und den Kanal der Wange (endet bei z 178) bis zum Schlitz verlängern.
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
-- **Endschalter J2**: Kollision mit dem Kabelkanal der Wange lösen (Kanal verlegen oder Schalter verschieben). Prüfung fest gegen fest (Säule) ergänzen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
-- Überhangprüfung und Körperzählung, STL, Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.
+- STL (Überhang und Körper erledigt 10.12.), Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).
