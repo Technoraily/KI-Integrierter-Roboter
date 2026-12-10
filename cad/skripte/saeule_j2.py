@@ -10,6 +10,7 @@ Ausführen im Fusion-Python nach basis_j1.py und arm_gestaltung_v4.py.
 import math
 
 exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\schulter_v6_gestaltung.py", encoding="utf-8").read())
+exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\kw11_kern_j2.py", encoding="utf-8").read())   # Kern J2, Endschalter J2 (10.12.)
 
 NAME_GERUEST = "Saeule_J2"
 Z_BODEN = (Z_TELLER, Z_TELLER + 8.0)
@@ -234,6 +235,11 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
         VERSATZ = 0.0
         tbm.booleanOperation(kr, quader(-150, MO[0], y0 - 3, y1 + 3, MO[1] - R_BREMSE - 3, MO[1] + R_BREMSE + 3), DIFF)
     tbm.booleanOperation(k, kr, UNION)
+    if sgn < 0:   # 10.12.: Kabelkern J2 (Uhrfeder, oberarm_j3.py): Schlitz r 11,5..16,5 bei 205°, 2 Einsätze M3 r 10;
+        # Endschalter J2 (KW11, Rolle bei 235° r 58): Fenster durch die Platte und Wand aussen (mit der Platte gedruckt)
+        tbm.booleanOperation(k, platte_l_j2_werkzeug(J2), DIFF)
+        tbm.booleanOperation(k, schalter_wand(J2, W_SCHALTER_J2), UNION)
+        tbm.booleanOperation(k, kabelbinder_oese(J2), UNION)            # Zugentlastung Bündel J2 am Schlitz
     ablegen(G, "Platte_" + s_, k, "Anthrazit")
 
     # Schieber

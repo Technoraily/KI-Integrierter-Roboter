@@ -112,10 +112,12 @@ Enden des Bandes:
 - Zugentlastung aussen mit Kabelbindern.
 - Prüfung: Ein Platzhalter des Bündels (10 × 10 mm) bleibt im ganzen J2-Bereich frei.
 
-**Vorschlag Säulenplatte L** (noch nicht in `saeule_j2.py`, Frage an den Nutzer offen):
-- 2 Einsätze M3 bei r 10 (115° und 295°) und ein Schlitz r 11,5…16,5 bei 205° ±27°. Die Tasche zeigt zum Kabelkanal der Wange (x −46, z 178).
-- Das Werkzeug liegt ganz im Vollmaterial der Platte, es trifft keine bestehende Bohrung.
-- Ist die Platte schon gedruckt, kann man die Löcher mit dem Kern als Bohrschablone bohren. Den Schlitz müsste man dann aussägen, darum ist Neudruck besser.
+**Säulenplatte L** (10.12. in `saeule_j2.py` übernommen, Masse und Werkzeuge gemeinsam in `kw11_kern_j2.py`; J2 war noch nicht gedruckt):
+- 2 Einsätze M3 bei r 10 (115° und 295°) und ein Schlitz r 11,5…16,5 bei 205° ±27°. Die Tasche zeigt zum Kabelkanal der Wange.
+- Fenster und Wand für den Endschalter J2 (Löcher M2 als Tropfen).
+- **Kabelweg J2:** Das Bündel kommt oben aus dem Wangenkanal (x −46,5 / z 178), läuft frei (Ø 10) schräg zur Platte und liegt die letzten 18 mm flach (10 × 4,8) aussen auf der Platte bis in den Schlitz. Prüfkörper `Kabel_Platzhalter_J2_Saeule`: berührt nichts, im ganzen J2-Schwenk frei, 5 mm Luft zur Anschlagschraube M5, 8 mm zur Wangenschale. Bild `cad/renders/saeule_platte_l_kabel_j2.png`.
+- **Zugentlastung:** Kabelbinder-Öse aussen auf der Platte neben dem Bündel (r 22, Tunnel 4 × 1,8, mitgedruckt). Der Binder geht durch den Tunnel und um das Bündel.
+- Alles ohne Stützen, Platte 1 Körper, STL neu (`Platte_L.stl`, `Kabelkanal_Wange.stl`).
 
 Risiken:
 - USB 2.0 als 4 lose Litzen im Band ist ungeprüft. Besser ist ein flaches USB-Kabel als eine der Lagen.
@@ -160,7 +162,7 @@ Auslegung: statisch **8 Nm** (5,4 Nm × 1,5), Spitze **12 Nm** (Beschleunigung, 
 
 ## Offen (nächste Schritte)
 
-- **Antwort Nutzer:** Ist die Säulenplatte L schon gedruckt? Darf sie Schlitz und Einsätze bekommen? Danach `saeule_j2.py` ändern und den Kanal der Wange (endet bei z 178) bis zum Schlitz verlängern.
+- **Bestätigung Nutzer:** Uhrfeder auch für J2 (Kern fest an der Säulenplatte L) – im CAD jetzt so umgesetzt.
 - **Testteil Uhrfeder** (Kern, Dose, Band) zeichnen.
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
 - STL (Überhang und Körper erledigt 10.12.), Gutachten, Stückliste `stuecklisten/oberarm-j3.md`, Druckeinstellungen, Bauanleitung.

@@ -162,5 +162,5 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
   - Seitenscheiben einzeln anschraubbar (wegen des Riemenschutzes).
   - Gabel-Fuss innen bis 76 mm um J2 offen.
   - Bogennut für den Parkanschlag.
-  - Kabelübergabe in den Arm und Endschalter J2.
+  - ~~Kabelübergabe in den Arm und Endschalter J2~~ erledigt 10.12. (`oberarm-j3.md`): Platte L hat jetzt Kabelschlitz, 2 Einsätze für den Kabelkern J2 (Uhrfeder), Fenster und Wand für den Endschalter J2 und eine Kabelbinder-Öse; untere Lasche des Wangenkanals auf z 130. Bild `cad/renders/saeule_platte_l_kabel_j2.png`.
 - **Optik:** entschieden 03.12.: PETG dunkel (neue Rolle), damit der Plattenrand dunkel bleibt; 07.12.: **schwarz**, passend zum Sockel (Basis: Sockelgehäuse und Motorkasten aus PLA schwarz).

@@ -80,57 +80,12 @@ T_BAND = 3.6
 R_DOSE_J3, PARK_R_J3 = 40.0, 48.0                 # J3 braucht 245°: grössere Dose; Nut r 43..53, aussen die Nockenbahn
 J3_ANSCHLAG = (-111.0, 136.0)                     # Software -110..+135 (App 2° innen), erste Berührung -113 / +138
 W_STIFT_J3 = 248.0                                # Anschlagstift J3 hinten unter J3 (vorn der Endschalter, 270° Kabel)
-W_KERN_J2 = dict(schrauben=(115.0, 295.0), tasche=205.0)    # Tasche zeigt zum Kabelkanal der Wange (x -46, z 178)
-W_KERN_J3 = dict(schrauben=(0.0, 180.0), tasche=270.0)      # Tasche zeigt zu J2 (Kabel aussen auf Platte L)
-R_TASCHE, W_TASCHE = (9.0, 16.5), 27.0             # Tasche im Kern r 9..16 (aussen offen), +-27°
-R_SCHLITZ = (11.5, 16.5)                           # Schlitz in der Platte (innen davon die Nabe r 11 aussen)
+exec(open(os.path.join(_ORDNER, "kw11_kern_j2.py"), encoding="utf-8").read())   # Kern, Schlitz, Endschalter (gemeinsam mit saeule_j2.py)
 
 
 def hub_grad(rk, rd, t=T_BAND, praxis=0.77):
     rm = math.sqrt((rk * rk + rd * rd) / 2.0)
     return 360.0 * (2 * rm - rk - rd) / t * praxis
-
-
-# Endschalter J2 / J3 (kabelkonzept.md: Mikroschalter KW11 als Öffner, Prinzip wie J1 mit Halbmond): axial. Die Rolle
-# greift durch ein Fenster der festen Platte L auf eine Nockenbahn in der linken Aussenfläche (y -33) der drehenden
-# Scheibe: hoch = gedrückt (Gelenkwinkel > 0), Mulde = frei (< 0). Referenz = Flanke bei 0, in der Mitte des Bereichs.
-# Der Schalter liegt aussen an einer Wand, die mit der Platte gedruckt wird; M2 x 12 von aussen, Muttern innen.
-KW11 = dict(l=19.9, h=9.5, t=6.4, rolle_r=2.35, rolle_b=4.4, rolle_frei=10.0, rolle_ende=0.6, loch=(5.1, 14.6),
-            loch_kante=3.1, vorlauf=2.5)        # ausgemessen 07.12.2026 (docs/messung-kw11.html, basis_j1.py)
-R_ROLLE, R_NOCKE = 58.0, (55.5, 60.5)          # Rollenmitte (Rolle 4,4 breit: r 55,8..60,2)
-Y_HOCH, Y_TIEF, Y_ROLLE = -34.3, -30.5, -31.0  # Nocke hoch / Mulde / Rollenspitze frei -> Weg 3,3 (Klick 2,5, Ende 4,0)
-Y_KANTE = Y_ROLLE - KW11["rolle_frei"]          # -41: Hebelkante des Gehäuses, 2 mm in der Platte
-R_WAND = (R_ROLLE + KW11["t"] / 2, R_ROLLE + KW11["t"] / 2 + 3.6)    # Wand aussen am Gehäuse (r 61,2..64,8)
-T_FENSTER = (-3.0, 21.0)                        # Rolle bei t 0, Gehäuse t -0,6..19,3 (zu grösseren Winkeln)
-W_RAMPE = 9.0                                   # Rampe 3,8 mm auf 9,1 mm Bogen (ca. 23°)
-W_SCHALTER_J2, W_SCHALTER_J3 = 235.0, 280.0     # Rolle: J2 im Säulenrahmen, J3 im Oberarm-Rahmen (vor dem Kabel)
-
-
-def _rt(c, w, r, t):
-    u = (math.cos(math.radians(w)), math.sin(math.radians(w)))
-    return (c[0] + u[0] * r - u[1] * t, c[1] + u[1] * r + u[0] * t)
-
-
-def _block(c, w, r0, r1, t0, t1, y0, y1):
-    return prisma_xz([_rt(c, w, r, t) for r, t in ((r0, t0), (r1, t0), (r1, t1), (r0, t1))], *sorted((y0, y1)))
-
-
-def _radial(c, w, r0, r1, t, y, rad):
-    a, b = _rt(c, w, r0, t), _rt(c, w, r1, t)
-    return tbm.createCylinderOrCone(P(a[0], y, a[1]), rad * MM, P(b[0], y, b[1]), rad * MM)
-
-
-def schalter_fenster(c, w):
-    """Durchbruch in der Platte L (y -35..-43) für Gehäuse, Hebel und Rolle; Muttern innen bis r 53."""
-    return _block(c, w, 53.0, R_WAND[0], *T_FENSTER, -(YP + TP) - 1.0, -YP + 1.0)
-
-
-def schalter_wand(c, w):
-    """Wand aussen auf der Platte L (mit der Platte gedruckt), 2 Löcher Ø 2,4 für M2 x 12 radial."""
-    k = _block(c, w, *R_WAND, *T_FENSTER, -(YP + TP) + 0.01, -(YP + TP) - KW11["h"] - 0.5)
-    for t in (-KW11["rolle_ende"] + KW11["loch"][0], -KW11["rolle_ende"] + KW11["loch"][1]):
-        tbm.booleanOperation(k, _radial(c, w, R_WAND[0] - 1.0, R_WAND[1] + 1.0, t, Y_KANTE - KW11["loch_kante"], 1.2), DIFF)
-    return k
 
 
 def kw11(comp, c, w, name):
@@ -160,24 +115,6 @@ def nocke(k, c, w_s, tief, hoch):
     tbm.booleanOperation(rampe, zyl_y(*c, Y_TIEF + 1.0, Y_HOCH - 1.0, R_NOCKE[1]), INTER)
     tbm.booleanOperation(rampe, zyl_y(*c, Y_TIEF + 2.0, Y_HOCH - 2.0, R_NOCKE[0]), DIFF)
     tbm.booleanOperation(k, rampe, UNION)
-
-
-def armpunkt(c, r, w):
-    return (c[0] + r * math.cos(math.radians(w)), c[1] + r * math.sin(math.radians(w)))
-
-
-def sektor(c, r0, r1, w0, w1, y0, y1, n=None):
-    """Ringsektor als Folge konvexer Stücke (Winkel in Grad, Rahmen des Bauteils)."""
-    n = n or max(2, int(abs(w1 - w0) / 10.0) + 1)
-    k = None
-    for i in range(n):
-        a0, a1 = w0 + (w1 - w0) * i / n, w0 + (w1 - w0) * (i + 1) / n
-        t = prisma_xz([armpunkt(c, r, a) for r in (r0, r1) for a in (a0, a1)], y0, y1)
-        if k is None:
-            k = t
-        else:
-            tbm.booleanOperation(k, t, UNION)
-    return k
 
 
 def vieleck24(c, r, y0, y1):
@@ -432,15 +369,19 @@ def kabelkern(c, w):
     return k
 
 
-def schlitz_platte(c, w, y0, y1):
-    """Kabelschlitz in der Platte L vor der Tasche des Kerns (innen bleibt die Nabe r 11 aussen frei)."""
-    return sektor(c, R_SCHLITZ[0], R_SCHLITZ[1], w["tasche"] - W_TASCHE, w["tasche"] + W_TASCHE, y0, y1, 6)
-
-
 stapel(OA, J2C, "_J2")
 rohr_ring(OA, J2C, "_J2")
 ablegen(KJ2, "Kabelkern_J2", kabelkern(J2C, W_KERN_J2), "Grau")
-kw11(KJ2, J2C, W_SCHALTER_J2, "Endschalter_J2")         # fest an der Säulenplatte L (Vorschlag, siehe unten)
+kw11(KJ2, J2C, W_SCHALTER_J2, "Endschalter_J2")         # fest an der Säulenplatte L (Fenster und Wand in saeule_j2.py)
+# 10.12.: Bündel J2 vom oberen Ende des Wangenkanals (x -46,5, y -66, z 178) zum Schlitz: flach (10 x 4,8) aussen auf
+# der Platte L von r 15 bis r 30, durch den Schlitz (r 12..16) bis an den Kern, dazwischen rund Ø 10 (Prüfkörper)
+_kb = _block(J2C, W_KERN_J2["tasche"], 12.0, 15.8, -4.0, 4.0, -YP - 0.5, -(YP + TP) - 0.2)            # im Schlitz
+tbm.booleanOperation(_kb, _block(J2C, W_KERN_J2["tasche"], 12.0, 30.0, -5.0, 5.0, -(YP + TP) - 0.2, -(YP + TP) - 4.8), UNION)
+_q2 = armpunkt(J2C, 27.0, W_KERN_J2["tasche"])
+tbm.booleanOperation(_kb, tbm.createCylinderOrCone(P(_q2[0], -(YP + TP) - 4.0, _q2[1]), 5.0 * MM, P(-46.5, -66.0, 184.0), 5.0 * MM), UNION)
+tbm.booleanOperation(_kb, tbm.createSphere(P(-46.5, -66.0, 184.0), 5.0 * MM), UNION)
+tbm.booleanOperation(_kb, tbm.createCylinderOrCone(P(-46.5, -66.0, 178.5), 5.0 * MM, P(-46.5, -66.0, 184.0), 5.0 * MM), UNION)
+ablegen(KJ2, "Kabel_Platzhalter_J2_Saeule", _kb, "Rot")
 
 # ---------------------------------------------------------------- 2. Platten
 _polster_pkt = [armpunkt(J2C, 61.0, W_POLSTER[0] + (W_POLSTER[1] - W_POLSTER[0]) * i / 8) for i in range(9)]
@@ -595,18 +536,10 @@ k = prisma_xz(_ua, -14.5, 14.5)
 tbm.booleanOperation(k, zyl_y(*J3C, -16.0, 16.0, 76.0), DIFF)
 ablegen(UA, "Unterarm_Mitte", k, "Weiss")
 
-# Vorschlag Änderung Säulenplatte L (saeule_j2.py, noch nicht übernommen): Kabelschlitz vor der Kern-Tasche und
-# 2 Einsätze M3 für den Kabelkern J2. Nur Werkzeugkörper zur Ansicht und Prüfung.
+# 10.12.: Schlitz, Einsätze, Fenster und Schalterwand J2 sind jetzt in saeule_j2.py (Platte_L); alten Vorschlag entfernen
 for i in range(root.occurrences.count - 1, -1, -1):
     if root.occurrences.item(i).component.name == "Aenderung_Saeule_Platte_L":
         root.occurrences.item(i).deleteMe()
-AEND = komponente(root, "Aenderung_Saeule_Platte_L")
-_ae = schlitz_platte(J2C, W_KERN_J2, -(YP + TP) - 0.5, -YP + 0.5)
-for w in W_KERN_J2["schrauben"]:
-    tbm.booleanOperation(_ae, zyl_y(*armpunkt(J2C, 10.0, w), -YP + 0.5, -YP - 6.5, 2.0), UNION)
-tbm.booleanOperation(_ae, schalter_fenster(J2C, W_SCHALTER_J2), UNION)
-ablegen(AEND, "Werkzeug_Schlitz_Einsaetze_Schalterfenster", _ae, "Rot")
-ablegen(AEND, "Zusatz_Schalterwand_J2", schalter_wand(J2C, W_SCHALTER_J2), "Riemen3M")
 
 einfuegen()
 _ohne = [b for b in OA.bRepBodies if b.name.startswith("Body")]
