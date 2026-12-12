@@ -25,8 +25,8 @@ Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein G
 ## Aufbau in Kürze
 
 - **ESP32 (NodeMCU-32S)** liest Schalter, Drehschalter, Poti und Taster, steuert die Lampen über den ULN2003 und die Anzeige über I²C. Er spricht über USB (später WLAN) mit der App Roboter-Studio auf dem PC.
-- **Not-Aus (2NC)** läuft *nicht* über den ESP32. Kanal 1 liegt in der Spule des Motorstrom-Relais im Elektronikgehäuse, Kanal 2 am E-Stop-Eingang des Steuerboards (`docs/verdrahtung.md`). Im Kabel sind das 4 Adern.
-- **Wiederanlauf** nach einem Not-Aus nur von Hand: Pilztaster entriegeln, dann blauer Taster «Quittieren» (schaltet nur das Relais; der ESP32 erfährt «Relais EIN» über einen Optokoppler, nicht vom Knopf). Das Relais darf nie von selbst wieder einschalten (Selbsthaltung, Schaltung noch offen, im Gutachten prüfen).
+- **Not-Aus (2NC)** läuft *nicht* über den ESP32. Kanal 1 liegt in der Spule des Motorstrom-Relais im Elektronikgehäuse, Kanal 2 am E-Stop-Eingang des Steuerboards (`docs/verdrahtung.md`). Schaltplan mit Selbsthaltung: `docs/schema/notaus-selbsthaltung.png` (Entwurf 12.12., Gutachten offen). Das Kabel braucht dafür **5 Adern** und der GX16 **5 Pins** (im Warenkorb am 12.12. geändert).
+- **Wiederanlauf** nach einem Not-Aus nur von Hand: Pilztaster entriegeln, dann blauer Taster «Quittieren» (schaltet nur das Relais; der ESP32 erfährt «Relais EIN» über einen Optokoppler, nicht vom Knopf). Das Relais darf nie von selbst wieder einschalten (Selbsthaltung, Schaltplan: `docs/schema/notaus-selbsthaltung.png`, Gutachten R2 7/10).
 - **Nicht-Ziel:** Das Pult ist kein zertifiziertes Sicherheitsgerät. Es ist für einen beaufsichtigten Hobbyarm gedacht.
 
 ## 1 Druckteile (alle noch zu konstruieren)
@@ -131,7 +131,9 @@ ESP32 (Bestand), Schlüsselschalter, 5 Leuchttaster, Drehschalter RS26, Kippscha
 
 ## Warenkorb AliExpress 12.12.2026 (nichts bestellt, nur im Warenkorb)
 
-Stand: 19 Positionen, 82,89 CHF inkl. Versand 2,64 (nur Octopus mit Standardversand, alles andere Choice). Preise am 16.12. vor dem Kauf nochmals prüfen.
-Neu heute: Octopus Pro F446 V1.0 (35,01), Relais JD2912 24 V (2,66), C14 AC-01C (2,53; Ausschnitt 59 × 49 mm, im Gehäuse-Skript anpassen), GX16 4-polig (2,44), OLED (1,75), Optokoppler PC817 (1,40), Kabel 4-adrig 22AWG 3 m (3,25), USB micro-B 2 m (1,66), Gummifüsse 11×9×6 mm ×8 (1,25; Befestigung kleben oder schrauben, klären).
+Stand 12.12. abends: 19 Positionen, 84,05 CHF inkl. Versand 2,64 (nur Octopus mit Standardversand, alles andere Choice). Preise am 16.12. vor dem Kauf nochmals prüfen.
+Neu heute: Octopus Pro F446 V1.0 (35,01), Relais JD2912 24 V (2,66), C14 AC-01C (2,53; Ausschnitt 59 × 49 mm, im Gehäuse-Skript anpassen), GX16 5-polig (2,57), OLED (1,75), Optokoppler PC817 (1,40), Kabel 5-adrig 22AWG 3 m (3,67), USB micro-B 2 m (1,66), Gummifüsse 11×9×6 mm ×8 (1,25; Befestigung kleben oder schrauben, klären).
 Entfernt: beide Picos (ESP32 übernimmt), Zange (Nutzer).
 Auffällig: ULN2003 steht 2× im Warenkorb (1 genügt, Reserve ok); weisse Leuchttaster 2× (richtig); Sicherung 10 A für die C14-Buchse ist nicht sicher dabei, klären.
+
+Nachträge aus dem Gutachten (Schaltplan `docs/schema/notaus-selbsthaltung.png`, Protokoll `docs/reviews/2026-12-12-pult-notaus-selbsthaltung.md`): zusätzlich zu kaufen: Dioden 1N4007 (3 Stück), Z-Diode 3,3 V, Kondensator 10 nF, Widerstände 2,2 kΩ (1 W und 0,5 W), PTC 0,5 A (≥ 24 V), Sicherung 0,5 A für F3, TVS-Diode (Wert nach Messung). Preise ungeprüft, zusammen unter 5 CHF; beim Bestand fragen.

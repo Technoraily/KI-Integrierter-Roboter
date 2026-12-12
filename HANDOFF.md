@@ -11,7 +11,8 @@
 - **Testteil Uhrfeder** gezeichnet (testteil_uhrfeder.py): Grundplatte mit Kern, Dose J2/J3 auf 608, Skala; STL + Druckeinstellungen in cad/export/stl/Testteil_Uhrfeder/. Zuerst drucken.
 - **Unterarm 240 mm** umgesetzt (Software, App-Tests 97/97). Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Basis J1 fertig (8/10); Nabe + Anschlagring neu – Nutzer druckt neu. Not-Aus Block 2 ungetestet.
-- **Master-Pult 12.12.:** Stückliste docs/stuecklisten/pult.md (ESP32 NodeMCU-32S statt Pico, Pin-Belegung 18 GPIO, Widerstandsleiter Achswahl). AliExpress-Warenkorb gefüllt (19 Pos., 82,89 CHF, nichts bezahlt; Octopus Standardversand). Idee 9 Waage im Arm: docs/offene-ideen.md.
+- **Master-Pult 12.12.:** Stückliste docs/stuecklisten/pult.md (ESP32 NodeMCU-32S statt Pico, Pin-Belegung 18 GPIO, Widerstandsleiter Achswahl). AliExpress-Warenkorb gefüllt (19 Pos., 84,05 CHF, GX16 + Kabel jetzt 5-adrig, nichts bezahlt; Octopus Standardversand). Idee 9 Waage im Arm: docs/offene-ideen.md.
+- **J2-Warenkorb 12.12.:** nur J2/Säule angehakt (16 Pos., ca. 59 CHF; Bremse entfernt, 688ZZ ×2 auf Wunsch wieder drin; alles inkl. Pult ca. 142 CHF; PETG schwarz 1 kg kauft Nutzer bei Amazon), Pult-Teile abgehakt (bleiben im Korb). Neu: Riemen HTD5M 25 × 410 für 10,25 (alter 11,84 abgehakt), Blechschrauben M2,2 × 6 (50 St., 1,30). Motor: vorläufig vorhandener 17HS24-2104S, Doppelwelle/Bremse später (Bremse später, B070 nur bei Stepperonline). **Schleifring entfällt**: Kabel im Hohlzapfen verdrillen, Teststück später (Stückliste Pos. 4.3).
 ## Entscheidungen
 - 12.12. Nutzer: ESP32 (vorhanden) steuert das Pult; Repliken ok, Not-Aus bleibt am Kabel.
 - 09.12. Nutzer: Variante A 156 mm, 72:1, J3 −110…+135, Motor-Buckel hinten, Uhrfeder links.
@@ -21,8 +22,8 @@
 - Offen aus R3: zweites Testteil (Platte mit Loch + Kassette) nach dem Bandtest; Klemmscheibe links evtl. Stellring.
 - App 3D-Modell/Kollisionsboxen noch Unterarm 190.
 - Nutzer: Testteil Uhrfeder drucken + Hub/Reibung melden. Claude: Anleitung; Schale mit Buckel.
-- Bestand erfragen: KW11, M2 × 12 + Muttern, Kabelbinder, M3 × 12, Passscheiben 8 × 12, O-Ringe 5 × 2 (8 + Reserve), 608, Einsätze, Motor 17CS04A.
-- Pult: Kauf am 16.12. durch Nutzer (Preise prüfen), ESP32 für Pult freimachen, Lochprobe drucken, Selbsthaltungs-Schaltplan mit Gutachten, C14-Ausschnitt 59 × 49 im Gehäuse-Skript.
+- Bestand erfragen: KW11, Kabelbinder, M3 × 8/12 (Zylinderkopf), Passscheiben 8 × 12, Lagerfett. Nutzer glaubt M5 in 8/12/16/20 mm zu haben, noch prüfen. Gekauft Nov: M2 × 12 + Muttern, M3 × 10/16 Titan, Scheiben M3.
+- Pult: Schaltplan Selbsthaltung docs/schema/notaus-selbsthaltung.png (R1 5, R2 7, R3 8/10 nur nach Entriegel-/Schlüssel-/Einschalttest; ein Kontakt, Entscheid Nutzer; Protokoll docs/reviews/2026-12-12-pult-notaus-selbsthaltung.md); Kauf am 16.12. durch Nutzer (Preise prüfen), ESP32 für Pult freimachen, Lochprobe drucken, Selbsthaltungs-Schaltplan mit Gutachten, C14-Ausschnitt 59 × 49 im Gehäuse-Skript.
 - USB im Band ungeprüft. Bremse J3 nach Rücklauftest.
 - **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen, Not-Aus Block 2 messen, Sperrholz kaufen.
 ## Nächster Schritt
