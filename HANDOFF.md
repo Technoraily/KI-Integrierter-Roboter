@@ -1,4 +1,4 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 10.12.2026; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 12.12.2026; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
@@ -11,7 +11,9 @@
 - **Testteil Uhrfeder** gezeichnet (testteil_uhrfeder.py): Grundplatte mit Kern, Dose J2/J3 auf 608, Skala; STL + Druckeinstellungen in cad/export/stl/Testteil_Uhrfeder/. Zuerst drucken.
 - **Unterarm 240 mm** umgesetzt (Software, App-Tests 97/97). Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Basis J1 fertig (8/10); Nabe + Anschlagring neu – Nutzer druckt neu. Not-Aus Block 2 ungetestet.
+- **Master-Pult 12.12.:** Stückliste docs/stuecklisten/pult.md (ESP32 NodeMCU-32S statt Pico, Pin-Belegung 18 GPIO, Widerstandsleiter Achswahl). AliExpress-Warenkorb gefüllt (19 Pos., 82,89 CHF, nichts bezahlt; Octopus Standardversand). Idee 9 Waage im Arm: docs/offene-ideen.md.
 ## Entscheidungen
+- 12.12. Nutzer: ESP32 (vorhanden) steuert das Pult; Repliken ok, Not-Aus bleibt am Kabel.
 - 09.12. Nutzer: Variante A 156 mm, 72:1, J3 −110…+135, Motor-Buckel hinten, Uhrfeder links.
 - 10.12. Nutzer: Uhrfeder J2 ok (Kern fest an Säulenplatte L); Unterarm 240 mm; Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Claude: Kern J2 als Kassette von aussen (Stifte verworfen: Litzen nicht montierbar).
@@ -20,6 +22,7 @@
 - App 3D-Modell/Kollisionsboxen noch Unterarm 190.
 - Nutzer: Testteil Uhrfeder drucken + Hub/Reibung melden. Claude: Anleitung; Schale mit Buckel.
 - Bestand erfragen: KW11, M2 × 12 + Muttern, Kabelbinder, M3 × 12, Passscheiben 8 × 12, O-Ringe 5 × 2 (8 + Reserve), 608, Einsätze, Motor 17CS04A.
+- Pult: Kauf am 16.12. durch Nutzer (Preise prüfen), ESP32 für Pult freimachen, Lochprobe drucken, Selbsthaltungs-Schaltplan mit Gutachten, C14-Ausschnitt 59 × 49 im Gehäuse-Skript.
 - USB im Band ungeprüft. Bremse J3 nach Rücklauftest.
 - **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen, Not-Aus Block 2 messen, Sperrholz kaufen.
 ## Nächster Schritt
