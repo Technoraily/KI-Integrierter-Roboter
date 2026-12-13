@@ -26,6 +26,18 @@ Die Werte sind gerechnet und in der **Simulation** der Seite geprüft (Knopf «S
 - **J1-Voreinstellung schreiben** ($100, $110, $120, $130, $1=255, $10=1, $20/$21/$22=0, $3 Drehrichtung, $5 Öffner), Einstellungen lesen.
 - **NOT-AUS (Software):** Feed-Hold plus Soft-Reset, Leertaste oder Esc. Das ist kein echter Not-Aus (Treiber kann bestromt bleiben). Echter Not-Aus bleibt das Trennen der 24 V. Danach ist die Stellung unbekannt: Nabe von Hand in die Mitte, «Hier = 0».
 
+## Endschalter KW11 anschliessen (gemessen am Gerät, 13.12.2026)
+
+Bild: `docs/schema/endschalter-j1-verdrahtung.png`. Fahnen **von oben gesehen, von links nach rechts: 1, 3, 2** (Aufdruck des Nutzers).
+
+| Fahne | Funktion | Messung (Widerstand, kein Durchgangston am Multimeter) |
+|---|---|---|
+| 1 | **COM** → GND am Shield | in beiden Messungen dabei |
+| 2 | **NC** → Signal (X-Limit, D9) | mit 1 verbunden, wenn die Rolle **nicht** gedrückt ist |
+| 3 | NO, bleibt frei | mit 1 verbunden, wenn die Rolle gedrückt ist |
+
+Mit der Rolle im Ruhezustand ist der Schalter geschlossen (Fahne 1–2). In GRBL `$5 = 1` (Öffner, Haken «Öffner» auf der Seite). Kabelbruch gilt als ausgelöst. Shield-Seite zum Testen: 2-polige Dupont-Buchse auf GND und Signal; Pinbelegung der X-Reihe am Shield prüfen (Signal gegen Pin D9 klingeln), nicht aus dem Gedächtnis annehmen.
+
 ## Ablauf der ersten Prüfung
 
 1. **Ohne Strom:** Nabe mit allen Riemen von Hand drehen. Sie darf nirgends schleifen, am festen Anschlag schlägt der Mitnehmer an. Nabe in die Mitte stellen.
