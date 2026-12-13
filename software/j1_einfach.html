@@ -105,10 +105,23 @@ const grenze = () => referenziert ? GRENZE_REF : GRENZE_ROH, tempo = () => refer
 function setRef(b) { referenziert = b; const e = $("bereichText"); if (e) e.innerHTML = b ? "Referenziert: Es geht höchstens <b>" + GRENZE_REF + "° nach links und rechts</b> von der Mitte (Anschlag erst bei ca. 173°), mit " + TEMPO_REF + "°/s." : "Nicht referenziert: Es geht höchstens <b>" + GRENZE_ROH + "° nach links und rechts</b>, langsam (" + TEMPO_ROH + "°/s). Für den ganzen Bereich zuerst die Referenzfahrt."; }
 const ACHSE = "Z", IDX = 2, MASKE = 4;
 let pinBuchstabe = "X", pinMaske = 1;   // Endschalter-Draht: X− (D9, bewährt) oder SpnEn (D12 = Z-Eingang von GRBL)
-try { if (localStorage.getItem("j1pin") === "Z") { pinBuchstabe = "Z"; pinMaske = 4; } } catch (e) {}      // Treiber und Endschalter hängen an Z (Endschalter an Z−); GRBL: $102 usw., Maske Z = 4
 let transport = null, ready = false, buf = "", warteAuf = null, kette = Promise.resolve();
 let lauscher = [], homing = false, abbruch = false;
 let mpos = null, nullM = 0, zustand = "?", pins = "", letzteStatus = 0, umkehr = false, eingerichtet = false;
+/* DAUERHAFT IM ARDUINO (nicht im Browser): GRBL-Startblock $N0 mit einem harmlosen Wartebefehl G4, dessen Zahl die Werte kodiert:
+   Halbmond-Richtung (unbekannt/+1/−1), Drehrichtung umgekehrt ja/nein, Schalter-Stift (X/Y/Z). Gilt für jeden Browser und jede Adresse. */
+let rfGem = 0;
+function codiere() { return "G4P" + ((1 + (rfGem === 0 ? 0 : rfGem > 0 ? 1 : 2) + 3 * (umkehr ? 1 : 0) + 6 * ["X", "Y", "Z"].indexOf(pinBuchstabe)) / 1000).toFixed(3); }
+function lese(zl) {
+  const m = zl.match(/^\$N0=G4P(\d*\.?\d+)/); if (!m) return;
+  const c = Math.round(parseFloat(m[1]) * 1000) - 1; if (c < 0 || c > 17) return;
+  rfGem = [0, 1, -1][c % 3]; umkehr = Math.floor(c / 3) % 2 === 1; const pi = Math.floor(c / 6); pinBuchstabe = "XYZ"[pi]; pinMaske = [1, 2, 4][pi];
+  log("Im Arduino gespeichert: Halbmond " + (rfGem ? (rfGem > 0 ? "+" : "−") : "unbekannt") + ", Richtung " + (umkehr ? "umgekehrt" : "normal") + ", Schalter " + pinBuchstabe);
+}
+async function speichern() { if (!ready) return; const r = await zeile("$N0=" + codiere()); if (r !== "ok") log("Speichern im Arduino fehlgeschlagen: " + r, true); }
+function uiSync() { $("pinWahl").value = pinBuchstabe; $("drehText").textContent = "Richtung: " + (umkehr ? "umgekehrt" : "normal"); }
+function rfGemerkt() { return rfGem; }
+function rfMerken(rf) { rfGem = rf; speichern(); }
 const enc = new TextEncoder();
 
 function log(t, f) { const l = $("log"), z = document.createElement("div"); z.textContent = new Date().toLocaleTimeString("de-CH") + "  " + t; if (f) z.style.color = "var(--bad)"; l.appendChild(z); l.scrollTop = l.scrollHeight; }
@@ -140,6 +153,7 @@ function zeileAus(l) {
     lauscher.slice().forEach(o => { const v = o.pred(sa); if (v) { lauscher.splice(lauscher.indexOf(o), 1); o.res(v); } });
     zeichne(); return;
   }
+  if (l.startsWith("$N0=")) { lese(l); return; }
   if (l === "ok") { if (warteAuf) warteAuf("ok"); return; }
   if (l.startsWith("error")) { log(l, true); meld("GRBL meldet: " + l + " – " + (FEHLER[l.split(" ")[0]] || "unbekannter Fehler"), "bad"); if (warteAuf) warteAuf(l); return; }
   if (l.startsWith("ALARM")) { log(l, true); meld("GRBL-Alarm (" + l + "). Nabe von Hand in die Mitte, dann «Hier ist 0».", "bad"); return; }
@@ -149,6 +163,7 @@ function zeileAus(l) {
 async function einrichten() {
   if (eingerichtet) return; eingerichtet = true;
   meld("Verbunden. Einstellungen werden geschrieben …", "warn");
+  await zeile("$N"); uiSync();
   const liste = ["$102=" + SCHRITTE_PRO_GRAD, "$112=1200", "$122=20", "$132=340", "$1=255", "$10=1", "$20=0", "$21=0", "$22=0", "$3=" + (umkehr ? MASKE : 0), "$5=" + pinMaske];
   for (const z of liste) { const r = await zeile(z); if (r !== "ok") { meld("Einstellung " + z + " fehlgeschlagen (" + r + ").", "bad"); return; } }
   meld("<b>Bereit.</b> Nabe ist in der Mitte (0). Mit den Tasten oben kannst du fahren.", "ok"); zeichne();
@@ -178,7 +193,7 @@ async function fahre(d) {
 document.querySelectorAll(".fahr[data-d]").forEach(b => b.onclick = () => fahre(parseFloat(b.dataset.d)));
 $("bMitte").onclick = () => { const w = winkel(); if (w != null) fahre(-w); };
 $("pinWahl").value = pinBuchstabe;
-$("pinWahl").onchange = async () => { pinBuchstabe = $("pinWahl").value; pinMaske = pinBuchstabe === "Z" ? 4 : 1; try { localStorage.setItem("j1pin", pinBuchstabe); } catch (e) {} if (ready) { const r = await zeile("$5=" + pinMaske); meld(r === "ok" ? "Anschluss gewechselt. Lampe prüfen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
+$("pinWahl").onchange = async () => { pinBuchstabe = $("pinWahl").value; pinMaske = pinBuchstabe === "Z" ? 4 : 1; speichern(); if (ready) { const r = await zeile("$5=" + pinMaske); meld(r === "ok" ? "Anschluss gewechselt. Lampe prüfen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
 async function finde() {
   if (!ready) { meld("Erst verbinden.", "warn"); return; }
   await zeile("$5=0");
@@ -186,7 +201,7 @@ async function finde() {
   const r = await warte(s => s.pins ? s : null, 20000);
   if (r) {
     pinBuchstabe = r.pins[0]; pinMaske = { X: 1, Y: 2, Z: 4 }[pinBuchstabe];
-    try { localStorage.setItem("j1pin", pinBuchstabe); } catch (e) {}
+    speichern();
     $("pinWahl").value = pinBuchstabe; await zeile("$5=" + pinMaske);
     meld("Gefunden: Der Draht hängt am GRBL-Eingang <b>" + pinBuchstabe + "</b> (gemeldet: Pn:" + r.pins + "). Lampe jetzt prüfen: Schalter drücken, Lampe muss wechseln.", "ok");
   } else {
@@ -196,7 +211,7 @@ async function finde() {
 }
 $("bFinde").onclick = finde;
 $("bNull").onclick = () => { if (mpos != null) { nullM = mpos; setRef(false); meld("Diese Stellung ist jetzt 0.", "ok"); zeichne(); } };
-$("bDreh").onclick = async () => { umkehr = !umkehr; $("drehText").textContent = "Richtung: " + (umkehr ? "umgekehrt" : "normal"); if (ready) { const r = await zeile("$3=" + (umkehr ? MASKE : 0)); meld(r === "ok" ? "Richtung umgekehrt. Nochmal testen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
+$("bDreh").onclick = async () => { umkehr = !umkehr; if (rfGem) rfGem = -rfGem; speichern(); $("drehText").textContent = "Richtung: " + (umkehr ? "umgekehrt" : "normal"); if (ready) { const r = await zeile("$3=" + (umkehr ? MASKE : 0)); meld(r === "ok" ? "Richtung umgekehrt. Nochmal testen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
 
 /* ---------- Referenzfahrt: Flanke des Halbmonds, immer von der freien Seite angefahren ---------- */
 function warte(pred, ms) { return new Promise(res => { const o = { pred, res }; lauscher.push(o); setTimeout(() => { const i = lauscher.indexOf(o); if (i >= 0) { lauscher.splice(i, 1); res(null); } }, ms); }); }
@@ -219,20 +234,32 @@ async function suche(richtung, wMax, tempo, bisAn) {   // fährt langsam, bis de
 }
 async function referenz() {
   if (homing) return; homing = true; abbruch = false; zeichne();
-  const MAX = 40, V1 = 8, V2 = 1, V3 = 0.5, VOR = 2.5;   // grob 8°/s, letzte Annäherung 0,5°/s ab 2,5° vor der Flanke
+  const MAX = 40, FERN_P = 170, FERN_F = 185, V1 = 8, V2 = 1, V3 = 0.5, VOR = 2.5;   // grob 8°/s, letzte Annäherung 0,5°/s ab 2,5° vor der Flanke
   try {
     meld("Referenzfahrt läuft … Nabe nicht anfassen. Abbruch: Leertaste.", "warn");
-    const start = mpos; let rf = 0, p;
+    const start = mpos, bek = rfGemerkt(); let rf = 0, p;
+    if (!bek) meld("Erste Referenzfahrt: Nabe muss von Hand ungefähr in der Mitte stehen (±" + MAX + "°). Nicht am Anschlag starten! Abbruch: Leertaste.", "warn");
     if (pins.includes(pinBuchstabe)) {          // steht auf der Halbmond-Seite: freie Seite suchen
-      for (const d of [-1, 1]) { p = await suche(d, MAX, V1, false); if (p != null) { rf = -d; break; } await fahreAbs(start, V1); }
-      if (!rf) throw new Error("Der Schalter wird in ±" + MAX + "° nicht frei. Lampe und Draht prüfen.");
+      if (bek) {                                // Richtung bekannt: gezielt vom Anschlag weg (Mitte liegt höchstens 165° entfernt)
+        p = await suche(-bek, FERN_P, V1, false); if (p == null) throw new Error("Der Schalter wird nicht frei. Lampe und Draht prüfen.");
+        rf = bek;
+      } else {
+        for (const d of [-1, 1]) { p = await suche(d, MAX, V1, false); if (p != null) { rf = -d; break; } await fahreAbs(start, V1); }
+        if (!rf) throw new Error("Der Schalter wird in ±" + MAX + "° nicht frei. Lampe und Draht prüfen.");
+      }
       await fahreAbs(p - rf * VOR, V1);   // weiter auf die freie Seite
-    } else {                                   // freie Seite: Flanke in beiden Richtungen suchen
-      for (const d of [1, -1]) { p = await suche(d, MAX, V1, true); if (p != null) { rf = d; break; } await fahreAbs(start, V1); }
-      if (!rf) throw new Error("Der Schalter löst in ±" + MAX + "° nicht aus. Lampe und Draht prüfen.");
+    } else {                                   // freie Seite: Flanke suchen
+      if (bek) {                                // Richtung bekannt: gezielt auf die Flanke zu (höchstens 182° entfernt)
+        p = await suche(bek, FERN_F, V1, true); if (p == null) throw new Error("Der Schalter löst nicht aus. Lampe und Draht prüfen.");
+        rf = bek;
+      } else {
+        for (const d of [1, -1]) { p = await suche(d, MAX, V1, true); if (p != null) { rf = d; break; } await fahreAbs(start, V1); }
+        if (!rf) throw new Error("Der Schalter löst in ±" + MAX + "° nicht aus. Lampe und Draht prüfen.");
+      }
       await fahreAbs(p - rf * VOR, V1);        // zurück auf die freie Seite
       if (pins.includes(pinBuchstabe)) { const q = await suche(-rf, MAX, V2, false); if (q == null) throw new Error("Der Schalter wird nicht wieder frei."); await fahreAbs(q - rf * VOR, V1); }
     }
+    rfMerken(rf);
     // jetzt frei und 2 bis 3° vor der Flanke: langsam und genau anfahren
     const z = await suche(rf, 10, V3, true);
     if (z == null) throw new Error("Flanke beim genauen Anfahren nicht gefunden.");
@@ -281,12 +308,15 @@ $("bSim").onclick = e => {
     for (const c of b) { if (c === 0x3F) rueck("<" + S.st + "|MPos:0.000,0.000," + S.pos.toFixed(3) + "|FS:0,0" + (S.pos >= S.sw ? "|Pn:" + pinBuchstabe : "") + ">\r\n"); else if (c === 0x18) { S.pos = 0; S.ziel = 0; S.st = "Idle"; rueck("\r\nGrbl 1.1h ['$' for help]\r\n"); } else if (c === 0x85) S.st = "Idle"; }
     const t = new TextDecoder().decode(b);
     if (t.includes("\n")) for (const l of t.split("\n").map(x => x.trim()).filter(Boolean)) {
+      if (l === "$N") { rueck("$N0=" + (localStorage.getItem("simn0") || "") + "\r\n$N1=\r\nok\r\n"); continue; }
+      if (l.startsWith("$N0=")) { try { localStorage.setItem("simn0", l.slice(4)); } catch (e) {} }
       if (l.startsWith("$J=")) { S.ziel = parseFloat(l.match(/Z(-?[\d.]+)/)[1]); S.v = parseFloat(l.match(/F([\d.]+)/)[1]) / 60; S.st = "Jog"; }
       rueck("ok\r\n");
     } } };
   start(); setTimeout(() => rueck("\r\nGrbl 1.1h ['$' for help] (Simulation)\r\n"), 300);
 };
 zeichne();
+$("drehText").textContent = "Richtung: " + (umkehr ? "umgekehrt" : "normal");
 setRef(false);
 </script>
 </body>
