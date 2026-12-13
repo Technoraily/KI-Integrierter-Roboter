@@ -10,7 +10,7 @@ Stand 10.12.2026 (Gutachten R2–R4 Säule; Kassette J2 nach Gutachten Oberarm R
 
 | Gruppe | Positionen | noch offen, ca. CHF |
 |---|---|---|
-| 1 Druckteile | 21 STL + 7 Motorkeile (Boden erst später) | Filament (PLA vorhanden, PETG ca. 220 g jetzt + 50 g Boden später; nur noch Platten, Z80, Motorkeile, Boden, Toleranzstreifen (Durchsicht 07.12., Gründe in den Druckeinstellungen)) |
+| 1 Druckteile | 22 STL + 7 Motorkeile (Boden seit 13.12. druckbar) | Filament (PLA vorhanden, PETG ca. 220 g jetzt + 50 g Boden später; nur noch Platten, Z80, Motorkeile, Boden, Toleranzstreifen (Durchsicht 07.12., Gründe in den Druckeinstellungen)) |
 | 2 Lager, Wellen, Räder, Riemen | 12 | ca. 45 |
 | 3 Schrauben, Einsätze, Magnete | 18 | ca. 9 |
 | 4 Antrieb und Elektrik | 3 | ca. 25 + Bremse |
@@ -32,7 +32,7 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
 | 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4/4 | 100 % | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
 | 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
-| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **erst nach der Schleifring-Halterung drucken**, liegt in `_nicht_drucken/`) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
+| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **neu 13.12.: Kabelloch Ø 30 mit Fase statt Uhrfeder-Dose, druckbar**, STL im Hauptordner) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
 | 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
 | 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
 | 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4/4 | 20 % Gyroid | keine | flach | 1 Magnet |

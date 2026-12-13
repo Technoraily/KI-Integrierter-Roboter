@@ -1,4 +1,4 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 12.12.2026; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 13.12.2026; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
@@ -12,6 +12,7 @@
 - **Unterarm 240 mm** umgesetzt (Software, App-Tests 97/97). Z72, Scheibe R, Platte L in PLA, nur Platte R PETG.
 - Basis J1 fertig (8/10); Nabe + Anschlagring neu – Nutzer druckt neu. Not-Aus Block 2 ungetestet.
 - **Master-Pult 12.12.:** Stückliste docs/stuecklisten/pult.md (ESP32 NodeMCU-32S statt Pico, Pin-Belegung 18 GPIO, Widerstandsleiter Achswahl). AliExpress-Warenkorb gefüllt (19 Pos., 84,05 CHF, GX16 + Kabel jetzt 5-adrig, nichts bezahlt; Octopus Standardversand). Idee 9 Waage im Arm: docs/offene-ideen.md.
+- **Boden Säule J2 neu 13.12. (druckbar):** Dose und Uhrfeder-Kern entfallen, Kabelloch Ø 30 in der Mitte mit Fase 4 mm, Rinne ab r 14, Wände und Deckel ab r 19; Bündel Ø 10 steigt aus dem Hohlzapfen und biegt mit R 20 (Mittelpunkt z 96,5) in die Rinne (Kollision 0). Boden, Zentrierring, Deckel_Rinne_Boden neu exportiert (je 1 Körper im STL nachgezählt, Überhänge nur wie vorher bei den Leisten hinten). Kein Gutachten gemacht. Verdrillen ±170° nur auf ca. 80 mm freier Länge im Hohlzapfen (Faustregel 150 mm): Teststück zuerst. Fusion braucht ein Assembly-Dokument (Part Design geht nicht); Aufruf: basis_j1, arm_gestaltung_v4, saeule_j2 in einem execute_code.
 - **J2-Warenkorb 12.12.:** nur J2/Säule angehakt (16 Pos., ca. 59 CHF; Bremse entfernt, 688ZZ ×2 auf Wunsch wieder drin; alles inkl. Pult ca. 142 CHF; PETG schwarz 1 kg kauft Nutzer bei Amazon), Pult-Teile abgehakt (bleiben im Korb). Neu: Riemen HTD5M 25 × 410 für 10,25 (alter 11,84 abgehakt), Blechschrauben M2,2 × 6 (50 St., 1,30). Motor: vorläufig vorhandener 17HS24-2104S, Doppelwelle/Bremse später (Bremse später, B070 nur bei Stepperonline). **Schleifring entfällt**: Kabel im Hohlzapfen verdrillen, Teststück später (Stückliste Pos. 4.3).
 ## Entscheidungen
 - 12.12. Nutzer: ESP32 (vorhanden) steuert das Pult; Repliken ok, Not-Aus bleibt am Kabel.

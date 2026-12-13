@@ -1,12 +1,12 @@
 # Druckeinstellungen Säule J2
 
-Stand 05.12.2026 (Gutachten R2, R3 und R4 eingearbeitet), CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
+Stand 13.12.2026 (Boden neu: Kabelloch statt Dose; sonst Stand 10.12., Gutachten R2, R3 und R4 eingearbeitet), CAD `cad/skripte/saeule_j2.py` + `saeule_j2_schalen.py`, Export `saeule_j2_stl.py`. **Die STL liegen schon in Drucklage** (die Seite, die aufs Bett gehört, ist unten). Im Slicer nicht drehen, nur auf dem Bett verteilen. Jedes Teil ist genau 1 Körper (in Fusion und im STL nachgezählt).
 
 Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. **Stützen AUS**, ausser in der Tabelle steht etwas anderes. **Kein Brim**, ausser bei den Motorkeilen (Brim 3 mm, kleine Auflage). Brücken (Magnettaschen Ø 6,2, Nut des Zentrierrings 3 mm, Einsatzlöcher) brauchen keine Stützen.
 
-**Ordner `_nicht_drucken/`:** `Boden.stl` (enthält noch die Uhrfeder-Dose, **erst nach der Schleifring-Halterung drucken**, Gutachten R2 W-neu 2) und `Uhrfeder_Kern_Basis.stl` (entfällt, Schleifring statt Uhrfeder).
+**Ordner `_nicht_drucken/`:** nur noch `Uhrfeder_Kern_Basis.stl` (entfällt). **`Boden.stl` ist seit 13.12. neu und druckbar:** keine Uhrfeder-Dose mehr, in der Bodenmitte ein Kabelloch Ø 30 (wie der Hohlzapfen) mit Fase 4 mm, die Rinne beginnt am Loch (Rinnenwände ab r 19, Deckel ab r 19). Das Kabelbündel steigt senkrecht aus dem Hohlzapfen und biegt mit R 20 in die Rinne. Ob das frei verdrillte Bündel ±170° hält, ist noch ungetestet (Teststück folgt, Stückliste Pos. 4.3); der Boden selbst hängt nicht davon ab, nur das Loch müsste bei einem anderen Konzept angepasst werden.
 
-**Warum PETG:** Nur wo es zwingend ist (Regel des Nutzers 07.12.2026: PETG nur bei Wärme oder Kriechen unter Dauerlast, nie wegen der Farbe). Nach der Durchsicht vom 07.12. bleiben 6 Teile, ca. 220 g mit Toleranzstreifen, ohne Boden; der Boden kommt später mit ca. 50 g dazu.
+**Warum PETG:** Nur wo es zwingend ist (Regel des Nutzers 07.12.2026: PETG nur bei Wärme oder Kriechen unter Dauerlast, nie wegen der Farbe). Nach der Durchsicht vom 07.12. bleiben 6 Teile, ca. 220 g mit Toleranzstreifen, ohne Boden; der Boden (seit 13.12. druckbar) kommt mit ca. 50 g dazu (Schätzung, Volumen 59,8 cm³ bei 40 % Füllung).
 - **Platte_R:** Der Motor ist direkt angeschraubt. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich (gleicher Grund wie die Motorplatte der Basis).
 - **Platte_L:** trägt die Bremse; deren Spule hat bei jeder Bewegung Strom und wird warm. Datenblatt fehlt. Misst die Bremse später dauerhaft unter 45 °C, ginge PLA.
 - **Scheibe_3M_Z80:** sitzt mit der D-Bohrung auf der J2-Achse und hält das Schultermoment **dauernd** (Schwerkraft, auch im Stillstand). PLA würde an der D-Fläche kriechen, die Scheibe bekäme Spiel.
@@ -28,12 +28,12 @@ Farbe: PETG schwarz (Entscheid 03.12./07.12.), damit der Plattenrand zwischen S�
 | `Bordscheibe_Z80.stl` | 1 | **PLA** schwarz/grau | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
 | `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 100 % | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
 | `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | **PLA** schwarz/grau | 3 | – | 100 % | keine | stehend | – |
-| `_nicht_drucken/Boden.stl` (**erst nach Schleifring-Halterung**) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
-| `Zentrierring_D65.stl` | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
+| `Boden.stl` (neu 13.12.: Kabelloch Ø 30, Dose entfällt) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
+| `Zentrierring_D65.stl` (neu exportiert 13.12., Mass gleich) | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
 | `Querjoch.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |
 | `Riemenschutz.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | flach (Seite unten) | 1 Magnet unten in der Strebe |
 | `_nicht_drucken/Uhrfeder_Kern_Basis.stl` | 0 | – | – | – | – | – | – | **nicht drucken** (Uhrfeder wird durch einen Schleifring ersetzt, Gutachten R1 K1) |
-| `Deckel_Rinne_Boden.stl` | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
+| `Deckel_Rinne_Boden.stl` (neu 13.12.: beginnt bei r 19, kürzer) | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
 | `Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
 | `Deckel_Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
 | `Schale_Wange_R.stl`, `_L.stl` | je 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» | **offene Innenseite unten** (Aussenfläche oben, bleibt sauber) | je 4 Magnete in die Zapfen |

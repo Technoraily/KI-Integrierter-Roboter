@@ -135,7 +135,11 @@ KW_X = -46.5                           # Kreuzung der Platte L (Kanalebene in de
 KW_R = 20.0                            # Biegeradius der Bögen
 KW_ZE = 178.0                          # Ende oben in der Wange
 _d = (math.cos(_wa), math.sin(_wa))
-_E = ((UF["r_dose"] + UF["wand"]) * _d[0], (UF["r_dose"] + UF["wand"]) * _d[1])
+# 13.12.: keine Uhrfeder-Dose mehr (Kabel frei verdrillt im Hohlzapfen, Entscheid Nutzer 12.12.). Das Bündel steigt durch das Loch
+# Ø 30 in der Bodenmitte (wie der Hohlzapfen), biegt mit R 20 (Mittelpunkt z 96,5, 6 mm über dem Spannring) in die Rinne und liegt
+# ab r 20 auf Höhe KW_Z. Rinne beginnt am Loch (r 14, vom Loch abgeschnitten); Lochrand oben mit Fase 4 mm für das Bündel.
+KW_LOCH_R, KW_FASE = 15.0, 4.0
+_E = (14.0 * _d[0], 14.0 * _d[1])
 
 
 def _bahn_boden(n=24):
@@ -163,7 +167,10 @@ def _bahn_wange(n=24):
     return pts
 
 
-KABEL = [(x, y, KW_Z) for x, y in _bahn_boden()] + [(KW_X, y, z) for y, z in _bahn_wange()]
+_KB_ZC = KW_Z - KW_R                                    # Mittelpunkt des Einlaufbogens (z 96,5)
+_KB_BOGEN = [(KW_R * (1 - math.cos(math.pi / 2 * i / 12)) * _d[0], KW_R * (1 - math.cos(math.pi / 2 * i / 12)) * _d[1],
+              _KB_ZC + KW_R * math.sin(math.pi / 2 * i / 12)) for i in range(13)]          # senkrecht aus dem Hohlzapfen bis r 20, waagrecht
+KABEL = _KB_BOGEN + [(x, y, KW_Z) for x, y in _bahn_boden()[1:]] + [(KW_X, y, z) for y, z in _bahn_wange()]
 # Füsse der Platten (x, Richtung): +1 aussen, -1 innen. Links vorne innen, weil aussen die Kabelkerbe liegt (05.12.)
 FUESSE = {"R": [(-77.0, 1), (-47.0, 1)], "L": [(-77.0, 1), (-62.0, 1)]}   # 03.12. abends: L vorne auch aussen (Platte liegt flach auf dem Bett)
 SCHIEBER = {}
@@ -433,35 +440,7 @@ ablegen(G, "Kabelbuendel_Platzhalter", kab, "Riemen5M")
 # Zugentlastung: das Kabelband ist im Schlitz des Kerns (innen) und im Austrittsschlitz der Dose (aussen) gefasst,
 # danach liegen die Litzen unter dem Klipsdeckel der Rinne (keine eigenen Kabelbinder-Böcke mehr seit der Uhrfeder)
 
-# Fester Kern der Uhrfeder (gehört zur BASIS, steht still): Rohr auf dem Spannring, mit den 3 Spannring-Schrauben
-# (M3 x 12 statt x 10) festgeschraubt; Einlaufschlitz für das innere Bandende, Kabel laufen innen nach unten.
-_zs = 91.0                                     # Oberkante Spannring (basis_j1: ZAPFEN oben 87 + SPANN h 4)
-kern = tbm.createCylinderOrCone(P(0, 0, _zs), 23.5 * MM, P(0, 0, _zs + 2.0), 23.5 * MM)
-tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(0, 0, _zs + 1.9), UF["r_kern"] * MM, P(0, 0, UF["z_oben"]), UF["r_kern"] * MM), UNION)
-tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(0, 0, _zs - 1), UF["r_kern_i"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_kern_i"] * MM), DIFF)
-for k in range(3):
-    w = math.radians(90 + 120 * k)
-    tbm.booleanOperation(kern, tbm.createCylinderOrCone(P(19.5 * math.cos(w), 19.5 * math.sin(w), _zs - 1), 1.7 * MM,
-                                                        P(19.5 * math.cos(w), 19.5 * math.sin(w), _zs + 3), 1.7 * MM), DIFF)
-_we = math.radians(UF["w_ein"])
-_sl = [(math.cos(_we) * rr - math.sin(_we) * t, math.sin(_we) * rr + math.cos(_we) * t) for rr in (UF["r_kern_i"] - 1, UF["r_kern"] + 1) for t in (-2.5, 2.5)]
-tbm.booleanOperation(kern, prisma_xy(_sl, UF["z_band"] - 0.5, UF["z_band"] + UF["band_h"] + 0.5), DIFF)
-ablegen(G, "Uhrfeder_Kern_Basis", kern, "Grau")
-# Platzhalter Kabelband (Mittelstellung, 2 Windungen, archimedische Spirale)
-_n, _pts_i, _pts_a = 2.5, [], []         # 2½ Windungen: aussen endet das Band am Austrittsschlitz
-for i in range(161):
-    t = i / 160
-    w = _we + 2 * math.pi * _n * t
-    r = UF["r_kern"] + 0.8 + (UF["r_dose"] - UF["r_kern"] - 1.6 - UF["band_t"]) * t
-    _pts_i.append((r * math.cos(w), r * math.sin(w))); _pts_a.append(((r + UF["band_t"]) * math.cos(w), (r + UF["band_t"]) * math.sin(w)))
-band_k = None
-for i in range(160):
-    q = prisma_xy([_pts_i[i], _pts_i[i + 1], _pts_a[i + 1], _pts_a[i]], UF["z_band"], UF["z_band"] + UF["band_h"])
-    if band_k is None:
-        band_k = q
-    else:
-        tbm.booleanOperation(band_k, q, UNION)
-ablegen(G, "Kabelband_Uhrfeder_Platzhalter", band_k, "Riemen5M")
+# (13.12.: Uhrfeder-Kern und Kabelband-Platzhalter entfallen, Kabel verdrillt im Hohlzapfen)
 
 # Boden: Mittelteil |y| <= 24, hinten unter den Füssen breiter (nur oben 4 mm wegen der Schalenkerbe)
 kb = prisma_xy([(-95.0, -24.0), (55.0, -24.0), (55.0, 24.0), (-95.0, 24.0)], *Z_BODEN)
@@ -471,7 +450,6 @@ tbm.booleanOperation(kb, prisma_xy([(-83.0, -(Y_PLATTE + 11.0)), (-41.0, -(Y_PLA
 # 03.12. abends: Zentrierzapfen Ø 65 als eigener Ring (Boden liegt sonst nicht flach auf dem Bett), 2 mm tief in einer Nut
 # des Bodens, eingeklebt; Nut 0,05 mm radial grösser (Haltesitz Toleranztest)
 ZR = dict(r_i=29.5, r_a=32.5, nut=2.0)
-tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 7), 29.0 * MM, P(0, 0, Z_BODEN[1] + 1), 29.0 * MM), DIFF)
 _nut = tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (ZR["r_a"] + 0.05) * MM, P(0, 0, Z_TELLER + ZR["nut"]), (ZR["r_a"] + 0.05) * MM)
 tbm.booleanOperation(_nut, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 2), (ZR["r_i"] - 0.05) * MM, P(0, 0, Z_TELLER + ZR["nut"] + 1), (ZR["r_i"] - 0.05) * MM), DIFF)
 for x, y in M5_SAEULE:
@@ -495,19 +473,7 @@ for _b in _v6.bRepBodies:
 tbm.booleanOperation(_H, quader(-200, 200, -200, 200, Z_TELLER - 10, Z_TELLER + 1.0), UNION)   # 03.12. abends: +1,0 statt +0,5 (deckungsgleich mit der Unterkante V6 gab innere Flächen)
 tbm.booleanOperation(kb, _H, adsk.fusion.BooleanTypes.IntersectionBooleanType)
 
-# Kabeldose (Uhrfeder) am Boden: Ring aussen + Boden innen bis an den Kern
-_zb = UF["z_band"] - 1.0
-tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), UF["r_dose"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_dose"] * MM), DIFF)
-dose = tbm.createCylinderOrCone(P(0, 0, Z_TELLER), (UF["r_dose"] + UF["wand"]) * MM, P(0, 0, UF["z_oben"]), (UF["r_dose"] + UF["wand"]) * MM)
-tbm.booleanOperation(dose, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), UF["r_dose"] * MM, P(0, 0, UF["z_oben"] + 1), UF["r_dose"] * MM), DIFF)
-_db = tbm.createCylinderOrCone(P(0, 0, Z_TELLER), (UF["r_dose"] + 0.5) * MM, P(0, 0, _zb), (UF["r_dose"] + 0.5) * MM)
-tbm.booleanOperation(_db, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), (UF["r_kern"] + 1.0) * MM, P(0, 0, _zb + 1), (UF["r_kern"] + 1.0) * MM), DIFF)
-tbm.booleanOperation(dose, _db, UNION)
-# Austrittsschlitz in der Wand (Band 3,6 dick, 17 hoch)
-_sl = [(math.cos(_wa) * rr - math.sin(_wa) * t, math.sin(_wa) * rr + math.cos(_wa) * t) for rr in (UF["r_dose"] - 1, UF["r_dose"] + UF["wand"] + 1) for t in (-2.5, 2.5)]
-tbm.booleanOperation(dose, prisma_xy(_sl, UF["z_band"] - 0.5, UF["z_oben"] + 1.0), DIFF)
-tbm.booleanOperation(kb, dose, UNION)
-
+# Kabelloch Ø 30 in der Bodenmitte (Rinne und Wände werden unten nach dem Zusammenbau geschnitten, siehe 9b)
 
 # ---------------------------------------------------------------- 9b. Kabelrinne mit Klipsdeckel (05.12.)
 def _normalen(pts):
@@ -545,6 +511,11 @@ for sd in (1, -1):
     tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * KW_RI, sd * RA), prisma_xy, Z_BODEN[1] - 0.5, Z_RW), UNION)
     tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * (RA - 0.6), sd * (RA + 1)), prisma_xy, Z_RW - 3.0, Z_RW - 2.0), DIFF)   # Rastrille
 tbm.booleanOperation(kb, _koerper(_streifen(_bb, -RA, RA), prisma_xy, Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)    # Boden unter der Rinne
+tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), KW_LOCH_R * MM, P(0, 0, Z_RW + 3), KW_LOCH_R * MM), DIFF)   # Kabelloch Ø 30
+tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1] - KW_FASE), KW_LOCH_R * MM, P(0, 0, Z_BODEN[1]),
+                                                  (KW_LOCH_R + KW_FASE) * MM), DIFF)                                             # Fase 45° am Lochrand oben
+tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1] - 0.01), (KW_LOCH_R + KW_FASE) * MM, P(0, 0, Z_RW + 3),
+                                                  (KW_LOCH_R + KW_FASE) * MM), DIFF)   # Rinnenwände beginnen erst bei r 19 (sonst hängen sie über der Fase)
 INTER = adsk.fusion.BooleanTypes.IntersectionBooleanType
 _kb0 = tbm.copy(kb)
 tbm.booleanOperation(kb, _nut, DIFF)
@@ -562,8 +533,7 @@ dk = _koerper(_streifen(_bb, -(RA + 1.4), RA + 1.4), prisma_xy, Z_RW + 0.2, Z_RW
 for sd in (1, -1):
     tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_xy, Z_RW - 3.0, Z_RW + 0.3), UNION)
     tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA - 0.4), sd * (RA + 0.3)), prisma_xy, Z_RW - 2.9, Z_RW - 2.1), UNION)
-tbm.booleanOperation(dk, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1]), (UF["r_dose"] + UF["wand"] + 0.5) * MM,
-                                                  P(0, 0, Z_RW + 3), (UF["r_dose"] + UF["wand"] + 0.5) * MM), DIFF)
+tbm.booleanOperation(dk, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1]), 19.0 * MM, P(0, 0, Z_RW + 3), 19.0 * MM), DIFF)   # Deckel beginnt bei r 19 (über dem Loch bleibt das Bündel frei)
 ablegen(G, "Deckel_Rinne_Boden", dk, "Grau")
 
 

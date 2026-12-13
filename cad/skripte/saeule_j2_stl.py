@@ -89,11 +89,5 @@ for g in KEILE:
     bb = b.boundingBox
     STL_BERICHT[nm] = (b.lumps.count, [round((bb.maxPoint.x - bb.minPoint.x) * 10, 1), round((bb.maxPoint.y - bb.minPoint.y) * 10, 1),
                                         round((bb.maxPoint.z - bb.minPoint.z) * 10, 1)], round(b.volume, 2))
-# Boden erst nach der Schleifring-Halterung drucken (Gutachten R2 W-neu 2): eigener Unterordner
-import shutil
-os.makedirs(os.path.join(ZIEL, "_nicht_drucken"), exist_ok=True)
-_ziel_b = os.path.join(ZIEL, "_nicht_drucken", "Boden.stl")
-if os.path.exists(_ziel_b):
-    os.remove(_ziel_b)
-shutil.move(os.path.join(ZIEL, "Boden.stl"), _ziel_b)
+# 13.12.: Boden liegt wieder im Hauptordner (Kabelloch Ø 30 statt Uhrfeder-Dose, Schleifring entfällt)
 _occ.deleteMe()
