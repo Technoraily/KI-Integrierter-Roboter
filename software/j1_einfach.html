@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J1 einfach</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --text:#1b1f24; --muted:#5b6670; --border:#d0d7de; --accent:#1f6feb; --ok:#1a7f37; --bad:#cf222e; --warn:#9a6700; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161b; --card:#1b2128; --text:#e6edf3; --muted:#9aa7b4; --border:#333c47; --accent:#4c8dff; --ok:#3fb950; --bad:#f85149; --warn:#d29922; } }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:18px/1.45 system-ui,"Segoe UI",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:16px 16px 130px; }
+  h1 { font-size:1.5rem; margin:6px 0 12px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:0 0 14px; }
+  button { font:inherit; font-weight:600; padding:16px 10px; min-height:64px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; touch-action:manipulation; }
+  button.primary { background:var(--accent); color:#fff; border:none; width:100%; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .zahl { font-size:3.4rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .klein { color:var(--muted); font-size:.9rem; }
+  .msg { padding:12px 14px; border-radius:10px; border:1px solid var(--border); margin:10px 0 0; }
+  .msg.ok { border-color:var(--ok); color:var(--ok); } .msg.bad { border-color:var(--bad); color:var(--bad); } .msg.warn { border-color:var(--warn); color:var(--warn); }
+  .lampe { display:flex; align-items:center; gap:12px; font-weight:600; }
+  .lampe i { width:26px; height:26px; border-radius:50%; background:#8a949e; display:inline-block; }
+  .lampe.an i { background:var(--bad); box-shadow:0 0 10px var(--bad); }
+  #notaus { position:fixed; left:0; right:0; bottom:0; padding:12px 16px; background:var(--card); border-top:1px solid var(--border); }
+  #notaus button { width:100%; max-width:608px; display:block; margin:0 auto; background:var(--bad); color:#fff; border:none; font-size:1.3rem; min-height:68px; }
+  details { margin-top:6px; } summary { cursor:pointer; color:var(--muted); }
+  #log { font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); padding:8px; border-radius:8px; height:140px; overflow:auto; margin-top:8px; white-space:pre-wrap; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>J1 – einfacher Test</h1>
+
+  <div class="card">
+    <button class="primary" id="bVerb">1. Mit dem Arduino verbinden</button>
+    <div class="msg" id="meld">Nabe vorher von Hand in die <b>Mitte</b> stellen. Diese Stellung ist dann 0. Edge oder Chrome benutzen.</div>
+    <div class="klein" style="margin-top:8px"><a href="#" id="bSim">Nur ausprobieren (ohne Arduino)</a></div>
+  </div>
+
+  <div class="card">
+    <div class="klein" style="text-align:center">Stellung der Nabe in Grad (0 = Mitte)</div>
+    <div class="zahl" id="winkel">–</div>
+    <div class="klein" style="text-align:center" id="zustand"></div>
+    <div class="grid">
+      <button class="fahr" data-d="-45">◀ 45°</button><button class="fahr" data-d="45">45° ▶</button>
+      <button class="fahr" data-d="-20">◀ 20°</button><button class="fahr" data-d="20">20° ▶</button>
+      <button class="fahr" data-d="-5">◀ 5°</button><button class="fahr" data-d="5">5° ▶</button>
+      <button class="fahr" data-d="-1">◀ 1°</button><button class="fahr" data-d="1">1° ▶</button>
+      <button class="fahr" data-d="-0.2">◀ 0,2°</button><button class="fahr" data-d="0.2">0,2° ▶</button>
+    </div>
+    <div class="grid">
+      <button id="bMitte" class="fahr">Zurück zur Mitte</button><button id="bNull">Hier ist 0</button>
+    </div>
+    <div class="klein" style="margin-top:8px" id="bereichText"></div>
+  </div>
+
+  <div class="card">
+    <div class="lampe" id="lampe"><i></i><span id="lampeText">Endschalter: –</span></div>
+    <div class="klein" style="margin-top:6px">Rolle drücken oder Nabe bis zum Halbmond drehen: muss auf «ausgelöst» wechseln. Zeigt die Lampe nichts an, siehe «Endschalter reagiert nicht» unten.</div>
+    <button class="fahr" id="bRef" style="width:100%;margin-top:12px">Referenzfahrt (öffnet den ganzen Bereich)</button>
+    <div class="klein" style="margin-top:6px">Vorher die Nabe von Hand in die <b>Mitte</b> stellen. Die Nabe fährt dann langsam höchstens 40° nach links oder rechts, bis sie die Flanke findet. Danach fährt sie in die Mitte, und der ganze Bereich ist frei.</div>
+  </div>
+
+  <div class="card">
+    <b>Dreht sich in die falsche Richtung?</b>
+    <div class="grid"><button id="bDreh">Richtung umkehren</button><span class="klein" id="drehText">Richtung: normal</span></div>
+    <details><summary>Zahl ändert sich, aber der Motor dreht nicht?</summary>
+      <p>Dann arbeitet die Software richtig und das Problem liegt beim Motorstrom. Der Reihe nach prüfen:</p>
+      <ol>
+        <li>Netzteil ein, die grüne LED leuchtet (24 V am Shield angeschlossen).</li>
+        <li>TMC2209 steckt im Steckplatz <b>Z</b>, richtig herum (Pins gleich beschriftet wie das Shield).</li>
+        <li>Motorkabel (4 Adern) am Anschluss <b>Z</b>, jede Spule an ihr Paar (A1/A2, B1/B2).</li>
+        <li>Vref am TMC2209 auf <b>1,41 V</b> (kleines Poti, Messung gegen GND).</li>
+        <li>Die drei Jumper unter dem Treiber (Mikroschritt) sind gesteckt.</li>
+        <li>Den Motor von Hand drehen: Hält er (Schritte spürbar), ist er bestromt.</li>
+      </ol>
+    </details>
+    <details><summary>Endschalter reagiert nicht (Lampe bleibt gleich)?</summary>
+      <p>Wähle hier, wo der <b>Signaldraht</b> (Fahne 2, rot) am Shield steckt. GND bleibt am GND-Stift neben X+.</p>
+      <select id="pinWahl" style="font:inherit;padding:10px;width:100%"><option value="X">Stift X− (bewährt, Arduino-Pin D9)</option><option value="Y">Stift Y− (Arduino-Pin D10)</option><option value="Z">Stift SpnEn (Arduino-Pin D12 = Z-Eingang von GRBL)</option></select>
+      <button id="bFinde" style="width:100%;margin-top:10px">Anschluss automatisch finden</button>
+      <p class="klein">Der Finder schaltet die Erkennung kurz ab (nur gemessen wird, welcher Eingang mit GND verbunden ist). Danach: <b>Signaldraht und GND am Shield mit einem Draht verbinden</b> (oder den Schalter in Ruhe angeschlossen lassen) und warten.</p>
+      <p class="klein">GRBL meldet gerade: <b id="pnRaw">–</b></p>
+      <p class="klein">Der Anschluss «Z−» am Shield hängt bei GRBL 1.1 oft an D11. Das ist nicht der Z-Eingang. Darum geht dort keine Erkennung. Test: Signal und GND mit einem Draht verbinden, die Lampe muss wechseln.</p>
+    </details>
+    <details><summary>Protokoll (für Fehlersuche)</summary><div id="log"></div></details>
+    <div class="klein" style="margin-top:10px">Mehr Funktionen (Bereich, Endschalter suchen, Anschläge messen): <a href="j1_steuerung.html">grosse Seite</a></div>
+  </div>
+</main>
+<div id="notaus"><button id="bNot">NOT-AUS (Software) · Leertaste</button></div>
+
+<script>
+"use strict";
+/* Einfache J1-Testseite. GRBL 1.1 über Web Serial. Software-Not-Aus ist KEIN echter Not-Aus: bei Gefahr 24 V trennen. */
+const $ = id => document.getElementById(id);
+const GRENZE_ROH = 10, TEMPO_ROH = 3, SCHRITTE_PRO_GRAD = 177.78;
+/* Nach der Referenzfahrt: 0 = Mitte des Bereichs (aus der Flanke gerechnet). Anschlag mechanisch ±173,1° (greift ab 171°, docs/basis-j1.md).
+   Die Flanke liegt bei 8,5° neben der Mitte (nur gerechnet, nicht gemessen). Software-Grenze deshalb ±160°: mind. 11° Abstand zum Anschlag. */
+const FLANKE_GRAD = 8.5, GRENZE_REF = 160, TEMPO_REF = 6;
+let referenziert = false;
+const grenze = () => referenziert ? GRENZE_REF : GRENZE_ROH, tempo = () => referenziert ? TEMPO_REF : TEMPO_ROH;
+function setRef(b) { referenziert = b; const e = $("bereichText"); if (e) e.innerHTML = b ? "Referenziert: Es geht höchstens <b>" + GRENZE_REF + "° nach links und rechts</b> von der Mitte (Anschlag erst bei ca. 173°), mit " + TEMPO_REF + "°/s." : "Nicht referenziert: Es geht höchstens <b>" + GRENZE_ROH + "° nach links und rechts</b>, langsam (" + TEMPO_ROH + "°/s). Für den ganzen Bereich zuerst die Referenzfahrt."; }
+const ACHSE = "Z", IDX = 2, MASKE = 4;
+let pinBuchstabe = "X", pinMaske = 1;   // Endschalter-Draht: X− (D9, bewährt) oder SpnEn (D12 = Z-Eingang von GRBL)
+try { if (localStorage.getItem("j1pin") === "Z") { pinBuchstabe = "Z"; pinMaske = 4; } } catch (e) {}      // Treiber und Endschalter hängen an Z (Endschalter an Z−); GRBL: $102 usw., Maske Z = 4
+let transport = null, ready = false, buf = "", warteAuf = null, kette = Promise.resolve();
+let lauscher = [], homing = false, abbruch = false;
+let mpos = null, nullM = 0, zustand = "?", pins = "", letzteStatus = 0, umkehr = false, eingerichtet = false;
+const enc = new TextEncoder();
+
+function log(t, f) { const l = $("log"), z = document.createElement("div"); z.textContent = new Date().toLocaleTimeString("de-CH") + "  " + t; if (f) z.style.color = "var(--bad)"; l.appendChild(z); l.scrollTop = l.scrollHeight; }
+function meld(t, art) { const m = $("meld"); m.innerHTML = t; m.className = "msg " + (art || ""); }
+const raw = b => transport ? transport.write(b) : Promise.resolve();
+const realtime = c => raw(new Uint8Array([c]));
+function zeile(s, timeout = 4000) {
+  kette = kette.then(() => new Promise(async res => {
+    if (!transport) return res("nicht verbunden");
+    const t = setTimeout(() => { warteAuf = null; log("Keine Antwort auf " + s, true); res("timeout"); }, timeout);
+    warteAuf = r => { clearTimeout(t); warteAuf = null; res(r); };
+    log("> " + s);
+    try { await raw(enc.encode(s + "\n")); } catch (e) { clearTimeout(t); warteAuf = null; res("fehler"); }
+  }));
+  return kette;
+}
+const FEHLER = { "error:8": "GRBL ist gesperrt (Alarm oder anderer Zustand).", "error:9": "GRBL ist im Alarm. «Hier ist 0» und neu verbinden.", "error:3": "Einstellung nicht erkannt.", "error:20": "Befehl unbekannt.", "error:22": "Tempo fehlt." };
+
+function eingang(text) {
+  buf += text; let i;
+  while ((i = buf.search(/\r?\n/)) >= 0) { const l = buf.slice(0, i).trim(); buf = buf.slice(buf.indexOf("\n", i) + 1); if (l) zeileAus(l); }
+}
+function zeileAus(l) {
+  if (l[0] === "<") {
+    zustand = (l.match(/^<([^|>:]+)/) || [])[1] || "?";
+    const p = l.match(/[MW]Pos:(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/); if (p) mpos = parseFloat(p[1 + IDX]);
+    const pn = l.match(/Pn:([A-Z]+)/); pins = pn ? pn[1] : ""; letzteStatus = Date.now();
+    const sa = { pos: mpos, an: pins.includes(pinBuchstabe), zust: zustand, pins: pins };
+    lauscher.slice().forEach(o => { const v = o.pred(sa); if (v) { lauscher.splice(lauscher.indexOf(o), 1); o.res(v); } });
+    zeichne(); return;
+  }
+  if (l === "ok") { if (warteAuf) warteAuf("ok"); return; }
+  if (l.startsWith("error")) { log(l, true); meld("GRBL meldet: " + l + " – " + (FEHLER[l.split(" ")[0]] || "unbekannter Fehler"), "bad"); if (warteAuf) warteAuf(l); return; }
+  if (l.startsWith("ALARM")) { log(l, true); meld("GRBL-Alarm (" + l + "). Nabe von Hand in die Mitte, dann «Hier ist 0».", "bad"); return; }
+  if (l.startsWith("Grbl ")) { log(l); ready = true; nullM = 0; mpos = 0; setRef(false); einrichten(); return; }
+  log(l);
+}
+async function einrichten() {
+  if (eingerichtet) return; eingerichtet = true;
+  meld("Verbunden. Einstellungen werden geschrieben …", "warn");
+  const liste = ["$102=" + SCHRITTE_PRO_GRAD, "$112=1200", "$122=20", "$132=340", "$1=255", "$10=1", "$20=0", "$21=0", "$22=0", "$3=" + (umkehr ? MASKE : 0), "$5=" + pinMaske];
+  for (const z of liste) { const r = await zeile(z); if (r !== "ok") { meld("Einstellung " + z + " fehlgeschlagen (" + r + ").", "bad"); return; } }
+  meld("<b>Bereit.</b> Nabe ist in der Mitte (0). Mit den Tasten oben kannst du fahren.", "ok"); zeichne();
+}
+const winkel = () => mpos == null ? null : mpos - nullM;
+
+function zeichne() {
+  const w = winkel();
+  $("winkel").textContent = w == null ? "–" : (w >= 0 ? "+" : "−") + Math.abs(w).toFixed(1) + "°";
+  $("zustand").textContent = ready ? "GRBL: " + zustand : "nicht verbunden";
+  const an = pins.includes(pinBuchstabe);
+  $("lampe").className = "lampe" + (an ? " an" : ""); $("pnRaw").textContent = ready ? ("Pn:" + (pins || "(nichts)")) : "–";
+  $("lampeText").textContent = ready ? "Endschalter: " + (an ? "AUSGELÖST" : "frei") : "Endschalter: –";
+  const ok = ready && zustand !== "Alarm" && Date.now() - letzteStatus < 1500;
+  document.querySelectorAll(".fahr").forEach(b => b.disabled = !ok || homing);
+  $("bNull").disabled = !ready; $("bVerb").disabled = !!transport;
+  $("bVerb").textContent = transport ? (ready ? "Verbunden" : "Verbinde …") : "1. Mit dem Arduino verbinden";
+}
+
+async function fahre(d) {
+  const w = winkel(); if (w == null) return;
+  let z = w + d; if (z > grenze()) z = grenze(); if (z < -grenze()) z = -grenze();
+  if (Math.abs(z - w) < 0.001) { meld("Am Ende des erlaubten Bereichs (±" + grenze() + "°).", "warn"); return; }
+  const r = await zeile("$J=G90G21" + ACHSE + (nullM + z).toFixed(3) + "F" + (tempo() * 60));
+  if (r === "ok") meld("Fahre auf " + (z >= 0 ? "+" : "−") + Math.abs(z).toFixed(1) + "° … Die Zahl oben muss laufen. Dreht sich der Motor nicht: «Zahl ändert sich, aber der Motor dreht nicht?» aufklappen.", "ok");
+}
+document.querySelectorAll(".fahr[data-d]").forEach(b => b.onclick = () => fahre(parseFloat(b.dataset.d)));
+$("bMitte").onclick = () => { const w = winkel(); if (w != null) fahre(-w); };
+$("pinWahl").value = pinBuchstabe;
+$("pinWahl").onchange = async () => { pinBuchstabe = $("pinWahl").value; pinMaske = pinBuchstabe === "Z" ? 4 : 1; try { localStorage.setItem("j1pin", pinBuchstabe); } catch (e) {} if (ready) { const r = await zeile("$5=" + pinMaske); meld(r === "ok" ? "Anschluss gewechselt. Lampe prüfen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
+async function finde() {
+  if (!ready) { meld("Erst verbinden.", "warn"); return; }
+  await zeile("$5=0");
+  meld("<b>Finder läuft (20 s):</b> Signal und GND am Shield mit einem Draht verbinden, oder den Schalter in Ruhe lassen.", "warn");
+  const r = await warte(s => s.pins ? s : null, 20000);
+  if (r) {
+    pinBuchstabe = r.pins[0]; pinMaske = { X: 1, Y: 2, Z: 4 }[pinBuchstabe];
+    try { localStorage.setItem("j1pin", pinBuchstabe); } catch (e) {}
+    $("pinWahl").value = pinBuchstabe; await zeile("$5=" + pinMaske);
+    meld("Gefunden: Der Draht hängt am GRBL-Eingang <b>" + pinBuchstabe + "</b> (gemeldet: Pn:" + r.pins + "). Lampe jetzt prüfen: Schalter drücken, Lampe muss wechseln.", "ok");
+  } else {
+    await zeile("$5=" + pinMaske);
+    meld("<b>Nichts gefunden.</b> GRBL sieht an X, Y und Z kein Signal gegen GND. Entweder steckt der Draht an einem Stift, der nicht zu GRBL führt (z. B. Z− am Shield), oder GND fehlt. Stecke das Signal auf <b>X−</b> und versuche es nochmals.", "bad");
+  }
+}
+$("bFinde").onclick = finde;
+$("bNull").onclick = () => { if (mpos != null) { nullM = mpos; setRef(false); meld("Diese Stellung ist jetzt 0.", "ok"); zeichne(); } };
+$("bDreh").onclick = async () => { umkehr = !umkehr; $("drehText").textContent = "Richtung: " + (umkehr ? "umgekehrt" : "normal"); if (ready) { const r = await zeile("$3=" + (umkehr ? MASKE : 0)); meld(r === "ok" ? "Richtung umgekehrt. Nochmal testen." : "Fehler: " + r, r === "ok" ? "ok" : "bad"); } };
+
+/* ---------- Referenzfahrt: Flanke des Halbmonds, immer von der freien Seite angefahren ---------- */
+function warte(pred, ms) { return new Promise(res => { const o = { pred, res }; lauscher.push(o); setTimeout(() => { const i = lauscher.indexOf(o); if (i >= 0) { lauscher.splice(i, 1); res(null); } }, ms); }); }
+const pruefeAbbruch = () => { if (abbruch) throw new Error("abbruch"); };
+async function stoppe() { await realtime(0x85); await warte(s => s.zust === "Idle", 3000); }
+async function fahreAbs(m, tempo) {   // fährt auf Maschinenposition m und wartet, bis die Nabe steht
+  const t0 = Date.now();
+  await zeile("$J=G90G21" + ACHSE + m.toFixed(3) + "F" + (tempo * 60));
+  const weg = Math.abs(m - mpos);
+  await warte(s => (s.zust === "Idle" && Date.now() - t0 > 700 && Math.abs(s.pos - m) < 0.05) ? 1 : null, (weg / tempo + 4) * 1000);
+  pruefeAbbruch();
+}
+async function suche(richtung, wMax, tempo, bisAn) {   // fährt langsam, bis der Schalter «bisAn» zeigt; liefert die Position der Statuszeile
+  const start = mpos, t0 = Date.now();
+  await zeile("$J=G90G21" + ACHSE + (start + richtung * wMax).toFixed(3) + "F" + (tempo * 60));
+  const r = await warte(s => s.an === bisAn ? s : ((s.zust === "Idle" && Date.now() - t0 > 700) ? "ende" : null), (wMax / tempo + 4) * 1000);
+  pruefeAbbruch();
+  if (r && r !== "ende") { await stoppe(); return r.pos; }
+  return null;
+}
+async function referenz() {
+  if (homing) return; homing = true; abbruch = false; zeichne();
+  const MAX = 40, V1 = 8, V2 = 1, V3 = 0.5, VOR = 2.5;   // grob 8°/s, letzte Annäherung 0,5°/s ab 2,5° vor der Flanke
+  try {
+    meld("Referenzfahrt läuft … Nabe nicht anfassen. Abbruch: Leertaste.", "warn");
+    const start = mpos; let rf = 0, p;
+    if (pins.includes(pinBuchstabe)) {          // steht auf der Halbmond-Seite: freie Seite suchen
+      for (const d of [-1, 1]) { p = await suche(d, MAX, V1, false); if (p != null) { rf = -d; break; } await fahreAbs(start, V1); }
+      if (!rf) throw new Error("Der Schalter wird in ±" + MAX + "° nicht frei. Lampe und Draht prüfen.");
+      await fahreAbs(p - rf * VOR, V1);   // weiter auf die freie Seite
+    } else {                                   // freie Seite: Flanke in beiden Richtungen suchen
+      for (const d of [1, -1]) { p = await suche(d, MAX, V1, true); if (p != null) { rf = d; break; } await fahreAbs(start, V1); }
+      if (!rf) throw new Error("Der Schalter löst in ±" + MAX + "° nicht aus. Lampe und Draht prüfen.");
+      await fahreAbs(p - rf * VOR, V1);        // zurück auf die freie Seite
+      if (pins.includes(pinBuchstabe)) { const q = await suche(-rf, MAX, V2, false); if (q == null) throw new Error("Der Schalter wird nicht wieder frei."); await fahreAbs(q - rf * VOR, V1); }
+    }
+    // jetzt frei und 2 bis 3° vor der Flanke: langsam und genau anfahren
+    const z = await suche(rf, 10, V3, true);
+    if (z == null) throw new Error("Flanke beim genauen Anfahren nicht gefunden.");
+    nullM = z - rf * FLANKE_GRAD;          // 0 = Mitte des Bereichs (Flanke liegt FLANKE_GRAD neben der Mitte, auf der Halbmond-Seite)
+    await fahreAbs(nullM, V1);             // in die Mitte fahren
+    setRef(true);
+    meld("<b>Referenziert.</b> 0 = Mitte des Bereichs. Du kannst jetzt bis ±" + GRENZE_REF + "° fahren. Die Software hält davor an, der Anschlag wird nie erreicht.", "ok");
+  } catch (e) {
+    if (e.message !== "abbruch") { try { await realtime(0x85); } catch (x) {} meld("Referenzfahrt abgebrochen: " + e.message, "bad"); }
+  } finally { homing = false; zeichne(); }
+}
+$("bRef").onclick = referenz;
+
+async function notAus() {
+  abbruch = true; homing = false;
+  try { await realtime(0x21); await realtime(0x18); } catch (e) {}
+  warteAuf = null; kette = Promise.resolve(); nullM = 0; mpos = 0; eingerichtet = false; setRef(false);
+  meld("<b>NOT-AUS (Software)</b> ausgelöst. Das ist kein echter Not-Aus: bei Gefahr 24 V trennen. Nabe von Hand in die Mitte stellen, dann «Hier ist 0».", "bad");
+}
+$("bNot").onclick = notAus;
+document.addEventListener("keydown", e => { if (e.code === "Space" || e.code === "Escape") { e.preventDefault(); notAus(); } });
+window.addEventListener("blur", () => realtime(0x85));
+
+$("bVerb").onclick = async () => {
+  if (!("serial" in navigator)) { meld("Dieser Browser kann nicht seriell sprechen. Edge oder Chrome nehmen.", "bad"); return; }
+  try {
+    const port = await navigator.serial.requestPort(); await port.open({ baudRate: 115200 });
+    const writer = port.writable.getWriter(), reader = port.readable.getReader();
+    transport = { write: b => writer.write(b) };
+    (async () => { const dec = new TextDecoder(); try { for (;;) { const { value, done } = await reader.read(); if (done) break; if (value) eingang(dec.decode(value, { stream: true })); } } catch (e) { log("Lesefehler " + e, true); } })();
+    start();
+  } catch (e) { meld("Verbinden fehlgeschlagen: " + e + ". Ist die Arduino-IDE oder ein anderes Programm am COM-Port offen?", "bad"); }
+};
+function start() {
+  ready = false; buf = ""; eingerichtet = false; zustand = "?"; letzteStatus = 0; meld("Arduino startet neu … (2 Sekunden)", "warn"); zeichne();
+  setTimeout(() => { if (transport && !ready) realtime(0x18); }, 2500);
+}
+setInterval(() => { if (transport && ready) realtime(0x3F); zeichne(); }, 80);
+
+/* Simulation (Mini-GRBL im Browser) */
+$("bSim").onclick = e => {
+  e.preventDefault(); const S = { pos: 0, ziel: 0, v: 0, st: "Idle", sw: 4.3 };
+  const rueck = t => setTimeout(() => eingang(t), 5);
+  setInterval(() => { if (S.st === "Jog") { const d = S.ziel - S.pos, s = S.v * 0.05; if (Math.abs(d) <= s) { S.pos = S.ziel; S.st = "Idle"; } else S.pos += Math.sign(d) * s; } }, 50);
+  transport = { write: async b => {
+    for (const c of b) { if (c === 0x3F) rueck("<" + S.st + "|MPos:0.000,0.000," + S.pos.toFixed(3) + "|FS:0,0" + (S.pos >= S.sw ? "|Pn:" + pinBuchstabe : "") + ">\r\n"); else if (c === 0x18) { S.pos = 0; S.ziel = 0; S.st = "Idle"; rueck("\r\nGrbl 1.1h ['$' for help]\r\n"); } else if (c === 0x85) S.st = "Idle"; }
+    const t = new TextDecoder().decode(b);
+    if (t.includes("\n")) for (const l of t.split("\n").map(x => x.trim()).filter(Boolean)) {
+      if (l.startsWith("$J=")) { S.ziel = parseFloat(l.match(/Z(-?[\d.]+)/)[1]); S.v = parseFloat(l.match(/F([\d.]+)/)[1]) / 60; S.st = "Jog"; }
+      rueck("ok\r\n");
+    } } };
+  start(); setTimeout(() => rueck("\r\nGrbl 1.1h ['$' for help] (Simulation)\r\n"), 300);
+};
+zeichne();
+setRef(false);
+</script>
+</body>
+</html>

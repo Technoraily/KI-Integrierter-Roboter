@@ -56,7 +56,7 @@
 <body>
 <main>
   <h1>J1 Test</h1>
-  <p class="sub">Arduino Uno + CNC-Shield (GRBL 1.1), Motor an der Basis J1. X = Grad am Abtrieb (Nabe), Untersetzung 20:1. In <b>Edge oder Chrome</b> öffnen; andere Programme am COM-Port (Arduino-IDE, j2_test.py) vorher schliessen.</p>
+  <p class="sub">Arduino Uno + CNC-Shield (GRBL 1.1), Motor an der Basis J1. Die Achse ist der gewählte Pin (Standard Z: Treiber und Endschalter hängen an Z), Zahlen in Grad am Abtrieb (Nabe), Untersetzung 20:1. In <b>Edge oder Chrome</b> öffnen; andere Programme am COM-Port (Arduino-IDE, j2_test.py) vorher schliessen.</p>
   <div id="banner"></div>
 
   <div class="card">
@@ -78,8 +78,8 @@
     <div class="skala"><span id="skMin">-170°</span><span>0</span><span id="skMax">+170°</span></div>
     <div class="row" style="margin-top:12px">
       <span class="lamp" id="lampe"></span><b id="lampeText">Endschalter: frei</b>
-      <label style="min-width:0">Schalter an Pin</label>
-      <select id="pin"><option>X</option><option>Y</option><option>Z</option></select>
+      <label style="min-width:0">Achse / Schalter-Pin</label>
+      <select id="pin"><option>X</option><option>Y</option><option selected>Z</option></select>
       <label style="min-width:0"><input type="checkbox" id="nc" checked> Öffner (NC, KW11)</label>
     </div>
     <p class="muted" style="margin:0">Die Lampe zeigt, ob GRBL den Schalter als ausgelöst meldet (Pn: in der Statuszeile). Kabelbruch-Test: Schalterstecker abziehen, die Lampe muss rot werden (Öffner).</p>
@@ -147,7 +147,7 @@
       <button id="bPreset">J1-Voreinstellung schreiben</button>
       <button id="bLesen">Einstellungen lesen ($$)</button>
     </div>
-    <p class="muted" style="margin:0">Voreinstellung: $100 = 177,78 Schritte/° (200 × 16 × 20 / 360, 1/16-Mikroschritt), $110 = 1200 °/min, $120 = 20 °/s², $1 = 255 (Motor bleibt bestromt), $21 = 0 (Hard Limits aus), $22 = 0, $5 je nach Öffner. Vref 1,41 V = 1,0 A ist am Treiber einzustellen.</p>
+    <p class="muted" style="margin:0">Voreinstellung (für die gewählte Achse, Z: $102 usw.): $100 = 177,78 Schritte/° (200 × 16 × 20 / 360, 1/16-Mikroschritt), $110 = 1200 °/min, $120 = 20 °/s², $1 = 255 (Motor bleibt bestromt), $21 = 0 (Hard Limits aus), $22 = 0, $5 je nach Öffner. Vref 1,41 V = 1,0 A ist am Treiber einzustellen.</p>
   </div>
 
   <div class="card">
@@ -217,7 +217,7 @@ function zeileAus(l) {
 }
 function status(l) {
   const m = l.match(/^<([^|>]+)/); zustand = m ? m[1].replace(/:.*/, "") : "?";
-  const p = l.match(/MPos:(-?[\d.]+)/) || l.match(/WPos:(-?[\d.]+)/); if (p) mpos = parseFloat(p[1]);   // $10=1 liefert MPos, $10=0 WPos
+  const p = l.match(/[MW]Pos:(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/); if (p) mpos = parseFloat(p[1 + achsIdx()]);   // $10=1 liefert MPos, $10=0 WPos; Achse = gewählter Pin (X/Y/Z)
   const pn = l.match(/Pn:([A-Z]+)/); const alt = pins; pins = pn ? pn[1] : "";
   letzteStatus = Date.now();
   if (zustand !== "Alarm" && alarmText === "" ) {}
@@ -225,6 +225,8 @@ function status(l) {
   schalterWechsel(alt, pins);
   zeichne();
 }
+function achsIdx() { return ["X", "Y", "Z"].indexOf($("pin").value); }
+function maske() { return [1, 2, 4][achsIdx()]; }
 function winkel() { return mpos == null ? null : mpos - null_m; }
 function schalterAus() { return pins.includes($("pin").value); }
 
@@ -300,7 +302,7 @@ async function fahreZu(ziel, grad_s) {
   if (z < a) { z = a; hinweis = " (am Bereichsende begrenzt)"; } if (z > b) { z = b; hinweis = " (am Bereichsende begrenzt)"; }
   if (Math.abs(z - winkel()) < 0.001) { log("Schon am Bereichsende"); return "ende"; }
   log("Ziel " + z.toFixed(2) + "°" + hinweis);
-  return zeile("$J=G90G21X" + (null_m + z).toFixed(3) + "F" + (grad_s * 60).toFixed(1));
+  return zeile("$J=G90G21" + $("pin").value + (null_m + z).toFixed(3) + "F" + (grad_s * 60).toFixed(1));
 }
 document.querySelectorAll(".step").forEach(bt => bt.onclick = () => { if (bewegungErlaubt()) fahreZu(winkel() + parseFloat(bt.dataset.d), tempo()); });
 $("bMitte").onclick = () => { if (bewegungErlaubt()) fahreZu(0, Math.min(tempo(), 5)); };
@@ -358,13 +360,13 @@ document.addEventListener("keydown", e => { if ((e.code === "Space" || e.code ==
 /* ---------- Einstellungen ---------- */
 $("bLesen").onclick = () => zeile("$$", 6000);
 $("bPreset").onclick = async () => {
-  const pin = $("pin").value, maske = { X: 1, Y: 2, Z: 4 }[pin];
-  const liste = ["$100=" + SCHRITTE_PRO_GRAD, "$110=1200", "$120=20", "$130=340", "$1=255", "$10=1", "$20=0", "$21=0", "$22=0",
-    "$3=" + ($("invert").checked ? 1 : 0), "$5=" + ($("nc").checked ? maske : 0)];
+  const i = achsIdx(), m = maske();
+  const liste = ["$" + (100 + i) + "=" + SCHRITTE_PRO_GRAD, "$" + (110 + i) + "=1200", "$" + (120 + i) + "=20", "$" + (130 + i) + "=340", "$1=255", "$10=1", "$20=0", "$21=0", "$22=0",
+    "$3=" + ($("invert").checked ? m : 0), "$5=" + ($("nc").checked ? m : 0)];
   for (const z of liste) { const r = await zeile(z); if (r !== "ok") { log("Abbruch bei " + z, "err"); return; } }
   log("J1-Voreinstellung geschrieben. Mit «Einstellungen lesen» kontrollieren.");
 };
-$("invert").onchange = async () => { if (transport && ready) { await zeile("$3=" + ($("invert").checked ? 1 : 0)); } };
+$("invert").onchange = async () => { if (transport && ready) { await zeile("$3=" + ($("invert").checked ? maske() : 0)); } };
 $("bSend").onclick = sendeEingabe;
 $("cmd").addEventListener("keydown", e => { if (e.key === "Enter") sendeEingabe(); });
 function sendeEingabe() {
@@ -410,14 +412,14 @@ $("bSim").onclick = () => {
     sim: true,
     write: async b => {
       for (const c of b) {
-        if (c === 0x3F) { rueck("<" + S.zustand + "|MPos:" + S.pos.toFixed(3) + ",0.000,0.000|FS:0,0" + (S.ein ? "|Pn:X" : "") + ">\r\n"); }
+        if (c === 0x3F) { rueck("<" + S.zustand + "|MPos:" + ["0.000", "0.000", "0.000"].map((v, k) => k === achsIdx() ? S.pos.toFixed(3) : v).join(",") + "|FS:0,0" + (S.ein ? "|Pn:" + $("pin").value : "") + ">\r\n"); }
         else if (c === 0x85) { if (S.zustand === "Jog") { S.zustand = "Idle"; } }
         else if (c === 0x21) { S.hold = true; S.zustand = "Hold:0"; }
         else if (c === 0x18) { S.pos = 0; S.ziel = 0; S.zustand = "Idle"; S.hold = false; rueck("\r\nGrbl 1.1h ['$' for help]\r\n"); }
       }
       const t = new TextDecoder().decode(b);
       if (t.includes("\n")) for (const l of t.split("\n").map(x => x.trim()).filter(Boolean)) {
-        if (l.startsWith("$J=")) { const x = l.match(/X(-?[\d.]+)/), f = l.match(/F([\d.]+)/); S.ziel = parseFloat(x[1]); S.v = parseFloat(f[1]) / 60; S.zustand = "Jog"; rueck("ok\r\n"); }
+        if (l.startsWith("$J=")) { const x = l.match(/[XYZ](-?[\d.]+)/), f = l.match(/F([\d.]+)/); S.ziel = parseFloat(x[1]); S.v = parseFloat(f[1]) / 60; S.zustand = "Jog"; rueck("ok\r\n"); }
         else if (l === "$$") { rueck(Object.entries(S.einst).map(([k, v]) => k + "=" + v).join("\r\n") + "\r\nok\r\n"); }
         else if (l === "$X") rueck("ok\r\n");
         else if (l.startsWith("$")) { const m = l.match(/^(\$\d+)=(.*)$/); if (m) S.einst[m[1]] = m[2]; rueck("ok\r\n"); }

@@ -38,6 +38,23 @@ Bild: `docs/schema/endschalter-j1-verdrahtung.png`. Fahnen **von oben gesehen, v
 
 Mit der Rolle im Ruhezustand ist der Schalter geschlossen (Fahne 1–2). In GRBL `$5 = 1` (Öffner, Haken «Öffner» auf der Seite). Kabelbruch gilt als ausgelöst. Shield-Seite zum Testen: 2-polige Dupont-Buchse auf GND und Signal; Pinbelegung der X-Reihe am Shield prüfen (Signal gegen Pin D9 klingeln), nicht aus dem Gedächtnis annehmen.
 
+## Achse Z statt X (Stand 13.12.2026)
+
+Treiber und Motor stecken im Steckplatz **Z**, der Endschalter an **Z−**. Beide Seiten (`j1_einfach.html`, `j1_steuerung.html`) fahren deshalb die Achse **Z** (Standard, die grosse Seite wählt die Achse über den Pin X/Y/Z):
+
+- Einstellungen: `$102=177.78`, `$112=1200`, `$122=20`, `$132=340` (statt `$100` usw.), `$3` Richtungsmaske **4**, `$5` Öffner-Maske **4**.
+- Fahrbefehl: `$J=G90G21Z…`; Position aus der dritten Zahl von `MPos`; Endschalter als `Pn:Z`.
+- **Achtung Z-Endschalter:** Bei GRBL 1.1 auf dem Uno liegt der Z-Limit-Eingang am Pin **D12**. Bei vielen CNC-Shields (V3) führt der Anschluss «Z−» aber an **D11**. Ob das bei diesem Shield so ist, ist **nicht geprüft**. Reagiert die Lampe nicht, das Signal-Kabel auf den Stift **SpnEn** in der oberen Stiftreihe stecken (das ist D12). Test: Signal und GND mit einem Draht verbinden, die Lampe muss wechseln.
+- Starten der Seite: `software/j1-test-starten.cmd` (lokaler Mini-Server, kein `file://`).
+
+## Referenzfahrt (Seite `j1_einfach.html`, Stand 13.12.2026)
+
+- Referenz = **Flanke des Halbmonds** (Mitte des Bereichs, siehe `basis-j1.md`). Die Seite fährt sie **immer von der freien Seite** an: grob 3°/s, zurück, dann genau mit 0,3°/s. Gesetzt wird 0 an der Position der Statuszeile, die zuerst «ausgelöst» meldet (Genauigkeit etwa 0,05°).
+- Suchweg höchstens ±40° ab Start (Kabelbündel). Nabe vorher von Hand in die Mitte stellen. Das ist **nicht** das GRBL-`$H` (dessen Suchweg ist 1,5 × `$132` und würde das Kabel verdrehen).
+- Der Draht des Endschalters ist wählbar: **X−** (D9, getestet) oder **SpnEn** (D12 = Z-Eingang von GRBL 1.1). «Z−» am Shield hängt vermutlich an D11 und liefert kein Signal.
+- **Ganzer Bereich (Stand 13.12.2026):** Nach der Referenzfahrt rechnet die Seite von der Flanke auf die Mitte um (Flanke 8,5° neben der Mitte, **nur gerechnet**, `basis-j1.md`), fährt in die Mitte (= 0) und erlaubt **±160°** mit 6°/s. Der feste Anschlag greift ab 171° (±173,1°), Abstand also mind. 11°. «Hier ist 0» oder ein Neustart setzt zurück auf ±10°. Wenn die Flanke gemessen ist, kann `FLANKE_GRAD` und `GRENZE_REF` in `j1_einfach.html` angepasst werden.
+- Referenzfahrt am echten Gerät: Der Nutzer meldet «perfekt geklappt» (Stand vor Beschleunigung und Bereichsöffnung); die schnellere Fahrt (8°/s grob, 0,5°/s fein) und der ganze Bereich sind nur in der Simulation getestet.
+
 ## Ablauf der ersten Prüfung
 
 1. **Ohne Strom:** Nabe mit allen Riemen von Hand drehen. Sie darf nirgends schleifen, am festen Anschlag schlägt der Mitnehmer an. Nabe in die Mitte stellen.
