@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J1 Test</title>
+<style>
+  :root {
+    --bg:#f4f5f7; --card:#fff; --text:#1b1f24; --muted:#5b6670; --border:#d0d7de;
+    --accent:#1f6feb; --accent-text:#fff; --danger:#cf222e; --danger-text:#fff;
+    --ok:#1a7f37; --warn:#9a6700; --bar:#e6eaef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#12161b; --card:#1b2128; --text:#e6edf3; --muted:#9aa7b4; --border:#333c47;
+      --accent:#4c8dff; --accent-text:#08111f; --danger:#f85149; --danger-text:#1a0507;
+      --ok:#3fb950; --warn:#d29922; --bar:#2a323c;
+    }
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:16px 16px 140px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.05rem; margin:0 0 10px; }
+  p.sub { color:var(--muted); margin:0 0 14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:0 0 12px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0; }
+  .row > label { min-width:120px; color:var(--muted); }
+  button { font:inherit; padding:10px 14px; min-height:44px; border-radius:10px; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); touch-action:manipulation; user-select:none; }
+  button.primary { background:var(--accent); color:var(--accent-text); border-color:transparent; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  input[type=number], select { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+  input[type=number] { width:96px; }
+  .big { font-size:2.4rem; font-weight:650; font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; border:1px solid var(--border); }
+  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.warn { color:var(--warn); border-color:var(--warn); } .pill.bad { color:var(--danger); border-color:var(--danger); }
+  .lamp { display:inline-block; width:18px; height:18px; border-radius:50%; background:var(--bar); border:1px solid var(--border); vertical-align:middle; }
+  .lamp.on { background:var(--danger); border-color:var(--danger); box-shadow:0 0 8px var(--danger); }
+  .bar { position:relative; height:26px; background:var(--bar); border-radius:8px; margin:10px 0 2px; overflow:hidden; }
+  .bar .fenster { position:absolute; top:0; bottom:0; background:rgba(31,111,235,.18); border-left:2px solid var(--accent); border-right:2px solid var(--accent); }
+  .bar .marke { position:absolute; top:0; bottom:0; width:4px; margin-left:-2px; background:var(--text); }
+  .bar .sw { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; background:var(--danger); }
+  .bar .gr { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; background:var(--warn); }
+  .skala { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); }
+  #notaus { position:fixed; left:0; right:0; bottom:0; padding:12px 16px; background:var(--card); border-top:1px solid var(--border); z-index:5; }
+  #notaus button { width:100%; max-width:820px; display:block; margin:0 auto; background:var(--danger); color:var(--danger-text); border:none; font-size:1.25rem; font-weight:700; min-height:64px; }
+  #banner { display:none; padding:10px 14px; border-radius:10px; margin:0 0 12px; border:1px solid var(--danger); color:var(--danger); }
+  #log { background:var(--bar); border-radius:8px; padding:8px; height:170px; overflow:auto; font:12px/1.4 ui-monospace,Consolas,monospace; white-space:pre-wrap; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  td,th { text-align:left; padding:4px 8px; border-bottom:1px solid var(--border); }
+  .hold { min-width:150px; }
+  details summary { cursor:pointer; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>J1 Test</h1>
+  <p class="sub">Arduino Uno + CNC-Shield (GRBL 1.1), Motor an der Basis J1. X = Grad am Abtrieb (Nabe), Untersetzung 20:1. In <b>Edge oder Chrome</b> öffnen; andere Programme am COM-Port (Arduino-IDE, j2_test.py) vorher schliessen.</p>
+  <div id="banner"></div>
+
+  <div class="card">
+    <h2>1. Verbindung</h2>
+    <div class="row">
+      <button class="primary" id="bVerb">Mit Arduino verbinden</button>
+      <button id="bSim">Simulation (ohne Arduino)</button>
+      <button id="bTrenn" disabled>Trennen</button>
+      <span id="verbStatus" class="pill">nicht verbunden</span>
+    </div>
+    <p class="muted" style="margin:6px 0 0">Beim Verbinden startet der Arduino neu. <b>Die Stellung der Nabe in diesem Moment ist 0 (Mitte).</b> Nabe vorher von Hand in die Mitte stellen. Der Arduino merkt sich keine Stellung: nach jedem Not-Aus oder Neustart die Nabe wieder von Hand in die Mitte stellen und «Hier = 0» drücken.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Stellung und Endschalter</h2>
+    <div class="row"><span class="big" id="winkel">–</span><span class="muted">° (0 = Mitte)</span>
+      <span id="zustand" class="pill">–</span></div>
+    <div class="bar" id="bar"><div class="fenster" id="fenster"></div><div class="marke" id="marke"></div></div>
+    <div class="skala"><span id="skMin">-170°</span><span>0</span><span id="skMax">+170°</span></div>
+    <div class="row" style="margin-top:12px">
+      <span class="lamp" id="lampe"></span><b id="lampeText">Endschalter: frei</b>
+      <label style="min-width:0">Schalter an Pin</label>
+      <select id="pin"><option>X</option><option>Y</option><option>Z</option></select>
+      <label style="min-width:0"><input type="checkbox" id="nc" checked> Öffner (NC, KW11)</label>
+    </div>
+    <p class="muted" style="margin:0">Die Lampe zeigt, ob GRBL den Schalter als ausgelöst meldet (Pn: in der Statuszeile). Kabelbruch-Test: Schalterstecker abziehen, die Lampe muss rot werden (Öffner).</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Erlaubter Bereich (Software-Grenzen)</h2>
+    <div class="row">
+      <label>Bereich</label>
+      <select id="bereich">
+        <option value="5">± 5°</option><option value="10" selected>± 10°</option><option value="30">± 30°</option>
+        <option value="90">± 90°</option><option value="170">± 170° (voll)</option><option value="x">eigene Werte</option>
+      </select>
+      <input type="number" id="gMin" value="-10" step="1"> bis <input type="number" id="gMax" value="10" step="1"> °
+    </div>
+    <p class="muted" style="margin:0">Der Bereich ist ein Schutz in dieser Seite, nicht in der Firmware. Beim ersten Test klein lassen und erst mit den Messwerten (unten) erweitern. Mit «Hier = 0» wird die Mitte neu gesetzt, mit «Zur Mitte» fährt die Nabe auf 0.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Bewegen</h2>
+    <div class="row"><label>Tempo (J1)</label>
+      <select id="tempo"><option value="1">1 °/s</option><option value="2" selected>2 °/s</option><option value="5">5 °/s</option><option value="10">10 °/s</option><option value="20">20 °/s</option></select>
+      <label style="min-width:0"><input type="checkbox" id="frei"> Bewegung freigeben</label>
+    </div>
+    <div class="row">
+      <button class="step" data-d="-10">−10°</button><button class="step" data-d="-5">−5°</button><button class="step" data-d="-1">−1°</button><button class="step" data-d="-0.1">−0,1°</button>
+      <button class="step" data-d="0.1">+0,1°</button><button class="step" data-d="1">+1°</button><button class="step" data-d="5">+5°</button><button class="step" data-d="10">+10°</button>
+    </div>
+    <div class="row">
+      <button class="hold" id="hMinus">◀ halten = fahren</button>
+      <button class="hold" id="hPlus">halten = fahren ▶</button>
+      <button id="bStop">Stopp (sanft)</button>
+    </div>
+    <div class="row">
+      <button id="bNull">Hier = 0</button>
+      <button id="bMitte">Zur Mitte (0°)</button>
+      <button id="bEntsperren">Alarm löschen ($X)</button>
+    </div>
+    <p class="muted" style="margin:0">Fahren erst, wenn «Bewegung freigeben» angehakt ist. Loslassen der «halten»-Tasten bremst sofort. Beim ersten Test mit 1°/s und 0,1° beginnen und die Drehrichtung prüfen.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. Endschalter und Anschläge messen</h2>
+    <div class="row"><label>Such-Tempo</label>
+      <select id="suchTempo"><option value="0.5">0,5 °/s</option><option value="1" selected>1 °/s</option><option value="2">2 °/s</option></select>
+      <button id="sMinus">◀ Schalter suchen</button>
+      <button id="sPlus">Schalter suchen ▶</button>
+      <button id="sFrei">Schalter freigeben (zurück)</button>
+    </div>
+    <p class="muted" style="margin:0 0 8px">Fährt langsam bis zum Schalter, hält an und trägt den Auslösewinkel ein. «Freigeben» fährt zurück, bis die Lampe aus ist, und trägt den Freigabewinkel ein. Die Suche hört auch am Ende des erlaubten Bereichs auf.</p>
+    <div class="row">
+      <button id="mAnschlMinus">Hier = linker Anschlag</button>
+      <button id="mAnschlPlus">Hier = rechter Anschlag</button>
+      <button id="bBereichMess">Bereich auf Messwerte setzen (−2° innen)</button>
+    </div>
+    <p class="muted" style="margin:0 0 8px">Anschlag nur von Hand oder mit 0,1°-Schritten bei 1°/s anfahren, merken und sofort zurückfahren.</p>
+    <table id="tab"><thead><tr><th>Zeit</th><th>Messung</th><th>Winkel</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="bKopie">Messwerte kopieren</button><button id="bLeer">Liste leeren</button></div>
+  </div>
+
+  <div class="card">
+    <h2>6. GRBL-Einstellungen</h2>
+    <div class="row">
+      <label style="min-width:0"><input type="checkbox" id="invert"> Drehrichtung umkehren ($3)</label>
+      <button id="bPreset">J1-Voreinstellung schreiben</button>
+      <button id="bLesen">Einstellungen lesen ($$)</button>
+    </div>
+    <p class="muted" style="margin:0">Voreinstellung: $100 = 177,78 Schritte/° (200 × 16 × 20 / 360, 1/16-Mikroschritt), $110 = 1200 °/min, $120 = 20 °/s², $1 = 255 (Motor bleibt bestromt), $21 = 0 (Hard Limits aus), $22 = 0, $5 je nach Öffner. Vref 1,41 V = 1,0 A ist am Treiber einzustellen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Protokoll</h2>
+    <div id="log"></div>
+    <div class="row"><input type="text" id="cmd" placeholder="nur $-Befehle, z. B. $$ oder $100" style="flex:1;min-width:200px;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"><button id="bSend">Senden</button></div>
+  </div>
+</main>
+
+<div id="notaus"><button id="bNot">NOT-AUS (Software) &nbsp;·&nbsp; Leertaste / Esc</button></div>
+
+<script>
+"use strict";
+/* J1-Testseite. GRBL 1.1 (Arduino Uno + CNC-Shield) über Web Serial, ohne Server.
+   NOT-AUS in der Software = Feed-Hold + Soft-Reset. Das ist KEIN echter Not-Aus: der Treiber kann bestromt bleiben.
+   Echter Not-Aus bleibt das Trennen der 24 V. */
+const UEBERSETZUNG = 20, SCHRITTE_PRO_GRAD = 177.78, MAX_TEMPO = 20, GRENZE_VOLL = 170, MARGE = 2.0;
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+let transport = null;               // { write(bytes), close() }
+let ready = false, buf = "", warteAuf = null, kette = Promise.resolve();
+let mpos = null, null_m = 0, zustand = "?", pins = "", letzteStatus = 0, positionUnsicher = false;
+let sucht = null, messungen = [], schalterAuslOrt = null;
+let alarmText = "";
+
+/* ---------- Protokoll ---------- */
+function log(t, art) {
+  const l = $("log"), z = document.createElement("div");
+  z.textContent = new Date().toLocaleTimeString("de-CH") + (art === "tx" ? "  > " : art === "err" ? "  ! " : "  ") + t;
+  if (art === "err") z.style.color = "var(--danger)";
+  l.appendChild(z); l.scrollTop = l.scrollHeight;
+  while (l.childNodes.length > 400) l.removeChild(l.firstChild);
+}
+function banner(t) { const b = $("banner"); b.textContent = t || ""; b.style.display = t ? "block" : "none"; }
+
+/* ---------- Senden ---------- */
+async function raw(bytes) { if (transport) await transport.write(bytes); }
+function realtime(code) { return raw(new Uint8Array([code])); }
+function zeile(s, timeout = 4000) {                      // eine Zeile, wartet auf ok/error
+  kette = kette.then(() => new Promise(async res => {
+    if (!transport) return res("nicht verbunden");
+    const t = setTimeout(() => { warteAuf = null; log("Keine Antwort auf " + s, "err"); res("timeout"); }, timeout);
+    warteAuf = r => { clearTimeout(t); warteAuf = null; res(r); };
+    log(s, "tx");
+    try { await raw(enc.encode(s + "\n")); } catch (e) { clearTimeout(t); warteAuf = null; log(String(e), "err"); res("fehler"); }
+  }));
+  return kette;
+}
+
+/* ---------- Empfang ---------- */
+function eingang(text) {
+  buf += text;
+  let i;
+  while ((i = buf.search(/\r?\n/)) >= 0) {
+    const l = buf.slice(0, i).trim(); buf = buf.slice(buf.indexOf("\n", i) + 1);
+    if (l) zeileAus(l);
+  }
+}
+function zeileAus(l) {
+  if (l[0] === "<") return status(l);
+  if (l === "ok") { if (warteAuf) warteAuf("ok"); return; }
+  if (l.startsWith("error")) { log(l, "err"); if (warteAuf) warteAuf(l); return; }
+  if (l.startsWith("ALARM")) { alarmText = l; log(l, "err"); banner("GRBL-Alarm (" + l + "). Nabe von Hand prüfen, «Alarm löschen ($X)», danach die Nabe von Hand in die Mitte stellen und «Hier = 0».");
+    positionUnsicher = true; return; }
+  if (l.startsWith("Grbl ")) { log(l); ready = true; null_m = 0; mpos = 0; setzeVerbindungsStatus(); return; }
+  log(l);
+}
+function status(l) {
+  const m = l.match(/^<([^|>]+)/); zustand = m ? m[1].replace(/:.*/, "") : "?";
+  const p = l.match(/MPos:(-?[\d.]+)/) || l.match(/WPos:(-?[\d.]+)/); if (p) mpos = parseFloat(p[1]);   // $10=1 liefert MPos, $10=0 WPos
+  const pn = l.match(/Pn:([A-Z]+)/); const alt = pins; pins = pn ? pn[1] : "";
+  letzteStatus = Date.now();
+  if (zustand !== "Alarm" && alarmText === "" ) {}
+  if (zustand === "Alarm") positionUnsicher = true;
+  schalterWechsel(alt, pins);
+  zeichne();
+}
+function winkel() { return mpos == null ? null : mpos - null_m; }
+function schalterAus() { return pins.includes($("pin").value); }
+
+/* ---------- Bereich ---------- */
+function fenster() {
+  let a = parseFloat($("gMin").value), b = parseFloat($("gMax").value);
+  if (!(a < b)) { a = -10; b = 10; }
+  return [Math.max(a, -GRENZE_VOLL), Math.min(b, GRENZE_VOLL)];
+}
+$("bereich").onchange = () => { const v = $("bereich").value; if (v !== "x") { $("gMin").value = -v; $("gMax").value = v; } zeichne(); };
+["gMin", "gMax"].forEach(i => $(i).onchange = () => { $("bereich").value = "x"; zeichne(); });
+
+/* ---------- Anzeige ---------- */
+function zeichne() {
+  const w = winkel(), [a, b] = fenster(), sp = v => ((v + GRENZE_VOLL) / (2 * GRENZE_VOLL) * 100) + "%";
+  $("winkel").textContent = w == null ? "–" : (w >= 0 ? "+" : "−") + Math.abs(w).toFixed(2);
+  $("fenster").style.left = sp(a); $("fenster").style.width = (((b - a) / (2 * GRENZE_VOLL)) * 100) + "%";
+  if (w != null) $("marke").style.left = sp(Math.max(-GRENZE_VOLL, Math.min(GRENZE_VOLL, w)));
+  $("skMin").textContent = "-" + GRENZE_VOLL + "°"; $("skMax").textContent = "+" + GRENZE_VOLL + "°";
+  const z = $("zustand"); z.textContent = positionUnsicher ? zustand + " · Stellung neu setzen" : zustand;
+  z.className = "pill " + (zustand === "Alarm" ? "bad" : positionUnsicher ? "warn" : zustand === "Idle" ? "ok" : "");
+  const an = schalterAus();
+  $("lampe").className = "lamp" + (an ? " on" : ""); $("lampeText").textContent = "Endschalter: " + (an ? "AUSGELÖST" : "frei");
+  const darf = !!transport && ready && !!($("frei").checked) && zustand !== "Alarm" && Date.now() - letzteStatus < 1500;
+  document.querySelectorAll(".step,#hMinus,#hPlus,#bMitte,#sMinus,#sPlus,#sFrei").forEach(e => e.disabled = !darf);
+  ["bNull", "bEntsperren", "bStop", "mAnschlMinus", "mAnschlPlus", "bPreset", "bLesen", "bSend", "bBereichMess"].forEach(i => $(i).disabled = !(transport && ready));
+  Array.from(document.querySelectorAll("#marke")).forEach(e => e.title = w == null ? "" : w.toFixed(2) + "°");
+  // Schalter- und Anschlagmarken
+  document.querySelectorAll(".sw,.gr").forEach(e => e.remove());
+  for (const m of messungen) {
+    const d = document.createElement("div"); d.className = m.art.includes("Schalter") ? "sw" : "gr";
+    d.style.left = sp(m.w); $("bar").appendChild(d);
+  }
+}
+function setzeVerbindungsStatus() {
+  const p = $("verbStatus");
+  p.textContent = !transport ? "nicht verbunden" : ready ? "verbunden" + (transport.sim ? " (Simulation)" : "") : "verbinde …";
+  p.className = "pill " + (transport && ready ? "ok" : "");
+  $("bVerb").disabled = !!transport; $("bSim").disabled = !!transport; $("bTrenn").disabled = !transport;
+  zeichne();
+}
+
+/* ---------- Messwerte ---------- */
+function messen(art, w) {
+  messungen.push({ art, w, t: new Date().toLocaleTimeString("de-CH") });
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + messungen[messungen.length - 1].t + "</td><td>" + art + "</td><td>" + (w >= 0 ? "+" : "−") + Math.abs(w).toFixed(2) + "°</td>";
+  $("tab").tBodies[0].appendChild(tr); log("Messwert: " + art + " " + w.toFixed(2) + "°");
+  zeichne();
+}
+$("bKopie").onclick = async () => { const t = messungen.map(m => m.t + "\t" + m.art + "\t" + m.w.toFixed(2)).join("\n"); try { await navigator.clipboard.writeText(t); log("Messwerte kopiert"); } catch (e) { log("Kopieren nicht möglich: " + e, "err"); } };
+$("bLeer").onclick = () => { messungen = []; $("tab").tBodies[0].innerHTML = ""; zeichne(); };
+$("mAnschlMinus").onclick = () => { const w = winkel(); if (w != null) messen("linker Anschlag", w); };
+$("mAnschlPlus").onclick = () => { const w = winkel(); if (w != null) messen("rechter Anschlag", w); };
+$("bBereichMess").onclick = () => {
+  const l = messungen.filter(m => m.art === "linker Anschlag").pop(), r = messungen.filter(m => m.art === "rechter Anschlag").pop();
+  if (!l || !r) { log("Erst beide Anschläge messen", "err"); return; }
+  const a = Math.min(l.w, r.w) + MARGE, b = Math.max(l.w, r.w) - MARGE;
+  $("gMin").value = a.toFixed(1); $("gMax").value = b.toFixed(1); $("bereich").value = "x"; log("Bereich = " + a.toFixed(1) + " bis " + b.toFixed(1) + "° (Gesamtweg " + Math.abs(r.w - l.w).toFixed(1) + "°)"); zeichne();
+};
+
+/* ---------- Bewegen ---------- */
+function bewegungErlaubt() {
+  if (!transport || !ready) return false;
+  if (!$("frei").checked) { log("Bewegung nicht freigegeben", "err"); return false; }
+  if (zustand === "Alarm") { log("Alarm aktiv", "err"); return false; }
+  if (Date.now() - letzteStatus > 1500) { log("Keine Statusmeldung vom Arduino: nicht fahren", "err"); return false; }
+  return true;
+}
+function tempo() { return Math.min(parseFloat($("tempo").value), MAX_TEMPO); }
+async function fahreZu(ziel, grad_s) {
+  const [a, b] = fenster(); let z = ziel, hinweis = "";
+  if (z < a) { z = a; hinweis = " (am Bereichsende begrenzt)"; } if (z > b) { z = b; hinweis = " (am Bereichsende begrenzt)"; }
+  if (Math.abs(z - winkel()) < 0.001) { log("Schon am Bereichsende"); return "ende"; }
+  log("Ziel " + z.toFixed(2) + "°" + hinweis);
+  return zeile("$J=G90G21X" + (null_m + z).toFixed(3) + "F" + (grad_s * 60).toFixed(1));
+}
+document.querySelectorAll(".step").forEach(bt => bt.onclick = () => { if (bewegungErlaubt()) fahreZu(winkel() + parseFloat(bt.dataset.d), tempo()); });
+$("bMitte").onclick = () => { if (bewegungErlaubt()) fahreZu(0, Math.min(tempo(), 5)); };
+function halten(id, richtung) {
+  const b = $(id);
+  const los = () => { if (b.dataset.an === "1") { b.dataset.an = "0"; realtime(0x85); log("Loslassen: Fahrt gestoppt"); } };
+  b.addEventListener("pointerdown", e => { if (!bewegungErlaubt()) return; b.dataset.an = "1"; b.setPointerCapture(e.pointerId); const [a, bb] = fenster(); fahreZu(richtung < 0 ? a : bb, tempo()); });
+  ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach(ev => b.addEventListener(ev, los));
+}
+halten("hMinus", -1); halten("hPlus", 1);
+$("bStop").onclick = () => realtime(0x85);
+$("bNull").onclick = () => { if (mpos != null) { null_m = mpos; positionUnsicher = false; log("0 gesetzt bei MPos " + mpos.toFixed(3)); zeichne(); } };
+$("bEntsperren").onclick = async () => { await zeile("$X"); alarmText = ""; banner(""); };
+window.addEventListener("blur", () => { realtime(0x85); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) realtime(0x85); });
+
+/* ---------- Endschalter suchen ---------- */
+function schalterWechsel(alt, neu) {
+  const p = $("pin").value, war = alt.includes(p), ist = neu.includes(p);
+  if (!sucht) return;
+  const w = winkel();
+  if (sucht.art === "suche" && ist) { realtime(0x85); messen("Schalter löst aus (" + (sucht.richtung > 0 ? "+" : "−") + " Richtung)", w); sucht = null; }
+  else if (sucht.art === "frei" && !ist) { realtime(0x85); messen("Schalter frei", w); sucht = null; }
+  else if (sucht.art === "suche" && (zustand === "Idle") && Date.now() - sucht.start > 800) { log("Bereichsende erreicht, kein Schalter gefunden"); sucht = null; }
+  else if (sucht.art === "frei" && (zustand === "Idle") && Date.now() - sucht.start > 800) { log("Bereichsende erreicht, Schalter noch aktiv", "err"); sucht = null; }
+}
+async function suche(richtung) {
+  if (!bewegungErlaubt()) return;
+  if (schalterAus()) { log("Schalter ist schon ausgelöst: erst «Schalter freigeben»", "err"); return; }
+  const [a, b] = fenster(); sucht = { art: "suche", richtung, start: Date.now() };
+  await fahreZu(richtung < 0 ? a : b, parseFloat($("suchTempo").value));
+}
+$("sMinus").onclick = () => suche(-1); $("sPlus").onclick = () => suche(1);
+$("sFrei").onclick = async () => {
+  if (!bewegungErlaubt()) return;
+  if (!schalterAus()) { log("Schalter ist nicht ausgelöst", "err"); return; }
+  const letzte = messungen.filter(m => m.art.startsWith("Schalter löst")).pop();
+  const richtung = letzte && letzte.art.includes("(+") ? -1 : letzte ? 1 : (winkel() >= 0 ? -1 : 1);
+  const [a, b] = fenster(); sucht = { art: "frei", richtung, start: Date.now() };
+  await fahreZu(richtung < 0 ? a : b, parseFloat($("suchTempo").value));
+};
+
+/* ---------- NOT-AUS ---------- */
+async function notAus() {
+  sucht = null;
+  try { await realtime(0x21); await realtime(0x18); } catch (e) { log(String(e), "err"); }
+  warteAuf = null; kette = Promise.resolve(); positionUnsicher = true; null_m = 0; mpos = 0;
+  $("frei").checked = false;
+  banner("SOFTWARE-NOT-AUS ausgelöst. Das ist kein echter Not-Aus: bei Gefahr 24 V trennen. Danach die Nabe von Hand in die Mitte stellen und «Hier = 0».");
+  log("NOT-AUS", "err"); zeichne();
+}
+$("bNot").onclick = notAus;
+document.addEventListener("keydown", e => { if ((e.code === "Space" || e.code === "Escape") && document.activeElement.tagName !== "INPUT") { e.preventDefault(); notAus(); } });
+
+/* ---------- Einstellungen ---------- */
+$("bLesen").onclick = () => zeile("$$", 6000);
+$("bPreset").onclick = async () => {
+  const pin = $("pin").value, maske = { X: 1, Y: 2, Z: 4 }[pin];
+  const liste = ["$100=" + SCHRITTE_PRO_GRAD, "$110=1200", "$120=20", "$130=340", "$1=255", "$10=1", "$20=0", "$21=0", "$22=0",
+    "$3=" + ($("invert").checked ? 1 : 0), "$5=" + ($("nc").checked ? maske : 0)];
+  for (const z of liste) { const r = await zeile(z); if (r !== "ok") { log("Abbruch bei " + z, "err"); return; } }
+  log("J1-Voreinstellung geschrieben. Mit «Einstellungen lesen» kontrollieren.");
+};
+$("invert").onchange = async () => { if (transport && ready) { await zeile("$3=" + ($("invert").checked ? 1 : 0)); } };
+$("bSend").onclick = sendeEingabe;
+$("cmd").addEventListener("keydown", e => { if (e.key === "Enter") sendeEingabe(); });
+function sendeEingabe() {
+  const s = $("cmd").value.trim(); $("cmd").value = "";
+  if (!s) return;
+  if (s[0] !== "$" || /^\$J=/i.test(s)) { log("Nur $-Einstellungen (nicht $J=); Bewegung geht über die Knöpfe mit Bereichsgrenzen", "err"); return; }
+  zeile(s, 6000);
+}
+
+/* ---------- Verbindung: echter Arduino (Web Serial) ---------- */
+$("bVerb").onclick = async () => {
+  if (!("serial" in navigator)) { banner("Dieser Browser kann nicht seriell sprechen. Edge oder Chrome nehmen."); return; }
+  try {
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    const writer = port.writable.getWriter(), reader = port.readable.getReader(); let offen = true;
+    transport = { write: b => writer.write(b), close: async () => { offen = false; try { await reader.cancel(); } catch (e) {} try { writer.releaseLock(); } catch (e) {} try { await port.close(); } catch (e) {} } };
+    (async () => { const dec = new TextDecoder(); try { while (offen) { const { value, done } = await reader.read(); if (done) break; if (value) eingang(dec.decode(value, { stream: true })); } } catch (e) { if (offen) log("Lesefehler: " + e, "err"); } })();
+    startup();
+  } catch (e) { log("Verbinden fehlgeschlagen: " + e, "err"); }
+};
+function startup() {
+  ready = false; buf = ""; null_m = 0; mpos = null; zustand = "?"; pins = ""; letzteStatus = 0; alarmText = ""; positionUnsicher = false;
+  setzeVerbindungsStatus();
+  setTimeout(() => { if (transport && !ready) realtime(0x18); }, 2500);          // falls die Startmeldung verpasst wurde
+}
+$("bTrenn").onclick = async () => { await realtime(0x85).catch(() => {}); const t = transport; transport = null; ready = false; if (t) await t.close(); log("Getrennt"); setzeVerbindungsStatus(); };
+setInterval(() => { if (transport && ready) realtime(0x3F); zeichne(); }, 120);
+$("frei").onchange = zeichne;
+
+/* ---------- Simulation: Mini-GRBL im Browser (zum Ausprobieren der Seite) ---------- */
+$("bSim").onclick = () => {
+  const S = { pos: 0, ziel: 0, v: 0, zustand: "Idle", schalter: 60, hyst: 1.0, ein: false, einst: {}, hold: false };
+  const rueck = t => setTimeout(() => eingang(t), 5);
+  const tick = setInterval(() => {
+    if (S.zustand === "Jog" || S.zustand === "Run") {
+      const dt = 0.05, schritt = S.v * dt, d = S.ziel - S.pos;
+      if (Math.abs(d) <= schritt) { S.pos = S.ziel; S.zustand = "Idle"; } else S.pos += Math.sign(d) * schritt;
+    }
+    if (!S.ein && S.pos >= S.schalter) S.ein = true; else if (S.ein && S.pos < S.schalter - S.hyst) S.ein = false;
+  }, 50);
+  const sim = {
+    sim: true,
+    write: async b => {
+      for (const c of b) {
+        if (c === 0x3F) { rueck("<" + S.zustand + "|MPos:" + S.pos.toFixed(3) + ",0.000,0.000|FS:0,0" + (S.ein ? "|Pn:X" : "") + ">\r\n"); }
+        else if (c === 0x85) { if (S.zustand === "Jog") { S.zustand = "Idle"; } }
+        else if (c === 0x21) { S.hold = true; S.zustand = "Hold:0"; }
+        else if (c === 0x18) { S.pos = 0; S.ziel = 0; S.zustand = "Idle"; S.hold = false; rueck("\r\nGrbl 1.1h ['$' for help]\r\n"); }
+      }
+      const t = new TextDecoder().decode(b);
+      if (t.includes("\n")) for (const l of t.split("\n").map(x => x.trim()).filter(Boolean)) {
+        if (l.startsWith("$J=")) { const x = l.match(/X(-?[\d.]+)/), f = l.match(/F([\d.]+)/); S.ziel = parseFloat(x[1]); S.v = parseFloat(f[1]) / 60; S.zustand = "Jog"; rueck("ok\r\n"); }
+        else if (l === "$$") { rueck(Object.entries(S.einst).map(([k, v]) => k + "=" + v).join("\r\n") + "\r\nok\r\n"); }
+        else if (l === "$X") rueck("ok\r\n");
+        else if (l.startsWith("$")) { const m = l.match(/^(\$\d+)=(.*)$/); if (m) S.einst[m[1]] = m[2]; rueck("ok\r\n"); }
+        else rueck("error:20\r\n");
+      }
+    },
+    close: async () => clearInterval(tick),
+    S,
+  };
+  transport = sim; startup(); setTimeout(() => { rueck("\r\nGrbl 1.1h ['$' for help] (Simulation: Schalter bei +60°)\r\n"); }, 300);
+};
+setzeVerbindungsStatus();
+</script>
+</body>
+</html>
