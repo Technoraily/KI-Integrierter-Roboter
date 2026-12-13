@@ -52,6 +52,8 @@ Offen ist eine Rückfrage zur Säulenplatte L: Sie braucht zwei Gewindeeinsätze
 
 ![Gerüst Oberarm J3 von rechts vorn](cad/renders/oberarm_j3_geruest_iso.png)
 
+**J1 läuft am Gerät (13.12.2026):** Der Motor der Basis J1 dreht, der Endschalter wird erkannt, und eine Testseite im Browser (Arduino Uno mit CNC-Shield, GRBL) fährt J1 und macht die **Referenzfahrt** auf die Flanke des Halbmonds. Danach ist der ganze Bereich bis ±160° frei, der feste Anschlag (±173°) wird nie erreicht. Die Referenzfahrt klappt auch, wenn der Arm am Anschlag steht: Die Richtung merkt sich der Arduino selbst. Noch offen: Flanke ausmessen, Kabel-Verdrilltest.
+
 **Oberarm J3: Lage des Antriebs festgelegt.** Der Ellbogen wird gebaut wie die Schulter J2: gleiche Räder, Wellen und Riemen, 72:1. Der J3-Motor liegt hinten im Oberarm (ein Buckel auf der Rückseite), die Kabel laufen links in einer Uhrfeder-Dose über das Gelenk. Im CAD geprüft: Die Schulter schwenkt von −50° bis +90° frei. Der Unterarm klappt nach vorn bis +135° und nach hinten bis −110°, weiter hinten stossen Motor und Riemen an. Nächster Schritt sind die echten Teile ([Beschreibung](docs/oberarm-j3.md)).
 
 ![Oberarm J3: Lage des Antriebs und Breite am Ellbogen](cad/renders/oberarm_j3_entscheid.png)

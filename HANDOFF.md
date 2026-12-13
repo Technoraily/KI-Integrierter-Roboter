@@ -29,7 +29,7 @@
 - USB im Band ungeprüft. Bremse J3 nach Rücklauftest.
 - **Nutzer:** Nabe + Anschlagring drucken, GT2-20-Ritzel ausmessen, Wellenlänge 17CS04A messen, Not-Aus Block 2 messen, Sperrholz kaufen.
 ## Nächster Schritt
-Nutzer druckt Testteil Uhrfeder und meldet Hub/Reibung/Litzen. Claude: Bauanleitung Oberarm (Artefakt), danach Schale mit Buckel.
+J1: Flanke ausmessen (8,5° gerechnet), Kabel-Verdrilltest Pos. 4.3, Not-Aus Block 2 messen. Nutzer druckt Testteil Uhrfeder und meldet Hub/Reibung/Litzen. Claude: Bauanleitung Oberarm (Artefakt), danach Schale mit Buckel.
 ## Dateien
 cad/skripte/oberarm_j3.py, kw11_kern_j2.py, oberarm_j3_geruest_pruefung.py, oberarm_j3_ueberhang.py, saeule_j2.py, testteil_uhrfeder.py; docs/oberarm-j3.md, docs/reviews/2026-12-10-oberarm-j3.md.
 Fusion (Untitled): basis_j1, arm_gestaltung_v4, saeule_j2 (+ saeule_j2_schalen), oberarm_j3. Jeder execute_code-Aufruf hat eigenen Namensraum: saeule_j2 + schalen + stl in EINEM Aufruf; oberarm: `W2 = 0.0; W3 = 0.0; exec(...)`, Timeout 600.
