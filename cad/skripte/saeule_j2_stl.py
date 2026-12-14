@@ -11,7 +11,8 @@ LAGE = {"Platte_R": "-y", "Platte_L": "+y", "Lagerschieber_R": "-y", "Lagerschie
         "Querjoch": "+z", "Doppelrad_GT2Z72_3MZ16": "-y", "Scheibe_3M_Z80": "-y", "Huelse_WZ_links": "-y",
         "Huelse_WZ_rechts": "-y", "Boden": "-z", "Bordscheibe_Z80": "+y", "Zentrierring_D65": "-z",
         "Deckel_Rinne_Boden": "+z", "Kabelkanal_Wange": "-x", "Deckel_Kabelkanal_Wange": "+x",
-        "Schale_Wange_R": "-y", "Schale_Wange_L": "+y", "Schale_Fuss": "-x", "Schale_Ruecken": "+y"}
+        "Schale_Wange_R": "-y", "Schale_Wange_L": "+y", "Schale_Fuss": "-x", "Schale_Ruecken": "-x"}   # 14.12.: Rücken auf der flachen Rückseite
+# Nach dem Export MUSS cad/skripte/druckpruefung.py für jede neue STL «OK» melden (Körper, Stäbe, Wand >= 1,2, Überhang)
 _tbm = adsk.fusion.TemporaryBRepManager.get()
 _root = design.rootComponent
 _quellen = {b.name: b for o in _root.allOccurrences if o.component.name in ("Saeule_J2", "Saeule_J2_Schalen") for b in o.bRepBodies}

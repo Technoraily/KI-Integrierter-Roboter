@@ -10,10 +10,10 @@ Teile (PLA weiss, Wand 2 mm, Magnete 6 x 3):
   Trägt das untere Ende des Riemenschutzes (Magnet).
 - Schale_Ruecken: hinten/oben; unten und vorne (hinter dem Fuss) offen. Magnete auf dem Querjoch.
   Wird vor dem Oberarm aufgesetzt (Motor liegt darin).
-Die Kerbe zwischen Rücken und Fuss (|y| 29..35, nur von oben in die Tiefe sichtbar) ist unten bis z 128 gefüllt,
-weil dort der Kabelweg zur linken Wange durchgeht.
+Die Kerbe zwischen Rücken und Fuss (|y| 29..35, nur von oben in die Tiefe sichtbar) bleibt offen (14.12.2026,
+die frühere Füllung war nach den Freischnitten nur noch ein Gerippe aus dünnen Stäben).
 """
-import math
+import math, sys
 
 # hohl() und _normale() kommen aus saeule_j2.py (dort für den Kanaldeckel gebraucht)
 
@@ -40,19 +40,21 @@ WANGEN = {}
 for sgn, s_ in ((1, "R"), (-1, "L")):
     env = V6["Wange_Schale_" + s_]
     k = schale(env, T_SCH, lambda n, sg=sgn: n[1] * sg < -0.99)
+    # 14.12.2026 (JLC3DP «thin walls», Prüfung druckpruefung.py): die Hülle endet bei z ~103,5, der Schnitt über dem
+    # J1-Teller (z 104) liess vom 2-mm-Boden nur 0,4..0,7 mm übrig. Boden über dem Schnitt wieder voll T_SCH.
+    bo = quader(-300, 300, -200, 200, Z_TELLER + 0.5, Z_TELLER + 0.5 + T_SCH)
+    tbm.booleanOperation(bo, tbm.copy(env), INTER)
+    tbm.booleanOperation(k, bo, UNION)
     WANGEN[s_] = k
 
 # ---------------------------------------------------------------- Säule: Fuss und Rücken (+ Füllung der Kerbe)
 env_f = V6["Saeule_Fuss"]
 env_r = V6["Saeule_Ruecken"]
 fuss = schale(env_f, T_SCH, lambda n: n[2] < -0.99 or n[0] < -0.99)
-fuell = quader(-48.0, -30.0, -35.0, 35.0, Z_TELLER + 0.5, 128.0)
-tbm.booleanOperation(fuell, tbm.copy(env_f), DIFF)
-fuell_i = quader(-46.0, -28.0, -33.0, 33.0, Z_TELLER - 1, 126.0)
+# 14.12.2026: Kerbenfüllung entfernt. Nach den Freischnitten (Platten, Boden, Kabeldurchgang, Fuge zum Fuss) blieb von
+# ihr nur ein Gerippe aus dünnen Stäben (584 mm³), das nichts abdeckte. Die Kerbe bleibt ein offener Schlitz ~6 mm.
 r_env = tbm.copy(env_r)
-tbm.booleanOperation(r_env, fuell, UNION)
 r_inner = hohl(env_r, T_SCH, lambda n: n[2] < -0.99 or n[0] > 0.99)
-tbm.booleanOperation(r_inner, fuell_i, UNION)
 ruecken = r_env
 tbm.booleanOperation(ruecken, r_inner, DIFF)
 
@@ -87,6 +89,7 @@ def ab(nm, werkzeug):
             tbm.booleanOperation(versuch, w, DIFF)
         except Exception:
             continue
+        ABLOG.append((nm, sys._getframe(1).f_lineno, round((SCHALEN[nm].volume - versuch.volume) * 1000, 1), versuch.lumps.count))
         SCHALEN[nm] = versuch
         return
     FEHL.append(nm)
@@ -100,12 +103,71 @@ def _b(occname, name):
 # ---------------------------------------------------------------- Freischnitt um Platten (+Kragen), Boden, Joch, Teile
 FREI = 0.4
 FEHL = []
+ABLOG = []        # (Schale, Zeile des Freischnitts, weggenommen in mm³, Anzahl Teile danach) für die Wandprüfung
 SCHALEN = {"Schale_Wange_R": WANGEN["R"], "Schale_Wange_L": WANGEN["L"], "Schale_Fuss": fuss, "Schale_Ruecken": ruecken}
 _pl = {b.name: b for b in G.bRepBodies}
+# 14.12.2026: Abschlusswand am Plattenausschnitt. Der Ausschnitt um die Platte schnitt die 2-mm-Hülle schräg an; übrig
+# blieben nadelspitze Lippen und offene Wände (Bambu: Wände schliessen oben nicht). Darum vor dem Ausschnitt eine volle
+# Wand T_SCH rund um die Plattenkontur (+FREI) einsetzen, begrenzt auf die Aussenhülle: der Schnitt endet dann in Vollmaterial.
+# 14.12.2026 (druckpruefung.py: Seitenwand 0,1..1 mm): Seitenwand an der Fuge zur Wange exakt eben und T_SCH dick.
+# Wangen-Innenseite |y| = Y_W (aus V6), Fuge 0,3 -> Wand |y| Y_W-0,3-T_SCH .. Y_W-0,3, nur so weit die Wange reicht (x).
+_wb = V6["Wange_Schale_R"].boundingBox
+Y_W, X_W = _wb.minPoint.y / MM, _wb.maxPoint.x / MM
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
+    for sgn in (1, -1):
+        sw = quader(-400, X_W, *sorted((sgn * (Y_W - 0.3 - T_SCH), sgn * (Y_W - 0.3))), Z_TELLER + 0.5, 400)
+        tbm.booleanOperation(sw, tbm.copy(env), INTER)
+        try:
+            tbm.booleanOperation(SCHALEN[nm], sw, UNION)
+        except Exception:
+            FEHL.append(nm + " Seitenwand")
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
+    for sgn in (1, -1):
+        _y = sorted((sgn * (Y_PLATTE - FREI - 1.0), sgn * 120.0))
+        band = prisma_xz(einziehen2(um_platte, -FREI - T_SCH), *_y)
+        tbm.booleanOperation(band, prisma_xz(einziehen2(um_platte, -FREI), _y[0] - 1, _y[1] + 1), DIFF)
+        tbm.booleanOperation(band, tbm.copy(env), INTER)
+        try:
+            tbm.booleanOperation(SCHALEN[nm], band, UNION)
+        except Exception:
+            FEHL.append(nm + " Abschlusswand")
 for nm in ("Schale_Fuss", "Schale_Ruecken"):
     for s_, sgn in (("R", 1), ("L", -1)):  # Plattenzone samt Fenster ganz frei, Platten mit Kragen frei
         ab(nm, prisma_xz(einziehen2(um_platte, -FREI), *sorted((sgn * (Y_PLATTE - FREI), sgn * 120.0))))
         ab(nm, dick(_pl["Platte_" + s_], FREI))
+
+
+# 14.12.2026 Regel: Freischnitte für innere Teile dürfen die Aussenwand höchstens bis D_KERN unter die Oberfläche
+# abtragen (sonst bleiben Keile von 0,1 mm, gefunden mit druckpruefung.py). Ragt das Teil SELBST durch die Wand,
+# wird voll geschnitten (Fenster).
+D_KERN = 1.6
+# Kern an den OFFENEN Seiten offen lassen (gleiche Regel wie schale()), sonst gilt alles an der offenen Unterseite als «durch»
+KERN = {"Schale_Fuss": hohl(env_f, D_KERN, lambda n: n[2] < -0.99 or n[0] < -0.99),
+        "Schale_Ruecken": hohl(r_env, D_KERN, lambda n: n[2] < -0.99 or n[0] > 0.99),
+        "Schale_Wange_R": hohl(V6["Wange_Schale_R"], D_KERN, lambda n: n[1] < -0.99),
+        "Schale_Wange_L": hohl(V6["Wange_Schale_L"], D_KERN, lambda n: n[1] > 0.99)}
+HUELLE = {"Schale_Fuss": env_f, "Schale_Ruecken": r_env, "Schale_Wange_R": V6["Wange_Schale_R"], "Schale_Wange_L": V6["Wange_Schale_L"]}
+FREI_LOG = []
+
+
+def teil_frei(nm, teil, d):
+    w = dick(teil, d)
+    haut = tbm.copy(HUELLE[nm])
+    tbm.booleanOperation(haut, tbm.copy(KERN[nm]), DIFF)
+    t2 = tbm.copy(teil)
+    try:
+        tbm.booleanOperation(t2, haut, INTER)
+        durch = t2.volume * 1000 > 0.5
+    except Exception:
+        durch = False
+    if not durch:
+        try:
+            tbm.booleanOperation(w, tbm.copy(KERN[nm]), INTER)
+        except Exception:
+            FREI_LOG.append((nm, teil.name, "Kern-Schnitt leer"))
+            return
+    FREI_LOG.append((nm, teil.name, "Fenster" if durch else "innen"))
+    ab(nm, w)
 
 _bau = NAME_SAEULE
 # Wangen: Rand nicht in die Platte (einziehen2 ist kein exakter Versatz), unten nicht in den J1-Teller (z 103,5)
@@ -113,7 +175,7 @@ for s_, sgn in (("R", 1), ("L", -1)):
     ab("Schale_Wange_" + s_, prisma_xz(einziehen2(um_platte, -0.5), *sorted((sgn * (Y_PLATTE - 1), sgn * (Y_PLATTE + T_PLATTE + 0.5)))))
     ab("Schale_Wange_" + s_, quader(-200, 200, -150, 150, Z_TELLER - 20, Z_TELLER + 0.5))
 for nm in ("Scheibe_3M_Z80", "Doppelrad_GT2Z72_3MZ16", "Bordscheibe_Z80") + tuple("Blechschraube_2_2_Kopf_%d" % i for i in (1, 2, 3)):
-    ab("Schale_Wange_R", dick(_b(NAME_GERUEST, nm), 1.0))
+    teil_frei("Schale_Wange_R", _b(NAME_GERUEST, nm), 1.0)
 # R3 (05.12.): Bordscheibe und Schraubenköpfe drehen mit der Z80 -> ganzer Drehbereich 1 mm frei (Ring r 19..26, Scheibe r 40,3)
 _y1 = _yb + BS["t"]
 _rg = tbm.createCylinderOrCone(P(ZW[0], _y1 - 0.1, ZW[1]), (BS["r_s"] + 3.5) * MM, P(ZW[0], _y1 + 1.6 + 1.0, ZW[1]), (BS["r_s"] + 3.5) * MM)
@@ -122,18 +184,18 @@ ab("Schale_Wange_R", _rg)
 ab("Schale_Wange_R", tbm.createCylinderOrCone(P(ZW[0], _yb - 0.5, ZW[1]), (BS["r"] + 1.0) * MM, P(ZW[0], _y1 + 1.0, ZW[1]), (BS["r"] + 1.0) * MM))
 # Gutachten R2 W-neu 6: Tasche Ø 18 innen für Klemmscheibe und Ende der J2-Achse (Achse 1,5 mm länger)
 ab("Schale_Wange_R", tbm.createCylinderOrCone(P(J2[0], Y_DR[1], J2[1]), 9.0 * MM, P(J2[0], _aj[1] + 0.2, J2[1]), 9.0 * MM))
-ab("Schale_Wange_R", dick(_b(_bau, "Riemen_3M_318_15"), 0.5))
+teil_frei("Schale_Wange_R", _b(_bau, "Riemen_3M_318_15"), 0.5)
 # Fuss: hinten unter z 126 offen (dort liegt die Kerbenfüllung des Rückens davor), Boden frei
 ab("Schale_Fuss", quader(-60, -30, -50, 50, Z_TELLER - 1, 126.0))
-ab("Schale_Fuss", dick(_b(NAME_GERUEST, "Boden"), 0.4))
-ab("Schale_Fuss", dick(_b(NAME_GERUEST, "Zentrierring_D65"), 0.4))
+teil_frei("Schale_Fuss", _b(NAME_GERUEST, "Boden"), 0.4)
+teil_frei("Schale_Fuss", _b(NAME_GERUEST, "Zentrierring_D65"), 0.4)
 # Rücken: Riemenschutz-Leiste, 5M-Ritzel und -Riemen (läuft), Boden, Motor, Bremse frei
-ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Riemenschutz"), 0.6))
-ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Ritzel_5M_Z18_Kauf"), 1.5))
-ab("Schale_Ruecken", dick(_b(_bau, "Riemen_5M_410_25"), 1.5))
-ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Boden"), 0.4))
-ab("Schale_Ruecken", dick(_b(_bau, "Motor_J2_60"), 3.0))              # Gutachten R1 W7: 3 mm Luft um den warmen Motor
-ab("Schale_Ruecken", dick(_b(_bau, "Bremse_Annahme_D40x30"), 3.0))
+teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Riemenschutz"), 0.6)
+teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Ritzel_5M_Z18_Kauf"), 1.5)
+teil_frei("Schale_Ruecken", _b(_bau, "Riemen_5M_410_25"), 1.5)
+teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Boden"), 0.4)
+teil_frei("Schale_Ruecken", _b(_bau, "Motor_J2_60"), 3.0)              # Gutachten R1 W7: 3 mm Luft um den warmen Motor
+teil_frei("Schale_Ruecken", _b(_bau, "Bremse_Annahme_D40x30"), 3.0)
 # 05.12. (Prüfung Motorweg +1 .. -2): Bremse in allen Lagen 0,5 mm frei von der Wangenschale L
 for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
     _k = dick(_b(_bau, "Bremse_Annahme_D40x30"), 0.5)
@@ -142,7 +204,7 @@ for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
     ab("Schale_Wange_L", _k)
 
 # Fugen zwischen den Schalen (0,3 mm): Säulenschalen enden an der Wange, Fuss endet vor dem Rücken
-for nm in ("Schale_Fuss", "Schale_Ruecken"):
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
     for s_ in ("R", "L"):
         ab(nm, dick(V6["Wange_Schale_" + s_], 0.3))
 ab("Schale_Fuss", quader(-60, -39.7, -50, 50, 120.0, 200))
@@ -181,7 +243,7 @@ _mx = (RS_AUF[0] + RS_AUF[1]) / 2
 _zo = 127.0 + (118.0 - 127.0) * (_mx - 30.0) / 25.0
 zapfen("Schale_Fuss", env_f, (_mx, 0.0, _zo - 2.2 - MAG_T), (_mx, 0.0, 140.0), 4.2, (_mx, 0.0, _zo - 2.2))
 # die Zapfen dürfen nichts berühren (Werkzeug-Freischnitte nochmals)
-ab("Schale_Ruecken", dick(_b(NAME_GERUEST, "Querjoch"), 0.4))
+teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Querjoch"), 0.4)
 ab("Schale_Ruecken", dick(SCHALEN["Schale_Fuss"], 0.3))
 
 # Sichtprüfung: was die Freischnitte von der äusseren 0,3-mm-Haut wegnehmen, wäre von aussen ein Loch
@@ -211,6 +273,12 @@ def groesster(k):
 
 for nm in list(SCHALEN):
     SCHALEN[nm] = groesster(SCHALEN[nm])
+# 14.12.2026: Splitter und dünne Lippen (Wand < 1,6 mm) wegschneiden, danach Wandprüfung (siehe saeule_j2_schalen_trim.py)
+TRIM_AN = False        # 14.12.: erster Versuch hat gesunde Wand abgetragen (Messung zu streng), bis zur Neuprüfung aus
+TRIM = {}
+if TRIM_AN:
+    exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\saeule_j2_schalen_trim.py", encoding="utf-8").read())
+    TRIM = {nm: trimmen(nm) for nm in list(SCHALEN)}
 for nm, k in SCHALEN.items():
     ablegen(KS, nm, k, "Weiss")
 einfuegen()

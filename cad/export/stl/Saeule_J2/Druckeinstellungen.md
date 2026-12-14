@@ -36,9 +36,13 @@ Farbe: PETG schwarz (Entscheid 03.12./07.12.), damit der Plattenrand zwischen S�
 | `Deckel_Rinne_Boden.stl` (neu 13.12.: beginnt bei r 19, kürzer) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
 | `Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | geschlossene Seite unten | – |
 | `Deckel_Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
-| `Schale_Wange_R.stl`, `_L.stl` | je 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» | **offene Innenseite unten** (Aussenfläche oben, bleibt sauber) | je 4 Magnete in die Zapfen |
-| `Schale_Fuss.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» | offene Rückseite unten | 5 Magnete (4 Zapfen, 1 Gegenmagnet Riemenschutz) |
-| `Schale_Ruecken.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, wenig:** Baum (auto), «nur auf Druckbett» (ca. 8 cm², 3 mm hoch, an den Plattenausschnitten) | auf der Seite liegend (diese Seite ist später von der Wange verdeckt) | 4 Magnete |
+| `Schale_Wange_R.stl`, `_L.stl` | je 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» **aus** (Magnetzapfen stehen auf der Innenwand) | **offene Innenseite unten** (Aussenfläche oben, bleibt sauber). Nicht umdrehen: flach auf der Aussenfläche liegen dort Flächen 1 bis 4 mm über dem Bett, darunter passt keine Stütze (Bambu: «Überhänge, die nicht gestützt werden konnten») | je 4 Magnete in die Zapfen |
+| `Schale_Fuss.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, wenig (ca. 2 cm²):** Baum (auto), «nur auf Druckbett» aus | gekippt wie im Projekt `Schale_J2 Alles sortiert.3mf` (beste von 60 geprüften Lagen) | 5 Magnete (4 Zapfen, 1 Gegenmagnet Riemenschutz) |
+| `Schale_Ruecken.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, ca. 16 cm²:** Baum (auto), «nur auf Druckbett» aus | **flache Rückseite auf dem Bett** (91 mm hoch), so auch in der STL | 4 Magnete |
+
+**ACHTUNG (Stand 14.12.2026 abends): Die 4 Schalen noch NICHT drucken und nicht bestellen.** Die Druckprüfung (cad/skripte/druckpruefung.py) meldet am Rücken und am Fuss noch Keile unter 1,2 mm an den Öffnungen für Motor, Bremse, Riemen und Boden. Die Wangen sind fast fertig (Boden jetzt 2 mm statt 0,4 mm).
+
+**Änderung 14.12.2026:** Rücken und Fuss enden an der Fuge zur Wange jetzt mit einer vollen 2-mm-Wand. Vorher schnitt die schräge Wangenfläche die hohle Hülle in nadelspitze Lippen, deshalb schlossen die Wände in Bambu oben nicht.
 
 **Warum die Schalen Stützen brauchen:** Sie sind innen hohl und haben grosse Decken (bis 100 mm weit), dazu Magnetzapfen, die von der Decke herunterhängen. In jeder anderen Lage lägen die Stützen auf der sichtbaren Aussenseite. In der gewählten Lage ist die Aussenseite oben, die Stützen stehen nur innen auf dem Bett, und man sieht ihre Spuren nach dem Einbau nicht.
 
