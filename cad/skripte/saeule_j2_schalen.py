@@ -171,8 +171,15 @@ def teil_frei(nm, teil, d):
 
 _bau = NAME_SAEULE
 # Wangen: Rand nicht in die Platte (einziehen2 ist kein exakter Versatz), unten nicht in den J1-Teller (z 103,5)
+# 14.12.2026 (druckpruefung.py: Splitter 17 mm an der Spitze, Rand 0,33..1,15 mm): einziehen2 zieht radial ein, an
+# schrägen Kanten liegt die Platte näher an der Haut. Schnitt darum nur im Kern (D_RAND unter der Haut); wo die Platte
+# dann noch in die Schale ragt, wird unten die PLATTE zurückgeschnitten (nicht die Schale).
+D_RAND = 1.3
+KERN_W = {s_: hohl(V6["Wange_Schale_" + s_], D_RAND, (lambda n, sg=sgn: n[1] * sg < -0.99)) for s_, sgn in (("R", 1), ("L", -1))}
 for s_, sgn in (("R", 1), ("L", -1)):
-    ab("Schale_Wange_" + s_, prisma_xz(einziehen2(um_platte, -0.5), *sorted((sgn * (Y_PLATTE - 1), sgn * (Y_PLATTE + T_PLATTE + 0.5)))))
+    _w = prisma_xz(einziehen2(um_platte, -0.5), *sorted((sgn * (Y_PLATTE - 1), sgn * (Y_PLATTE + T_PLATTE + 0.5))))
+    tbm.booleanOperation(_w, tbm.copy(KERN_W[s_]), INTER)
+    ab("Schale_Wange_" + s_, _w)
     ab("Schale_Wange_" + s_, quader(-200, 200, -150, 150, Z_TELLER - 20, Z_TELLER + 0.5))
 for nm in ("Scheibe_3M_Z80", "Doppelrad_GT2Z72_3MZ16", "Bordscheibe_Z80") + tuple("Blechschraube_2_2_Kopf_%d" % i for i in (1, 2, 3)):
     teil_frei("Schale_Wange_R", _b(NAME_GERUEST, nm), 1.0)
@@ -201,6 +208,7 @@ for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
     _k = dick(_b(_bau, "Bremse_Annahme_D40x30"), 0.5)
     _m = adsk.core.Matrix3D.create(); _m.translation = V(U_MO[0] * _dp * MM, 0, U_MO[1] * _dp * MM)
     tbm.transform(_k, _m)
+    tbm.booleanOperation(_k, tbm.copy(KERN_W["L"]), INTER)     # 14.12.: Wand bleibt >= D_RAND (vorher 0,87 mm)
     ab("Schale_Wange_L", _k)
 
 # Fugen zwischen den Schalen (0,3 mm): Säulenschalen enden an der Wange, Fuss endet vor dem Rücken
@@ -273,6 +281,41 @@ def groesster(k):
 
 for nm in list(SCHALEN):
     SCHALEN[nm] = groesster(SCHALEN[nm])
+
+# 14.12.2026: Platten dort zurückschneiden, wo sie näher als 0,3 mm an die Wangenschale kommen (Folge von D_RAND).
+# Nur oberhalb des Kragens (|y| > 37,05), damit der sichtbare Streifen unberührt bleibt.
+PLATTE_TRIM = {}
+for s_, sgn in (("R", 1), ("L", -1)):
+    _pb = _pl["Platte_" + s_]
+    _wz = dick(SCHALEN["Schale_Wange_" + s_], 0.3)
+    _neu = None
+    for _d in (0.0, 0.013, -0.017, 0.031):          # bei ASM-Fehler Ebene minimal verschieben
+        try:
+            _hi = tbm.copy(_pb)                        # Teil oberhalb des Kragens: zurückschneiden
+            tbm.booleanOperation(_hi, quader(-300, 300, *sorted((sgn * (Y_W + 0.05 + _d), sgn * 150.0)), 0, 400), INTER)
+            tbm.booleanOperation(_hi, _wz, DIFF)
+            _lo = tbm.copy(_pb)                        # Kragen und Plattenfuss: unverändert
+            tbm.booleanOperation(_lo, quader(-300, 300, *sorted((sgn * (Y_W + 0.05 + _d), -sgn * 150.0)), 0, 400), INTER)
+            tbm.booleanOperation(_lo, _hi, UNION)
+            _neu = _lo
+            break
+        except Exception:
+            continue
+    if _neu is None:
+        FEHL.append("Platte_" + s_ + " zurückschneiden")
+        continue
+    _dv = (_pb.volume - _neu.volume) * 1000
+    PLATTE_TRIM[s_] = (round(_dv, 1), _neu.lumps.count)
+    if _dv > 0.05 and _neu.lumps.count == 1:
+        PLATTE_TRIM[s_] += (_neu.volume, _neu)
+# erst nach beiden Rechnungen ersetzen (Löschen macht die Verweise auf andere Körper ungültig)
+for s_, w in PLATTE_TRIM.items():
+    if len(w) == 4:
+        ablegen(G, "Platte_" + s_, w[3], "Anthrazit")
+_alt = [b for b in G.bRepBodies if b.name in ["Platte_" + s_ for s_, w in PLATTE_TRIM.items() if len(w) == 4]]
+for b in _alt:                       # nicht löschen (deleteMe riss andere Körper der Basisfunktion mit): umbenennen, ausblenden
+    b.name = b.name + "_alt_vor_Trim"
+    b.isLightBulbOn = False
 # 14.12.2026: Splitter und dünne Lippen (Wand < 1,6 mm) wegschneiden, danach Wandprüfung (siehe saeule_j2_schalen_trim.py)
 TRIM_AN = False        # 14.12.: erster Versuch hat gesunde Wand abgetragen (Messung zu streng), bis zur Neuprüfung aus
 TRIM = {}
@@ -285,6 +328,10 @@ einfuegen()
 for b, nm in zip(list(KS.bRepBodies), list(SCHALEN)):   # Namen gehen beim Einfügen teils verloren ("BodyN")
     b.name = nm
     b.appearance = farbe("Weiss")                         # geht beim Einfügen teils verloren
+for b in G.bRepBodies:                                    # zurückgeschnittene Platten: Namen sichern
+    for s_, w in PLATTE_TRIM.items():
+        if len(w) == 4 and abs(b.volume - w[2]) < 1e-6:
+            b.name = "Platte_" + s_
 for o in root.allOccurrences:
     if o.component.name == "Schulter_V6":
         o.isLightBulbOn = False

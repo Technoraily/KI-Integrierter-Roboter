@@ -40,7 +40,9 @@ Farbe: **PETG weiss** (Entscheid Nutzer 14.12.2026, ersetzt «schwarz» vom 03.1
 | `Schale_Fuss.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, wenig (ca. 2 cm²):** Baum (auto), «nur auf Druckbett» aus | gekippt wie im Projekt `Schale_J2 Alles sortiert.3mf` (beste von 60 geprüften Lagen) | 5 Magnete (4 Zapfen, 1 Gegenmagnet Riemenschutz) |
 | `Schale_Ruecken.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, ca. 16 cm²:** Baum (auto), «nur auf Druckbett» aus | **flache Rückseite auf dem Bett** (91 mm hoch), so auch in der STL | 4 Magnete |
 
-**ACHTUNG (Stand 14.12.2026 abends): Die 4 Schalen noch NICHT drucken und nicht bestellen.** Die Druckprüfung (cad/skripte/druckpruefung.py) meldet am Rücken und am Fuss noch Keile unter 1,2 mm an den Öffnungen für Motor, Bremse, Riemen und Boden. Die Wangen sind fast fertig (Boden jetzt 2 mm statt 0,4 mm).
+**Stand 14.12.2026, 21 Uhr: Wangen R und L sind druckbar** (Wand ringsum ≥ 1,3 mm; die Druckprüfung meldet nur noch spitze Ecken an der Vorderkante und am Rand, im Querschnitt nachgemessen: Wand 2 mm). Platten R/L an der Kante um je 12 mm³ zurückgeschnitten, damit die Wange Platz hat. **Rücken und Fuss noch NICHT drucken** (im Bambu-Projekt ausgeschaltet).
+
+**Frühere Warnung (14.12. abends, gilt nur noch für Rücken und Fuss): Die Schalen noch NICHT drucken und nicht bestellen.** Die Druckprüfung (cad/skripte/druckpruefung.py) meldet am Rücken und am Fuss noch Keile unter 1,2 mm an den Öffnungen für Motor, Bremse, Riemen und Boden. Die Wangen sind fast fertig (Boden jetzt 2 mm statt 0,4 mm).
 
 **Änderung 14.12.2026:** Rücken und Fuss enden an der Fuge zur Wange jetzt mit einer vollen 2-mm-Wand. Vorher schnitt die schräge Wangenfläche die hohle Hülle in nadelspitze Lippen, deshalb schlossen die Wände in Bambu oben nicht.
 

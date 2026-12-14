@@ -355,7 +355,7 @@ for i in range(2):
     ablegen(G, "Lager_688ZZ_%d" % (i + 1), l, "Stahl")
 
 # Achse J2: Silberstahl Ø 8 h6, von der linken Nabe bis hinter das Doppelrad
-_aj = (-(Y_PLATTE + T_PLATTE + 8.0), Y_DR[1] + 3.7)   # 10.12.: links bis 0,9 hinter die Klemmscheibe auf dem Flansch des Kerns J2 (Nabe L entfällt); R2 W-neu 6: 2,1 mm hinter der Klemmscheibe (Schale innen Ø 18 getascht, Restwand >= 0,9)
+_aj = (-(Y_PLATTE + T_PLATTE + 8.0), Y_DR[1] + 2.7)   # 14.12.: 1 mm kürzer (128 mm), Schale über der Tasche Ø 18 sonst nur 0,94 mm (druckpruefung.py), jetzt ca. 1,9 mm; 1,1 mm hinter der Klemmscheibe. 10.12.: links bis 0,9 hinter die Klemmscheibe auf dem Flansch des Kerns J2 (Nabe L entfällt); R2 W-neu 6: 2,1 mm hinter der Klemmscheibe (Schale innen Ø 18 getascht, Restwand >= 0,9)
 _ac = zyl_y(*J2, _aj[0], _aj[1], 4.0)
 # 10.12.: Fläche 0,5 tief, 20 lang am linken Ende (von Hand gefeilt) für die D-Bohrung des Kerns J2 (Kassette)
 tbm.booleanOperation(_ac, _block(J2, KASSETTE["w_flach"], KASSETTE["flach"], 5.0, -5.0, 5.0, _aj[0] - 1.0, _aj[0] + 20.0), DIFF)
