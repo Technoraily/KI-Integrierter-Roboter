@@ -24,26 +24,26 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 | Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Platte_R | 1 | PETG dunkel | 68 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
-| 1.2 | Platte_L | 1 | PETG dunkel | 64 | 5 | 5/5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 7 M3-Einsätze (davon 3 von **aussen** bei r 24 für den Flansch der Kern-Kassette J2), 1 M5-Einschmelzmutter, 4 Magnete; Loch Ø 32,5 für die Kassette (Nabe L entfällt), Schalterwand J2 und Kabelbinder-Öse mitgedruckt (10.12.) |
-| 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 6 | 5/5 | 60 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
-| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 4 | 5/5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
-| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG dunkel | 45 | 4 | 5/5 | 40 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
-| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4/4 | 100 % | keine | Aussenseite unten (Ring oben) | – |
-| 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4/4 | 100 % | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
-| 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 100 % | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
-| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **neu 13.12.: Kabelloch Ø 30 mit Fase statt Uhrfeder-Dose, druckbar**, STL im Hauptordner) | 1 | PETG dunkel | 50 | 5 | 5/5 | 40 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
-| 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 4 | 4/4 | 100 % | keine | flach | einkleben |
-| 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 5/5 | 40 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
-| 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4/4 | 20 % Gyroid | keine | flach | 1 Magnet |
+| 1.1 | Platte_R | 1 | PETG dunkel | 68 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
+| 1.2 | Platte_L | 1 | PETG dunkel | 64 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 7 M3-Einsätze (davon 3 von **aussen** bei r 24 für den Flansch der Kern-Kassette J2), 1 M5-Einschmelzmutter, 4 Magnete; Loch Ø 32,5 für die Kassette (Nabe L entfällt), Schalterwand J2 und Kabelbinder-Öse mitgedruckt (10.12.) |
+| 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
+| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 4 | 4 / 4 | 25 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
+| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG dunkel | 45 | 4 | 4 / 4 | 25 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
+| 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Aussenseite unten (Ring oben) | – |
+| 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG dunkel | 3 (alle) | 3 | 4 / 4 | 15 % Gyroid | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
+| 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 15 % Gyroid | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
+| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **neu 13.12.: Kabelloch Ø 30 mit Fase statt Uhrfeder-Dose, druckbar**, STL im Hauptordner) | 1 | PETG dunkel | 50 | 3 | 4 / 4 | 15 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
+| 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | einkleben |
+| 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 4 / 4 | 25 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
+| 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 1 Magnet |
 | 1.11 | ~~Uhrfeder_Kern_Basis~~ **nicht drucken** (alte Idee; die Uhrfeder J2 ist jetzt die Kern-Kassette im Oberarm, `stuecklisten/oberarm-j3.md`) | 0 | – | – | – | – | – | – | – | – |
-| 1.12 | Deckel_Rinne_Boden | 1 | PLA grau | 2 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
-| 1.13 | Kabelkanal_Wange | 1 | PLA grau | 6 | 3 | 4/4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
-| 1.14 | Deckel_Kabelkanal_Wange | 1 | PLA grau | 3 | 3 | 4/4 | 100 % | keine | Deckelfläche unten | – |
-| 1.15 | Schale_Wange_R / _L | je 1 | PLA weiss | 70 | 3 | 4/4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Innenseite unten | je 4 Magnete |
-| 1.16 | Schale_Fuss | 1 | PLA weiss | 32 | 3 | 4/4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Rückseite unten | 5 Magnete |
-| 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4/4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
-| 1.18 | **Toleranzstreifen_PETG (Testteil, zuerst drucken)** | 1 | PETG dunkel | 38 | 3 | 4/4 | 100 % | keine | flach | 608, 688, Gleitbuchse, Welle Z (D) und 2 Einsätze probieren, beste Masse melden |
+| 1.12 | Deckel_Rinne_Boden | 1 | PLA grau | 2 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
+| 1.13 | Kabelkanal_Wange | 1 | PLA grau | 6 | 3 | 4 / 4 | 15 % Gyroid | keine | geschlossene Seite unten | – |
+| 1.14 | Deckel_Kabelkanal_Wange | 1 | PLA grau | 3 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
+| 1.15 | Schale_Wange_R / _L | je 1 | PLA weiss | 70 | 3 | 4 / 4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Innenseite unten | je 4 Magnete |
+| 1.16 | Schale_Fuss | 1 | PLA weiss | 32 | 3 | 4 / 4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Rückseite unten | 5 Magnete |
+| 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4 / 4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
+| 1.18 | **Toleranzstreifen_PETG (Testteil, zuerst drucken)** | 1 | PETG dunkel | 38 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 608, 688, Gleitbuchse, Welle Z (D) und 2 Einsätze probieren, beste Masse melden |
 
 Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 50 g Boden später**, **PLA grau/schwarz 85 g** (07.12.: Lagerschieber, Doppelrad, Bordscheibe, Hülsen von PETG auf PLA), **PLA weiss 210 g** (+ ca. 40 g Stützen).
 

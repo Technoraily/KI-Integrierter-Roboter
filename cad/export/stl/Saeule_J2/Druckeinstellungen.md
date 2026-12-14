@@ -6,7 +6,7 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 **Ordner `_nicht_drucken/`:** nur noch `Uhrfeder_Kern_Basis.stl` (entfällt). **`Boden.stl` ist seit 13.12. neu und druckbar:** keine Uhrfeder-Dose mehr, in der Bodenmitte ein Kabelloch Ø 30 (wie der Hohlzapfen) mit Fase 4 mm, die Rinne beginnt am Loch (Rinnenwände ab r 19, Deckel ab r 19). Das Kabelbündel steigt senkrecht aus dem Hohlzapfen und biegt mit R 20 in die Rinne. Ob das frei verdrillte Bündel ±170° hält, ist noch ungetestet (Teststück folgt, Stückliste Pos. 4.3); der Boden selbst hängt nicht davon ab, nur das Loch müsste bei einem anderen Konzept angepasst werden.
 
-**Warum PETG:** Nur wo es zwingend ist (Regel des Nutzers 07.12.2026: PETG nur bei Wärme oder Kriechen unter Dauerlast, nie wegen der Farbe). Nach der Durchsicht vom 07.12. bleiben 6 Teile, ca. 220 g mit Toleranzstreifen, ohne Boden; der Boden (seit 13.12. druckbar) kommt mit ca. 50 g dazu (Schätzung, Volumen 59,8 cm³ bei 40 % Füllung).
+**Warum PETG:** Nur wo es zwingend ist (Regel des Nutzers 07.12.2026: PETG nur bei Wärme oder Kriechen unter Dauerlast, nie wegen der Farbe). Nach der Durchsicht vom 07.12. bleiben 6 Teile, ca. 220 g mit Toleranzstreifen, ohne Boden; der Boden (seit 13.12. druckbar) kommt mit ca. 50 g dazu (Schätzung, Volumen 59,8 cm³ bei 25 % Füllung).
 - **Platte_R:** Der Motor ist direkt angeschraubt. Das Motorgehäuse wird 50–70 °C warm, PLA wird ab ca. 55 °C weich (gleicher Grund wie die Motorplatte der Basis).
 - **Platte_L:** trägt die Bremse; deren Spule hat bei jeder Bewegung Strom und wird warm. Datenblatt fehlt. Misst die Bremse später dauerhaft unter 45 °C, ginge PLA.
 - **Scheibe_3M_Z80:** sitzt mit der D-Bohrung auf der J2-Achse und hält das Schultermoment **dauernd** (Schwerkraft, auch im Stillstand). PLA würde an der D-Fläche kriechen, die Scheibe bekäme Spiel.
@@ -20,22 +20,22 @@ Farbe: PETG schwarz (Entscheid 03.12./07.12.), damit der Plattenrand zwischen S�
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Stützen | Lage (so exportiert) | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|
-| `Platte_R.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze (Füsse, von unten), 1 M5-Einschmelzmutter (Parkanschlag), 4 Magnete aussen |
-| `Platte_L.stl` | 1 | PETG dunkel | 5 | 5 / 5 | 40 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 M5-Einschmelzmutter, 4 Magnete, **3 M3-Einsätze von aussen (oben) bei r 24 für den Flansch der Kern-Kassette J2**. Loch Ø 32,5 für die Kassette (Nabe L entfällt). Aussen mitgedruckt (10.12.): Wand für den Endschalter J2 (Löcher M2 als Tropfen) und Kabelbinder-Öse (Tunneldecke = 4-mm-Brücke), dazu Schalterfenster; alles ohne Stützen |
-| `Lagerschieber_R.stl`, `_L.stl` | je 1 | **PLA** schwarz/grau | 6 | 5 / 5 | 60 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (PLA-Standard Ø 22,20), 1 M3-Einsatz in der Lasche |
-| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | **PLA** schwarz/grau | 4 | 5 / 5 | 40 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
-| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 5 / 5 | 40 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, Mutter M3 von aussen in den Mutterschlitz schieben (für den Gewindestift M3 × 8) |
-| `Bordscheibe_Z80.stl` | 1 | **PLA** schwarz/grau | 3 | 4 / 4 (ganz voll) | 100 % | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
-| `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 100 % | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
-| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | **PLA** schwarz/grau | 3 | – | 100 % | keine | stehend | – |
-| `Boden.stl` (neu 13.12.: Kabelloch Ø 30, Dose entfällt) | 1 | **PETG dunkel** (Gutachten R1 W4) | 5 | 5 / 5 | 40 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
-| `Zentrierring_D65.stl` (neu exportiert 13.12., Mass gleich) | 1 | PLA grau | 4 | 4 / 4 | 100 % | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
-| `Querjoch.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |
-| `Riemenschutz.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | flach (Seite unten) | 1 Magnet unten in der Strebe |
+| `Platte_R.stl` | 1 | PETG dunkel | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze (Füsse, von unten), 1 M5-Einschmelzmutter (Parkanschlag), 4 Magnete aussen |
+| `Platte_L.stl` | 1 | PETG dunkel | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze Füsse, 2 Kabelkanal, 1 M5-Einschmelzmutter, 4 Magnete, **3 M3-Einsätze von aussen (oben) bei r 24 für den Flansch der Kern-Kassette J2**. Loch Ø 32,5 für die Kassette (Nabe L entfällt). Aussen mitgedruckt (10.12.): Wand für den Endschalter J2 (Löcher M2 als Tropfen) und Kabelbinder-Öse (Tunneldecke = 4-mm-Brücke), dazu Schalterfenster; alles ohne Stützen |
+| `Lagerschieber_R.stl`, `_L.stl` | je 1 | **PLA** schwarz/grau | 4 | 4 / 4 | 25 % Gyroid | keine (Lagerbord: 2,6 mm Ring-Überhang, druckt ohne) | Innenseite unten, Lagersitz unten offen | 608 einpressen (PLA-Standard Ø 22,20), 1 M3-Einsatz in der Lasche |
+| `Doppelrad_GT2Z72_3MZ16.stl` | 1 | **PLA** schwarz/grau | 4 | 4 / 4 | 25 % Gyroid | keine | GT2-Seite unten | 2 × 688 von unten einpressen, Gleitbuchse SF-1 0810 oben einkleben |
+| `Scheibe_3M_Z80.stl` | 1 | PETG dunkel | 4 | 4 / 4 | 25 % Gyroid | keine (Einsatzloch oben als Tropfen) | Seite zur Platte unten | D-Bohrung mit der Welle probieren, Mutter M3 von aussen in den Mutterschlitz schieben (für den Gewindestift M3 × 8) |
+| `Bordscheibe_Z80.stl` | 1 | **PLA** schwarz/grau | 3 | 4 / 4 | 15 % Gyroid | keine | Aussenseite unten, Distanzring 0,6 mm oben | 3 Löcher Ø 2,6 für Blechschrauben 2,2 × 6,5; wird erst nach dem 3M-Riemen aufgesetzt |
+| `Motorkeil_1_0.stl` … `Motorkeil_4_0.stl` | je 1 (Satz 7 Stück, 1,0 bis 4,0 mm in 0,5-Schritten) | PETG dunkel | 3 | 4 / 4 | 15 % Gyroid | keine, **Brim 3 mm** | Kragen unten (wie exportiert) | 3 Quetschrippen innen nicht entgraten; nach dem Spannen den passenden Keil einstecken, 1 Tropfen Sekundenkleber (Montage Schritt 11) |
+| `Huelse_WZ_links.stl`, `_rechts.stl` | je 1 | **PLA** schwarz/grau | 3 | – | 15 % Gyroid | keine | stehend | – |
+| `Boden.stl` (neu 13.12.: Kabelloch Ø 30, Dose entfällt) | 1 | **PETG dunkel** (Gutachten R1 W4) | 4 | 4 / 4 | 25 % Gyroid | **ja, nur unter den 4 Leisten hinten** (4 mm hoch): Baum (auto), «nur auf Druckbett», Schwellenwinkel 30° | Unterseite unten | Zentrierring einkleben, 6 Magnete (Fuss 4, Rücken 2) |
+| `Zentrierring_D65.stl` (neu exportiert 13.12., Mass gleich) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | flach | in die Nut des Bodens kleben (Sekundenkleber), Rundlauf prüfen |
+| `Querjoch.stl` | 1 | PLA grau | 4 | 4 / 4 | 25 % Gyroid | keine | **Oberseite unten** | 3 M3-Einsätze (2 Laschen, 1 oben für den Riemenschutz), 2 Magnete |
+| `Riemenschutz.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | flach (Seite unten) | 1 Magnet unten in der Strebe |
 | `_nicht_drucken/Uhrfeder_Kern_Basis.stl` | 0 | – | – | – | – | – | – | **nicht drucken** (Uhrfeder wird durch einen Schleifring ersetzt, Gutachten R1 K1) |
-| `Deckel_Rinne_Boden.stl` (neu 13.12.: beginnt bei r 19, kürzer) | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
-| `Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 20 % Gyroid | keine | geschlossene Seite unten | – |
-| `Deckel_Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 100 % | keine | Deckelfläche unten | – |
+| `Deckel_Rinne_Boden.stl` (neu 13.12.: beginnt bei r 19, kürzer) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
+| `Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | geschlossene Seite unten | – |
+| `Deckel_Kabelkanal_Wange.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
 | `Schale_Wange_R.stl`, `_L.stl` | je 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» | **offene Innenseite unten** (Aussenfläche oben, bleibt sauber) | je 4 Magnete in die Zapfen |
 | `Schale_Fuss.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, nur innen:** Baum (auto), «nur auf Druckbett» | offene Rückseite unten | 5 Magnete (4 Zapfen, 1 Gegenmagnet Riemenschutz) |
 | `Schale_Ruecken.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | **ja, wenig:** Baum (auto), «nur auf Druckbett» (ca. 8 cm², 3 mm hoch, an den Plattenausschnitten) | auf der Seite liegend (diese Seite ist später von der Wange verdeckt) | 4 Magnete |
@@ -48,7 +48,7 @@ Farbe: PETG schwarz (Entscheid 03.12./07.12.), damit der Plattenrand zwischen S�
 
 **Zuerst als Testteile drucken** (vor allem anderen):
 
-`Toleranzstreifen_PETG.stl` (PETG dunkel, 3 Wände, 4/4, 100 %, keine Stützen, flach wie exportiert, ca. 38 g). Vorne von links nach rechts Sitz 608 Ø 22,10 / 22,20 / 22,30, hinten Sitz 688 Ø 16,10 / 16,20 / 16,30 und Gleitbuchse Ø 10,05 / 10,10 / 10,15 (R2: Buchsenlöcher weiter rechts, 3,8 mm Wand zum 688-Loch); rechts die D-Bohrung der Z80 und 2 Löcher für M3-Einschmelzgewinde. Die abgeschrägte Ecke liegt beim kleinsten Mass. Probieren und melden, welches Mass jeweils passt (Lager: stramm eindrücken, hält von selbst). Danach passe ich die Teile an, falls nötig.
+`Toleranzstreifen_PETG.stl` (PETG dunkel, 3 Wände, 4/4, 15 % Gyroid, keine Stützen, flach wie exportiert, ca. 38 g). Vorne von links nach rechts Sitz 608 Ø 22,10 / 22,20 / 22,30, hinten Sitz 688 Ø 16,10 / 16,20 / 16,30 und Gleitbuchse Ø 10,05 / 10,10 / 10,15 (R2: Buchsenlöcher weiter rechts, 3,8 mm Wand zum 688-Loch); rechts die D-Bohrung der Z80 und 2 Löcher für M3-Einschmelzgewinde. Die abgeschrägte Ecke liegt beim kleinsten Mass. Probieren und melden, welches Mass jeweils passt (Lager: stramm eindrücken, hält von selbst). Danach passe ich die Teile an, falls nötig.
 
 `Doppelrad_GT2Z72_3MZ16.stl`:
 - 688-Lager einpressen und die Gleitbuchse einkleben. Prüfen, ob die Wand zwischen Buchse und Zahngrund (ca. 1,0 mm) dicht und ganz ist.

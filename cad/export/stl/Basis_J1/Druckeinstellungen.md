@@ -8,19 +8,19 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|
-| `Passprobe_6810_Sitz_Magnet.stl` | 1 | PLA grau | 4 | 5 / 4 | 15 % Gyroid | wie exportiert (Bund unten) | – |
-| `Passprobe_6810_Zapfen.stl` | 1 | PLA grau | 4 | 5 / 4 | 15 % Gyroid | wie exportiert (Fuss unten) | **zuerst** 3 Einschmelzgewinde oben setzen |
-| `Spannring_fuer_Probe.stl` | 1 | PLA grau | 4 | 5 / 5 | 100 % | **umdrehen** (Nut oben) | O-Ring OD 53 × 1,5 einlegen |
+| `Passprobe_6810_Sitz_Magnet.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Bund unten) | – |
+| `Passprobe_6810_Zapfen.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Fuss unten) | **zuerst** 3 Einschmelzgewinde oben setzen |
+| `Spannring_fuer_Probe.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Nut oben) | O-Ring OD 53 × 1,5 einlegen |
 | `Motorkasten.stl` | 1 | **PLA schwarz** | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Boden unten) | 4 Einschmelzgewinde in den Auflagen, 4 Magnete oben |
-| `Motorplatte.stl` | 1 | **PETG weiss** | 4 | 5 / 5 | 40 % Gyroid | flach | – |
-| `Sockelgehaeuse_links.stl`, `_rechts.stl` | je 1 | **PLA schwarz** | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Deckel unten) | Magnete, 1 Zylinderstift 3 × 12 je Hälfte einkleben |
+| `Motorplatte.stl` | 1 | **PETG weiss** | 4 | 4 / 4 | 25 % Gyroid | flach | – |
+| `Sockelgehaeuse_links.stl`, `_rechts.stl` | je 1 | **PLA schwarz** | 4 | 4 / 4 | 25 % Gyroid | **umdrehen** (Deckel unten) | Magnete, 1 Zylinderstift 3 × 12 je Hälfte einkleben |
 | `Farbring_J1_links.stl`, `_rechts.stl` | je 1 | PLA rot | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Magnettaschen unten) | Magnete |
 | `Kastenkappe.stl` | 1 | PLA weiss | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Rand unten) | Magnete |
-| `Bock_unten.stl` | 1 | PLA grau | 5 | 5 / 5 | 40 % Gyroid | wie exportiert (Laschen unten) | 3 Einschmelzgewinde, unteres 608 einpressen |
-| `Bock_Deckel.stl` | 1 | PLA grau | 5 | 5 / 5 | 40 % Gyroid | **umdrehen** (Lagersitz oben) | oberes 608 einpressen |
-| `Distanzring_unten.stl`, `_oben.stl` | je 1 | PLA grau | 3 | – | 100 % | flach | – |
-| `Scheibe_GT2_80Z.stl` | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | **umdrehen** (obere Bordscheibe unten, Nabe oben) | 2 Einschmelzgewinde radial |
-| `Schalterhalter.stl` (Stand 07.12.2026, KW11 ausgemessen) | 1 | PLA grau | 4 | 5 / 5 | 40 % Gyroid | **umdrehen** (Schalterauflage unten, Lasche zeigt nach oben, Muttertaschen oben offen) | 2 Muttern M2 einlegen; das M3-Loch in der Lasche (Ø 3,4) ist eine kurze Brücke, keine Stützen |
+| `Bock_unten.stl` | 1 | PLA grau | 4 | 4 / 4 | 25 % Gyroid | wie exportiert (Laschen unten) | 3 Einschmelzgewinde, unteres 608 einpressen |
+| `Bock_Deckel.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Lagersitz oben) | oberes 608 einpressen |
+| `Distanzring_unten.stl`, `_oben.stl` | je 1 | PLA grau | 3 | – | 15 % Gyroid | flach | – |
+| `Scheibe_GT2_80Z.stl` | 1 | PLA grau | 4 | 4 / 4 | 25 % Gyroid | **umdrehen** (obere Bordscheibe unten, Nabe oben) | 2 Einschmelzgewinde radial |
+| `Schalterhalter.stl` (Stand 07.12.2026, KW11 ausgemessen) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Schalterauflage unten, Lasche zeigt nach oben, Muttertaschen oben offen) | 2 Muttern M2 einlegen; das M3-Loch in der Lasche (Ø 3,4) ist eine kurze Brücke, keine Stützen |
 
 **Magnete:** Sekundenkleber in die Tasche, **Polung mit dem Gegenstück prüfen** (müssen sich anziehen).
 
@@ -28,11 +28,11 @@ Gemeinsam: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 | Datei | Menge | Material | Wände | oben / unten | Infill | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|
-| `Grundplatte.stl` (STL 09.12.2026: M3-Muttertaschen Eckmass 6,7) | 1 | PLA grau | 4 | 5 / 4 | 25 % Gyroid | wie exportiert (Platte unten) | 4 Einschmelzgewinde (Zapfen 3, Absatz 1), 4 M3-Muttern unten (Tropfen Kleber), 4 Magnete |
-| `Nabe_Drehteller.stl` (STL 09.12.2026 abends: alle Unterseiten mind. 61° steil, Lagerabsatz als Schräge, unterer Bord als Schräge; geprüft ohne Überhang) | 1 | PLA grau | 4 | 5 / 5 | 20 % Gyroid | **umdrehen** (Teller unten) | 4 M5-Muttern **einkleben**; Lagersitze nicht nacharbeiten. Einzige waagrechte Stellen: kurze Brücken (ca. 1,7 mm) über den Zahnlücken am unteren Bord, keine Stützen |
-| `Anschlagring_6810_oben.stl` (neu 09.12.2026) | 1 | PLA grau | 3 | 4 / 4 | 100 % | **umdrehen**: breite, flache Seite aufs Bett | keine; kommt vor dem oberen 6810 in die Nabe (flache Seite nach oben) |
-| `Spannring.stl` | 1 | PLA grau | 4 | 5 / 5 | 100 % | **umdrehen** (Nut oben) | O-Ring einlegen |
-| `Distanzring_oben.stl` (neu, 2,0 statt 2,5 hoch) | 1 | PLA grau | 3 | – | 100 % | flach | ersetzt den bisher gedruckten, nichts schleifen |
+| `Grundplatte.stl` (STL 09.12.2026: M3-Muttertaschen Eckmass 6,7) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | wie exportiert (Platte unten) | 4 Einschmelzgewinde (Zapfen 3, Absatz 1), 4 M3-Muttern unten (Tropfen Kleber), 4 Magnete |
+| `Nabe_Drehteller.stl` (STL 09.12.2026 abends: alle Unterseiten mind. 61° steil, Lagerabsatz als Schräge, unterer Bord als Schräge; geprüft ohne Überhang) | 1 | PLA grau | 4 | 4 / 4 | 25 % Gyroid | **umdrehen** (Teller unten) | 4 M5-Muttern **einkleben**; Lagersitze nicht nacharbeiten. Einzige waagrechte Stellen: kurze Brücken (ca. 1,7 mm) über den Zahnlücken am unteren Bord, keine Stützen |
+| `Anschlagring_6810_oben.stl` (neu 09.12.2026) | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen**: breite, flache Seite aufs Bett | keine; kommt vor dem oberen 6810 in die Nabe (flache Seite nach oben) |
+| `Spannring.stl` | 1 | PLA grau | 3 | 4 / 4 | 15 % Gyroid | **umdrehen** (Nut oben) | O-Ring einlegen |
+| `Distanzring_oben.stl` (neu, 2,0 statt 2,5 hoch) | 1 | PLA grau | 3 | – | 15 % Gyroid | flach | ersetzt den bisher gedruckten, nichts schleifen |
 
 Alle ohne Stützen.
 

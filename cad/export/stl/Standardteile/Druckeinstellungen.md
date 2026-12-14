@@ -18,7 +18,7 @@ Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil **«0.
 
 | Datei | Lage auf dem Druckbett | Wände | Infill | Hinweis |
 |---|---|---|---|---|
-| `Endschalter_Halter.stl` | Fuss unten (wie exportiert) | 4 | 40 % | die Wand wird durch Rippen gestützt; Langlöcher nicht aufbohren |
-| `Kabelhalter.stl` | flach (wie exportiert) | 3 | 100 % | klein, 100 % ist schneller als Wände zählen |
+| `Endschalter_Halter.stl` | Fuss unten (wie exportiert) | 3 | 15 % Gyroid | die Wand wird durch Rippen gestützt; Langlöcher nicht aufbohren |
+| `Kabelhalter.stl` | flach (wie exportiert) | 3 | 15 % Gyroid | klein, 3 Wände füllen es ohnehin fast ganz |
 
 Filament gesamt: ca. 20–25 g PLA. Die Teile werden bei Bedarf mehrfach gedruckt, Menge siehe `docs/stuecklisten/werkstattteile.md`.

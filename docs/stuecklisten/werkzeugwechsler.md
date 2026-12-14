@@ -15,10 +15,10 @@ Druckeinstellungen vollständig in `cad/export/stl/Werkzeugwechsler/Druckeinstel
 
 | Teil | Wände | Infill | Obere / untere | Stützen | Brim |
 |---|---|---|---|---|---|
-| Magnetprobe | 3 | 40 % | 5 / 4 | aus | aus |
-| Master | 4 | 50 % | 5 / 4 | aus | aus |
-| Werkzeug | 4 | 50 % | 5 / 4 | aus | aus |
-| Kamerahalter | 4 | 100 % | 5 / 4 | aus | aus |
+| Magnetprobe | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
+| Master | 4 | 25 % Gyroid | 5 / 4 | aus | aus |
+| Werkzeug | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
+| Kamerahalter | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
 
 ## 2 Kaufteile
 

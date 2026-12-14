@@ -11,7 +11,7 @@ Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil **«0.
 | Material | PLA (Bambu PLA Basic oder Generic PLA), Temperaturen laut Filamentprofil |
 | Schichthöhe | 0,20 mm |
 | Wände | 3 |
-| Obere / untere Schichten | 5 / 4 |
+| Obere / untere Schichten | 4 / 4 |
 | Infill-Muster / Dichte | Gyroid, 15 % |
 | Stützen | **aus** (auch bei Toleranz_Stehend: die Löcher sind Teil der Messung) |
 | Brim | aus; bei Toleranz_Stehend **ein** (Brim 5 mm), sonst kippt das Teil |

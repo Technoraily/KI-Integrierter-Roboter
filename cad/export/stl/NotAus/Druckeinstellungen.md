@@ -18,8 +18,8 @@ Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil **«0.
 
 | Datei | Lage auf dem Druckbett | Wände | Infill | Hinweis |
 |---|---|---|---|---|
-| `NotAus_Gehaeuse.stl` | Boden unten, offen nach oben (wie exportiert) | 4 | 30 % | Sicherheitsteil: Ohren und Dome nicht ausdünnen, Wände 4 |
-| `NotAus_Deckel.stl` | flach, Montagebohrung wie exportiert | 4 | 50 % | Bohrung Ø 22,2 mm (Gewinde gemessen Ø 21,4): **zuerst den Deckel allein drucken** und den Taster einsetzen. Zu eng: Rundfeile; Deckel passt er nicht, Mass im Skript ändern |
+| `NotAus_Gehaeuse.stl` | Boden unten, offen nach oben (wie exportiert) | 4 | 25 % Gyroid | Sicherheitsteil: Ohren und Dome nicht ausdünnen, Wände 4 |
+| `NotAus_Deckel.stl` | flach, Montagebohrung wie exportiert | 3 | 15 % Gyroid | Bohrung Ø 22,2 mm (Gewinde gemessen Ø 21,4): **zuerst den Deckel allein drucken** und den Taster einsetzen. Zu eng: Rundfeile; Deckel passt er nicht, Mass im Skript ändern |
 
 Nachbearbeitung: Einschmelzgewinde M3 (4 Stück) in die Dome des Gehäuses mit dem Lötkolben einsetzen (Bohrung 4,0 mm als Startwert, danach nach Toleranztest). Fäden aus den Kabelöffnungen entfernen.
 

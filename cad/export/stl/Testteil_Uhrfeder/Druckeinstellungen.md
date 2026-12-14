@@ -7,9 +7,9 @@ Drucker BambuLab A1, Düse 0,4, Basis «0.20mm Standard @BBL A1». Material PLA 
 
 | STL | Stück | Material | Schicht | Wände | oben/unten | Infill | Stützen | Brim | Lage auf dem Bett | Gewicht ca. | Nachbearbeitung |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `Grundplatte_Kern.stl` | 1 | PLA | 0,20 | 3 | 4/4 | 15 % Gyroid | keine | nein | flach, Kern nach oben (wie im Modell). Die Rille unten ist 10 mm breit: kurze Brücke | 30 g | Zapfen Ø 7,9: 608 muss leicht saugend aufgehen, sonst Zapfen mit Schleifpapier nacharbeiten |
-| `Dose_J2.stl` | 1 | PLA | 0,20 | 3 | 4/4 | 15 % Gyroid | keine | nein | **umgedreht**: Boden (im Modell oben, mit dem Lagerrand) auf dem Bett, Wand nach oben | 22 g | 608 von der offenen Seite in den Sitz Ø 22,2 drücken (bis zum Rand) |
-| `Dose_J3.stl` | 1 | PLA | 0,20 | 3 | 4/4 | 15 % Gyroid | keine | nein | wie Dose_J2 | 25 g | wie Dose_J2 |
+| `Grundplatte_Kern.stl` | 1 | PLA | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | flach, Kern nach oben (wie im Modell). Die Rille unten ist 10 mm breit: kurze Brücke | 30 g | Zapfen Ø 7,9: 608 muss leicht saugend aufgehen, sonst Zapfen mit Schleifpapier nacharbeiten |
+| `Dose_J2.stl` | 1 | PLA | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | **umgedreht**: Boden (im Modell oben, mit dem Lagerrand) auf dem Bett, Wand nach oben | 22 g | 608 von der offenen Seite in den Sitz Ø 22,2 drücken (bis zum Rand) |
+| `Dose_J3.stl` | 1 | PLA | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | wie Dose_J2 | 25 g | wie Dose_J2 |
 
 ## Teile dazu
 - 1 Kugellager 608 (aus dem Bestand, wird später wieder verwendet).

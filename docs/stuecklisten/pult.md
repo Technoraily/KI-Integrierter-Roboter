@@ -31,7 +31,7 @@ Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein G
 
 ## 1 Druckteile (alle noch zu konstruieren)
 
-Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard @BBL A1», PLA, 0,20 mm, 4 Wände, 3 obere / 3 untere Schichten, Gyroid 15 %, **keine Stützen**, kein Brim, Nachbearbeitung: Grate entfernen, Löcher mit Schaber nachziehen. Das Gehäuse ist 1 Körper je Teil, Masse nach den echten Tastern.
+Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard @BBL A1», PLA, 0,20 mm, 3 Wände, 4 obere / 4 untere Schichten, Gyroid 15 %, **keine Stützen**, kein Brim, Nachbearbeitung: Grate entfernen, Löcher mit Schaber nachziehen. Das Gehäuse ist 1 Körper je Teil, Masse nach den echten Tastern.
 
 | Pos. | Teil | Menge | Lage auf dem Bett | Hinweis |
 |---|---|---|---|---|

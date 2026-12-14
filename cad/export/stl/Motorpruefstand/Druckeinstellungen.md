@@ -19,10 +19,10 @@ Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil **«0.
 
 | Datei | Lage auf dem Druckbett | Wände | Infill | Hinweis |
 |---|---|---|---|---|
-| `Motorhalter.stl` | Grundplatte unten (wie exportiert) | 3 | 30 % | grösstes Teil, 200 × 110 mm |
-| `Niederhalter.stl` | **umdrehen**: Platte unten, Zapfen oben | 3 | **100 %** | die Zapfen müssen fest sein |
-| `Waagebalken.stl` | flach, Nabe oben (wie exportiert) | 4 | 40 % | |
-| `Seiltrommel.stl` | Aussenflansch unten (wie exportiert) | 4 | 40 % | die Kegel sind 45°, keine Stützen nötig |
+| `Motorhalter.stl` | Grundplatte unten (wie exportiert) | 3 | 15 % Gyroid | grösstes Teil, 200 × 110 mm |
+| `Niederhalter.stl` | **umdrehen**: Platte unten, Zapfen oben | 4 | 25 % Gyroid | die Zapfen müssen fest sein |
+| `Waagebalken.stl` | flach, Nabe oben (wie exportiert) | 4 | 25 % Gyroid | |
+| `Seiltrommel.stl` | Aussenflansch unten (wie exportiert) | 4 | 25 % Gyroid | die Kegel sind 45°, keine Stützen nötig |
 
 Danach Fäden aus Schlitzen, Mutterfallen und Bohrungen entfernen. Die 5,1-mm-Bohrungen müssen sich leicht auf die Motorwelle schieben lassen, sonst mit einem 5-mm-Bohrer von Hand nachdrehen.
 

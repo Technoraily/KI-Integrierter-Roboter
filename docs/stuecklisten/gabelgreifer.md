@@ -6,7 +6,7 @@ Stand 06.12.2026, passend zu `cad/skripte/gabelgreifer.py`. Zweck: Paletten aus 
 
 | Pos. | Teil | Menge | Material | cm³ | Drucklage | Wände | Infill | Obere / untere | Stützen | Brim |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | `Gabelgreifer.stl` (65 × 64 × 66 mm) | 1 | PLA | 30,7 | Plattenrückseite unten, Zinken nach oben | 4 | Gyroid 40 % | 5 / 4 | aus | 5 mm |
+| 1.1 | `Gabelgreifer.stl` (65 × 64 × 66 mm) | 1 | PLA | 30,7 | Plattenrückseite unten, Zinken nach oben | 4 | Gyroid 25 % | 4 / 4 | aus | 5 mm |
 
 Vollständige Einstellungen: `cad/export/stl/Gabelgreifer/Druckeinstellungen.md` (BambuLab A1, 0,4 mm, «0.20mm Standard @BBL A1», 0,20 mm).
 

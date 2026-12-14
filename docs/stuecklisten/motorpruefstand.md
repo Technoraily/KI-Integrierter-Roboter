@@ -11,7 +11,7 @@ Dateien in `cad/export/stl/Motorpruefstand/`. Zusammen rund 190 cm³ als Vollkö
 | Pos. | Teil (Datei `.stl`) | Menge | Material | cm³ | Drucklage |
 |---|---|---|---|---|---|
 | 1.1 | `Motorhalter` (Grundplatte 200 × 110 mm mit Wiege) | 1 | PLA | 146 | Grundplatte unten |
-| 1.2 | `Niederhalter` | 1 | PLA, 100 % Infill | 6 | umdrehen: Platte unten |
+| 1.2 | `Niederhalter` | 1 | PLA, 15 % Gyroid | 6 | umdrehen: Platte unten |
 | 1.3 | `Waagebalken` (Löcher bei ±100 mm) | 1 | PLA | 18 | flach, Nabe oben |
 | 1.4 | `Seiltrommel` (gestuft, Wickelradius 20 und 10 mm) | 1 | PLA | 22 | Aussenflansch unten |
 
@@ -19,10 +19,10 @@ Dateien in `cad/export/stl/Motorpruefstand/`. Zusammen rund 190 cm³ als Vollkö
 
 | Teil | Wände | Infill (Gyroid) | Obere / untere Schichten | Schichthöhe | Stützen |
 |---|---|---|---|---|---|
-| Motorhalter | 3 | 30 % | 5 / 4 | 0,20 mm | aus |
-| Niederhalter | 3 | 100 % | 5 / 4 | 0,20 mm | aus |
-| Waagebalken | 4 | 40 % | 5 / 4 | 0,20 mm | aus |
-| Seiltrommel | 4 | 40 % | 5 / 4 | 0,20 mm | aus |
+| Motorhalter | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
+| Niederhalter | 3 | 15 % Gyroid | 5 / 4 | 0,20 mm | aus |
+| Waagebalken | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
+| Seiltrommel | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
 
 ## 2 Schrauben
 
