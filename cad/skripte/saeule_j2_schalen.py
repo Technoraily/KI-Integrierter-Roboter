@@ -53,13 +53,17 @@ env_r = V6["Saeule_Ruecken"]
 fuss = schale(env_f, T_SCH, lambda n: n[2] < -0.99 or n[0] < -0.99)
 # 14.12.2026: Kerbenfüllung entfernt. Nach den Freischnitten (Platten, Boden, Kabeldurchgang, Fuge zum Fuss) blieb von
 # ihr nur ein Gerippe aus dünnen Stäben (584 mm³), das nichts abdeckte. Die Kerbe bleibt ein offener Schlitz ~6 mm.
+# 14.12.2026 Fehler behoben: r_env ist ab hier die SCHALE (wird ausgehöhlt). Überall, wo die Hülle gemeint ist
+# (Wandzone, Fenster, Seitenwand, Abschlusswand, Boden-Magnetzapfen), steht jetzt env_r. Vorher fehlten dadurch
+# Seitenwand, Abschlusswand und die beiden Boden-Magnetzapfen des Rückens.
 r_env = tbm.copy(env_r)
 r_inner = hohl(env_r, T_SCH, lambda n: n[2] < -0.99 or n[0] > 0.99)
 ruecken = r_env
 tbm.booleanOperation(ruecken, r_inner, DIFF)
 
 # Kabeldurchgang zur linken Wange (in der Kerbe, hinter Platte/Wange verdeckt)
-tbm.booleanOperation(ruecken, quader(KW_X - RA - 1.0, -37.0, -50.0, -29.0, Z_TELLER - 1, 125.0), DIFF)
+# 14.12.2026: wird als Fenster-Kasten mit den anderen geschnitten (kaesten_schneiden), damit kein Reststeg bleibt
+KABEL_KASTEN = [KW_X - RA - 1.0, -37.0, -50.0, -29.0, Z_TELLER - 1, 125.0]
 
 def dick(body, d):
     """Körper grob um d (mm) aufgedickt: Vereinigung von 6 verschobenen Kopien (Freischnitt-Werkzeug)."""
@@ -74,6 +78,13 @@ def dick(body, d):
         except Exception:
             pass
     return k
+
+
+def _stufe(nm, was):
+    """Fehlersuche: ist STUFEN (dict Schale -> Liste) gesetzt, wird nach jedem Schritt eine Kopie abgelegt."""
+    st = globals().get("STUFEN")
+    if st is not None and nm in st:
+        st[nm].append((was, tbm.copy(SCHALEN[nm])))
 
 
 def ab(nm, werkzeug):
@@ -91,6 +102,7 @@ def ab(nm, werkzeug):
             continue
         ABLOG.append((nm, sys._getframe(1).f_lineno, round((SCHALEN[nm].volume - versuch.volume) * 1000, 1), versuch.lumps.count))
         SCHALEN[nm] = versuch
+        _stufe(nm, "ab Z%d/%d" % (sys._getframe(1).f_lineno, sys._getframe(2).f_lineno if sys._getframe(2) else 0))
         return
     FEHL.append(nm)
 
@@ -105,6 +117,20 @@ FREI = 0.4
 FEHL = []
 ABLOG = []        # (Schale, Zeile des Freischnitts, weggenommen in mm³, Anzahl Teile danach) für die Wandprüfung
 SCHALEN = {"Schale_Wange_R": WANGEN["R"], "Schale_Wange_L": WANGEN["L"], "Schale_Fuss": fuss, "Schale_Ruecken": ruecken}
+HUELLE_SAEULE = {"Schale_Fuss": env_f, "Schale_Ruecken": env_r}   # env_r = V6-Hülle (r_env ist nach Zeile 58 schon die Schale)
+# 14.12.2026 Randleisten (Fehlersuche mit Zwischenstufen: schon Hülle minus Innenraum hatte Klingen). Wo eine Facette
+# der V6-Hülle flacher als 25° auf einen OFFENEN Rand trifft, läuft die 2-mm-Wand dort als Klinge aus (0,07 mm):
+#  - Rücken: schräge Front (Normale 0,936/0/0,351) trifft die offene Vorderseite x -40 bei z 130 -> Keil x -42,1..-40,
+#    z 124,3..130. Leiste: Hülle in x -43,5..-39, z 124..131 voll.
+#  - Fuss: Unterkanten-Fasen (Normale 0/±0,25/-0,97, z 104..106) treffen den offenen Boden -> Keil bis z ~108,2.
+#    Leiste: Hülle in |y| > 27, z < 108,5 voll.
+for _n, _q in (("Schale_Ruecken", quader(-43.5, -39.0, -40, 40, 124.0, 131.0)),
+               ("Schale_Fuss", quader(-60, 70, 27.0, 45.0, Z_TELLER - 1, 108.5)),
+               ("Schale_Fuss", quader(-60, 70, -45.0, -27.0, Z_TELLER - 1, 108.5))):
+    tbm.booleanOperation(_q, tbm.copy(HUELLE_SAEULE[_n]), INTER)
+    tbm.booleanOperation(SCHALEN[_n], _q, UNION)
+for _n in ("Schale_Fuss", "Schale_Ruecken"):
+    _stufe(_n, "Start (Hülle - Innen + Randleisten)")
 _pl = {b.name: b for b in G.bRepBodies}
 # 14.12.2026: Abschlusswand am Plattenausschnitt. Der Ausschnitt um die Platte schnitt die 2-mm-Hülle schräg an; übrig
 # blieben nadelspitze Lippen und offene Wände (Bambu: Wände schliessen oben nicht). Darum vor dem Ausschnitt eine volle
@@ -113,15 +139,16 @@ _pl = {b.name: b for b in G.bRepBodies}
 # Wangen-Innenseite |y| = Y_W (aus V6), Fuge 0,3 -> Wand |y| Y_W-0,3-T_SCH .. Y_W-0,3, nur so weit die Wange reicht (x).
 _wb = V6["Wange_Schale_R"].boundingBox
 Y_W, X_W = _wb.minPoint.y / MM, _wb.maxPoint.x / MM
-for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", env_r)):
     for sgn in (1, -1):
         sw = quader(-400, X_W, *sorted((sgn * (Y_W - 0.3 - T_SCH), sgn * (Y_W - 0.3))), Z_TELLER + 0.5, 400)
         tbm.booleanOperation(sw, tbm.copy(env), INTER)
         try:
             tbm.booleanOperation(SCHALEN[nm], sw, UNION)
+            _stufe(nm, "Seitenwand")
         except Exception:
             FEHL.append(nm + " Seitenwand")
-for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", env_r)):
     for sgn in (1, -1):
         _y = sorted((sgn * (Y_PLATTE - FREI - 1.0), sgn * 120.0))
         band = prisma_xz(einziehen2(um_platte, -FREI - T_SCH), *_y)
@@ -129,6 +156,7 @@ for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
         tbm.booleanOperation(band, tbm.copy(env), INTER)
         try:
             tbm.booleanOperation(SCHALEN[nm], band, UNION)
+            _stufe(nm, "Abschlusswand")
         except Exception:
             FEHL.append(nm + " Abschlusswand")
 for nm in ("Schale_Fuss", "Schale_Ruecken"):
@@ -143,11 +171,114 @@ for nm in ("Schale_Fuss", "Schale_Ruecken"):
 D_KERN = 1.6
 # Kern an den OFFENEN Seiten offen lassen (gleiche Regel wie schale()), sonst gilt alles an der offenen Unterseite als «durch»
 KERN = {"Schale_Fuss": hohl(env_f, D_KERN, lambda n: n[2] < -0.99 or n[0] < -0.99),
-        "Schale_Ruecken": hohl(r_env, D_KERN, lambda n: n[2] < -0.99 or n[0] > 0.99),
+        "Schale_Ruecken": hohl(env_r, D_KERN, lambda n: n[2] < -0.99 or n[0] > 0.99),
         "Schale_Wange_R": hohl(V6["Wange_Schale_R"], D_KERN, lambda n: n[1] < -0.99),
         "Schale_Wange_L": hohl(V6["Wange_Schale_L"], D_KERN, lambda n: n[1] > 0.99)}
-HUELLE = {"Schale_Fuss": env_f, "Schale_Ruecken": r_env, "Schale_Wange_R": V6["Wange_Schale_R"], "Schale_Wange_L": V6["Wange_Schale_L"]}
+HUELLE = {"Schale_Fuss": env_f, "Schale_Ruecken": env_r, "Schale_Wange_R": V6["Wange_Schale_R"], "Schale_Wange_L": V6["Wange_Schale_L"]}
 FREI_LOG = []
+
+# 14.12.2026 (Idee 1, Nutzerentscheid): Fenster in Rücken und Fuss als gerade Kästen statt der genauen Teilform. Der
+# Teilumriss schnitt die 2-mm-Wand schräg und liess Keile und Splitter stehen, die nur mit Netz-Reparatur wegzubringen
+# waren. Jetzt: wo ein Teil durch die Wand ragt, wird die Wand im Umkreis (Kasten, achsparallel, +F_RAND) ganz
+# entfernt. Gedruckt werden Rücken und Fuss auf der Rückseite (Lage -x, Aufbaurichtung +x). Damit die Fensterdecke
+# keinen Überhang bildet, läuft der Kasten in +x als Walmdach mit 45° zu: jede Schicht liegt höchstens 45° über der
+# darunter (stützfrei). Innen (tiefer als D_WAND unter der Haut) schneidet weiterhin die genaue Teilform.
+D_WAND = 2.6          # Wand 2,0 + Reserve: bis hier räumt der Kasten, darunter die Teilform
+F_RAND = 0.6          # Kasten um so viel grösser als die Durchdringung
+AUF = {"Schale_Ruecken": "+x", "Schale_Fuss": "+x"}
+KERN_TIEF = {"Schale_Fuss": hohl(env_f, D_WAND, lambda n: n[2] < -0.99 or n[0] < -0.99),
+             "Schale_Ruecken": hohl(env_r, D_WAND, lambda n: n[2] < -0.99 or n[0] > 0.99)}
+FENSTER_LOG = []
+
+
+def fenster_kasten(x0, x1, y0, y1, z0, z1, dicke="x"):
+    """Kasten mit Dach in Aufbaurichtung +x: bei x1+t ist der Querschnitt um t je Seite kleiner (45°, stützfrei).
+    dicke = Achse quer zur Wand: in dieser Richtung läuft das Dach NICHT zu (sonst schräge Decke über die Wanddicke,
+    die in den ersten Schichten frei überbrückt)."""
+    hz, hy = (z1 - z0) / 2, (y1 - y0) / 2
+    a = prisma_xz([(x0, z0), (x1, z0), (x1 + hz, (z0 + z1) / 2), (x1, z1), (x0, z1)], y0, y1)   # läuft in z zu
+    b = prisma_xy([(x0, y0), (x1, y0), (x1 + hy, (y0 + y1) / 2), (x1, y1), (x0, y1)], z0, z1)   # läuft in y zu
+    if dicke == "z":
+        return b
+    if dicke == "y":
+        return a
+    tbm.booleanOperation(a, b, INTER)
+    return a
+
+
+# Stege vermeiden: Fenster, die näher als STEG_MIN beieinander liegen, werden ein Fenster; reicht ein Fenster näher als
+# STEG_MIN an den Rand der Hülle (Umriss-Kasten), geht es durch den Rand (sonst bleibt ein Steg ohne Halt).
+STEG_MIN = 5.0
+KAESTEN = {}
+# offene Seiten je Schale: Index in (x0, x1, y0, y1, z0, z1) -> Lage der Kante
+OFFEN = {"Schale_Ruecken": {4: Z_TELLER + 0.5, 1: env_r.boundingBox.maxPoint.x / MM},
+         "Schale_Fuss": {4: Z_TELLER + 0.5, 0: env_f.boundingBox.minPoint.x / MM}}
+
+
+def _boden_flach(env):
+    """Umriss-Kasten der ebenen Bodenfläche (Normale -z) der Hülle: dort ist die Schale unten offen, ausserhalb liegt
+    die schräge Fase der Seitenwand."""
+    zmin = env.boundingBox.minPoint.z
+    for f in env.faces:
+        n, p = _normale(f)
+        if n[2] < -0.99 and abs(f.boundingBox.minPoint.z - zmin) < 1e-4:
+            q = f.boundingBox
+            return [q.minPoint.x / MM, q.maxPoint.x / MM, q.minPoint.y / MM, q.maxPoint.y / MM]
+    return None
+
+
+def kaesten_schneiden(nm):
+    if nm == "Schale_Ruecken":
+        KAESTEN.setdefault(nm, []).append([list(KABEL_KASTEN), "y", "Kabeldurchgang"])
+    ks = KAESTEN.get(nm, [])
+    zus = True
+    while zus:
+        zus = False
+        for i in range(len(ks)):
+            for j in range(i + 1, len(ks)):
+                a, b = ks[i][0], ks[j][0]
+                if all(a[2 * e] - STEG_MIN < b[2 * e + 1] and b[2 * e] - STEG_MIN < a[2 * e + 1] for e in range(3)):
+                    va = (a[1] - a[0]) * (a[3] - a[2]) * (a[5] - a[4]); vb = (b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4])
+                    k = [min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]), min(a[4], b[4]), max(a[5], b[5])]
+                    if (k[1] - k[0]) * (k[3] - k[2]) * (k[5] - k[4]) > 1.5 * (va + vb):
+                        continue                 # Zusammenfassen würde viel Wand dazwischen wegnehmen -> getrennt lassen
+                    ks[i] = [k, ks[i][1] if va >= vb else ks[j][1], ks[i][2] + "+" + ks[j][2]]
+                    del ks[j]
+                    zus = True
+                    break
+            if zus:
+                break
+    fl = _boden_flach(HUELLE[nm])
+    hb = HUELLE[nm].boundingBox
+    h = [hb.minPoint.x / MM, hb.maxPoint.x / MM, hb.minPoint.y / MM, hb.maxPoint.y / MM]
+    for k, dicke, tn in ks:
+        for i_, grenze in OFFEN[nm].items():      # nur an den OFFENEN Seiten durchgehen (Rückwand bleibt zu)
+            if i_ % 2 == 0 and k[i_] < grenze + STEG_MIN:
+                k[i_] = grenze - 10.0
+            if i_ % 2 == 1 and k[i_] > grenze - STEG_MIN:
+                k[i_] = grenze + 10.0
+        # reicht der Kasten durch den offenen Boden, darf seine Seitenfläche nicht in der Bodenfase enden (dort bliebe
+        # ein dreieckiger Stab der Fase stehen): Fläche bis an die ebene Bodenfläche heranziehen.
+        if fl and k[4] < Z_TELLER and k[5] > Z_TELLER + 0.5:
+            for e in (0, 1):                       # x, y
+                lo, hi = fl[2 * e] + 6.0, fl[2 * e + 1] - 6.0      # 6 mm innerhalb der Fase: sicher in der Luft
+                if h[2 * e] - 1 < k[2 * e + 1] < lo and k[2 * e] < lo:     # Kasten auf der Minus-Seite
+                    k[2 * e + 1] = lo
+                if hi < k[2 * e] < h[2 * e + 1] + 1 and k[2 * e + 1] > hi:  # Kasten auf der Plus-Seite
+                    k[2 * e] = hi
+        # endet eine Kastenfläche knapp (< STEG_MIN) vor der Innenseite einer geschlossenen, ebenen Aussenwand (z. B.
+        # Motor 0,3 mm vor der Rückwand), bliebe dort ein Haarsteg: Fläche bis in die Wand (0,05 mm) verlängern.
+        hz = [hb.minPoint.x / MM, hb.maxPoint.x / MM, hb.minPoint.y / MM, hb.maxPoint.y / MM, hb.minPoint.z / MM, hb.maxPoint.z / MM]
+        for i_ in range(6):
+            if i_ in OFFEN[nm]:
+                continue
+            innen = hz[i_] + (T_SCH if i_ % 2 == 0 else -T_SCH)
+            if i_ % 2 == 0 and innen < k[i_] < innen + STEG_MIN:
+                k[i_] = innen - 0.05
+            if i_ % 2 == 1 and innen - STEG_MIN < k[i_] < innen:
+                k[i_] = innen + 0.05
+        FENSTER_LOG.append((nm, tn, dicke, [round(v, 1) for v in k]))
+        ab(nm, fenster_kasten(*k, dicke=dicke))
 
 
 def teil_frei(nm, teil, d):
@@ -160,6 +291,30 @@ def teil_frei(nm, teil, d):
         durch = t2.volume * 1000 > 0.5
     except Exception:
         durch = False
+    if durch and nm in AUF:
+        # Wandbereich: je Durchdringung ein Kasten mit Walmdach; Innenbereich: Teilform nur tiefer als D_WAND
+        wand = tbm.copy(HUELLE[nm])
+        tbm.booleanOperation(wand, tbm.copy(KERN_TIEF[nm]), DIFF)
+        dw = tbm.copy(teil)                      # Durchdringung des Teils selbst (nicht des Freiraums d)
+        tbm.booleanOperation(dw, wand, INTER)
+        for l in dw.lumps:
+            if l.volume * 1000 < 0.05:
+                continue
+            q = l.boundingBox
+            k = [v / MM for v in (q.minPoint.x, q.maxPoint.x, q.minPoint.y, q.maxPoint.y, q.minPoint.z, q.maxPoint.z)]
+            ext = {"x": k[1] - k[0], "y": k[3] - k[2], "z": k[5] - k[4]}
+            dicke = min(ext, key=ext.get)
+            r_ = d + F_RAND
+            k = [k[0] - r_, k[1] + r_, k[2] - r_, k[3] + r_, k[4] - r_, k[5] + r_]
+            KAESTEN.setdefault(nm, []).append([k, dicke, teil.name])
+        innen = tbm.copy(w)
+        try:
+            tbm.booleanOperation(innen, tbm.copy(KERN_TIEF[nm]), INTER)
+            ab(nm, innen)
+        except Exception:
+            pass
+        FREI_LOG.append((nm, teil.name, "Fenster-Kasten"))
+        return
     if not durch:
         try:
             tbm.booleanOperation(w, tbm.copy(KERN[nm]), INTER)
@@ -193,7 +348,9 @@ ab("Schale_Wange_R", tbm.createCylinderOrCone(P(ZW[0], _yb - 0.5, ZW[1]), (BS["r
 ab("Schale_Wange_R", tbm.createCylinderOrCone(P(J2[0], Y_DR[1], J2[1]), 9.0 * MM, P(J2[0], _aj[1] + 0.2, J2[1]), 9.0 * MM))
 teil_frei("Schale_Wange_R", _b(_bau, "Riemen_3M_318_15"), 0.5)
 # Fuss: hinten unter z 126 offen (dort liegt die Kerbenfüllung des Rückens davor), Boden frei
-ab("Schale_Fuss", quader(-60, -30, -50, 50, Z_TELLER - 1, 126.0))
+# 14.12.2026: Kante der Öffnung 45° schräg statt senkrecht (x = -30 war im Druck, Aufbau +x, eine waagrechte Decke über
+# den Seitenwänden: Bambu «floating regions»). Oben bei z 126 wie bisher x -30, nach unten weiter nach vorn.
+ab("Schale_Fuss", prisma_xz([(-60, Z_TELLER - 1), (-30 + 126.0 - (Z_TELLER - 1), Z_TELLER - 1), (-30, 126.0), (-60, 126.0)], -50, 50))
 teil_frei("Schale_Fuss", _b(NAME_GERUEST, "Boden"), 0.4)
 teil_frei("Schale_Fuss", _b(NAME_GERUEST, "Zentrierring_D65"), 0.4)
 # Rücken: Riemenschutz-Leiste, 5M-Ritzel und -Riemen (läuft), Boden, Motor, Bremse frei
@@ -203,6 +360,8 @@ teil_frei("Schale_Ruecken", _b(_bau, "Riemen_5M_410_25"), 1.5)
 teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Boden"), 0.4)
 teil_frei("Schale_Ruecken", _b(_bau, "Motor_J2_60"), 3.0)              # Gutachten R1 W7: 3 mm Luft um den warmen Motor
 teil_frei("Schale_Ruecken", _b(_bau, "Bremse_Annahme_D40x30"), 3.0)
+kaesten_schneiden("Schale_Fuss")
+kaesten_schneiden("Schale_Ruecken")
 # 05.12. (Prüfung Motorweg +1 .. -2): Bremse in allen Lagen 0,5 mm frei von der Wangenschale L
 for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
     _k = dick(_b(_bau, "Bremse_Annahme_D40x30"), 0.5)
@@ -212,9 +371,10 @@ for _dp in (-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0):
     ab("Schale_Wange_L", _k)
 
 # Fugen zwischen den Schalen (0,3 mm): Säulenschalen enden an der Wange, Fuss endet vor dem Rücken
-for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", r_env)):
-    for s_ in ("R", "L"):
-        ab(nm, dick(V6["Wange_Schale_" + s_], 0.3))
+for nm, env in (("Schale_Fuss", env_f), ("Schale_Ruecken", env_r)):
+    # 14.12.2026: Fuge als Ebene |y| = Y_W - 0,3 statt dick(Wange) (6 verschobene Kopien gaben schräge Splitter am Rand)
+    for sgn in (1, -1):
+        ab(nm, quader(-400, X_W + 0.3, sgn * (Y_W - 0.3), sgn * 200, Z_TELLER - 20, 400))
 ab("Schale_Fuss", quader(-60, -39.7, -50, 50, 120.0, 200))
 
 # ---------------------------------------------------------------- Magnet-Zapfen (Ø 10) mit Tasche Ø 6,2 x 3,2 am Ende
@@ -230,6 +390,7 @@ def zapfen(nm, env, p0, p1, r, tasche_bis):
     tbm.booleanOperation(versuch, z, UNION)
     tbm.booleanOperation(versuch, zyl(p0, tasche_bis, MAG_R), DIFF)
     SCHALEN[nm] = versuch
+    _stufe(nm, "zapfen")
 
 
 SP = 0.4                                                   # Luft Schale - Gerüst
@@ -242,7 +403,7 @@ for x, y in MAG_FUSS:
     zapfen("Schale_Fuss", env_f, (x, y, z0), (x, y, 140.0), 5.0, (x, y, z0 + MAG_T))
 for x, y in MAG_RUECKEN_BODEN:
     z0 = Z_BODEN[1] + SP
-    zapfen("Schale_Ruecken", r_env, (x, y, z0), (x, y, 127.0), 5.0, (x, y, z0 + MAG_T))
+    zapfen("Schale_Ruecken", env_r, (x, y, z0), (x, y, 127.0), 5.0, (x, y, z0 + MAG_T))
 for x, y in MAG_JOCH:                                      # Schalenmagnet ragt 1,4 mm in die Jochtasche (zentriert)
     z0 = JOCH[3] + SP
     zapfen("Schale_Ruecken", env_r, (x, y, z0), (x, y, 200.0), 5.0, (x, y, z0 + 1.6))
@@ -252,7 +413,9 @@ _zo = 127.0 + (118.0 - 127.0) * (_mx - 30.0) / 25.0
 zapfen("Schale_Fuss", env_f, (_mx, 0.0, _zo - 2.2 - MAG_T), (_mx, 0.0, 140.0), 4.2, (_mx, 0.0, _zo - 2.2))
 # die Zapfen dürfen nichts berühren (Werkzeug-Freischnitte nochmals)
 teil_frei("Schale_Ruecken", _b(NAME_GERUEST, "Querjoch"), 0.4)
-ab("Schale_Ruecken", dick(SCHALEN["Schale_Fuss"], 0.3))
+# 14.12.2026: Fuge zum Fuss als Kasten (Umriss-Kasten des Fusses + 0,3) statt dick(Fuss): ebene Kante, keine Splitter
+_fb = SCHALEN["Schale_Fuss"].boundingBox
+ab("Schale_Ruecken", quader(_fb.minPoint.x / MM - 0.3, 200, -200, 200, Z_TELLER - 20, _fb.maxPoint.z / MM + 0.3))
 
 # Sichtprüfung: was die Freischnitte von der äusseren 0,3-mm-Haut wegnehmen, wäre von aussen ein Loch
 SICHT = {}

@@ -23,6 +23,7 @@ L_STAB = 5.0      # ... und mindestens so lang (mm)
 D_MIN = 1.2       # Mindestwanddicke (mm), 3 Perimeter 0,4-mm-Düse
 V_DUENN = 3.0     # dünne Stelle erst ab diesem Volumen (mm³) melden (Kanten-Rauschen der Voxel)
 UEB_WINKEL = 30.0
+KEIL_MAX = 25.0   # dünne Wand nur, wenn Vorder- und Rückfläche weniger als so viel Grad gegeneinander geneigt sind
 SPALT_MIN = 1.5
 
 
@@ -158,8 +159,13 @@ def wanddicke(V, F, raster=2.0):
         tt = (e2[None] * qv).sum(-1) * inv
         hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 1e-4)
         tt = np.where(hit, tt, np.inf)
-        dick[s:s + 400] = tt.min(1)
-    # Punkte zu nah an einer Kante (Strahl streift die Nachbarfläche) ausfiltern: Dicke < 0,05 mm ist Kantenstreifen
+        j = tt.argmin(1)
+        tmin = tt[np.arange(len(j)), j]
+        # 14.12.2026: nur echte dünne Wände zählen = Gegenfläche fast parallel (Keilwinkel < KEIL_MAX). An einer schrägen
+        # Kante (z. B. 2-mm-Wand endet unter 45° an einem offenen Rand) trifft der Strahl die Nachbarfläche nach wenigen
+        # Zehnteln, obwohl die Wand 2 mm dick ist: das war ein Messfehler (Fehlalarme an allen offenen Rändern).
+        cosw = (NN[s:s + 400] * n[j]).sum(-1)              # Gegenwand-Normale zeigt nach aussen: parallel -> -1
+        dick[s:s + 400] = np.where(cosw < -math.cos(math.radians(KEIL_MAX)), tmin, np.inf)
     return P, dick, W
 
 
