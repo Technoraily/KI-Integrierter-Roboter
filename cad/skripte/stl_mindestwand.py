@@ -1,4 +1,5 @@
-"""Mindestwandstärke auf einem STL erzwingen (14.12.2026).
+"""Mindestwandstärke auf einem STL erzwingen (14.12.2026). VERSUCH, NICHT FREIGEGEBEN: an Rücken/Fuss blieben nach
+Vereinfachen neue dünne Stellen und Fetzen; Weg «saubere Fenster im CAD» (Idee 1) bevorzugt.
 
 Verfahren (morphologisches Öffnen, verbreitet in DfAM-Werkzeugen): Netz in Voxel (H mm) umwandeln, mit einer Kugel
 D_MIN öffnen (= überall dort Material behalten, wo eine Kugel D_MIN hineinpasst; dünnere Lippen, Keile, Splitter fallen
@@ -7,7 +8,7 @@ weg, scharfe Aussenkanten werden mit D_MIN/2 verrundet), grösstes Teil behalten
 Wofür: Schalen der Säule J2. Freischnitte für Teile, die planmässig durch die V6-Hülle ragen (Motor, Bremse, Riemen,
 Ritzel, Boden), streifen die 2-mm-Wand und lassen Keile bis 0,05 mm (JLC3DP: «thin walls», Bambu: offene Wände).
 
-Aufruf:  python stl_mindestwand.py EIN.stl AUS.stl [D_MIN=1.25] [H=0.15]
+Aufruf:  python stl_mindestwand.py EIN.stl AUS.stl [D_MIN=1.25] [H=0.15] [RASTER=0.4]
 Danach immer: python druckpruefung.py AUS.stl --png <ordner>
 """
 import sys, math
@@ -39,6 +40,34 @@ def mindestwand(V, F, d_min=1.25, h=0.15):
     return verts, faces[:, ::-1], vor, nach, n
 
 
+def vereinfachen(V, F, g=0.4):
+    """Punkte im g-Raster zusammenfassen (Mittelwert, ebene Flächen bleiben eben), entartete Dreiecke weg."""
+    k = np.floor(V / g).astype(np.int64)
+    _, inv, cnt = np.unique(k, axis=0, return_inverse=True, return_counts=True)
+    inv = inv.ravel()
+    Vn = np.zeros((cnt.size, 3))
+    np.add.at(Vn, inv, V)
+    Vn /= cnt[:, None]
+    Fn = inv[F]
+    ok = (Fn[:, 0] != Fn[:, 1]) & (Fn[:, 1] != Fn[:, 2]) & (Fn[:, 0] != Fn[:, 2])
+    Fn = Fn[ok]
+    s = np.sort(Fn, axis=1)                     # doppelte (gegenläufige) Dreiecke entfernen
+    _, idx, c = np.unique(s, axis=0, return_index=True, return_counts=True)
+    Fn = Fn[np.sort(idx[c == 1])]
+    # nur das grösste zusammenhängende Netz behalten (Zusammenfassen kann kleine Fetzen abtrennen)
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    e = np.concatenate([Fn[:, [0, 1]], Fn[:, [1, 2]], Fn[:, [2, 0]]])
+    nv = len(Vn)
+    _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(nv, nv)), directed=False)
+    fl = lab[Fn[:, 0]]
+    gross = np.bincount(fl).argmax()
+    weg = int((fl != gross).sum())
+    if weg:
+        print(f"  Vereinfachen: {weg} Dreiecke in abgetrennten Fetzen entfernt")
+    return Vn, Fn[fl == gross]
+
+
 def schreibe_stl(pfad, V, F):
     tri = V[F].astype(np.float32)
     n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
@@ -59,6 +88,9 @@ if __name__ == "__main__":
     V, F = dp.lade_stl(ein)
     z0 = V[:, 2].min()
     V2, F2, vor, nach, teile = mindestwand(V, F, d_min, h)
+    g = float(sys.argv[5]) if len(sys.argv) > 5 else 0.4
+    if g > 0:
+        V2, F2 = vereinfachen(V2, F2, g)
     # Bettseite wieder exakt auf z = 0 (Glättung lässt die Unterseite um < h/2 wandern)
     unten = V2[:, 2] < V2[:, 2].min() + 0.6 * h
     V2[unten, 2] = V2[:, 2].min()

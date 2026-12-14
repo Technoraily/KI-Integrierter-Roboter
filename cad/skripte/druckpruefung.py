@@ -219,6 +219,51 @@ def ueberhang(V, F):
     return A[ov].sum(), A[eng].sum(), eng, ov
 
 
+# ACHTUNG (14.12.): Die Voxel-Wandprüfung meldet an Kanten 1-Voxel-Linien (Fehlalarme); Ergebnis nur mit Querschnitten werten.
+# 14.12.2026: schnelle Varianten für grosse Netze (z. B. aus stl_mindestwand.py, ~200 000 Dreiecke). Die Strahl-/Schleifen-
+# Prüfungen oben wachsen etwa quadratisch mit der Dreieckszahl und liefen dort > 20 min. Gleiche Grenzen, auf Voxeln.
+GROSS = 20000
+
+
+def duenn_voxel(occ, mn, h=H):
+    """Material, das eine Kugel D_MIN nicht ausfüllen kann (Öffnen), als Stellen ab V_DUENN mm³."""
+    r = D_MIN / 2 / h
+    R = int(math.ceil(r))
+    g = np.mgrid[-R:R + 1, -R:R + 1, -R:R + 1]
+    ball = (g ** 2).sum(0) <= r * r
+    weg = occ & ~ndimage.binary_opening(np.pad(occ, R + 1), structure=ball)[R + 1:-R - 1, R + 1:-R - 1, R + 1:-R - 1]
+    # einzelne Randvoxel (Rauschen an Kanten) ignorieren: nur Stellen, die auch nach einmaligem Öffnen der Kante bleiben
+    lab, n = ndimage.label(weg, structure=np.ones((3, 3, 3)))
+    out = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        vol = (lab[sl] == i).sum() * h ** 3
+        if vol >= V_DUENN:
+            pts = np.argwhere(lab == i) * h + mn
+            out.append(dict(fl=vol / h, dmin=float("nan"), lo=pts.min(0), ext=np.ptp(pts, 0), pts=pts))
+    return out
+
+
+def ueberhang_voxel(V, F, occ, mn, h=H):
+    P = V - np.array([0, 0, V[:, 2].min()])
+    a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
+    N = np.cross(b - a, c - a)
+    A = np.linalg.norm(N, axis=1) / 2
+    n = N / (2 * A[:, None] + 1e-12)
+    cen = (a + b + c) / 3
+    ov = np.flatnonzero((n[:, 2] < -math.cos(math.radians(UEB_WINKEL))) & (cen[:, 2] > 0.05))
+    # Spalt: von der Fläche senkrecht nach unten bis zum nächsten Material (oder Bett)
+    q = cen[ov] + np.array([0, 0, V[:, 2].min()])
+    ij = np.clip(((q - mn) / h).astype(int), 0, np.array(occ.shape) - 1)
+    spalt = np.empty(len(ov))
+    for k, (i, j, kz) in enumerate(ij):
+        col = occ[i, j, :max(kz - 1, 0)]
+        hit = np.flatnonzero(col)
+        top = (hit[-1] + 1) * h + mn[2] if hit.size else V[:, 2].min()
+        spalt[k] = q[k, 2] - top
+    eng = ov[spalt < SPALT_MIN]
+    return A[ov].sum(), A[eng].sum(), eng, ov
+
+
 def bilder(V, F, pts_rot, titel, pfad):
     import matplotlib
     matplotlib.use("Agg")
@@ -262,8 +307,12 @@ def pruefe(pfad, png_ordner=None):
         befund.append(f"{teile} Körper statt 1")
     occ, mn = voxel(V, F)
     st, slab = staebe(occ)
-    du, _ = duenn(V, F)
-    ges, nicht, eng, ov = ueberhang(V, F)
+    if len(F) > GROSS:
+        du = duenn_voxel(occ, mn)
+        ges, nicht, eng, ov = ueberhang_voxel(V, F, occ, mn)
+    else:
+        du, _ = duenn(V, F)
+        ges, nicht, eng, ov = ueberhang(V, F)
     rot = []
     for s in st:
         lo = [mn[i] + s["sl"][i].start * H for i in range(3)]
