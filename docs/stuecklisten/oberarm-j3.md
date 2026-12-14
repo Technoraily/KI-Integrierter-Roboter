@@ -33,7 +33,7 @@ Standard 3 Wände, 4/4, 15 % Gyroid; nur die Platten (tragende Einsätze und Ach
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PLA schwarz | 200 | 3 | 4 / 4 | 15 % Gyroid | keine | Zahnfläche y +14 unten, **Elefantenfuss-Ausgleich 0,15 mm** (Zähne beginnen auf dem Bett) | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
 | 1.2 | Gelenkscheibe_J2_R | 1 | PLA schwarz | 110 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
-| 1.3 | Platte_R (Oberarm) | 1 | PETG schwarz | 80 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
+| 1.3 | Platte_R (Oberarm) | 1 | PETG weiss | 80 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
 | 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PLA schwarz | 62 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
 | 1.5 | Querjoch_Oberarm | 1 | PLA grau | 35 | 4 | 4 / 4 | 25 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
 | 1.6 | Kabelkern_J2 (**Kassette**: Kern, Zapfen, Flansch aussen, D-Bohrung) | 1 | PLA grau | 14 | 3 | 4 / 4 | 15 % Gyroid | keine | **Flansch aussen unten** (Tasche durchgehend, nur die Taschendecke ca. 8 mm als Brücke) | keine Einsätze; 3 × M3 × 12 von aussen in die Säulenplatte L |
@@ -105,6 +105,6 @@ Wie Säule: Lötkolben mit Einschmelzspitze (M3, M5), Inbus 1,5 / 2,5 / 3 / 4, K
 
 ## Was noch zu bestellen ist
 
-- **Sicher offen:** 688ZZ (2), Silberstahl Ø 8 (133), D-Welle Ø 8 (124), Klemmscheiben (2 + 2), Anlaufscheibe, Ritzel 5M Z18, Riemen GT2 326, 3M 318, 5M 410 × 25, O-Ringe, M5-Einschmelzmuttern (2), M3 × 20 Zylinderkopf (8), M3 × 20 Sechskant (2), Gewindestift M3 × 8 mit Mutter, Blechschrauben 2,2 × 6,5 (3), M3 × 12 (3), Passscheiben 8 × 12 × 0,1/0,2 (je 2), O-Ringe 5 × 2 (4 + 2), PETG schwarz ca. 130 g (Platte R, Z80, Motorkeile).
+- **Sicher offen:** 688ZZ (2), Silberstahl Ø 8 (133), D-Welle Ø 8 (124), Klemmscheiben (2 + 2), Anlaufscheibe, Ritzel 5M Z18, Riemen GT2 326, 3M 318, 5M 410 × 25, O-Ringe, M5-Einschmelzmuttern (2), M3 × 20 Zylinderkopf (8), M3 × 20 Sechskant (2), Gewindestift M3 × 8 mit Mutter, Blechschrauben 2,2 × 6,5 (3), M3 × 12 (3), Passscheiben 8 × 12 × 0,1/0,2 (je 2), O-Ringe 5 × 2 (4 + 2), PETG weiss ca. 130 g (Platte R, Z80, Motorkeile; vorhanden, 14.12.).
 - **Am besten zusammen mit der Säule bestellen** (gleiche Teile doppelt): Riemen, Ritzel, 688ZZ, Achsen, Klemmscheiben.
 - **Erst nach dem Gutachten bestellen.** **Klären (Bestand):** 608ZZ (4), M3-Einsätze (24), M3 × 10 (17), M5 × 16 (2), M2 × 12 mit Mutter (2), KW11, Motor 17CS04A, Ritzel GT2 Z20, Kabelbinder.
