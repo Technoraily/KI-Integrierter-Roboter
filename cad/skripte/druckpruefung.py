@@ -20,6 +20,7 @@ Prüft je Datei in der Drucklage (wie sie im STL liegt, oder mit --lage):
                     Dreieck-Neigung allein nicht erkannt.)
   7. Bilder:        6 Ansichten + 2 schräge als PNG, Befunde rot markiert -> ansehen, nicht nur Zahlen lesen
 
+Selbsttest der Flächenprüfung: python test_flachflaechen.py (nach jeder Änderung hier, muss «ALLE TESTS OK» melden)
 Aufruf:  python druckpruefung.py DATEI.stl [DATEI2.stl ...] [--png ORDNER] [--hinlegen] [--stuetzen]
          --stuetzen: Teil wird mit Stützen gedruckt (Inseln dann nur Hinweis)
          --hinlegen schreibt DATEI_liegend.stl, auf die grösste ebene Aussenfläche gedreht (Original bleibt)
