@@ -9,13 +9,19 @@ Prüft je Datei in der Drucklage (wie sie im STL liegt, oder mit --lage):
   3. Wanddicke:     Material dünner als D_MIN (Kugel-Öffnung auf Voxeln)
   4. Überhang:      Flächen flacher als 30° nach unten, die nicht auf dem Bett liegen; davon «nicht stützbar»,
                     wenn darunter weniger als 1,5 mm Platz ist (Bambu: «Überhänge, die nicht gestützt werden konnten»)
-  5. Bilder:        6 Ansichten + 2 schräge als PNG, Befunde rot markiert -> ansehen, nicht nur Zahlen lesen
+  5. Grossflächen:  jede grosse Fläche (>= 20 cm²) muss ganz eben sein, nicht leicht schräg/gewölbt/facettiert
+                    (Regel 15.12.2026: Aussenfläche ist Druckfläche, spart Stützen und Filament). Zusätzlich Hinweis,
+                    wenn das Teil nicht auf seiner grössten ebenen Aussenfläche liegt; --hinlegen dreht es darauf.
+  6. Bilder:        6 Ansichten + 2 schräge als PNG, Befunde rot markiert -> ansehen, nicht nur Zahlen lesen
 
-Aufruf:  python druckpruefung.py DATEI.stl [DATEI2.stl ...] [--png ORDNER]
+Aufruf:  python druckpruefung.py DATEI.stl [DATEI2.stl ...] [--png ORDNER] [--hinlegen]
+         --hinlegen schreibt DATEI_liegend.stl, auf die grösste ebene Aussenfläche gedreht (Original bleibt)
 """
 import sys, os, math
 import numpy as np
 from scipy import ndimage
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 H = 0.25          # Voxel in mm
 A_STAB = 12.0     # Insel im Querschnitt kleiner als das (mm²) = stabartig (2-mm-Wand im Querschnitt ist ein langer Streifen)
@@ -25,6 +31,13 @@ V_DUENN = 3.0     # dünne Stelle erst ab diesem Volumen (mm³) melden (Kanten-R
 UEB_WINKEL = 30.0
 KEIL_MAX = 25.0   # dünne Wand nur, wenn Vorder- und Rückfläche weniger als so viel Grad gegeneinander geneigt sind
 SPALT_MIN = 1.5
+# Grossflächen (15.12.2026): Wangen J2 hatten eine Aussenseite aus Facetten 2..5,4° schräg (4 mm Höhenunterschied),
+# konnten nicht darauf gedruckt werden -> viele Stützen/Filament. Jede grosse Aussenfläche muss EINE ebene Fläche sein.
+FL_MIN = 2000.0   # mm²: ab dieser Grösse gilt eine Fläche als «gross»
+NACHBAR = 6.0     # Grad: Nachbardreiecke mit weniger Knick gehören zur gleichen Fläche
+SAAT = 15.0       # Grad: so weit darf ein Dreieck von der Hauptrichtung abweichen und noch zur Fläche zählen
+EBEN_W = 0.3      # Grad: innerhalb davon gilt ein Dreieck als eben (Rundung im STL)
+REST_MAX = 0.10   # Anteil schräger Dreiecke (Rundungsübergänge am Rand), der noch ok ist (mindestens 5 cm²)
 
 
 def lade_stl(pfad):
@@ -270,6 +283,92 @@ def ueberhang_voxel(V, F, occ, mn, h=H):
     return A[ov].sum(), A[eng].sum(), eng, ov
 
 
+def grossflaechen(V, F):
+    """Grosse, zusammenhängende Flächen (Nachbarknick < NACHBAR, Abweichung < SAAT) mit Hauptrichtung und ebenem Anteil."""
+    a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    N = np.cross(b - a, c - a)
+    A = np.linalg.norm(N, axis=1) / 2
+    n = N / (2 * A[:, None] + 1e-12)
+    E = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], axis=1)
+    t = np.tile(np.arange(len(F)), 3)
+    _, inv = np.unique(E, axis=0, return_inverse=True)
+    inv = inv.ravel()
+    o = np.argsort(inv, kind="stable")
+    gl = np.flatnonzero(inv[o][1:] == inv[o][:-1])
+    i, j = t[o[gl]], t[o[gl + 1]]
+    ok = (n[i] * n[j]).sum(1) > math.cos(math.radians(NACHBAR))
+    _, lab = connected_components(coo_matrix((np.ones(ok.sum()), (i[ok], j[ok])), shape=(len(F), len(F))), directed=False)
+    out = []
+    for r in np.flatnonzero(np.bincount(lab, A) >= FL_MIN):
+        idx = np.flatnonzero(lab == r)
+        nn = n[idx]
+        # Hauptrichtung = grösste Gruppe gleicher Normale (nicht Mittelwert: sonst gilt eine Facettenfläche als «schräg eben»)
+        best, d = -1.0, nn[0]
+        for q in idx[np.argsort(-A[idx])[:30]]:
+            fl = A[idx][(nn @ n[q]) > math.cos(math.radians(EBEN_W))].sum()
+            if fl > best:
+                best, d = fl, n[q]
+        w = np.degrees(np.arccos(np.clip(nn @ d, -1, 1)))
+        teil = w < SAAT
+        fl = A[idx][teil].sum()
+        if fl < FL_MIN:
+            continue
+        pv = np.unique(F[idx[teil]].ravel())
+        h = V[pv] @ d
+        out.append(dict(n=d, fl=fl, eben=A[idx][teil & (w < EBEN_W)].sum(), wmax=float(w[teil].max()), dh=float(np.ptp(h)),
+                        lo=V[pv].min(0), ext=np.ptp(V[pv], 0), schraeg=idx[teil & (w >= EBEN_W)],
+                        aussen=float(h.max()) >= float((V @ d).max()) - 0.05))
+    return out
+
+
+def flach_pruefen(V, F):
+    """Befunde (nicht ebene grosse Aussenflächen), Hinweise (Drucklage), rote Punkte, beste Auflagefläche."""
+    bef, hin = [], []
+    fs = grossflaechen(V, F)
+    sch = []
+    for f in fs:
+        schraeg = f["fl"] - f["eben"]
+        if f["aussen"] and schraeg > max(500.0, REST_MAX * f["fl"]):
+            bef.append("Grossfläche nicht eben: %.0f cm², davon %.0f cm² schräg bis %.1f°, Höhenunterschied %.1f mm "
+                       "(Normale %+.2f %+.2f %+.2f, bei x %.0f y %.0f z %.0f, %s mm) -> im CAD als EINE ebene Fläche bauen"
+                       % (f["fl"] / 100, schraeg / 100, f["wmax"], f["dh"], *f["n"], *f["lo"], "x".join("%.0f" % e for e in f["ext"])))
+            sch.append(f["schraeg"])
+    a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    N = np.cross(b - a, c - a)
+    A = np.linalg.norm(N, axis=1) / 2
+    zmin = V[:, 2].min()
+    auf = (N[:, 2] / (2 * A + 1e-12) < -math.cos(math.radians(EBEN_W))) & (np.maximum(np.maximum(a[:, 2], b[:, 2]), c[:, 2]) < zmin + 0.05)
+    a_bett = A[auf].sum()
+    kand = [f for f in fs if f["aussen"] and f["eben"] >= 0.9 * f["fl"]]
+    g = max(kand, key=lambda f: f["eben"]) if kand else None
+    if g is not None and g["eben"] > 2 * a_bett:
+        hin.append("liegt nicht auf der grössten ebenen Aussenfläche (%.0f cm², Normale %+.2f %+.2f %+.2f; jetzt auf dem Bett "
+                   "%.0f cm²) -> prüfen, ob Absicht; sonst --hinlegen oder im Slicer «Auf Fläche legen»" % (g["eben"] / 100, *g["n"], a_bett / 100))
+    rot = (V[F[np.concatenate(sch)]].mean(1)) if sch else np.zeros((0, 3))
+    return bef, hin, rot, g
+
+
+def hinlegen(V, F, d, pfad):
+    """Teil so drehen, dass die Aussenfläche mit Normale d nach unten (-z) zeigt, auf z = 0 setzen, als STL schreiben."""
+    z = np.array([0.0, 0.0, -1.0])
+    v = np.cross(d, z)
+    s, c = np.linalg.norm(v), float(d @ z)
+    if s < 1e-9:
+        R = np.eye(3) if c > 0 else np.diag([1.0, -1.0, -1.0])
+    else:
+        K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+        R = np.eye(3) + K + K @ K * ((1 - c) / s ** 2)
+    W = V @ R.T
+    W -= np.array([(W[:, 0].min() + W[:, 0].max()) / 2, (W[:, 1].min() + W[:, 1].max()) / 2, W[:, 2].min()])
+    T = W[F]
+    nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    nrm /= np.linalg.norm(nrm, axis=1)[:, None] + 1e-12
+    rec = np.zeros(len(F), dtype=np.dtype([("n", "<3f4"), ("v", "<9f4"), ("a", "<u2")]))
+    rec["n"], rec["v"] = nrm, T.reshape(-1, 9)
+    with open(pfad, "wb") as f:
+        f.write(b"druckpruefung --hinlegen".ljust(80, b" ") + len(F).to_bytes(4, "little") + rec.tobytes())
+
+
 def bilder(V, F, pts_rot, titel, pfad):
     import matplotlib
     matplotlib.use("Agg")
@@ -304,7 +403,7 @@ def bilder(V, F, pts_rot, titel, pfad):
     plt.close(fig)
 
 
-def pruefe(pfad, png_ordner=None):
+def pruefe(pfad, png_ordner=None, liegend=False):
     V, F = lade_stl(pfad)
     nm = os.path.basename(pfad)
     befund = []
@@ -331,13 +430,20 @@ def pruefe(pfad, png_ordner=None):
     if nicht > 20:
         befund.append("Überhang nicht stützbar (Spalt < %.1f mm): %.0f mm²" % (SPALT_MIN, nicht))
         rot.append(((V[F[eng, 0]] + V[F[eng, 1]] + V[F[eng, 2]]) / 3))
+    fb, hin, fr, g = flach_pruefen(V, F)
+    befund += fb
+    rot.append(fr)
+    if liegend and g is not None and hin:   # nur wenn es nicht schon auf der grössten ebenen Fläche liegt
+        ziel = pfad[:-4] + "_liegend.stl"
+        hinlegen(V, F, g["n"], ziel)
+        hin.append("gedreht gespeichert: " + os.path.basename(ziel) + " (diese Datei erneut prüfen)")
     rot = np.vstack(rot) if rot else np.zeros((0, 3))
     kopf = f"{nm}: {len(F)} Dreiecke, {teile} Körper, Masse {np.ptp(V[:, 0]):.0f}x{np.ptp(V[:, 1]):.0f}x{np.ptp(V[:, 2]):.0f} mm, " \
            f"Stützfläche {ges / 100:.0f} cm²"
     if png_ordner:
         os.makedirs(png_ordner, exist_ok=True)
         bilder(V, F, rot, kopf + ("  |  BEFUNDE ROT" if befund else "  |  OK"), os.path.join(png_ordner, nm.replace(".stl", "_pruefung.png")))
-    return kopf, befund
+    return kopf, befund, hin
 
 
 if __name__ == "__main__":
@@ -345,12 +451,17 @@ if __name__ == "__main__":
     png = None
     if "--png" in args:
         i = args.index("--png"); png = args[i + 1]; del args[i:i + 2]
+    liegend = "--hinlegen" in args
+    if liegend:
+        args.remove("--hinlegen")
     alle_ok = True
     for p in args:
-        kopf, bef = pruefe(p, png)
+        kopf, bef, hin = pruefe(p, png, liegend)
         print(kopf)
         for b in bef:
             print("   FEHLER:", b)
+        for h in hin:
+            print("   HINWEIS:", h)
         print("   ->", "OK" if not bef else f"{len(bef)} Befund(e)")
         alle_ok &= not bef
     sys.exit(0 if alle_ok else 1)
