@@ -15,7 +15,16 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 10. Dezember 2026
+## Stand: 15. Dezember 2026
+
+**Säule J2: Rücken und Fuss neu gebaut, druckbar (Gutachten Runde 2: 8/10).** Die beiden Abdeckungen hinter und unter der Schulter wurden von Grund auf neu konstruiert, diesmal zuerst von der Drucklage her: Der Fuss liegt mit seiner ganz ebenen Oberseite auf dem Bett, der Rücken wächst als offenes Profil auf der Seite gerade nach oben – beide ohne Stützen. Riemenschutz, Boden und Rinnendeckel sind angepasst, das Bambu-Projekt ist nachgeführt.
+
+- **Regel «grosse Aussenflächen ganz eben»** für alle Druckteile: Die Druckprüfung findet jetzt schräge, geknickte oder gewölbte Flächen (ab ca. 0,3°) und meldet, wenn ein Teil nicht auf seiner grössten ebenen Fläche liegt. Ein Selbsttest (`cad/skripte/test_flachflaechen.py`) beweist das mit Testplatten und den bereits gedruckten Wangen als Negativbeispiel.
+- **Schichtprüfung:** Die Druckprüfung rechnet jetzt Schicht für Schicht wie der Drucker und findet Stellen, die in der Luft beginnen, sowie frei hängende Kragarme und Brücken.
+
+![Säule J2 von hinten: der Rücken (rot) deckt Motor und Riemen ab und hält mit drei Magneten](cad/renders/saeule_j2_ruecken.png)
+
+### Stand: 10. Dezember 2026
 
 **Oberarm J3: Gerüst fertig zum Drucken (Gutachten nach 3 Runden 8/10).** Die STL liegen in Drucklage bereit, mit Stückliste und Druckeinstellungen.
 
@@ -134,7 +143,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Toleranztest und Standardteile (Endschalter-Halter, Kabelhalter, Not-Aus-Gehäuse) | CAD fertig, STL exportiert – drucken, Passungen messen |
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
-| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring); Oberarm J3: Gerüst mit Kabel-Uhrfeder und Endschaltern fertig, Gutachten 8/10, STL + Stückliste + Druckeinstellungen (10.12.); zuerst Testteil Uhrfeder; Schale und Bauanleitung folgen |
+| 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar, Boden wartet auf Schleifring), Rücken und Fuss neu und druckbar (15.12., Gutachten 8/10); Oberarm J3: Gerüst mit Kabel-Uhrfeder und Endschaltern fertig, Gutachten 8/10, STL + Stückliste + Druckeinstellungen (10.12.); zuerst Testteil Uhrfeder; Schale und Bauanleitung folgen |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
