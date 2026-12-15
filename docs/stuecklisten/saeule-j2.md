@@ -1,6 +1,6 @@
 # Vollständige Stückliste: Säule J2 (Schulter V6)
 
-Stand 10.12.2026 (Gutachten R2–R4 Säule; Kassette J2 nach Gutachten Oberarm R2/R3), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete) und `saeule_j2_schalen.py` (Schalen). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
+Stand 15.12.2026 (Rücken und Fuss neu gebaut, Boden angepasst; vorher 10.12.: Gutachten R2–R4 Säule, Kassette J2 nach Gutachten Oberarm R2/R3), passend zum CAD `cad/skripte/saeule_j2.py` (Gerüst, Räder, Kabelweg, Magnete), `saeule_j2_schalen.py` (Wangenschalen) und `saeule_j2_ruecken_fuss.py` (Rücken und Fuss, neu 15.12.). Beschreibung und Montage: [saeule-j2.md](../saeule-j2.md). Gutachten: siehe `docs/reviews/`. Die Stückzahlen sind gegen das Skript gezählt (Listen `FUESSE`, `MAG_WANGE`, `MAG_FUSS`, `MAG_RUECKEN_BODEN`, `MAG_JOCH`, `KW_LA`, `M5_SAEULE`, Einsatzlöcher).
 
 **Nicht in dieser Liste** (kommen mit dem Oberarm, `stuecklisten/oberarm-j3.md`): Scheibe 5M Z72 mit Armlagern und Kabeldose, Seitenscheiben des Oberarms, Bogennut für den Parkanschlag, Kabelkern J2 (Kassette) mit 3 × M3 × 12 und Klemmscheibe. **Neu hier (10.12.):** Endschalter J2 an der Platte L (Pos. 3.12, 4.5) und Kabelbinder neben dem Loch der Kassette (3.13).
 
@@ -32,17 +32,17 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 | 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Aussenseite unten (Ring oben) | – |
 | 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG weiss | 3 (alle) | 3 | 4 / 4 | 15 % Gyroid | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
 | 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 15 % Gyroid | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
-| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; **neu 13.12.: Kabelloch Ø 30 mit Fase statt Uhrfeder-Dose, druckbar**, STL im Hauptordner) | 1 | PETG weiss | 50 | 3 | 4 / 4 | 15 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 6 Magnete |
+| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; 13.12.: Kabelloch Ø 30; **neu 15.12.: hinten bis x −100,8, vorne bis 51,25, Mitte |y| 27,5, Magnete verlegt, Rastrille 0,35 × 1,8**) | 1 | PETG weiss | 55 | 4 | 4 / 4 | 25 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 4 Magnete (Fuss 3, Rücken 1) |
 | 1.8 | Zentrierring_D65 | 1 | PLA grau | 5 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | einkleben |
 | 1.9 | Querjoch | 1 | PLA grau | 6 | 4 | 4 / 4 | 25 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
-| 1.10 | Riemenschutz | 1 | PLA grau | 17 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 1 Magnet |
+| 1.10 | Riemenschutz (**neu 15.12.**: Strebe 3 mm nach hinten, auf der ebenen Fuss-Oberseite; alten nicht mehr verwenden) | 1 | PLA grau | 17 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 1 Magnet |
 | 1.11 | ~~Uhrfeder_Kern_Basis~~ **nicht drucken** (alte Idee; die Uhrfeder J2 ist jetzt die Kern-Kassette im Oberarm, `stuecklisten/oberarm-j3.md`) | 0 | – | – | – | – | – | – | – | – |
-| 1.12 | Deckel_Rinne_Boden | 1 | PLA grau | 2 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
+| 1.12 | Deckel_Rinne_Boden (**neu 15.12.**: Schürzen 1,6, Nase 0,3 × 1,4 passend zur neuen Rille) | 1 | PLA grau | 2 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
 | 1.13 | Kabelkanal_Wange | 1 | PLA grau | 6 | 3 | 4 / 4 | 15 % Gyroid | keine | geschlossene Seite unten | – |
 | 1.14 | Deckel_Kabelkanal_Wange | 1 | PLA grau | 3 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |
 | 1.15 | Schale_Wange_R / _L | je 1 | PLA weiss | 70 | 3 | 4 / 4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Innenseite unten | je 4 Magnete |
-| 1.16 | Schale_Fuss | 1 | PLA weiss | 32 | 3 | 4 / 4 | 15 % Gyroid | **innen**, Baum, nur auf Druckbett | offene Rückseite unten | 5 Magnete |
-| 1.17 | Schale_Ruecken | 1 | PLA weiss | 35 | 3 | 4 / 4 | 15 % Gyroid | wenig, Baum, nur auf Druckbett | auf der Seite | 4 Magnete |
+| 1.16 | Schale_Fuss (**neu 15.12.**: Seiten und Oberseite eben, vorne 45°-Fase) | 1 | PLA weiss | 33 | 3 | 4 / 4 | 15 % Gyroid | **keine** | flach auf der Oberseite (26 mm hoch), kein Brim | 4 Magnete (3 Boden, 1 Riemenschutz) |
+| 1.17 | Schale_Ruecken (**neu 15.12.**: Seiten offen, Fase oben, Bodenleiste hinten) | 1 | PLA weiss | 41 | 3 | 4 / 4 | 15 % Gyroid | **keine** | auf der Seite (−y unten, 69 mm hoch), **Brim 5 mm** | 3 Magnete (2 Querjoch, 1 Bodenleiste) |
 | 1.18 | **Toleranzstreifen_PETG (Testteil, zuerst drucken)** | 1 | PETG weiss | 38 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 608, 688, Gleitbuchse, Welle Z (D) und 2 Einsätze probieren, beste Masse melden |
 
 Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 50 g Boden später**, **PLA grau/schwarz 85 g** (07.12.: Lagerschieber, Doppelrad, Bordscheibe, Hülsen von PETG auf PLA), **PLA weiss 210 g** (+ ca. 40 g Stützen).
@@ -85,7 +85,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |
 | 3.12 | M2 × 12, Zylinderkopf, mit Mutter M2 | je 2 | Endschalter J2 (KW11) an der Wand der Platte L, radial von aussen, Mutter innen im Fenster | klären (Bestand?) |
 | 3.13 | Kabelbinder 2,5 × 100 | 1 (+2 Reserve) | Zugentlastung Bündel J2 an der Öse neben dem Schlitz (Platte L aussen) | klären |
-| 3.11 | Magnet Neodym 6 × 3 mm | **34** | Platten 8, Wangenschalen 8, Boden 6, Fuss-Schale 5, Riemenschutz 1, Querjoch 2, Rücken-Schale 4 | da (ca. 120 Stk.) |
+| 3.11 | Magnet Neodym 6 × 3 mm | **30** | Platten 8, Wangenschalen 8, Boden 4, Fuss-Schale 4, Riemenschutz 1, Querjoch 2, Rücken-Schale 3 (Stand 15.12.) | da (ca. 120 Stk.) |
 
 ## 4 Antrieb und Elektrik
 

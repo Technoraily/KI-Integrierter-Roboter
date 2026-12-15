@@ -288,12 +288,20 @@ _a = [(J2[0] + rr * math.cos(math.radians(W_BAND[0])), J2[1] + rr * math.sin(mat
 FUSS_RS = (33.0, 45.0, Z_BODEN[1], Z_BODEN[1] + 7.5)
 # 05.12.: unten nur eine kurze Strebe, die mit einem Magneten 6 x 3 auf der Oberseite des Säulenfusses sitzt (kein Bein auf
 # dem Boden): so lässt sich die Fuss-Schale zum Warten nach vorn abziehen. Oben verschraubt (M3 ins Querjoch).
-RS_AUF = (31.0, 41.0)        # Auflage auf dem Fuss (x von..bis); Magnet bei x 36 (Gegenmagnet unter der Haut neben der Kabeldose)
-_zf = lambda x: 127.0 + (118.0 - 127.0) * (x - 30.0) / 25.0               # Oberseite Säulenfuss V6 (Mitte), x 30..55
-tbm.booleanOperation(band, prisma_xz(_a + [(RS_AUF[0], _zf(RS_AUF[0]) + 0.3), (RS_AUF[1], _zf(RS_AUF[1]) + 0.3),
-                                           (RS_AUF[1], _zf(RS_AUF[1]) + 6.0)], -13.0, 13.0), UNION)   # 03.12. abends: so breit wie das Band (sonst hängt die Strebe im Druck 4 mm frei)
+# 15.12.2026: Fuss-Schale hat jetzt eine ganz ebene Oberseite (Druck flach darauf), Ebene durch (-40,5/130) und (30/127),
+# eben bis x 39,9, dann 45°-Fase (saeule_j2_ruecken_fuss.py). Strebe darum 3 mm nach hinten, ganz auf der Ebene.
+RS_AUF = (28.0, 38.0)        # Auflage auf dem Fuss (x von..bis); Magnet bei x 33 (Gegenmagnet unter der Haut)
+FUSS_OBEN = lambda x: 127.0 - 3.0 / 70.5 * (x - 30.0)                     # Oberseite Fuss-Schale (eben)
+_zf = FUSS_OBEN
+# 15.12.: Strebe überdeckt die letzten 4° des Bandes ganz (vorher berührte sie das Band nur an dessen Endfläche:
+# messerscharfe Kante, Druckprüfung «Splitter»). Umriss: Band innen bei W0 und W0+4°, Strebe, Band aussen bei W0.
+_pk = lambda w, rr: (J2[0] + rr * math.cos(math.radians(w)), J2[1] + rr * math.sin(math.radians(w)))
+tbm.booleanOperation(band, prisma_xz([_pk(W_BAND[0], R_BAND[0]), _pk(W_BAND[0] + 4.0, R_BAND[0] + 0.2),
+                                      (RS_AUF[1], _zf(RS_AUF[1]) + 6.0), (RS_AUF[1], _zf(RS_AUF[1]) + 0.3),
+                                      (RS_AUF[0], _zf(RS_AUF[0]) + 0.3), _pk(W_BAND[0], R_BAND[1])], -13.0, 13.0), UNION)
 _mx = (RS_AUF[0] + RS_AUF[1]) / 2
-tbm.booleanOperation(band, tbm.createCylinderOrCone(P(_mx, 0, _zf(_mx) - 1.0), 3.1 * MM, P(_mx, 0, _zf(_mx) + 3.5), 3.1 * MM), DIFF)   # Magnet
+# Magnet: Tasche liegt im Druck waagrecht -> Tropfen mit Spitze zur Druck-Oberseite (+y), wie die M3-Löcher (Gutachten R2 RS1)
+tbm.booleanOperation(band, tropfen_z(_mx, 0.0, _zf(_mx) - 1.0, _zf(_mx) + 3.5, 3.1, 1), DIFF)
 for (hx, z0, z1) in ((JOCH_M[0], JOCH[3], JOCH[3] + 3.0),):
     tbm.booleanOperation(band, tropfen_z(hx, 0.0, z0 - 1, z1, 1.7, 1), DIFF)                 # M3
     tbm.booleanOperation(band, tropfen_z(hx, 0.0, z1, z1 + 40, 3.3, 1), DIFF)                # Senkung für den Kopf
@@ -443,7 +451,12 @@ ablegen(G, "Kabelbuendel_Platzhalter", kab, "Riemen5M")
 # (13.12.: Uhrfeder-Kern und Kabelband-Platzhalter entfallen, Kabel verdrillt im Hohlzapfen)
 
 # Boden: Mittelteil |y| <= 24, hinten unter den Füssen breiter (nur oben 4 mm wegen der Schalenkerbe)
-kb = prisma_xy([(-95.0, -24.0), (55.0, -24.0), (55.0, 24.0), (-95.0, 24.0)], *Z_BODEN)
+# 15.12.2026 (Rücken/Fuss neu, saeule_j2_ruecken_fuss.py): hinten bis x -100,8 (Magnet für die Leiste des Rückens bei
+# x -94, Rückenwand innen bei z 104 auf x -101,3 -> 0,5 Luft), vorn bis x 51,25 (Fuss-Innenkeil 45°; M5-Loch (45, ±20)
+# behält 3,5 mm Rand)
+# 15.12.2026: Mittelteil |y| <= 27,5 statt 24 (24 kam von den Fasen der alten Schalen; die M5-Löcher (45, ±20) hatten
+# nur 1,25 mm Rand, Druckprüfung «Stab»). Fuss innen bei |y| 32,6, Rücken seitlich offen.
+kb = prisma_xy([(-100.8, -27.5), (51.25, -27.5), (51.25, 27.5), (-100.8, 27.5)], *Z_BODEN)
 tbm.booleanOperation(kb, prisma_xy([(-83.0, -(Y_PLATTE + 11.0)), (-41.0, -(Y_PLATTE + 11.0)),
                                     (-41.0, Y_PLATTE + 11.0), (-83.0, Y_PLATTE + 11.0)],
                                    Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)
@@ -509,7 +522,15 @@ Z_RW = KW_Z + KW_RI + 0.5               # Oberkante Rinnenwand 122
 _bb = _bahn_boden()
 for sd in (1, -1):
     tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * KW_RI, sd * RA), prisma_xy, Z_BODEN[1] - 0.5, Z_RW), UNION)
-    tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * (RA - 0.6), sd * (RA + 1)), prisma_xy, Z_RW - 3.0, Z_RW - 2.0), DIFF)   # Rastrille
+    # Rastrille (15.12.2026: 0,35 tief statt 0,6 -> Wand 1,25 statt 1,0; 1,6 hoch statt 1,0 -> die kleine Decke hat
+    # 1,8 mm Platz darunter; z Z_RW-3,4 .. -1,6). Deckelnase dazu 0,3 tief und 1,4 hoch (siehe Deckel).
+    tbm.booleanOperation(kb, _koerper(_streifen(_bb, sd * (RA - 0.35), sd * (RA + 1)), prisma_xy, Z_RW - 3.4, Z_RW - 1.6), DIFF)
+# 15.12.2026 (Druckprüfung: Splitter 3 mm³ am Rinnenende vor der Platte L): Rille auf den letzten 7 mm (y < -27) weglassen
+RILLE_ENDE = quader(-60.0, -33.0, -60.0, -27.0, Z_BODEN[1] - 0.5, Z_RW)
+for sd in (1, -1):
+    _w = _koerper(_streifen(_bb, sd * KW_RI, sd * RA), prisma_xy, Z_BODEN[1] - 0.5, Z_RW)
+    tbm.booleanOperation(_w, tbm.copy(RILLE_ENDE), adsk.fusion.BooleanTypes.IntersectionBooleanType)
+    tbm.booleanOperation(kb, _w, UNION)
 tbm.booleanOperation(kb, _koerper(_streifen(_bb, -RA, RA), prisma_xy, Z_BODEN[1] - 4.0, Z_BODEN[1]), UNION)    # Boden unter der Rinne
 tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 1), KW_LOCH_R * MM, P(0, 0, Z_RW + 3), KW_LOCH_R * MM), DIFF)   # Kabelloch Ø 30
 tbm.booleanOperation(kb, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1] - KW_FASE), KW_LOCH_R * MM, P(0, 0, Z_BODEN[1]),
@@ -529,10 +550,29 @@ tbm.booleanOperation(zr, tbm.createCylinderOrCone(P(0, 0, Z_TELLER - 7), ZR["r_i
 ablegen(G, "Zentrierring_D65", zr, "Anthrazit")
 
 # Deckel Bodenrinne: Platte 1,6 über den Wänden, Schürzen aussen mit Rastnase (0,5) in die Rille; an der Dose gekürzt
-dk = _koerper(_streifen(_bb, -(RA + 1.4), RA + 1.4), prisma_xy, Z_RW + 0.2, Z_RW + 1.8)
+# 15.12.2026 (Druckprüfung: Schürze 1,2 mm gemessen 0,8): Schürzen 1,6 dick (RA + 0,2 .. RA + 1,8)
+# Schürzen und Nasen nur auf dem Bahnstück mit Rille und ausserhalb r 21 (Loch r 19): aus einer gekürzten Bahn gebaut,
+# damit sie rechtwinklig enden (15.12.: schräg abgeschnittene Enden gaben Splitter in der Druckprüfung)
+_ok = [i for i, (x, y) in enumerate(_bb) if math.hypot(x, y) >= 21.0 and not (-60.0 <= x <= -33.0 and y < -27.0)]
+assert _ok == list(range(_ok[0], _ok[-1] + 1)), "Bahnstück des Deckels nicht zusammenhängend"
+_bd = _bb[_ok[0]:_ok[-1] + 1]
+_r1 = math.hypot(*_bd[0])          # das erste Stück der Bahn läuft gerade radial vom Loch weg: Anfang auf r 21,5 vorziehen
+_bd = [(_bd[0][0] * 21.5 / _r1, _bd[0][1] * 21.5 / _r1)] + _bd
+# Deckelplatte und Schürzen auf der ganzen Bahn bis zur Platte L (dort endet die Bahn genau in -y, Ende achsparallel);
+# am Loch beginnen sie gerade bei x = -23,5 (achsparallel; schräge Enden gaben in der Druckprüfung Splitter, 15.12.).
+# Die Nasen nur dort, wo der Boden eine Rille hat (_bd).
+_bp = [_bd[0]] + _bb[1:]
+dk = _koerper(_streifen(_bp, -(RA + 1.8), RA + 1.8), prisma_xy, Z_RW + 0.2, Z_RW + 1.8)
 for sd in (1, -1):
-    tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_xy, Z_RW - 3.0, Z_RW + 0.3), UNION)
-    tbm.booleanOperation(dk, _koerper(_streifen(_bb, sd * (RA - 0.4), sd * (RA + 0.3)), prisma_xy, Z_RW - 2.9, Z_RW - 2.1), UNION)
+    tbm.booleanOperation(dk, _koerper(_streifen(_bp, sd * (RA + 0.2), sd * (RA + 1.8)), prisma_xy, Z_RW - 3.2, Z_RW + 0.3), UNION)
+    # Rastnase 0,3 tief (Rille 0,35), 1,4 hoch (Rille 1,8 hoch, z Z_RW-3,4 .. -1,6; 0,2 Spiel oben/unten)
+    tbm.booleanOperation(dk, _koerper(_streifen(_bd, sd * (RA - 0.3), sd * (RA + 0.3)), prisma_xy, Z_RW - 3.2, Z_RW - 1.8), UNION)
+tbm.booleanOperation(dk, quader(-23.5, 10.0, -40.0, 20.0, Z_RW - 10, Z_RW + 10), DIFF)
+# Ecke aussen am Loch (höchster y-Punkt, 70°-Spitze, Druckprüfung «Splitter»): zu einem achsparallelen Klotz auffüllen,
+# nur nach aussen (die Innenseite der Schürze bleibt unverändert)
+_yt = max(v.y for v in [dk.boundingBox.maxPoint]) / MM
+_kl = quader(-27.2, -23.5, -0.5, _yt, Z_RW - 3.2, Z_RW + 1.8)   # endet, wo die Schürzen-Aussenseite y -0,5 erreicht
+tbm.booleanOperation(dk, _kl, UNION)
 tbm.booleanOperation(dk, tbm.createCylinderOrCone(P(0, 0, Z_BODEN[1]), 19.0 * MM, P(0, 0, Z_RW + 3), 19.0 * MM), DIFF)   # Deckel beginnt bei r 19 (über dem Loch bleibt das Bündel frei)
 ablegen(G, "Deckel_Rinne_Boden", dk, "Grau")
 
@@ -610,8 +650,10 @@ BODEN_K = kb
 MAG_R, MAG_T = 3.1, 3.2
 MAG_WANGE = {"R": [(-71.0, 194.0), (-29.0, 224.0), (31.0, 194.0), (1.0, 158.0)],
              "L": [(-71.0, 194.0), (-29.0, 224.0), (31.0, 194.0), (1.0, 158.0)]}   # (x, z) auf Plattenaussenseite
-MAG_FUSS = [(48.0, 0.0), (36.0, 16.0), (36.0, -16.0), (-36.0, 16.0)]                                    # (x, y) auf dem Boden
-MAG_RUECKEN_BODEN = [(-44.0, 0.0), (-40.0, 20.0)]
+# 15.12.2026 (Rücken/Fuss neu): Fuss 3 Magnete (48/0 entfällt: Boden vorne kürzer; -36/16 -> -34/16, sonst 0,6 mm Wand
+# zur Druckfläche), Rücken 1 Magnet unter seiner Bodenleiste hinten (die alten lagen genau in der Fuge Rücken/Fuss)
+MAG_FUSS = [(36.0, 16.0), (36.0, -16.0), (-34.0, 16.0)]                                                 # (x, y) auf dem Boden
+MAG_RUECKEN_BODEN = [(-94.0, 0.0)]
 MAG_JOCH = [(-80.5, 22.0), (-80.5, -22.0)]                       # (x, y) auf dem Querjoch; Tasche 4,6 tief (Schalenmagnet ragt 1,4 hinein)
 _q = {nm: (lst, i) for lst in [l for _, l in _wartend.values()] for i, (nm, _k, _f) in enumerate(lst)}
 

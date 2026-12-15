@@ -1,5 +1,8 @@
 """Echte Schalen der Säule J2 (05.12.2026), aussen genau die freigegebene Form Schulter V6.
 
+15.12.2026: RÜCKEN UND FUSS SIND HIER ÜBERHOLT. Neu gebaut in saeule_j2_ruecken_fuss.py (gerade Seiten, Fase oben,
+gleichmässige Wand, eigener Export). Gültig aus diesem Skript sind nur noch die Wangenschalen.
+
 Ausführen im Fusion-Python direkt nach saeule_j2.py (gleicher Namensraum: Helfer, Masse, Komponente G).
 
 Teile (PLA weiss, Wand 2 mm, Magnete 6 x 3):

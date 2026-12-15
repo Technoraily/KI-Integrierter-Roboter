@@ -12,9 +12,16 @@ Prüft je Datei in der Drucklage (wie sie im STL liegt, oder mit --lage):
   5. Grossflächen:  jede grosse Fläche (>= 20 cm²) muss ganz eben sein, nicht leicht schräg/gewölbt/facettiert
                     (Regel 15.12.2026: Aussenfläche ist Druckfläche, spart Stützen und Filament). Zusätzlich Hinweis,
                     wenn das Teil nicht auf seiner grössten ebenen Aussenfläche liegt; --hinlegen dreht es darauf.
-  6. Bilder:        6 Ansichten + 2 schräge als PNG, Befunde rot markiert -> ansehen, nicht nur Zahlen lesen
+  6. Schichten:     Schicht für Schicht (wie der Drucker, Voxel H): Material, das in einer Schicht ohne Halt beginnt
+                    (nicht über Material der Schicht darunter, 45° erlaubt, und nicht seitlich daran hängend) = «Insel»
+                    -> FEHLER (mit --stuetzen nur HINWEIS). Freie Flächen/Kanten, die weiter als KRAG_MAX vom nächsten
+                    getragenen Punkt der Schicht liegen (Kragarm oder lange Brücke) -> HINWEIS mit Ort.
+                    (15.12.2026, Gutachten Rücken/Fuss: waagrechte Kielspitzen und Fensterkanten wurden von der
+                    Dreieck-Neigung allein nicht erkannt.)
+  7. Bilder:        6 Ansichten + 2 schräge als PNG, Befunde rot markiert -> ansehen, nicht nur Zahlen lesen
 
-Aufruf:  python druckpruefung.py DATEI.stl [DATEI2.stl ...] [--png ORDNER] [--hinlegen]
+Aufruf:  python druckpruefung.py DATEI.stl [DATEI2.stl ...] [--png ORDNER] [--hinlegen] [--stuetzen]
+         --stuetzen: Teil wird mit Stützen gedruckt (Inseln dann nur Hinweis)
          --hinlegen schreibt DATEI_liegend.stl, auf die grösste ebene Aussenfläche gedreht (Original bleibt)
 """
 import sys, os, math
@@ -38,6 +45,8 @@ NACHBAR = 6.0     # Grad: Nachbardreiecke mit weniger Knick gehören zur gleiche
 SAAT = 15.0       # Grad: so weit darf ein Dreieck von der Hauptrichtung abweichen und noch zur Fläche zählen
 EBEN_W = 0.3      # Grad: innerhalb davon gilt ein Dreieck als eben (Rundung im STL)
 REST_MAX = 0.10   # Anteil schräger Dreiecke (Rundungsübergänge am Rand), der noch ok ist (mindestens 5 cm²)
+INSEL_MIN = 1.0   # mm³: kleinere Inseln sind Voxel-Rauschen an Kanten
+KRAG_MAX = 6.0    # mm: so weit darf eine Schicht frei über Luft hinausragen (Kragarm; Brücke beidseitig = Hälfte)
 
 
 def lade_stl(pfad):
@@ -348,6 +357,53 @@ def flach_pruefen(V, F):
     return bef, hin, rot, g
 
 
+def schichten(occ, mn, h=H):
+    """Schicht für Schicht wie der Drucker. Liefert Inseln (frei beginnendes Material) und Kragstellen."""
+    nz = occ.shape[2]
+    sup = np.zeros(occ.shape, bool)
+    k0 = int(np.argmax(occ.any(axis=(0, 1))))   # unterste belegte Schicht = Bett (Voxelgitter hat Rand)
+    nb = k0 + max(1, int(round(0.4 / h)))       # die untersten 0,4 mm liegen auf dem Bett
+    sup[:, :, :nb] = occ[:, :, :nb]
+    frei = np.zeros(occ.shape, bool)
+    krag = []
+    st = np.ones((3, 3), bool)
+    for k in range(nb, nz):
+        lay = occ[:, :, k]
+        if not lay.any():
+            continue
+        seed = lay & ndimage.binary_dilation(sup[:, :, k - 1], st)          # direkt getragen (bis 45°)
+        lab, nl = ndimage.label(lay, st)
+        if nl == 0:
+            continue
+        mit = np.unique(lab[seed])
+        mit = mit[mit > 0]
+        getragen = np.isin(lab, mit)
+        sup[:, :, k] = getragen
+        frei[:, :, k] = lay & ~getragen
+        ueber = getragen & ~seed                                         # hängt seitlich: Kragarm oder Brücke
+        if ueber.any() and seed.any():
+            dist = ndimage.distance_transform_edt(~seed) * h
+            dmax = dist[ueber].max()
+            if dmax > KRAG_MAX:
+                i, j = np.unravel_index(np.argmax(np.where(ueber, dist, 0)), lay.shape)
+                krag.append((dmax, mn[0] + i * h, mn[1] + j * h, mn[2] + k * h))
+    lab, nl = ndimage.label(frei)
+    inseln = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        vol = (lab[sl] == i).sum() * h ** 3
+        if vol < INSEL_MIN:
+            continue
+        lo = [mn[a] + sl[a].start * h for a in range(3)]
+        inseln.append(dict(vol=vol, lo=lo, hoehe=(sl[2].stop - sl[2].start) * h,
+                           pts=np.argwhere(lab == i) * h + mn))
+    # Kragstellen zusammenfassen (gleiche Stelle über mehrere Schichten)
+    gruppen = []
+    for d, x, y, z in sorted(krag, reverse=True):
+        if not any(abs(x - g[1]) < 10 and abs(y - g[2]) < 10 and abs(z - g[3]) < 10 for g in gruppen):
+            gruppen.append((d, x, y, z))
+    return inseln, gruppen
+
+
 def hinlegen(V, F, d, pfad):
     """Teil so drehen, dass die Aussenfläche mit Normale d nach unten (-z) zeigt, auf z = 0 setzen, als STL schreiben."""
     z = np.array([0.0, 0.0, -1.0])
@@ -403,7 +459,7 @@ def bilder(V, F, pts_rot, titel, pfad):
     plt.close(fig)
 
 
-def pruefe(pfad, png_ordner=None, liegend=False):
+def pruefe(pfad, png_ordner=None, liegend=False, stuetzen=False):
     V, F = lade_stl(pfad)
     nm = os.path.basename(pfad)
     befund = []
@@ -419,8 +475,14 @@ def pruefe(pfad, png_ordner=None, liegend=False):
         du, _ = duenn(V, F)
         ges, nicht, eng, ov = ueberhang(V, F)
     rot = []
+    rausch = []
     for s in st:
         lo = [mn[i] + s["sl"][i].start * H for i in range(3)]
+        quer = sorted(s["ext"])[:2]
+        if quer[1] <= 2 * H and s["vol"] < 3.0:     # 1..2 Voxel breit, winzig: Voxel-Rauschen an einer Kante
+            rausch.append("Voxelkante (kein Stab, Querschnitt <= %.1f mm, %.0f mm³) bei x %.0f y %.0f z %.0f – im Schnitt ansehen"
+                          % (2 * H, s["vol"], *lo))
+            continue
         befund.append("Stab/Splitter %.0f mm³, %s mm lang, bei x %.0f y %.0f z %.0f" % (s["vol"], "x".join("%.0f" % e for e in s["ext"]), *lo))
         rot.append(np.argwhere(slab == s["id"]) * H + mn)
     for s in du:
@@ -430,7 +492,19 @@ def pruefe(pfad, png_ordner=None, liegend=False):
     if nicht > 20:
         befund.append("Überhang nicht stützbar (Spalt < %.1f mm): %.0f mm²" % (SPALT_MIN, nicht))
         rot.append(((V[F[eng, 0]] + V[F[eng, 1]] + V[F[eng, 2]]) / 3))
+    inseln, krag = schichten(occ, mn)
+    for s_ in inseln:
+        t = ("Insel %.0f mm³: beginnt frei in der Luft bei x %.0f y %.0f z %.1f, %.1f mm hoch ohne Halt"
+             % (s_["vol"], s_["lo"][0], s_["lo"][1], s_["lo"][2], s_["hoehe"]))
+        if not stuetzen:
+            befund.append(t)
+        rot.append(s_["pts"])
     fb, hin, fr, g = flach_pruefen(V, F)
+    hin += rausch
+    if stuetzen:
+        hin += ["Insel %.0f mm³ bei x %.0f y %.0f z %.1f (Stütze nötig)" % (s_["vol"], *s_["lo"]) for s_ in inseln]
+    hin += ["frei hängend bis %.1f mm vom nächsten Halt (Kragarm, oder Brücke mit %.0f mm Spannweite) bei x %.0f y %.0f z %.1f"
+            % (d, 2 * d, x, y, z) for d, x, y, z in krag]
     befund += fb
     rot.append(fr)
     if liegend and g is not None and hin:   # nur wenn es nicht schon auf der grössten ebenen Fläche liegt
@@ -454,9 +528,12 @@ if __name__ == "__main__":
     liegend = "--hinlegen" in args
     if liegend:
         args.remove("--hinlegen")
+    stuetzen = "--stuetzen" in args
+    if stuetzen:
+        args.remove("--stuetzen")
     alle_ok = True
     for p in args:
-        kopf, bef, hin = pruefe(p, png, liegend)
+        kopf, bef, hin = pruefe(p, png, liegend, stuetzen)
         print(kopf)
         for b in bef:
             print("   FEHLER:", b)
