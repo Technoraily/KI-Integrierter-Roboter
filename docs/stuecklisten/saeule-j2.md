@@ -83,8 +83,8 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 3.9 | ~~Gewindestift M3 × 6~~ | 0 | entfällt (10.12.): die J2-Achse wird jetzt von der D-Bohrung der Kern-Kassette gegen Drehen gehalten | da (bleibt Reserve) |
 | 3.9a | Blechschraube 2,2 × 6,5, Linsenkopf (z. B. DIN 7981) | 3 | Bordscheibe an die Z80 (R2 K5). Suchbegriff `Blechschraube 2,2x6,5 Linsenkopf` (2,2–2,5 × 6–8 geht auch) | im Warenkorb (M2,2 × 6, 50 St., 1,30 CHF, 12.12.) |
 | 3.10 | Unterlegscheibe M3 (DIN 125, Ø 7) | 6 | Motorschrauben in den Langlöchern 2, Fussschrauben 4 | da |
-| 3.12 | M2 × 12, Zylinderkopf, mit Mutter M2 | je 2 | Endschalter J2 (KW11) an der Wand der Platte L, radial von aussen, Mutter innen im Fenster | klären (Bestand?) |
-| 3.13 | Kabelbinder 2,5 × 100 | 1 (+2 Reserve) | Zugentlastung Bündel J2 an der Öse neben dem Schlitz (Platte L aussen) | klären |
+| 3.12 | M2 × 12, Zylinderkopf, mit Mutter M2 | je 2 | Endschalter J2 (KW11) an der Wand der Platte L, radial von aussen, Mutter innen im Fenster | da (Nutzer 16.12.) |
+| 3.13 | Kabelbinder 2,5 × 100 | 1 (+2 Reserve) | Zugentlastung Bündel J2 an der Öse neben dem Schlitz (Platte L aussen) | da (Nutzer 16.12.) |
 | 3.11 | Magnet Neodym 6 × 3 mm | **30** | Platten 8, Wangenschalen 8, Boden 4, Fuss-Schale 4, Riemenschutz 1, Querjoch 2, Rücken-Schale 3 (Stand 15.12.) | da (ca. 120 Stk.) |
 
 ## 4 Antrieb und Elektrik
@@ -94,7 +94,7 @@ Filament gesamt ca. **PETG 220 g** jetzt (mit Toleranzstreifen, ohne Boden) **+ 
 | 4.1 | Schrittmotor NEMA 17, 60 mm. **Vorläufig: vorhandener 17HS24-2104S (Einzelwelle, vom J2-Prüfstand), Tausch später** gegen Doppelwelle OMC 17HS24-2104D (20–25 CHF) oder Motor mit Bremse 17HS24-2004D-B070 (Stepperonline, ca. 28 €, Bremse 0,7 N·m, Länge 60 + 31 mm, Versand teuer, Nutzer kauft selbst) | 1 | J2 | 0 (später 20–30) | da (vorläufig). Beim Tausch nachmessen: Eckfase (CAD: 3 mm), Länge hintere Welle. Ohne Bremse fällt J2 stromlos ab: Arm beim Abschalten stützen |
 | 4.2 | Haltebremse für die hintere Motorwelle (nur mit Doppelwellen-Motor). Im AliExpress-Warenkorb: MartAtHome 24 V für NEMA 17, 16,22 CHF (Haltemoment unbekannt); entfällt beim Motor B070 mit eingebauter Bremse | 1 | J2 | 16 | **klären: kein Datenblatt.** Im CAD ist nur ein Platzhalter Ø 40 × 30. Halter folgt mit dem Datenblatt. |
 | 4.3 | ~~Kapsel-Schleifring J1 (36 Kreise)~~ **entfällt (Entscheid Nutzer 12.12.2026: zu teuer).** Stattdessen: Kabelbündel (feine, weiche Silikonlitzen, ca. 10 mm) frei verdrillt im Hohlzapfen Ø 30, freie Länge ≥ 150–200 mm (Faustregel, ungeprüft); alle Endschalter teilen eine Masseleitung (spart ca. 4 Adern) | – | alle Kabel durch J1 | – | – | **Teststück folgt später** (Rohr Ø 30 × 200, Bündel von Hand ±170° mehrere hundert Mal drehen); bis dahin offen, ob es hält. Rückfall: kleiner Ring mit 12 Kreisen + Steuerplatine auf der Drehseite |
-| 4.5 | Mikroschalter KW11 mit Rolle (wie J1, ausgemessen 07.12.) | 1 | Endschalter J2 als Öffner, Rolle durch das Fenster der Platte L auf die Nocke der Z72 | `KW11-3Z roller lever micro switch` | 0.50 | klären (Bestand?) |
+| 4.5 | Mikroschalter KW11 mit Rolle (wie J1, ausgemessen 07.12.) | 1 | Endschalter J2 als Öffner, Rolle durch das Fenster der Platte L auf die Nocke der Z72 | `KW11-3Z roller lever micro switch` | 0.50 | da (Nutzer 16.12.) |
 | 4.4 | Silikonlitzen (dünn, weich) | nach Kabelkonzept | Motor, Bremse, Endschalter, Arm | – | klären (folgt mit `docs/kabelkonzept.md`) |
 
 ## 5 Werkzeug
@@ -106,7 +106,7 @@ Lötkolben mit Einschmelzspitze (M3 und M5), Inbus 1,5 (Gewindestifte) / 2,5 / 3
 | Pos. | Teil | Verwendung | Status |
 |---|---|---|---|
 | 6.1 | Sekundenkleber | Magnete, Zentrierring, Gleitbuchse | da |
-| 6.2 | Lagerfett (wenig) | Gleitbuchse, J2-Achse | klären |
+| 6.2 | Lagerfett (wenig) | Gleitbuchse, J2-Achse | da: Fett aus dem Zubehör des Bambu A1 (Nutzer 16.12.) |
 | 6.3 | PETG **weiss** (vorhanden, ca. 270 g nötig inkl. Boden) | alle PETG-Teile der Säule | da (Entscheid Nutzer 14.12.: weiss statt schwarz, keine neue Rolle) |
 
 ## Was noch zu bestellen ist
