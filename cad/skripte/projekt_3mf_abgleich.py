@@ -81,6 +81,14 @@ def main():
         v0, v1 = volumen(V0, T0), volumen(V1, T1)
         b0, b1 = np.ptp(V0, 0), np.ptp(V1, 0)
         gleich = len(T0) == len(T1) and abs(v0 - v1) <= 0.002 * abs(v1) + 1
+        # 16.12.2026: kleine Änderungen (Nase 0,2 mm) bleiben unter der Volumentoleranz -> auch die Punkte vergleichen
+        if gleich:
+            # drehungsunabhängig (im Slicer gedrehte Teile): Abstände der Punkte zum Punkt-Schwerpunkt, sortiert
+            def _abst(V):
+                U = np.unique(np.round(V, 3), axis=0)
+                return np.sort(np.linalg.norm(U - U.mean(0), axis=1))
+            d0, d1 = _abst(V0), _abst(V1)
+            gleich = d0.shape == d1.shape and float(np.abs(d0 - d1).max()) <= 0.05
         if gleich:
             print(f"  {name:34s} aktuell ({len(T1)} Dreiecke, {v1 / 1000:.1f} cm³)")
             continue

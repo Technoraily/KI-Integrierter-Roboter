@@ -194,7 +194,7 @@ def wanddicke(V, F, raster=2.0):
 
 def duenn(V, F):
     P, d, W = wanddicke(V, F)
-    m = (d < D_MIN) & (d > 0.05)
+    m = (d < D_MIN - 0.01) & (d > 0.05)   # 16.12.: genau 1,20 mm (Bordscheibe) ist ok, nicht melden
     if not m.any():
         return [], P[m]
     Q, Wq = P[m], W[m]
@@ -480,7 +480,7 @@ def pruefe(pfad, png_ordner=None, liegend=False, stuetzen=False):
     for s in st:
         lo = [mn[i] + s["sl"][i].start * H for i in range(3)]
         quer = sorted(s["ext"])[:2]
-        if quer[1] <= 2 * H and s["vol"] < 3.0:     # 1..2 Voxel breit, winzig: Voxel-Rauschen an einer Kante
+        if (quer[1] <= 2 * H or quer[0] <= H) and s["vol"] < 3.0:     # 1..2 Voxel breit (16.12.: oder 1 Voxel dünn, Tangente am Kreisrand), winzig: Voxel-Rauschen
             rausch.append("Voxelkante (kein Stab, Querschnitt <= %.1f mm, %.0f mm³) bei x %.0f y %.0f z %.0f – im Schnitt ansehen"
                           % (2 * H, s["vol"], *lo))
             continue

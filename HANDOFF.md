@@ -1,23 +1,24 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 15.12.2026, Feierabend; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 16.12.2026; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
-- **Rücken und Fuss Säule J2 neu und druckbar** (`cad/skripte/saeule_j2_ruecken_fuss.py`, ersetzt den Teil in `saeule_j2_schalen.py`), Gutachten Runde 2: gesamt 8/10 (Fuss 9, Rücken 8, Riemenschutz 8, Boden 8, Deckel 9), Protokoll `docs/reviews/2026-12-15-saeule-j2-ruecken-fuss-druckbarkeit.md`.
-  - Fuss: Oberseite EINE Ebene (vorne 45°-Fase), flach darauf gedruckt, ohne Stützen; Oberarm über J2 −50…+90° ≥ 6 mm frei.
-  - Rücken: offenes Profil, auf der Seite gedruckt (2-mm-Rand + Brim 5 mm) – **Nutzer hat entschieden: so lassen** (auf der Rückseite bräuchte er 101-mm-Brücke/Stützen).
-  - Riemenschutz neu (Strebe auf ebener Fuss-Oberseite, Magnettasche als Tropfen) → neu drucken. Boden/Deckel Rinne angepasst.
-- 5 STL exportiert, Druckprüfung «OK» (Boden mit `--stuetzen`). Bambu-Projekt `Schale_J2 Alles sortiert.3mf` nachgeführt (Netze getauscht, Fuss/Rücken druckbar markiert, Stützen aus, Rücken Brim 5), Abgleich «OK», Nutzer: sliced richtig.
-- **druckpruefung.py:** Grossflächen eben, Schichtprüfung (Inseln/Kragarm), Voxelkanten nur Hinweis. **Selbsttest `cad/skripte/test_flachflaechen.py`** (Testplatten + Wangen J2 als Negativbeispiel) → «ALLE TESTS OK».
-- **CLAUDE.md:** neuer Ablauf für Druckteile (Drucklage zuerst, nie «fertig» vor allen Prüfungen, Ursache statt Flicken, Selbsttest).
+- **16.12.: Farbe** – alle bisher «PLA grau» Teile (Säule J2 innen, Oberarm J3 innen) jetzt **PLA weiss** (Nutzer hat am meisten Weiss). Nachgeführt in Druckeinstellungen Säule/Oberarm, Stücklisten Säule J2 + Oberarm J3, Druckliste. Oberarm-Teile «PLA schwarz» (Z72, Gelenkscheibe, Platte L) bleiben schwarz.
+- **16.12.: Ältere Säulen-STL nachgeprüft.** Echt nur Kabelkanal Wange + Deckel → neu (Laschen 3 mm höher, Rastrille 0,4 × 1,8, Nase 0,45 × 1,4 mit Stufe), Druckprüfung OK, keine Kollision, Gutachten R2 8/10. Rest = Messfehler oder gewollt (Protokoll `docs/reviews/2026-12-16-kabelkanal-wange-j2.md`).
+- **druckpruefung.py:** 1,20 mm nicht mehr gemeldet, 1-Voxel-Splitter am Kreisrand = Hinweis. Selbsttest «ALLE TESTS OK».
+- **projekt_3mf_abgleich.py:** vergleicht jetzt auch Punkte (drehungsunabhängig), erkennt kleine Formänderungen.
+- Bambu-Projekt `Schale_J2 Alles sortiert.3mf`: Deckel ersetzt; **Kabelkanal muss der Nutzer neu laden** (3 mm höher, «Lage anders»).
+- 15.12.: Rücken/Fuss Säule J2 neu und druckbar (Gutachten 8/10), Flächenprüfung in druckpruefung.py.
 ## Entscheidungen
-- 15.12.: Grosse Aussenflächen immer ganz eben, darauf drucken. Fuss flach auf Oberseite, Nase bis 3 mm höher ok, Riemenschutz neu drucken ok. Rücken auf der Seite lassen.
+- 16.12.: Innenteile PLA weiss statt grau/schwarz. Lagerbord Lagerschieber 1,0 und Z16-Wand 0,9–1,0 bleiben (kein Platz / bekannt).
+- 15.12.: Grosse Aussenflächen eben; Rücken auf der Seite gedruckt.
 ## Offen
-- Nutzer druckt: zuerst Fuss (prüft Magnettaschen Ø 6,2 und Sitz), dann Rest. Ungeprüft: Rastrille Boden 0,35 mm, Magnethaltekraft, Durchhang Brücke Rücken (nur Optik), Boden-Vorschau Stützen in Zentrierring-Rille.
-- Gedruckte Wangen-Schalen J2: nicht eben (58 cm² bis 5,4°) + Insel 18 mm – nur neu bauen, wenn Nutzer will.
-- Ältere STL (Bordscheibe, Kabelkanal + Deckel, Lagerschieber, Motorkeile, Doppelrad, Wangen-Platten 1,0-mm-Stellen) melden Befunde in der verschärften Prüfung → einzeln ansehen, ob echt.
+- AliExpress-Warenkorb günstiger machen (Choice-Versand): Chrome-Erweiterung war nicht verbunden → Nutzer verbindet; Änderungen erst nach Zustimmung.
+- Kabelkanal: beim ersten Druck Rastung prüfen (R2-Wünsche W1–W3 im Protokoll).
+- Nutzer druckt: Fuss zuerst (Magnettaschen Ø 6,2), dann Rest. Ungeprüft: Rastrille Boden, Magnethaltekraft, Brücke Rücken.
+- Wangen-Schalen J2 (gedruckt) nicht eben – nur neu bauen, wenn Nutzer will.
 - Nutzer: Uhrfeder-Test, Not-Aus Block 2, J1-Flanke, Bestand.
 ## Nächster Schritt
-Rückmeldung vom Fuss-Druck abwarten; sonst ältere Befunde der Säulenteile prüfen.
+AliExpress-Warenkorb, sobald Chrome verbunden; sonst Rückmeldung Fuss-Druck.
 ## Dateien
-cad/skripte/saeule_j2_ruecken_fuss.py, saeule_j2.py, druckpruefung.py, test_flachflaechen.py, projekt_3mf_abgleich.py; cad/export/stl/Saeule_J2/ (Druckeinstellungen.md, Schale_J2 Alles sortiert.3mf); docs/stuecklisten/saeule-j2.md.
-Fusion: basis_j1, arm_gestaltung_v4, saeule_j2, saeule_j2_ruecken_fuss in EINEM execute_code (timeout_s 600, `EXPORT_RF`/`EXPORT_ZIEL`), Lauf ca. 2–3 min. Bei leerem Fusion zuerst Design-Dokument anlegen.
+cad/skripte/saeule_j2.py (Kabelkanal ca. Z. 586–606), saeule_j2_ruecken_fuss.py, druckpruefung.py, test_flachflaechen.py, projekt_3mf_abgleich.py; cad/export/stl/Saeule_J2/ (Druckeinstellungen.md, .3mf); docs/stuecklisten/saeule-j2.md.
+Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ saeule_j2_ruecken_fuss) in EINEM execute_code (timeout 600, ca. 30–100 s). Globals bleiben zwischen Aufrufen NICHT erhalten.

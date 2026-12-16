@@ -35,11 +35,11 @@ Standard 3 Wände, 4/4, 15 % Gyroid; nur die Platten (tragende Einsätze und Ach
 | 1.2 | Gelenkscheibe_J2_R | 1 | PLA schwarz | 110 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
 | 1.3 | Platte_R (Oberarm) | 1 | PETG weiss | 80 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
 | 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PLA schwarz | 62 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
-| 1.5 | Querjoch_Oberarm | 1 | PLA grau | 35 | 4 | 4 / 4 | 25 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
-| 1.6 | Kabelkern_J2 (**Kassette**: Kern, Zapfen, Flansch aussen, D-Bohrung) | 1 | PLA grau | 14 | 3 | 4 / 4 | 15 % Gyroid | keine | **Flansch aussen unten** (Tasche durchgehend, nur die Taschendecke ca. 8 mm als Brücke) | keine Einsätze; 3 × M3 × 12 von aussen in die Säulenplatte L |
-| 1.7 | Kabelkern_J3 | 1 | PLA grau | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Plattenseite unten | – |
-| 1.8 | Innenrohr_J2 / _J3 (8,2 / 11,6 × 33) | je 1 | PLA grau | 2 | 3 | – | 15 % Gyroid | keine | stehend | – |
-| 1.9 | Distanzring_J2 (8,2 / 11,6 × **1,8**) und _J3 (× 1,8 / 2,0 / 2,2) | J2 1, J3 3 | PLA grau | 0,2 | 3 | – | 15 % Gyroid | keine | flach | J2: mit Fett ans Lager kleben, Spiel mit Passscheiben (3.6b); J3: den mit Spiel ≈ 0 nehmen |
+| 1.5 | Querjoch_Oberarm | 1 | PLA weiss | 35 | 4 | 4 / 4 | 25 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
+| 1.6 | Kabelkern_J2 (**Kassette**: Kern, Zapfen, Flansch aussen, D-Bohrung) | 1 | PLA weiss | 14 | 3 | 4 / 4 | 15 % Gyroid | keine | **Flansch aussen unten** (Tasche durchgehend, nur die Taschendecke ca. 8 mm als Brücke) | keine Einsätze; 3 × M3 × 12 von aussen in die Säulenplatte L |
+| 1.7 | Kabelkern_J3 | 1 | PLA weiss | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Plattenseite unten | – |
+| 1.8 | Innenrohr_J2 / _J3 (8,2 / 11,6 × 33) | je 1 | PLA weiss | 2 | 3 | – | 15 % Gyroid | keine | stehend | – |
+| 1.9 | Distanzring_J2 (8,2 / 11,6 × **1,8**) und _J3 (× 1,8 / 2,0 / 2,2) | J2 1, J3 3 | PLA weiss | 0,2 | 3 | – | 15 % Gyroid | keine | flach | J2: mit Fett ans Lager kleben, Spiel mit Passscheiben (3.6b); J3: den mit Spiel ≈ 0 nehmen |
 | 1.11 | **Testteil Uhrfeder, zuerst drucken** (`cad/export/stl/Testteil_Uhrfeder/`): Grundplatte_Kern, Dose_J2, Dose_J3 | je 1 | PLA (beliebige Farbe) | ca. 30 + 22 + 25 | 3 | 4 / 4 | 15 % Gyroid | keine | Grundplatte flach unten; Dosen **umgedreht** (Boden oben im Modell auf dem Bett) | 1 × 608 auf den Zapfen; Band, 2 Kabelbinder. Ablauf in `cad/export/stl/Testteil_Uhrfeder/Druckeinstellungen.md` |
 | 1.10 | **Kopien aus der Säule** (gleiche STL in `cad/export/stl/Saeule_J2/`, Druckeinstellungen dort): Lagerschieber_R + _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links + _rechts, Motorkeil (Satz, einer wird gebraucht) | je 1 | wie Säule | ca. 90 | – | – | – | keine | wie Säule | wie Säule |
 

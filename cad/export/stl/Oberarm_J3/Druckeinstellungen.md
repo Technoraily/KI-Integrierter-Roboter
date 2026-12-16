@@ -14,12 +14,12 @@ Material (Entscheid Nutzer 10.12.): **Platte_R_Oberarm in PETG** (Motor J3 sitzt
 | `Gelenkscheibe_J2_R.stl` | 1 | PLA schwarz | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Innenseite unten, Fase oben | 110 | 4 M3-Einsätze (Polster), 608 einpressen |
 | `Platte_R_Oberarm.stl` | 1 | **PETG** weiss | 0,20 | 4 | 4 / 4 | 25 % Gyroid | keine | nein | Innenseite unten | 80 | 1 M5-Einschmelzmutter (Anschlag J3); Motor J3 mit Motorkeil (Säule) |
 | `Platte_L_Oberarm.stl` | 1 | PLA schwarz | 0,20 | 4 | 4 / 4 | 25 % Gyroid | keine | nein | Innenseite unten (Schalterwand und 2 Kabelbinder-Ösen oben, Tunneldecke 4-mm-Brücke) | 62 | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; Loch Ø 6 für das Motorkabel |
-| `Querjoch_Oberarm.stl` | 1 | PLA grau | 0,20 | 4 | 4 / 4 | 25 % Gyroid | keine | **5 mm** | **stehend** (60 × 20 auf dem Bett, 70 hoch); die 60-mm-Seite in Fahrrichtung des Betts (y) | 35 | 6 M3-Einsätze (3 je Seite) |
-| `Kabelkern_J2.stl` (Kassette) | 1 | PLA grau | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Flansch aussen unten, Kern oben | 14 | D-Bohrung auf die gefeilte Achse probieren; keine Einsätze (3 × M3 × 12 von aussen in die Säulenplatte L) |
-| `Kabelkern_J3.stl` | 1 | PLA grau | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Plattenseite unten | 8 | – (2 × M3 × 20 in die Platte L) |
-| `Innenrohr_J2.stl`, `Innenrohr_J3.stl` | je 1 | PLA grau | 0,20 | 3 | – | 15 % Gyroid | keine | nein | stehend | je 2 | – |
-| `Distanzring_J2.stl` (1,8) | 1 | PLA grau | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | mit Fett an den Innenring des rechten Lagers kleben |
-| `Distanzring_J3_1.8/2.0/2.2.stl` | je 1 | PLA grau | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | den mit Spiel ≈ 0 nehmen |
+| `Querjoch_Oberarm.stl` | 1 | PLA weiss | 0,20 | 4 | 4 / 4 | 25 % Gyroid | keine | **5 mm** | **stehend** (60 × 20 auf dem Bett, 70 hoch); die 60-mm-Seite in Fahrrichtung des Betts (y) | 35 | 6 M3-Einsätze (3 je Seite) |
+| `Kabelkern_J2.stl` (Kassette) | 1 | PLA weiss | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Flansch aussen unten, Kern oben | 14 | D-Bohrung auf die gefeilte Achse probieren; keine Einsätze (3 × M3 × 12 von aussen in die Säulenplatte L) |
+| `Kabelkern_J3.stl` | 1 | PLA weiss | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Plattenseite unten | 8 | – (2 × M3 × 20 in die Platte L) |
+| `Innenrohr_J2.stl`, `Innenrohr_J3.stl` | je 1 | PLA weiss | 0,20 | 3 | – | 15 % Gyroid | keine | nein | stehend | je 2 | – |
+| `Distanzring_J2.stl` (1,8) | 1 | PLA weiss | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | mit Fett an den Innenring des rechten Lagers kleben |
+| `Distanzring_J3_1.8/2.0/2.2.stl` | je 1 | PLA weiss | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | den mit Spiel ≈ 0 nehmen |
 
 **Kopien aus der Säule** (STL und Einstellungen in `cad/export/stl/Saeule_J2/`, je 1 Stück mehr drucken): Lagerschieber_R und _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links und _rechts, Motorkeil (Satz).
 

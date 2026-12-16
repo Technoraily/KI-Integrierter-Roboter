@@ -590,18 +590,19 @@ XA, XB = KW_X - RA, KW_X + KW_RI
 kw = _koerper(_streifen(_bw2, -RA, RA), prisma_yz_x, XA, XB)
 tbm.booleanOperation(kw, _koerper(_streifen(_bw2, -KW_RI, KW_RI), prisma_yz_x, XA + KW_W, XB + 1), DIFF)
 for sd in (1, -1):        # Rastrillen aussen an den Wänden (y/z-Seiten), 1 mm unter der Deckelfläche
-    tbm.booleanOperation(kw, _koerper(_streifen(_bw2, sd * (RA - 0.6), sd * (RA + 1)), prisma_yz_x, XB - 3.0, XB - 2.0), DIFF)
+    tbm.booleanOperation(kw, _koerper(_streifen(_bw2, sd * (RA - 0.4), sd * (RA + 1)), prisma_yz_x, XB - 3.4, XB - 1.6), DIFF)   # 16.12.: 0,4 tief (Wand 1,2 statt 1,0), 1,8 hoch auf Schichtgrenzen 9,2..11,0 im Druck (Gutachten R1)
 _y0 = -(Y_PLATTE + T_PLATTE)
 tbm.booleanOperation(kw, prisma_yz_x([(_y0 - 0.2, 124.0), (_y0 - 0.2, 176.0), (-60.0, 176.0), (-60.0, 140.0)], XA, XA + KW_W), UNION)   # Steg
-KW_LA = [(-50.3, 172.0, (XA, -47.0, 168.0, 176.0)), (-36.0, 130.0, (XA, -33.0, 126.0, 134.0))]   # Schraube (x, z), Lasche; 10.12.: untere von z 149 auf 130 (Endschalter J2, über dem Klipsdeckel)
+KW_LA = [(-50.3, 172.0, (XA, -44.0, 168.0, 176.0)), (-36.0, 130.0, (XA, -30.0, 126.0, 134.0))]   # Schraube (x, z), Lasche; 10.12.: untere von z 149 auf 130 (Endschalter J2, über dem Klipsdeckel); 16.12.: Laschen 3 mm höher (im Druck), über dem Tropfenloch 3,9 statt 0,9 mm Material
 for sx, sz, (lx0, lx1, lz0, lz1) in KW_LA:
     tbm.booleanOperation(kw, quader(lx0, lx1, _y0 - 6.0, _y0 - 0.2, lz0, lz1), UNION)
     tbm.booleanOperation(kw, tropfen_y(sx, sz, _y0 - 7.0, _y0 + 1.0, 1.7, 1), DIFF)
 ablegen(G, "Kabelkanal_Wange", kw, "Grau")
 dkw = _koerper(_streifen(_bw2, -(RA + 1.4), RA + 1.4), prisma_yz_x, XB + 0.2, XB + 1.8)
 for sd in (1, -1):
-    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_yz_x, XB - 3.0, XB + 0.3), UNION)
-    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA - 0.4), sd * (RA + 0.3)), prisma_yz_x, XB - 2.9, XB - 2.1), UNION)
+    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA + 0.2), sd * (RA + 1.4)), prisma_yz_x, XB - 3.2, XB + 0.3), UNION)   # 16.12.: Schürze bis zur Nase
+    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA - 0.25), sd * (RA + 0.3)), prisma_yz_x, XB - 3.0, XB - 1.8), UNION)   # 16.12.: Nase 0,45 x 1,4 (Rille 0,4 x 1,8, 0,15 / 0,2 Luft)
+    tbm.booleanOperation(dkw, _koerper(_streifen(_bw2, sd * (RA - 0.05), sd * (RA + 0.3)), prisma_yz_x, XB - 3.2, XB - 2.99), UNION)   # 16.12. Gutachten R1: Einführstufe 0,2 x 0,2 vorn an der Nase
 def _normale(f):
     ok, n = f.evaluator.getNormalAtPoint(f.pointOnFace)
     l = math.sqrt(n.x ** 2 + n.y ** 2 + n.z ** 2)
