@@ -59,7 +59,7 @@ Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard
 | 2.13 | USB-Kabel micro-B auf USB-A, 1,5 m, mit Daten | 1 | – | 4 | **klären** |
 | 2.14 | Gummifüsse selbstklebend Ø 12 | 4 | `rubber feet self adhesive` | 2 | klären |
 | 2.16 | Optokoppler-Modul 24 V → 3,3 V (1 Kanal), meldet «Relais EIN» an den ESP32 (3,3 V) | 1 | `optocoupler isolation module 24V 3.3V` | 2 | offen; Eingangsspannung 24 V und Ausgang 3,3 V prüfen |
-| 2.15 | Relais im Gehäuse: Kfz-Relais 24 V Spule, 30–40 A, mit Sockel, Freilaufdiode 1N4007 | 1 | `24V automotive relay 40A socket` | 6 | offen; **gehört zum Elektronikgehäuse, nicht zum Pult** |
+| 2.15 | Relais im Gehäuse: Kfz-Relais 24 V Spule, 30–40 A, ohne Sockel: Flachsteckhülsen 6,3 mm vollisoliert direkt auf die Pins, Relais mit seiner Lasche an einen gedruckten Halter im Gehäuse schrauben (Entscheid 16.12.), Freilaufdiode 1N4007 | 1 | `24V automotive relay 40A socket` | 6 | offen; **gehört zum Elektronikgehäuse, nicht zum Pult** |
 
 ## 3 Schrauben, Muttern, Gewindeeinsätze (Vorschläge, nach CAD nachzählen)
 
