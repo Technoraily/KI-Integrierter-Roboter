@@ -137,3 +137,9 @@ Entfernt: beide Picos (ESP32 übernimmt), Zange (Nutzer).
 Auffällig: ULN2003 steht 2× im Warenkorb (1 genügt, Reserve ok); weisse Leuchttaster 2× (richtig); Sicherung 10 A für die C14-Buchse ist nicht sicher dabei, klären.
 
 Nachträge aus dem Gutachten (Schaltplan `docs/schema/notaus-selbsthaltung.png`, Protokoll `docs/reviews/2026-12-12-pult-notaus-selbsthaltung.md`): zusätzlich zu kaufen: Dioden 1N4007 (3 Stück), Z-Diode 3,3 V, Kondensator 10 nF, Widerstände 2,2 kΩ (1 W und 0,5 W), PTC 0,5 A (≥ 24 V), Sicherung 0,5 A für F3, TVS-Diode (Wert nach Messung). Preise ungeprüft, zusammen unter 5 CHF; beim Bestand fragen.
+
+## Warenkorb AliExpress 16.12.2026 (Claude, nichts bestellt)
+
+Getauscht (alles Choice, Variante auf der Produktseite geprüft): Gewindestifte DIN916 M3 × 8 100 Stück CHF 2.96 statt 250 Stück CHF 5.71; Kippschalter **MTS-123 (on)-off-(on) federnd**, 1 Stück CHF 2.29 (Artikel 1005003560952632) statt 3 Stück CHF 5.49; ULN2003 1 statt 2. Zusammen ca. CHF 8 weniger.
+Geprüft, keine kleinere Packung oder kein günstigeres Choice-Angebot: Riemen 5M-410 × 25 (CHF 13.39), Welle 8 × 200, M3 × 20 Sechskant (nur 25er), Einsätze M5 8 mm (kleinere Packungen nur 9–12 mm lang), O-Ringe 9 × 5 × 2, Passscheiben 8 × 14 × 0,5, Poti (5er), RS26 (2er), Leuchttaster.
+Offen: RS26 braucht einen Drehknopf (nicht im Warenkorb gesehen); Auswahl der Häkchen im Warenkorb hat sich während der Arbeit verschoben – vor dem Bestellen prüfen.
