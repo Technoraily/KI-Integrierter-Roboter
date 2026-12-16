@@ -19,7 +19,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 **Säule J2: Kabelkanal neu, Innenteile in Weiss, Einkauf vorbereitet.** Beim Nachprüfen der älteren Säulen-Teile war nur der Kabelkanal an der Wange wirklich zu dünn (unter 1 mm über den Schraubenlöchern). Er und sein Deckel sind neu gebaut, mit höheren Laschen und einer sauberen Rastung (Gutachten 8/10). Alle Innenteile, die bisher grau geplant waren, werden jetzt in weissem PLA gedruckt. Die Druckprüfung und der Abgleich der Bambu-Projekte erkennen jetzt auch kleine Formänderungen.
 
-- **Einkauf:** Die Teile für Säule J2 und Bedienpult sind zusammengestellt und gegen die Stücklisten geprüft. Zu grosse Packungen wurden getauscht, der falsche Kippschalter durch den richtigen federnden ersetzt (MTS-123).
+- **Einkauf:** Die Teile für Säule J2 und Bedienpult sind zusammengestellt und gegen die Stücklisten geprüft. Zu grosse Packungen wurden getauscht, der falsche Kippschalter durch den richtigen federnden ersetzt (MTS-123). Abends kamen die Elektronik-Kleinteile für die Not-Aus-Schaltung dazu (Dioden, Z-Diode, Widerstände, Kondensator, rückstellende Sicherung), Drehknöpfe, ein Poti ohne Knopf und vollisolierte Flachsteckhülsen fürs Relais. Die Bestellung ist bereit.
 
 ### Stand: 15. Dezember 2026
 

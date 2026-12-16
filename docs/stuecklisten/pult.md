@@ -65,12 +65,13 @@ Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard
 
 | Pos. | Teil | Menge | Verwendung | Status |
 |---|---|---|---|---|
-| 3.1 | M3 Einschmelzgewinde (Ø 4,0 mm Bohrung) | 6 | Gehäuseunterteil für Frontplatte | klären |
-| 3.2 | M3 × 8 Zylinderkopf | 6 | Frontplatte an Unterteil | klären |
-| 3.3 | M3 Einschmelzgewinde | 4 | Bodenplatte | klären |
-| 3.4 | M3 × 10 Senkkopf | 4 | Bodenplatte an Unterteil | klären |
-| 3.5 | M2,5 × 6 oder M2 × 6 Schrauben + Muttern | 4 | ESP32-Halter, nach Lochmass der Platine | klären |
-| 3.6 | M3 × 6 | 2 | OLED an Frontplatte, nach Lochmass | klären |
+| 3.0 | **Schrauben (3.2–3.6) nennt der Nutzer, wenn das Pult konstruiert wird (16.12.); Pult wird auf seine Schrauben ausgelegt. Nichts dafür kaufen.** | – | – | – |
+| 3.1 | M3 Einschmelzgewinde (Ø 4,0 mm Bohrung, 5 mm lang) | 6 | Gehäuseunterteil für Frontplatte | im Warenkorb 16.12. (50 Stück) |
+| 3.2 | M3 × 8 (Vorschlag; Nutzer hat z. B. Linsenkopf) | 6 | Frontplatte an Unterteil (Platte 3 mm + Einsatz 5 mm) | **vor dem Konstruieren mit Nutzer festlegen** |
+| 3.3 | M3 Einschmelzgewinde | 4 | Bodenplatte | im Warenkorb (gleiche Packung) |
+| 3.4 | M3 × 10 (Vorschlag; Zylinderkopf in Senkung wäre möglich) | 4 | Bodenplatte an Unterteil | **vor dem Konstruieren mit Nutzer festlegen** |
+| 3.5 | M2,5 × 6 oder M2 × 6 Schrauben + Muttern | 4 | ESP32-Halter, nach Lochmass der Platine | **vor dem Konstruieren mit Nutzer festlegen** |
+| 3.6 | wahrscheinlich M2 (nicht M3: OLED-Löcher meist ca. Ø 2, ungeprüft, nach Lieferung messen) | 2–4 | OLED an Frontplatte | **vor dem Konstruieren mit Nutzer festlegen** |
 
 ## 4 Elektrik, Verdrahtung
 
@@ -143,3 +144,15 @@ Nachträge aus dem Gutachten (Schaltplan `docs/schema/notaus-selbsthaltung.png`,
 Getauscht (alles Choice, Variante auf der Produktseite geprüft): Gewindestifte DIN916 M3 × 8 100 Stück CHF 2.96 statt 250 Stück CHF 5.71; Kippschalter **MTS-123 (on)-off-(on) federnd**, 1 Stück CHF 2.29 (Artikel 1005003560952632) statt 3 Stück CHF 5.49; ULN2003 1 statt 2. Zusammen ca. CHF 8 weniger.
 Geprüft, keine kleinere Packung oder kein günstigeres Choice-Angebot: Riemen 5M-410 × 25 (CHF 13.39), Welle 8 × 200, M3 × 20 Sechskant (nur 25er), Einsätze M5 8 mm (kleinere Packungen nur 9–12 mm lang), O-Ringe 9 × 5 × 2, Passscheiben 8 × 14 × 0,5, Poti (5er), RS26 (2er), Leuchttaster.
 Kabel: Silikonlitze 2-adrig rot/schwarz 24 AWG 5 m, CHF 3.37 (Artikel 1005006870500650, Choice) für Endschalter und Pult; Farbsets erst beim Armbündel. Octopus Pro F446: Nutzer löscht sie selbst, verschoben bis mehr Achsen laufen. Offen: RS26 braucht einen Drehknopf (nicht im Warenkorb gesehen); Auswahl der Häkchen im Warenkorb hat sich während der Arbeit verschoben – vor dem Bestellen prüfen.
+
+Später am 16.12. (alles Choice, Nutzer hat kein Sortiment; Häkchen setzt der Nutzer selbst):
+- Dioden 1N4007, 100 Stück, CHF 1.13 (Artikel 1005007612816832)
+- Z-Diode 3,3 V 0,5 W BZX55C, 50 Stück, CHF 1.09 (1005010146208787; Gutachten verlangt nur 30–40 mW)
+- Kondensator 10 nF 50 V, 100 Stück, CHF 1.72 (32917207284)
+- Widerstand 2,2 kΩ 1 W 1 %, 20 Stück, CHF 1.84 (1005006546596146): für alle 10 Stellen (Leiter 8×, PF3 0,5 W, R3 1 W)
+- PTC RXEF050 0,5 A 72 V, 10 Stück, CHF 2.46 (32832472188)
+- Drehknopf Bakelit MF-B01 23 × 15 mm, 6 mm Bohrung, 10 Stück, CHF 2.80 (1005005757444633): für RS26 und Poti. Befestigung (Madenschraube) am gelieferten Teil prüfen.
+- Poti getauscht: das alte (diymore, 5 Stück mit Kappen, CHF 3.00) gelöscht; neu WH148 B10K linear, 15-mm-Achse 6 mm gerändelt, mit Mutter und Scheibe, **ohne Knopf**, 5 Stück, CHF 2.01 (1005003188234062, Choice). Knopf kommt aus der MF-B01-Packung.
+- Flachsteckhülsen 6,3 mm **vollisoliert** (Nylon FDFN/MDFN, rot 1,25-250 für 0,5–1,5 mm²), 10 Sets (10 Buchsen + 10 Stecker), CHF 1.76 (1005008076611874): für das Relais (4 Pins). Aderendhülsen und Pult-Schrauben: Nutzer prüft Bestand.
+- Nicht gekauft: Schrumpfschlauch und USB micro-B (Nutzer hat beides), Sicherung 0,5 A für F3 (F3 bleibt 1 A, laut Gutachten zulässig; PTC schützt Pin 5).
+- Ritzel HTD-5M 18 Z 25 mm: kein Choice-Angebot; bleibt bei JN Hardware (CHF 6.35 + 4.19 Versand, günstigste Variante geprüft). Gleitbuchse SF-1 0810 bleibt (20 Stück, CHF 4.64, versandkostenfrei; Choice wäre CHF 7.73 für 10).
