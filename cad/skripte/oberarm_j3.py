@@ -106,7 +106,8 @@ def kw11(comp, c, w, name):
 
 def nocke(k, c, w_s, tief, hoch):
     """Nockenbahn in der linken Aussenfläche von k: Mulde für Gelenkwinkel tief..0, hoch für 0..hoch (Grad)."""
-    tbm.booleanOperation(k, sektor(c, *R_NOCKE, w_s + tief, w_s + hoch, -Y_SCHEIBE[1] - 3.0, Y_TIEF,
+    # 19.12. Druckprüfung: Mulde bis über den Aussenrand, sonst bleibt ein 1 mm dünner Rand (r 61..62) stehen
+    tbm.booleanOperation(k, sektor(c, R_NOCKE[0], R_FUSS + 1.5, w_s + tief, w_s + hoch, -Y_SCHEIBE[1] - 3.0, Y_TIEF,
                                    max(4, int((hoch - tief) / 6.0))), DIFF)
     tbm.booleanOperation(k, sektor(c, *R_NOCKE, w_s + W_RAMPE / 2, w_s + hoch, Y_HOCH, Y_TIEF + 0.01,
                                    max(4, int(hoch / 6.0))), UNION)
@@ -312,16 +313,16 @@ def fuss(c, mit_bogennut=True, park=PARK_W, r_dose=R_DOSE, park_r=PARK_R, mit_po
     tbm.booleanOperation(z72, zyl_y(*c, Y_LAGER_L[0] - 1.0, Y_LAGER_L[1], D_608 / 2), DIFF)
     tbm.booleanOperation(z72, zyl_y(*c, Y_LAGER_L[1] - 0.01, Y_ZAHN[1] + 1.0, R_BOHR), DIFF)
     # Bandaustritt: Tasche B_BAND_AUS breit von der Dose bis r 61, zur Platte hin offen; Kerbe im Polster
-    bx = [armpunkt(c, rr, W_BAND_AUS) for rr in (r_dose - 1.0, 61.0)]
+    bx = [armpunkt(c, rr, W_BAND_AUS) for rr in (r_dose - 1.0, 59.6)]   # 19.12.: 61 -> 59,6, aussen bleiben 2,4 mm Wand (vorher 1 mm)
     nrm = (-math.sin(math.radians(W_BAND_AUS)), math.cos(math.radians(W_BAND_AUS)))
     q = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in bx for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
     # Gutachten R1 W1: innen (bis r 48) nur bis y -33,5 offen, erst ab r 48 (Kerbe der Platte) bis zur Platte
-    bx2 = [armpunkt(c, rr, W_BAND_AUS) for rr in (48.0, 61.0)]
+    bx2 = [armpunkt(c, rr, W_BAND_AUS) for rr in (47.0, 59.6)]   # 19.12.: ab 47 statt 48 (bündig zum Polster blieb eine Haut)
     q2 = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in bx2 for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
     lippe = zyl_y(*c, -Y_SCHEIBE[1] + 0.01, -YP + 0.5, r_dose + 2.0)          # Lippe r_dose..+2 bis y -34,5
     tbm.booleanOperation(lippe, zyl_y(*c, -Y_SCHEIBE[1] + 1.0, -YP - 1.0, r_dose), DIFF)
     tbm.booleanOperation(z72, lippe, UNION)
-    tbm.booleanOperation(z72, prisma_xz(q, -Y_SCHEIBE[1] - 0.5, -17.0), DIFF)
+    tbm.booleanOperation(z72, prisma_xz(q, -YP - 1.0, -17.0), DIFF)   # 19.12.: durch die Lippe, sonst 1-mm-Steg über der Öffnung
     tbm.booleanOperation(z72, prisma_xz(q2, -YP - 1.0, -17.0), DIFF)
     # Einsätze M3 für die Gelenkscheibe R (6 x r 25, von der Fläche y +14, 6 tief)
     for i in range(6):

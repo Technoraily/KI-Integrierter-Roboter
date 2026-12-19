@@ -1,29 +1,24 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 19.12.2026 Feierabend; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 19.12.2026 Feierabend abends; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17) auf 1000-mm-Schiene (später); Hobbyarm, Nachbau ohne Fummelei. Claude konstruiert alles, Nutzer druckt/baut/misst.
 ## Stand
-- **Wellen-Zeichnungen für den Maschinisten fertig** in `docs/zeichnungen/` (A3 2:1 und A4 1:1; Drucker kann vermutlich kein A3): `Wellen_J2.pdf` (J2-Achse 128, Welle Z 124; Prüfblatt 1:1), `Welle_J3_Achse.pdf` (133, rund, ohne Fläche).
-- Welle Z3 (Oberarm) = Welle Z: Blatt RA-J2-002, **2 Stück** (auf dem Blatt steht noch Stückzahl 1).
-- **Die Wellen (150/200, vorhanden, vermutlich gehärtet) sind noch NICHT gekürzt.**
-- `oberarm_j3.py`: J3-Achse jetzt eigenes Teil 133 mm (vorher Kopie der J2-Achse unter altem Namen); in Fusion noch nicht ausgeführt.
-- AliExpress-Warenkorb komplett (16.12., 41 Artikel, Säule J2 + Pult). Nutzer setzt Häkchen und bestellt selbst. Liste: `docs/stuecklisten/pult.md`.
-- Ritzel HTD-5M 18 Z 25 mm: kein Choice → JN Hardware. SF-1 0810 20 Stk. gratis. Bremse erst mit Doppelwellen-Motor.
-- Kabelkanal Wange + Deckel neu (Gutachten 8/10). Bambu-Projekt `Schale_J2 Alles sortiert.3mf`: **Kabelkanal muss der Nutzer neu laden**.
-- **Bauanleitung J2 als Artefakt** (19.12., privat): https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY; Quelle `docs/bauanleitung/quellen/saeule_j2/`, Bilder neu: `cad/skripte/anleitung_j2_bilder.py` (leeres Fusion-Dokument), dann `anleitung_j2_jpg.py`.
-- 19.12.: **Gedruckte Platten R/L ohne die 4 Fuss-Löcher** (CAD-Fehler: Verschmelzen füllte sie). Nutzer bohrt selbst Ø 4,0 × 6 nach `docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, noch nicht gemacht; Halt der Einsätze im gebohrten Loch ungetestet. Skript korrigiert (mit Loch-Kontrolle), `Platte_R/L.stl` neu. 50 J2-Lochstellen geprüft, nur diese 4 fehlten (J3, Basis, Schalen nicht geprüft).
-- **Vor einem Neudruck der Platten:** `.3mf` hat noch die alten Netze; `druckpruefung.py` meldet bei beiden Platten Stäbe/dünne Wand (alt wie neu), ungeklärt.
+- Nutzer baut jetzt die Säule J2. Zentrierring-Frage geklärt: Ring kommt in die Nut unten am **Säulenboden** (nie lose in den Teller, fällt aufs Lager): `docs/bauanleitung/zentrierring.md` + Bild. Spannring der Basis ist montiert.
+- Am gedruckten Boden ist ca. 1 cm der rechten Kabelrinnen-Wand am Loch abgebrochen: weiterverwenden, Kante schleifen.
+- **Z72 J2 (Trommel) korrigiert** (Kabelaustritt, Nockenrand; `oberarm_j3.py` + STL). `druckpruefung.py` meldet noch 9x «Wand < 1,2» (Zahnspitzen/Kanten, eigene Einschätzung), also nicht «OK», kein Gutachten. Bambu-Projekt `Oberarm_J3/Trommel_J2.3mf` (4 Teile), nichts gedruckt. **Erst Uhrfeder-Test.**
+- **Rückenschale:** Nutzer findet sie unpassend. Entwurf `Saeule_J2/Schale_Ruecken_v2.stl` (Skript `saeule_j2_ruecken_v2.py`, druckpruefung OK, ohne Gutachten/Montageweg-Prüfung), optisch kaum besser -> nicht drucken. Wirklich passend nur, wenn Wangen + Rücken gemeinsam neu (Motorecke ragt über Wangenlinie).
+- Wellen-Zeichnungen für den Maschinisten fertig (`docs/zeichnungen/`); Wellen noch NICHT gekürzt.
+- AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
+- Bauanleitung J2 (privates Artefakt): https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY
 ## Entscheidungen
-- 19.12.: J2-Achse bleibt 128, J3-Achse 133, sonst nichts ändern.
-- 16.12.: Pult-Schrauben nennt der Nutzer erst beim Konstruieren; Kabel nur 2-adrig rot/schwarz; JST-XH erst mit Octopus. Innenteile PLA weiss. 15.12.: Grosse Aussenflächen eben.
+- 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Pult-Schrauben nennt der Nutzer beim Konstruieren; Kabel 2-adrig rot/schwarz. 15.12.: Grosse Aussenflächen eben.
 ## Offen
-- Nutzer prüft Bestand Aderendhülsen 0,5 mm².
-- Nach Lieferung: Knopf MF-B01 (Madenschraube?), Ritzel messen (Nabe/Borde → Hülsen 1.6), OLED-Lochmass (wohl M2), C14 mit Sicherung?
-- Nutzer will später JST-XH-Pins umstecken; Belegung vor dem Anschliessen prüfen.
-- Toleranzstreifen PETG: nur D-Loch und 2 Einsätze nötig, Ergebnis offen.
-- Kabelkanal: beim ersten Druck Rastung prüfen (W1–W3). Nutzer druckt Fuss zuerst.
-- Nutzer: Uhrfeder-Test, Not-Aus Block 2, J1-Flanke. Octopus Pro später.
-## Nächster Schritt (ZUERST in der neuen Session)
-Nutzer fragen: Fuss-Löcher gebohrt, halten die Einsätze (M3-Schraube kräftig anziehen)? Dann: bestellt? Wellen beim Maschinisten? Danach Pult ins CAD (vorher Schrauben erfragen) oder Druckteile J2 weiter – Nutzer entscheiden lassen.
+- 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, CAD-Fehler), Halt der Einsätze testen. Vor Neudruck: `.3mf` hat alte Netze, Druckprüfung der Platten ungeklärt.
+- `docs/saeule-j2.md` Schritt 6 und Bauanleitung sagen noch «Zentrierring in die Nabe setzen» -> korrigieren.
+- Wellen J3: Blatt RA-J2-002 braucht 2 Stück.
+- Nach Lieferung: Knopf MF-B01, Ritzel messen, OLED-Lochmass, C14 mit Sicherung?, Aderendhülsen 0,5 mm², JST-XH-Belegung prüfen.
+- Toleranzstreifen PETG; Kabelkanal-Rastung beim ersten Druck; Uhrfeder-Test, Not-Aus Block 2, J1-Flanke.
+## Nächster Schritt
+Nutzer fragen: Säulenplatten eingebaut (Löcher gebohrt, Einsätze halten)? Sieht der Rücken dann ok aus (sonst Wangen+Rücken neu, vorher Bilder)? Sonst Uhrfeder-Test oder Pult ins CAD – Nutzer wählen lassen.
 ## Dateien
-docs/zeichnungen/; cad/skripte/zeichnung_wellen_j2.py, zeichnung_welle_j3.py, saeule_j2.py, oberarm_j3.py, druckpruefung.py; docs/stuecklisten/pult.md, saeule-j2.md, oberarm-j3.md; cad/export/stl/Saeule_J2/.
-Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ saeule_j2_ruecken_fuss) in EINEM execute_code (timeout 600). Globals bleiben NICHT erhalten.
+cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py (grosse Netze: Voxelmethode); cad/export/stl/Saeule_J2/, Oberarm_J3/.
+Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.

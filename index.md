@@ -21,6 +21,8 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Säule J2 zusammengebaut](docs/bauanleitung/quellen/saeule_j2/jpg/00_alles.jpg)
 
+**Abends:** Beim Zusammenbau war unklar, wohin der Zentrierring gehört; dafür gibt es jetzt eine [bebilderte Erklärung](docs/bauanleitung/zentrierring.md). Die Trommel am Gelenk J2 (Zahnrad mit Kabeldose) wurde nach der Druckprüfung an Kabelaustritt und Nockenrand verstärkt; gedruckt wird sie erst nach dem Uhrfeder-Test. Für die Rückenschale gibt es einen zweiten Entwurf, der noch nicht überzeugt.
+
 ### Stand: 16. Dezember 2026
 
 **Säule J2: Kabelkanal neu, Innenteile in Weiss, Einkauf vorbereitet.** Beim Nachprüfen der älteren Säulen-Teile war nur der Kabelkanal an der Wange wirklich zu dünn (unter 1 mm über den Schraubenlöchern). Er und sein Deckel sind neu gebaut, mit höheren Laschen und einer sauberen Rastung (Gutachten 8/10). Alle Innenteile, die bisher grau geplant waren, werden jetzt in weissem PLA gedruckt. Die Druckprüfung und der Abgleich der Bambu-Projekte erkennen jetzt auch kleine Formänderungen.
