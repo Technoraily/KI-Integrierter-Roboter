@@ -242,6 +242,14 @@ for sgn, s_ in ((1, "R"), (-1, "L")):
         tbm.booleanOperation(k, platte_l_j2_werkzeug(J2), DIFF)
         tbm.booleanOperation(k, schalter_wand(J2, W_SCHALTER_J2), UNION)
         tbm.booleanOperation(k, kabelbinder_oese(J2), UNION)            # Zugentlastung Bündel J2 am Schlitz
+    # 19.12.: Fuss-Einsätze ZULETZT bohren. Vorher stand das Loch nur im Fussklotz und die Platte füllte es beim
+    # Verschmelzen wieder auf (beide Platten ohne Fuss-Löcher gedruckt). Danach Kontrolle: Lochraum muss leer sein.
+    for xf, ym in FUESSE[s_]:
+        _loch = lambda: tropfen_z(xf, sgn * (Y_PLATTE + 5.5 * ym), Z_BODEN[1] - 1, Z_BODEN[1] + 6.0, 2.0, sgn)
+        tbm.booleanOperation(k, _loch(), DIFF)
+        _rest = tbm.copy(k)
+        tbm.booleanOperation(_rest, _loch(), adsk.fusion.BooleanTypes.IntersectionBooleanType)
+        assert _rest.volume < 1e-6, "Platte_%s: Fuss-Loch x %s ist nicht offen" % (s_, xf)
     ablegen(G, "Platte_" + s_, k, "Anthrazit")
 
     # Schieber

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bauanleitung Säule J2</title>
+<meta name="claude:search" content="Schritt-für-Schritt-Bauanleitung für die Säule mit der Schulterachse J2 eines Roboterarms mit drei Riemenstufen. Man klickt sich durch die Montageschritte, jeder mit CAD-Bild, abhakbarer Teileliste mit genauen Schraubengrössen, Werkzeug, Handgriffen und Warnhinweisen, dazu Schraubentabelle und Druckeinstellungen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: Werkstatt-Anleitung, ruhig und genau
+   IDEA eine Montagekarte wie aus einem guten Bausatz: grosses Bild, Schrittnummer, Teile zum Abhaken, jede Schraube mit Mass
+   PICTURE das CAD-Bild des Schritts (grau = verbaut, orange = neu), gross auf dunklem Zeichengrund
+   COLOUR weisser Grund, Tinte #14181f, Zeichengrund #2e3442, Orange #ff7000 wie im Bild, Warnung #fff1e0
+   TYPE Inter Tight 700 + Inter; LAYOUT Laptop: Schrittleiste links, Bild 58 %, Text rechts; Telefon: Leiste oben, Bild, Text, Knöpfe unten fest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#14181f,#e8ebf0);--mute:light-dark(#5b6472,#9aa3b2);--line:light-dark(#dde2e9,#2a303b);--panel:light-dark(#f2f4f7,#1a1e26);--zeich:#2e3442;--or:#ff7000;--or-ink:light-dark(#b34e00,#ff9a4d);--warn:light-dark(#fff1e0,#3a2a17);--warn-rand:light-dark(#e0a050,#8a5a20);--neu:light-dark(#e8f3ff,#16263a);--neu-rand:light-dark(#7aa7d8,#3a5f8a);--ok:light-dark(#1f7a3e,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+nav{border-right:1px solid var(--line);padding:20px 0 20px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;height:100vh;overflow-y:auto}
+nav h1{font:700 20px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 16px 4px 4px}
+nav .sub{color:var(--mute);font-size:13px;margin:0 16px 14px 4px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr 16px;gap:6px;align-items:baseline;width:100%;padding:7px 12px 7px 4px;cursor:pointer;font-size:14px;line-height:1.3;border-radius:6px 0 0 6px}
+nav button:hover{background:var(--panel)}
+nav button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+nav button[aria-current=step]{background:var(--panel);font-weight:600;box-shadow:inset 3px 0 0 var(--or)}
+nav .nr{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+nav .hk{color:var(--ok);font-weight:700}
+main{padding:24px max(4vw,16px,env(safe-area-inset-right,0px)) 104px 32px}
+.kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.kopf .stufe{color:var(--or-ink);font-weight:600;font-size:15px;white-space:nowrap}
+.kopf h2{font:700 clamp(26px,3.2vw,38px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;flex:1 1 320px;text-wrap:balance}
+.inhalt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+figure{margin:0;position:sticky;top:20px}
+.bild{background:var(--zeich);border-radius:8px;overflow:hidden}
+.bild img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.box h3,.text h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 8px}
+.teile{list-style:none;margin:0;padding:0}
+.teile li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.teile li:first-child{border-top:0}
+.teile input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--or);flex:none}
+.teile label{cursor:pointer}
+.teile input:checked+label{color:var(--mute);text-decoration:line-through}
+.wz{font-size:14px;color:var(--mute);margin:8px 0 0}
+.wz b{color:var(--ink);font-weight:600}
+.griffe{margin:0 0 16px;padding:0;list-style:none;counter-reset:g}
+.griffe li{counter-increment:g;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.griffe li::before{content:counter(g);font:700 15px/1.55 "Inter Tight",sans-serif;color:var(--or-ink);text-align:right}
+.warn,.neu{border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.warn{background:var(--warn);border:1px solid var(--warn-rand)}
+.neu{background:var(--neu);border:1px solid var(--neu-rand)}
+.warn b,.neu b{display:block;margin-bottom:2px}
+.fertig{display:flex;align-items:center;gap:10px;font-weight:600;padding:10px 0}
+.fertig input{width:22px;height:22px;accent-color:var(--ok)}
+.tab{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600}
+td.z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.leiste{position:fixed;left:250px;right:0;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 32px;background:var(--bg);border-top:1px solid var(--line)}
+.leiste .pos{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.knopf{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.knopf.vor{background:var(--or);border-color:var(--or);color:#1a0d00}
+.knopf:hover{filter:brightness(.96)}
+.knopf:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.knopf:disabled{opacity:.35;cursor:default}
+code{font-size:14px;overflow-wrap:anywhere}
+.druck td{font-size:13px}.druck code{font-size:12px}
+.text:has(.druck){grid-column:1/-1}
+@media(max-width:1000px){.inhalt{grid-template-columns:minmax(0,1fr)}figure{position:static}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px max(5vw,16px) 10px}nav ol{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}nav li{flex:none}nav button{grid-template-columns:auto;padding:6px 10px;border-radius:6px;font-size:14px}nav button .tt,nav button .hk{display:none}nav button[aria-current=step]{box-shadow:inset 0 -3px 0 var(--or)}nav .nr{text-align:center}main{padding:16px max(5vw,16px) 104px}.leiste{left:0;padding-left:max(5vw,16px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}td.z{text-align:start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Schritte">
+    <h1>Säule J2</h1>
+    <p class="sub">Bauanleitung, Stand 19.12.2026</p>
+    <ol id="liste"></ol>
+  </nav>
+  <main id="haupt" tabindex="-1"></main>
+</div>
+<div class="leiste">
+  <button class="knopf" id="zurueck" type="button">Zurück</button>
+  <span class="pos" id="pos"></span>
+  <button class="knopf vor" id="weiter" type="button">Weiter</button>
+</div>
+
+<script>
+{
+/* Schlüssel: Zylinderschraube M3 (ISO 4762) = Inbus 2,5 · M5 = Inbus 4 · M2 = Inbus 1,5 ·
+   Gewindestift M3 (ISO 4026) = Inbus 1,5 · Sechskantschraube M3 = Gabelschlüssel 5,5 */
+const S = [
+ {id:"start", nr:"", titel:"Übersicht", bild:"00_alles", intro:true,
+  text:"So sieht die Säule J2 mit dem unteren Teil des Oberarms aus, noch ohne Schalen. Sie steht auf dem Teller der Basis J1. Kaufteile wie Motor und Ritzel sind vereinfacht gezeichnet."},
+
+ {id:"1a", nr:"1a", titel:"Einschmelzgewinde in die zwei Platten", bild:"01a_einsaetze_platten",
+  text:"Die zwei Platten nebeneinander, halb durchsichtig: links Platte R, rechts Platte L. Orange = hier kommt ein Einschmelzgewinde hinein (M3 oder M5).",
+  teile:["Platte_R und Platte_L (PETG)","9 Einschmelzgewinde M3, 5 mm lang (Platte R 2, Platte L 7)","2 Einschmelzgewinde M5 (je Platte 1)"],
+  wz:"Lötkolben mit Einsatzspitze M3 und M5",
+  griffe:["<b>Zuerst den Toleranzstreifen in PETG prüfen</b> (M3-Einsätze und D-Loch). Erst danach Einsätze in die grossen Teile setzen.",
+   "<b>Füsse:</b> je Platte 2 Einsätze M3 <b>von unten</b> in die Füsse.",
+   "<b>Platte L, Kabelkanal:</b> 2 Einsätze M3 <b>von aussen</b>.",
+   "<b>Platte L, Kabel-Kassette:</b> 3 Einsätze M3 <b>von aussen</b> rund um das grosse Loch (32,5 mm).",
+   "<b>Parkanschlag:</b> je Platte 1 Einschmelzgewinde M5, von aussen."],
+  warn:"Einsätze gerade halten und ohne Druck einsinken lassen, bis sie bündig sind."},
+
+ {id:"1b", nr:"1b", titel:"Einschmelzgewinde in Schieber und Querjoch", bild:"01b_einsaetze_schieber",
+  text:"Lagerschieber links und rechts und das Querjoch (oben). Orange = Einsatz.",
+  teile:["Lagerschieber_R und _L (PLA)","Querjoch (PLA)","5 Einschmelzgewinde M3, 5 mm (Schieber je 1, Querjoch 3)"],
+  wz:"Lötkolben mit Einsatzspitze M3",
+  griffe:["<b>Lagerschieber:</b> 1 Einsatz in die Lasche, <b>von unten</b> (dort kommt die Spannschraube hinein).",
+   "<b>Querjoch:</b> je 1 Einsatz in die beiden Stirnseiten und 1 von oben (für den Riemenschutz)."]},
+
+ {id:"1c", nr:"1c", titel:"Magnete einkleben (30 Stück)", bild:"01c_magnete",
+  text:"Links Platte R, rechts Platte L, oben das Querjoch, unten der Boden. Orange = die 14 Magnete im Gerüst. Die anderen 16 sitzen in den Schalen und im Riemenschutz.",
+  teile:["30 Neodym-Magnete 6 × 3 mm","Sekundenkleber"],
+  griffe:["Vor dem Kleben immer die <b>Polung</b> prüfen: Magnet und Gegenstück müssen sich anziehen. Die Aussenseite mit Stift markieren.",
+   "<b>Platten 8</b> (je Platte 4, aussen) · <b>Boden 4</b> · <b>Querjoch 2</b>.",
+   "<b>Wangenschalen 8</b> · <b>Fuss-Schale 4</b> · <b>Rücken-Schale 3</b> · <b>Riemenschutz 1</b>."],
+  warn:"Ein falsch gepolter Magnet stösst ab und lässt sich kaum mehr entfernen."},
+
+ {id:"1d", nr:"1d", titel:"Lager, Gleitbuchse und Zentrierring", bild:"01d_lager",
+  text:"Orange = was eingepresst oder eingeklebt wird, neben seinem Sitz gezeichnet: 608-Lager (Schieber), 688-Lager und Gleitbuchse (Doppelrad), Zentrierring (unter den Boden).",
+  teile:["2 Kugellager 608ZZ (8 × 22 × 7)","2 Kugellager 688ZZ (8 × 16 × 5)","1 Gleitbuchse SF-1 0810","Zentrierring Ø 65","Lagerschieber_R und _L, Doppelrad, Boden"],
+  griffe:["<b>608</b> von innen in beide Lagerschieber drücken, nur am Aussenring.",
+   "<b>2 × 688</b> von unten (grosse Zahnscheibe) ins Doppelrad drücken, nur am Aussenring.",
+   "<b>Gleitbuchse</b> oben ins Doppelrad kleben. Kein Kleber auf die Lauffläche.",
+   "<b>Zentrierring</b> in die Nut unter dem Boden kleben."],
+  warn:"Nie auf den Innenring eines Lagers drücken."},
+
+ {id:"1e", nr:"1e", titel:"Wellen vorbereiten lassen", bild:"01e_wellen",
+  text:"Orange = J2-Achse (oben) und Welle Z (unten) an ihrem Platz.",
+  teile:["J2-Achse: Ø 8 × 128 mm, links 20 mm lang flach","Welle Z: Ø 8 × 124 mm, flach ab 18 mm bis ans rechte Ende","Zeichnungen RA-J2-001 und RA-J2-002 (<code>docs/zeichnungen/</code>)"],
+  wz:"Maschinist (die Wellen sind vermutlich gehärtet), danach Messschieber zum Prüfen",
+  griffe:["Beide Wellen nach der Zeichnung ablängen und abflachen lassen.",
+   "Zurückbekommen: Länge messen, an der flachen Stelle <b>7,5 mm</b> messen, auf das Prüfblatt 1 : 1 legen.",
+   "Danach die Welle Z oder J2-Achse ins D-Loch des Toleranzstreifens stecken (Test B)."]},
+
+ {id:"2", nr:"2", titel:"Motor vorbereiten", bild:"02_motor",
+  text:"Motor mit dem 20er-GT2-Ritzel (orange), hier noch vor der Welle.",
+  teile:["Motor NEMA 17, 60 mm (vorläufig 17HS24-2104S)","GT2-Ritzel 20 Zähne, Bohrung 5, mit Madenschrauben"],
+  wz:"Messschieber, Trennscheibe, Feile, Inbus passend zum Ritzel",
+  griffe:["<b>Gewindetiefe</b> der Flanschlöcher messen: ab 4,5 mm reicht M3 × 8, ab 6 mm M3 × 10.",
+   "Vordere Motorwelle auf <b>höchstens 21 mm</b> ab Flansch kürzen und entgraten.",
+   "Ritzel <b>mit der Nabe zum Motor</b> aufsetzen: Zahnkranz <b>10,5 bis 20,5 mm</b> ab Motorflansch.",
+   "Madenschrauben <b>fest</b> anziehen, später kommt man nicht mehr hin."],
+  warn:"Das Kürzen ist endgültig. Beim Trennen Schutzbrille tragen und den Motor zukleben, damit keine Späne hineinkommen."},
+
+ {id:"3", nr:"3", titel:"Boden und rechte Platte mit Motor", bild:"03_platte_r",
+  text:"Orange = Platte R mit Motor und Schrauben, auseinandergezogen gezeichnet. Die Platte kommt senkrecht von oben auf den Boden.",
+  teile:["Boden mit Zentrierring","Platte_R","Motor aus Schritt 2","2 × Zylinderschraube M3 × 8 (ISO 4762), Motor","2 × Zylinderschraube M3 × 10 (ISO 4762), Füsse","4 × Scheibe M3 (DIN 125)"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Boden auf den Tisch legen.",
+   "Motor innen an die Platte R halten, <b>2 × M3 × 8 mit Scheibe</b> in die versenkten Langlöcher, <b>noch locker</b>.",
+   "Motor <b>ganz nach vorn</b> (Richtung J2) schieben.",
+   "Platte R <b>senkrecht von oben</b> auf den Boden setzen und von unten mit <b>2 × M3 × 10 mit Scheibe</b> verschrauben."]},
+
+ {id:"4", nr:"4", titel:"Linke Platte einschieben", bild:"04_platte_l",
+  text:"Orange = Platte L und ihre Schrauben, hier noch neben dem Platz. Die hintere Motorseite geht durch den grossen Durchgang.",
+  teile:["Platte_L","2 × Zylinderschraube M3 × 10 (ISO 4762)","2 × Scheibe M3 (DIN 125)"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Platte L <b>seitlich von aussen</b> an den Boden schieben.",
+   "Von unten mit <b>2 × M3 × 10 mit Scheibe</b> verschrauben."],
+  warn:"Die Motorbremse ist noch nicht vorhanden. Ohne Bremse fällt J2 ab, sobald der Strom weg ist: den Arm beim Abschalten stützen."},
+
+ {id:"5", nr:"5", titel:"Querjoch einsetzen", bild:"05_querjoch",
+  text:"Orange = Querjoch (angehoben) und die zwei Schrauben. Es sitzt oben hinten zwischen den Platten.",
+  teile:["Querjoch","2 × Zylinderschraube M3 × 10 (ISO 4762)"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Querjoch von oben zwischen die Platten schieben.",
+   "Auf jeder Seite <b>1 × M3 × 10</b> von aussen in die Senkung der Platte schrauben."]},
+
+ {id:"6", nr:"6", titel:"Säule auf den Teller schrauben", bild:"06_teller",
+  text:"Säule auf dem Teller der Basis, Platten durchsichtig. Orange = die 4 Schrauben M5, angehoben gezeichnet.",
+  teile:["4 × Zylinderschraube M5 × 20 (ISO 4762)"],
+  wz:"Inbus <b>4</b>",
+  griffe:["Zentrierring in die Nabe des Tellers setzen, Kabel durch die Mitte führen.",
+   "Säule aufsetzen und mit <b>4 × M5 × 20</b> von oben festschrauben."],
+  warn:"Jetzt oder nie: Über zwei dieser Schrauben liegt später die Welle Z."},
+
+ {id:"7", nr:"7", titel:"Lagerschieber einsetzen", bild:"07_schieber",
+  text:"Orange = die beiden Lagerschieber mit 608-Lager und Spannschraube, seitlich herausgezogen gezeichnet.",
+  teile:["Lagerschieber_R und _L mit 608","2 × Sechskantschraube M3 × 20 (ISO 4017)"],
+  wz:"Gabelschlüssel <b>5,5</b>",
+  griffe:["Schieber <b>von aussen</b> in die Fenster setzen (die schräge Flanke hält sie).",
+   "Spannschrauben von unten <b>nur ansetzen</b>.",
+   "Schieber <b>ganz nach oben</b> schieben."]},
+
+ {id:"8", nr:"8", titel:"Oberarm-Paket von oben einsetzen", bild:"08_paket",
+  text:"Orange = das ausserhalb vormontierte Paket des Oberarms (150 mm angehoben), dazu Parkanschlag-Schrauben und Endschalter. Das Paket kommt gerade von oben zwischen die Platten.",
+  teile:["Z72 mit Kabeldose, Gelenkscheibe R, Innenrohr, Distanzring J2 (1,8), aus der Oberarm-Stückliste","2 × 608ZZ","5M-Riemen 410 × 25 und Riemenschutz","6 × Zylinderschraube M3 × 20","2 × M5 × 16 mit je 2 O-Ringen 5 × 2 (Parkanschlag)","Endschalter KW11, 2 × M2 × 12, 2 × Mutter M2"],
+  wz:"Inbus <b>2,5</b>, <b>4</b> und <b>1,5</b>, Ø-8-Stab",
+  griffe:["Am Tisch: 608 in die Nabe der Z72, 5M-Riemen und Riemenschutz auf den Zahnkranz.",
+   "Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen. Die 6 × M3 × 20 erst handfest, Ø-8-Stab durch beide Lager, dann über Kreuz anziehen.",
+   "Kabelband in die Dose legen, Distanzring mit etwas Fett an den rechten Innenring kleben.",
+   "Arm auf <b>+20°</b> stellen (Marke Z72 auf Marke Platte L) und das Paket <b>gerade von oben</b> absenken.",
+   "Erst jetzt: Parkanschlag-Schrauben M5 mit O-Ringen und den Endschalter J2 (von aussen durch das Fenster, 2 × M2 × 12) montieren."],
+  warn:"Die 6 Schrauben der Gelenkscheibe sind später nicht mehr erreichbar. Vorher prüfen, dass sie fest sind."},
+
+ {id:"9", nr:"9", titel:"J2-Achse von links einschieben", bild:"09_achse",
+  text:"Orange = J2-Achse, hier noch links vor der Säule. Die flache Stelle bleibt links.",
+  teile:["J2-Achse Ø 8 × 128 mm","1 Klemmscheibe 8 mm"],
+  griffe:["Achse <b>von links</b> durch das grosse Loch (32,5 mm) schieben: durch beide Armlager, Distanzring und Platte R.",
+   "Rechts eine Klemmscheibe aufsetzen.",
+   "Die flache Stelle links auf <b>25°</b> drehen (zeigt nach oben vorn)."]},
+
+ {id:"9a", nr:"9a", titel:"Kabel-Kassette von aussen", bild:"09a_kassette",
+  text:"Orange = Kassette (Kern der Kabel-Uhrfeder), hier noch links vor der Säule.",
+  teile:["Kern-Kassette J2","3 × Zylinderschraube M3 × 12 (ISO 4762)","1 Klemmscheibe 8 mm (+ 2 Reserve)","Passscheibe 8 × 12 × 0,1 oder 0,2 nur bei Spiel"],
+  wz:"Inbus <b>2,5</b>, Messschieber",
+  griffe:["Litzen seitlich in die offene Tasche legen.",
+   "Kassette mit dem <b>D-Loch</b> über das flache Achsende schieben, durch das Loch in die Dose.",
+   "Inneres Bandende in die Tasche, <b>3 × M3 × 12</b> anziehen.",
+   "Links eine Klemmscheibe auf den Flansch drücken.",
+   "<b>Spiel rechnen</b> (Spitze und Ring sieht man nicht): Innenabstand der Platten (Soll <b>70,0 mm</b>) und Paketlänge (Distanzring bis Innenring links) mit dem Messschieber messen. Über 0,2 mm Luft: Kassette abziehen (Achse bleibt drin), Passscheibe auf die Kernspitze. Zu eng: Kernspitze (0,6 mm hoch) abschleifen."]},
+
+ {id:"10", nr:"10", titel:"Doppelrad auf die Achse", bild:"10_doppelrad",
+  text:"Orange = Doppelrad, hier noch ein Stück vor seinem Platz rechts aussen auf der J2-Achse.",
+  teile:["Doppelrad mit 2 × 688 und Gleitbuchse"],
+  griffe:["Doppelrad von rechts auf die Achse schieben, noch <b>ohne Riemen</b>."],
+  warn:"Anlaufscheibe und Klemmscheibe noch nicht aufsetzen: Der 3M-Riemen muss vorher darüber."},
+
+ {id:"11", nr:"11", titel:"GT2-Riemen spannen und Keil setzen", bild:"11_gt2_keil",
+  text:"Orange = GT2-Riemen vom Motorritzel zum Doppelrad und der Motorkeil (klein, neben dem Ritzel).",
+  teile:["Zahnriemen GT2 326 × 10 mm","Motorkeil (Satz 1,0 bis 4,0 mm)","Sekundenkleber"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Riemen um das Motorritzel legen und von aussen auf das grosse Rad schieben.",
+   "Motor <b>nach hinten</b> (weg von J2) schieben, bis der Riemen gespannt ist, dann die 2 Motorschrauben festziehen.",
+   "Den <b>dicksten Keil</b>, der mit leichtem Druck hineingeht, von aussen in die Lücke am Motorbund stecken.",
+   "1 Tropfen Sekundenkleber an den Kragen des Keils."],
+  warn:"Jetzt spannen: Ab Schritt 12 verdeckt die grosse Scheibe Motorschrauben und Keil."},
+
+ {id:"12", nr:"12", titel:"Welle Z mit Ritzel und Scheibe", bild:"12_welle_z",
+  text:"Auseinandergezogen, von vorn gesehen. Die Welle (ganz rechts) wird von rechts durch Schieber, Hülse, Ritzel (mit 5M-Riemen), Hülse und Schieber geschoben. Links die Klemmscheibe, die Scheibe Z80 kommt zum Schluss rechts darauf.",
+  teile:["Welle Z Ø 8 × 124 mm","5M-Ritzel 18 Zähne","Huelse_WZ_links und _rechts","Scheibe Z80","1 Mutter M3, 1 Gewindestift M3 × 8","1 Klemmscheibe 8 mm"],
+  wz:"Inbus <b>1,5</b>",
+  griffe:["Mutter M3 von aussen in den Mutterschlitz der Z80 schieben.",
+   "Welle <b>von rechts</b> einschieben: Schieber R, Hülse, Ritzel (5M-Riemen darüber), Hülse, Schieber L.",
+   "Links die Klemmscheibe aufsetzen.",
+   "Z80 ohne Riemen aufschieben, Fenster mit dem Gewindeloch nach oben, <b>Gewindestift M3 × 8</b> auf die flache Stelle drehen.",
+   "Madenschrauben des 5M-Ritzels ebenfalls auf die flache Stelle anziehen."]},
+
+ {id:"13", nr:"13", titel:"3M-Riemen und Bordscheibe", bild:"13_3m",
+  text:"Orange = Bordscheibe, Anlaufscheibe und Klemmscheibe. Dunkel = 3M-Riemen.",
+  teile:["Zahnriemen HTD-3M 318 × 15 mm","Bordscheibe_Z80","3 × Blechschraube 2,2 × 6,5","Anlaufscheibe 8 × 14 × 0,5","1 Klemmscheibe 8 mm"],
+  wz:"Kleiner Kreuzschlitz-Schraubendreher",
+  griffe:["Schieber ganz oben. Riemen <b>gleichzeitig und parallel</b> auf beide Zahnscheiben schieben.",
+   "Bordscheibe mit <b>3 Blechschrauben</b> auf die Z80 setzen.",
+   "An der J2-Achse Anlaufscheibe und Klemmscheibe aufsetzen."]},
+
+ {id:"14", nr:"14", titel:"3M- und 5M-Riemen spannen", bild:"14_spannen",
+  text:"Orange = die beiden Spannschrauben unter den Lagerschiebern. Platten durchsichtig, Scheibe Z80 ausgeblendet.",
+  teile:["Spannschrauben aus Schritt 7"],
+  wz:"Gabelschlüssel <b>5,5</b>, Messschieber, Handy mit App zur Riemenspannung",
+  griffe:["Beide Schieber mit den Schrauben nach unten ziehen.",
+   "Der rechte Schieber bestimmt vor allem die 3M-Spannung, beide zusammen die 5M-Spannung.",
+   "Höhenunterschied der beiden Schieber <b>höchstens 0,3 mm</b> (etwa ⅔ Umdrehung)."],
+  warn:"Die Ziel-Frequenzen der Riemen werden beim ersten Aufbau festgelegt, noch gibt es keine Zahlen."},
+
+ {id:"15", nr:"15", titel:"Riemenschutz und Kabel", bild:"15_schutz_kabel",
+  text:"Orange = Riemenschutz, Kabelrinne mit Deckel und Kabelkanal.",
+  teile:["Riemenschutz","1 × Zylinderschraube M3 × 8","Deckel_Rinne_Boden, Kabelkanal_Wange, Deckel_Kabelkanal_Wange","2 × Zylinderschraube M3 × 10","1 Kabelbinder 2,5 mm"],
+  wz:"Inbus <b>2,5</b>, Seitenschneider",
+  griffe:["Riemenschutz oben mit <b>M3 × 8</b> ins Querjoch schrauben.",
+   "Kabelkanal mit <b>2 × M3 × 10</b> an Platte L schrauben.",
+   "Kabel in Rinne und Kanal legen, Deckel aufklipsen, an der Öse mit dem Kabelbinder sichern."]},
+
+ {id:"16", nr:"16", titel:"Schalen aufsetzen", bild:"16_schalen",
+  text:"Orange = die vier Schalen. Sie halten nur mit Magneten.",
+  teile:["Schale_Fuss, Schale_Ruecken, Schale_Wange_R und _L (PLA weiss)"],
+  griffe:["<b>Fuss</b> von vorn nach hinten aufschieben.",
+   "<b>Rücken</b> von oben aufsetzen.",
+   "<b>Wangen</b> von der Seite ansetzen.",
+   "Arm langsam von Hand über den ganzen Bereich schwenken: nichts darf streifen."]},
+
+ {id:"wartung", nr:"", titel:"Wartung und Riemenwechsel", bild:"16_schalen", text:"Zum Öffnen die Schalen abziehen: Wangen, Rücken, Fuss.",
+  griffe:["<b>3M oder 5M nachspannen:</b> Spannschrauben unten (Schritt 14).",
+   "<b>GT2 nachspannen oder wechseln:</b> Zuerst Bordscheibe, 3M-Riemen und Z80 abnehmen (Schritte 13 und 12 rückwärts), dann Keil und Motorschrauben (Schritt 11)."]}
+];
+
+const SCHRAUBEN = [
+ ["Zylinderschraube M5 × 20, ISO 4762","4","Säule auf den Teller","6","Inbus 4"],
+ ["Zylinderschraube M5 × 16, ISO 4762","2","Parkanschlag (mit je 2 O-Ringen 5 × 2)","8","Inbus 4"],
+ ["Sechskantschraube M3 × 20, ISO 4017","2","Spannschrauben Lagerschieber","7, 14","Gabel 5,5"],
+ ["Zylinderschraube M3 × 20, ISO 4762","6","Gelenkscheibe R am Oberarm-Paket","8","Inbus 2,5"],
+ ["Zylinderschraube M3 × 12, ISO 4762","3","Kabel-Kassette","9a","Inbus 2,5"],
+ ["Zylinderschraube M3 × 10, ISO 4762","8","Füsse 4, Querjoch 2, Kabelkanal 2","3, 4, 5, 15","Inbus 2,5"],
+ ["Zylinderschraube M3 × 8, ISO 4762","3","Motor 2, Riemenschutz 1","3, 15","Inbus 2,5"],
+ ["Gewindestift M3 × 8, ISO 4026 + Mutter M3","1","Z80 auf der Welle Z","12","Inbus 1,5"],
+ ["Zylinderschraube M2 × 12 + Mutter M2","2","Endschalter J2","8","Inbus 1,5"],
+ ["Blechschraube 2,2 × 6,5, Linsenkopf","3","Bordscheibe an die Z80","13","Kreuz klein"],
+ ["Scheibe M3, DIN 125","6","Motor 2, Füsse 4","3, 4","–"],
+ ["Klemmscheibe 8 mm","3 (+2)","J2-Achse rechts und links, Welle Z links","9, 9a, 12, 13","–"],
+ ["Einschmelzgewinde M3 × 5","14","Schritte 1a und 1b","1a, 1b","Lötkolben"],
+ ["Einschmelzgewinde M5 × 8","2","Parkanschlag","1a","Lötkolben"]
+];
+
+const UEBERSICHT = `
+ <div class="warn"><b>Bevor du anfängst</b>Die Riemen sind geschlossen (ohne Ende). Sie lassen sich nur in dieser Reihenfolge einlegen. Die Einschiebewege sind im CAD geprüft, gebaut wurde die Säule noch nie.</div>
+ <div class="neu"><b>Noch offen (Stand 19.12.2026)</b>Toleranzstreifen PETG prüfen · Wellen bearbeiten lassen · 5M-Ritzel nach Lieferung messen (Hülsen evtl. neu) · Motor ist vorläufig und ohne Bremse · Schritt 8 braucht die Druckteile aus der Oberarm-Stückliste.</div>
+ <h3>Alle Schrauben, Muttern und Scheiben</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th><th>Werkzeug</th></tr></thead><tbody>
+ ${SCHRAUBEN.map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td><td class="nw">${r[4]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <h3>Sonst noch</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Gruppe</th><th>Teil</th><th>Menge</th></tr></thead><tbody>
+ <tr><td>Druckteile PETG</td><td>Platte R, Platte L, Scheibe Z80, Boden, Motorkeile (Satz)</td><td class="z">–</td></tr>
+ <tr><td>Druckteile PLA</td><td>Lagerschieber R/L, Doppelrad, Bordscheibe, 2 Hülsen, Querjoch, Zentrierring, Riemenschutz, Deckel Rinne, Kabelkanal mit Deckel, 4 Schalen. STL und Druckeinstellungen: <code>cad/export/stl/Saeule_J2/</code></td><td class="z">–</td></tr>
+ <tr><td>Lager</td><td>608ZZ (Welle Z) 2 · 688ZZ 2 · Gleitbuchse SF-1 0810 1 · dazu 2 × 608ZZ für die Armlager</td><td class="z">–</td></tr>
+ <tr><td>Antrieb</td><td>J2-Achse 128 mm · Welle Z 124 mm · 5M-Ritzel 18 Z · GT2-Ritzel 20 Z · Riemen GT2 326 × 10, 3M 318 × 15, 5M 410 × 25 · Motor NEMA 17 60 mm</td><td class="z">je 1</td></tr>
+ <tr><td>Sonstiges</td><td>30 Magnete 6 × 3 · KW11 mit Rolle · 4 O-Ringe 5 × 2 · Anlaufscheibe 8 × 14 × 0,5 · Kabelbinder · Sekundenkleber · Lagerfett</td><td class="z">–</td></tr>
+ </tbody></table></div>
+ <h3>Druckeinstellungen aller Teile</h3>
+ <p>Für alle gleich: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. Stützen aus und kein Brim, ausser es steht da. Die STL liegen schon in Drucklage (<code>cad/export/stl/Saeule_J2/</code>), im Slicer nicht drehen.</p>
+ <div class="tab"><table class="stack druck"><thead><tr><th>Datei</th><th>Menge</th><th>Material</th><th>Wände</th><th>oben / unten</th><th>Infill</th><th>Stützen</th><th>Lage</th></tr></thead><tbody><tr><td><code>Platte_R</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Platte_L</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Lagerschieber_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>Innenseite unten, Lagersitz unten offen</td></tr><tr><td><code>Doppelrad_GT2Z72_3MZ16</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>GT2-Seite unten</td></tr><tr><td><code>Scheibe_3M_Z80</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>Seite zur Platte unten</td></tr><tr><td><code>Bordscheibe_Z80</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Aussenseite unten, Distanzring 0,6 mm oben</td></tr><tr><td><code>Motorkeil_1_0 bis _4_0</code></td><td class="z">Satz 7</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 3 mm</td><td>Kragen unten</td></tr><tr><td><code>Huelse_WZ_links, _rechts</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">–</td><td>15 % Gyroid</td><td>keine</td><td>stehend</td></tr><tr><td><code>Boden</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>nur unter den 4 Leisten hinten: Baum (auto), «nur auf Druckbett», 30°</td><td>Unterseite unten</td></tr><tr><td><code>Zentrierring_D65</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach</td></tr><tr><td><code>Querjoch</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">4</td><td class="nw">4 / 4</td><td>25 % Gyroid</td><td>keine</td><td>Oberseite unten</td></tr><tr><td><code>Riemenschutz</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach (Seite unten)</td></tr><tr><td><code>Deckel_Rinne_Boden</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>geschlossene Seite unten</td></tr><tr><td><code>Deckel_Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Schale_Wange_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>ja, nur innen: Baum (auto), «nur auf Druckbett» AUS</td><td>offene Innenseite unten, nicht umdrehen</td></tr><tr><td><code>Schale_Fuss</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, kein Brim</td><td>flach auf der Oberseite</td></tr><tr><td><code>Schale_Ruecken</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 5 mm</td><td>auf der Seite zur Wange R (69 mm hoch)</td></tr></tbody></table></div>
+ <p><b>Werkzeug:</b> Lötkolben mit Einsatzspitze (M3 und M5), Inbus 1,5 / 2,5 / 4, kleiner Kreuzschlitz, Gabelschlüssel 5,5, Messschieber, Trennscheibe, Feile, Seitenschneider, Handy mit App zum Messen der Riemenspannung.</p>`;
+
+const $ = q => document.querySelector(q);
+let erledigt = {}, abgehakt = {};
+try { erledigt = JSON.parse(localStorage.getItem("j2-fertig") || "{}"); abgehakt = JSON.parse(localStorage.getItem("j2-teile") || "{}"); } catch (e) {}
+const speichern = () => { try { localStorage.setItem("j2-fertig", JSON.stringify(erledigt)); localStorage.setItem("j2-teile", JSON.stringify(abgehakt)); } catch (e) {} };
+let i = 0;
+
+function liste() {
+  $("#liste").innerHTML = S.map((s, k) => `<li><button type="button" data-k="${k}" ${k === i ? 'aria-current="step"' : ""}><span class="nr">${s.nr || (k ? "W" : "0")}</span><span class="tt">${s.titel}</span><span class="hk">${erledigt[s.id] ? "✓" : ""}</span></button></li>`).join("");
+}
+function zeige(k, fokus) {
+  i = Math.max(0, Math.min(S.length - 1, k));
+  const s = S[i];
+  const stufe = s.intro ? "Bevor du anfängst" : s.nr ? `Schritt ${s.nr} von 16` : "Nach dem Bau";
+  const teile = s.teile ? `<div class="box"><h3>Du brauchst</h3><ul class="teile">${s.teile.map((t, n) => { const key = s.id + "-" + n; return `<li><input type="checkbox" id="t-${key}" data-t="${key}" ${abgehakt[key] ? "checked" : ""}><label for="t-${key}">${t}</label></li>`; }).join("")}</ul>${s.wz ? `<p class="wz"><b>Werkzeug:</b> ${s.wz}</p>` : ""}</div>` : "";
+  const griffe = s.griffe ? `<h3>So geht es</h3><ol class="griffe">${s.griffe.map(g => `<li><span>${g}</span></li>`).join("")}</ol>` : "";
+  const warn = s.warn ? `<div class="warn"><b>Achtung</b>${s.warn}</div>` : "";
+  const fertig = s.intro ? "" : `<label class="fertig"><input type="checkbox" id="fertig" ${erledigt[s.id] ? "checked" : ""}> Schritt erledigt</label>`;
+  $("#haupt").innerHTML = `
+    <div class="kopf"><span class="stufe">${stufe}</span><h2>${s.titel}</h2></div>
+    <div class="inhalt">
+      <figure><div class="bild"><img src="bilder/${s.bild}.jpg" alt="${s.titel}"></div>
+        <figcaption>${s.text}</figcaption>
+        <div class="legende"><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen und Kabel</span></div></figure>
+      <div class="text">${s.intro ? UEBERSICHT : teile + griffe + (s.extra || "") + warn + fertig}</div>
+    </div>`;
+  $("#zurueck").disabled = i === 0;
+  $("#weiter").textContent = i === S.length - 1 ? "Zum Anfang" : i === 0 ? "Los geht's" : "Weiter";
+  $("#pos").textContent = `${i + 1} / ${S.length}`;
+  liste();
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let n = 0, p = c; while ((p = p.previousElementSibling)) n += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[n]?.textContent || ""; }
+  if (location.hash.slice(1) !== "schritt-" + s.id) history.replaceState(null, "", "#schritt-" + s.id);
+  window.scrollTo(0, 0);
+  if (fokus) $("#haupt").focus({ preventScroll: true });
+}
+const ausHash = () => { const h = location.hash.replace("#schritt-", ""); const k = S.findIndex(s => s.id === h); return k < 0 ? 0 : k; };
+
+$("#liste").addEventListener("click", e => { const b = e.target.closest("button"); if (b) zeige(+b.dataset.k, true); });
+$("#zurueck").addEventListener("click", () => zeige(i - 1, true));
+$("#weiter").addEventListener("click", () => zeige(i === S.length - 1 ? 0 : i + 1, true));
+$("#haupt").addEventListener("change", e => {
+  if (e.target.id === "fertig") { erledigt[S[i].id] = e.target.checked; speichern(); liste(); }
+  else if (e.target.dataset.t) { abgehakt[e.target.dataset.t] = e.target.checked; speichern(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowRight") zeige(i + 1, true);
+  if (e.key === "ArrowLeft") zeige(i - 1, true);
+});
+window.addEventListener("hashchange", () => { const k = ausHash(); if (k !== i) zeige(k); });
+zeige(ausHash());
+}
+</script>
+</body>
+</html>

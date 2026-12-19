@@ -52,8 +52,8 @@ Filament gesamt ca. **PLA 460 g** (Z72 200, Scheibe R 110, Platte L 62, Querjoch
 | 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 4 | 2 Armlager J2 (Z72-Nabe, Gelenkscheibe R), 2 Welle Z3 in den Lagerschiebern | `608ZZ bearing` | 4 | klären (Bestand) |
 | 2.2 | Rillenkugellager 688ZZ (8 × 16 × 5) | 2 | Doppelrad auf der J3-Achse | `688ZZ bearing 8x16x5` | 3 | offen |
 | 2.3 | Gleitbuchse SF-1 0810 (8 × 10 × 10) | 1 | Doppelrad aussen | `SF-1 0810 bushing` | – | offen (aus der 10er-Packung der Säule) |
-| 2.4 | Silberstahl Ø 8 h9, 133 mm | 1 | J3-Achse (fest) | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden fasen) |
-| 2.5 | D-Welle Ø 8, 124 mm | 1 | Welle Z3 | `D shaft 8mm` | 5 | offen |
+| 2.4 | Silberstahl Ø 8 h9, 133 mm | 1 | J3-Achse (fest), rund, ohne Fläche. Zeichnung: `docs/zeichnungen/Welle_J3_Achse.pdf` | `Silberstahl 8 mm` | 5 | offen (abschneiden, Enden fasen) |
+| 2.5 | D-Welle Ø 8, 124 mm | 1 | Welle Z3 (gleich wie Welle Z der Säule, Zeichnung RA-J2-002) | `D shaft 8mm` | 5 | offen |
 | 2.6 | Klemmscheibe für Welle Ø 8 | 2 (+2 Reserve) | J3-Achse aussen 1, Welle Z3 links 1 | `Klemmscheibe 8 mm Starlock` | 2 | offen |
 | 2.7 | Anlaufscheibe 8 × 14 × 0,5 | 1 | zwischen Doppelrad und Klemmscheibe | `Passscheibe 8x14x0,5` | 1 | offen |
 | 2.8 | Ritzel HTD-5M, 18 Zähne, Bohrung 8, 25 mm | 1 | Welle Z3 | `HTD 5M pulley 18 teeth bore 8 width 25` | 8 | offen (nach Lieferung messen wie Säule) |

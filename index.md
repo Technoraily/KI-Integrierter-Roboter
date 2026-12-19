@@ -15,7 +15,13 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 16. Dezember 2026
+## Stand: 19. Dezember 2026
+
+**Säule J2: Bauanleitung mit Bildern, Wellen-Zeichnungen, ein Fehler im CAD gefunden.** Für die Säule gibt es eine Schritt-für-Schritt-Anleitung mit Bildern aus dem CAD. Die Wellen für J2 und J3 sind als Zeichnungen für den Maschinisten fertig ([J2](docs/zeichnungen/Wellen_J2.pdf), [J3](docs/zeichnungen/Welle_J3_Achse.pdf)). Beim Drucken der beiden Säulenplatten zeigte sich, dass die vier Löcher für die Gewindeeinsätze in den Füssen fehlten: Sie wurden beim Zusammenfügen der Körper wieder gefüllt. Das Skript ist korrigiert und kontrolliert jetzt jedes dieser Löcher; die gedruckten Platten werden nach einem [Bohrplan](docs/zeichnungen/Bohrplan_Fuss_J2.pdf) nachgebohrt.
+
+![Säule J2 zusammengebaut](docs/bauanleitung/quellen/saeule_j2/jpg/00_alles.jpg)
+
+### Stand: 16. Dezember 2026
 
 **Säule J2: Kabelkanal neu, Innenteile in Weiss, Einkauf vorbereitet.** Beim Nachprüfen der älteren Säulen-Teile war nur der Kabelkanal an der Wange wirklich zu dünn (unter 1 mm über den Schraubenlöchern). Er und sein Deckel sind neu gebaut, mit höheren Laschen und einer sauberen Rastung (Gutachten 8/10). Alle Innenteile, die bisher grau geplant waren, werden jetzt in weissem PLA gedruckt. Die Druckprüfung und der Abgleich der Bambu-Projekte erkennen jetzt auch kleine Formänderungen.
 

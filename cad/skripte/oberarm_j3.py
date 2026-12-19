@@ -522,9 +522,11 @@ for nm in ("Lagerschieber_R", "Lagerschieber_L", "Scheibe_3M_Z80", "Bordscheibe_
            "Ritzel_5M_Z18_Kauf", "Huelse_WZ_links", "Huelse_WZ_rechts"):
     ablegen_kopie(OA, nm.replace("Welle_Z_", "Welle_Z3_").replace("_WZ_", "_WZ3_"), kopie(nm, T_Z),
                   "Stahl" if nm.startswith(("Welle", "Klemm", "Ritzel", "Blech")) else "Grau")
-for nm in ("Doppelrad_GT2Z72_3MZ16", "Gleitbuchse_SF1_0810", "Lager_688ZZ_1", "Lager_688ZZ_2", "Achse_J2_8x129",
+for nm in ("Doppelrad_GT2Z72_3MZ16", "Gleitbuchse_SF1_0810", "Lager_688ZZ_1", "Lager_688ZZ_2",
            "Anlaufscheibe_8x14x0_5", "Klemmscheibe_J2"):
     ablegen_kopie(OA, nm.replace("J2", "J3"), kopie(nm, T_J), "Grau" if nm.startswith("Doppel") else "Stahl")
+# J3-Achse eigenes Teil (nicht Kopie J2): rund, Nabe L bündig (y -55), 1,9 hinter der Klemmscheibe (Zeichnung RA-J3-001)
+ablegen(OA, "Achse_J3_8x133", zyl_y(*J3C, -(y_a + 12.0), -(y_a + 12.0) + 133.0, 4.0), "Stahl")
 ablegen_kopie(OA, "Motorkeil_2_0", kopie("Motorkeil_2_0", T_M), "Grau")
 
 # Motor 17CS04A-170E (40 mm, Welle 24 mm), Ritzel GT2 Z20 (Zahnkranz 10,5..20,5 ab Flansch wie Säule)
