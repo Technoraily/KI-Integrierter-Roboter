@@ -67,7 +67,7 @@ Einstellungen vollständig in `cad/export/stl/Pult/Druckeinstellungen.md` (A1, 0
 | 2.16 | Optokoppler-Modul 24 V → 3,3 V (1 Kanal), meldet «Relais EIN» an den ESP32 (3,3 V) | 1 | `optocoupler isolation module 24V 3.3V` | 2 | offen; Eingangsspannung 24 V und Ausgang 3,3 V prüfen |
 | 2.15 | Relais im Gehäuse: Kfz-Relais 24 V Spule, 30–40 A, ohne Sockel: Flachsteckhülsen 6,3 mm vollisoliert direkt auf die Pins, Relais mit seiner Lasche an einen gedruckten Halter im Gehäuse schrauben (Entscheid 16.12.), Freilaufdiode 1N4007 | 1 | `24V automotive relay 40A socket` | 6 | offen; **gehört zum Elektronikgehäuse, nicht zum Pult** |
 
-## 3 Schrauben, Muttern, Gewindeeinsätze (Vorschläge, nach CAD nachzählen)
+## 3 Schrauben, Muttern, Gewindeeinsätze (nach CAD gezählt 20.12.)
 
 | Pos. | Teil | Menge | Verwendung | Status |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ ESP32 (Bestand), Schlüsselschalter, 5 Leuchttaster, Drehschalter RS26, Kippscha
 - Ablauf **Selbsthaltung des Relais** (kein automatisches Wiederanlaufen nach Not-Aus): Schaltplan zeichnen, im Gutachten prüfen.
 - **WLAN-Protokoll** (Pult ↔ App): festlegen, wenn die App v0.4 erreicht (`docs/app/planung.md`).
 - **Stromversorgung im WLAN-Betrieb:** Pult braucht dann eine USB-Netzteil- oder Powerbank-Versorgung. Das Not-Aus-Kabel bleibt.
-- Reihenfolge: zuerst die Lochprobe drucken und am echten Not-Aus messen, dann das Gehäuse zeichnen.
+- Reihenfolge: zuerst die Lochprobe mit allen Schaltern prüfen, dann Lochmasse in `cad/skripte/pult.py` anpassen und Deck und Farbplatten drucken (Gehäuse konstruiert 20.12.).
 
 ## Warenkorb AliExpress 12.12.2026 (nichts bestellt, nur im Warenkorb)
 
