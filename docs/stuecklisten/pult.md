@@ -1,6 +1,6 @@
 # Vollständige Stückliste: Master-Pult (Bedienpult)
 
-Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein Gutachten). Stückzahlen der Schrauben sind deshalb Vorschläge und werden nach dem CAD-Skript nachgezählt. Alle Preise sind Schätzungen, ungeprüft; Varianten und Preise werden **am 16.12. neu geprüft**, nichts aus den Black-Friday-Preisen übernehmen.
+Stand 12.12.2026. **Im CAD konstruiert 20.12.** (`cad/skripte/pult.py`), noch nicht gedruckt. Alle Preise sind Schätzungen, ungeprüft; Varianten und Preise werden **am 16.12. neu geprüft**, nichts aus den Black-Friday-Preisen übernehmen.
 
 **Status:** *da* = vorhanden · *offen* = kaufen · *klären* = nachsehen oder am Teil messen.
 
@@ -21,7 +21,7 @@ Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein G
 | **OLED 0,96" (I²C) neu** (ca. 3 CHF) | Zeigt Achse, Tempo, Verbindung (USB/WLAN) und Zustand (Not-Aus offen, Referenz fehlt). Ohne Anzeige weiss man beim WLAN nicht, ob das Pult verbunden ist. |
 | **Not-Aus bleibt immer am Kabel**, auch im WLAN-Betrieb | Funk darf nie die Notabschaltung sein (Funkabriss, Verzögerung). Das Kabel zum Gehäuse bleibt, das WLAN trägt nur die Bedienung. |
 | **Ausfallsicher:** Verbindungsabriss = Arm stoppt | Das Pult sendet jede halbe Sekunde ein Lebenszeichen. Bleibt es aus, hält die App den Arm an (Software, später). |
-| **Steckverbinder GX16 4-polig** zum Gehäuse | Pult lässt sich vom Arm trennen. Wird der Stecker gezogen, öffnet der Not-Aus-Kreis (NC) und der Arm ist stromlos: von selbst sicher. |
+| **Steckverbinder GX16 5-polig** zum Gehäuse | Pult lässt sich vom Arm trennen. Wird der Stecker gezogen, öffnet der Not-Aus-Kreis (NC) und der Arm ist stromlos: von selbst sicher. |
 | **Gewicht und Füsse** | Frei stehend: Gummifüsse und Bodenplatte mit Schraubenköpfen als Gewicht, damit das Pult beim Drücken nicht wandert. |
 
 ## Aufbau in Kürze
@@ -60,8 +60,8 @@ Einstellungen vollständig in `cad/export/stl/Pult/Druckeinstellungen.md` (A1, 0
 | 2.8 | Poti 10 kΩ, linear, mit Knopf | 1 | `10k linear potentiometer shaft 6mm` | 2 | offen |
 | 2.9 | ULN2003-Platine (7 Kanäle) | 1 | `ULN2003 driver board` | 2 | offen |
 | 2.10 | OLED 0,96", I²C, SSD1306 | 1 | `0.96 OLED I2C SSD1306` | 3 | offen |
-| 2.11 | Steckverbinder GX16, 4-polig (Stecker + Buchse, mit Kabelklemme) | 1 Satz | `GX16 4 pin aviation connector` | 5 | offen |
-| 2.12 | Kabel 4-adrig 0,5 mm², ca. 1,5 m (Pult → Gehäuse) | 1 | `4 core 0.5mm cable` | 3 | offen |
+| 2.11 | Steckverbinder GX16, **5-polig** (Stecker + Buchse, mit Kabelklemme) | 1 Satz | `GX16 5 pin aviation connector` | 5 | offen |
+| 2.12 | Kabel **5-adrig**, ca. 1,5 m (Pult → Gehäuse) | 1 | `5 core 22AWG cable` | 3 | offen |
 | 2.13 | USB-Kabel micro-B auf USB-A, 1,5 m, mit Daten | 1 | – | 4 | **klären** |
 | 2.14 | Gummifüsse selbstklebend Ø 12 | 4 | `rubber feet self adhesive` | 2 | klären |
 | 2.16 | Optokoppler-Modul 24 V → 3,3 V (1 Kanal), meldet «Relais EIN» an den ESP32 (3,3 V) | 1 | `optocoupler isolation module 24V 3.3V` | 2 | offen; Eingangsspannung 24 V und Ausgang 3,3 V prüfen |
@@ -76,6 +76,8 @@ Einstellungen vollständig in `cad/export/stl/Pult/Druckeinstellungen.md` (A1, 0
 | 3.2 | M3 × 8 | 4 | Deck an Gehäuse | da |
 | 3.3 | M3 × 12 | 4 | Boden an Gehäuse | da |
 | 3.4 | M2 × 8 selbstschneidend | 4 | OLED durch das Deck in den Rahmen (Lochmass 23 × 23,5 angenommen) | da |
+
+Am Drehschalter und Poti den kleinen Verdrehzapfen neben der Achse abbrechen (das Deck hat dafür keine Tasche).
 
 Die Farbplatten halten ohne Schrauben: die Muttern der Schalter klemmen sie ins Deck.
 

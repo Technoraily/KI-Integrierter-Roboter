@@ -165,11 +165,11 @@ def gehaeuse():
     # Rückwand: GX16 (Tropfen) und Durchlass für den USB-Stecker
     gx = tbm.createCylinderOrCone(P(65, Y - 9, 30), 0.81, P(65, Y + 1, 30), 0.81)
     dach = quader(65 - 6, 65 + 6, Y - 9, Y + 1, 30 - 6, 30 + 6)
-    halbraum_weg(dach, (65, 0, 30 + 8.1 * math.sqrt(2)), (1, 0, 1))
-    halbraum_weg(dach, (65, 0, 30 + 8.1 * math.sqrt(2)), (-1, 0, 1))
+    halbraum_weg(dach, (65, 0, 30.15 + 8.1 * math.sqrt(2)), (1, 0, 1))
+    halbraum_weg(dach, (65, 0, 30.15 + 8.1 * math.sqrt(2)), (-1, 0, 1))
     halbraum_weg(dach, (65, 0, 30), (0, 0, -1))
-    halbraum_weg(dach, (65 + 5.7, 0, 30), (1, 0, 0))
-    halbraum_weg(dach, (65 - 5.7, 0, 30), (-1, 0, 0))
+    halbraum_weg(dach, (65 + 5.0, 0, 30), (1, 0, 0))
+    halbraum_weg(dach, (65 - 5.0, 0, 30), (-1, 0, 0))
     minus(k, gx, dach)
     minus(k, quader(95 - 6.5, 95 + 6.5, Y - 9, Y + 1, 25.5, 34.5))
     minus(k, quader(50, 200, -1, 1.2, 14, 20))                       # Falz für den Akzentstreifen
@@ -181,9 +181,17 @@ def boden():
     k = rund(2.5, W - 2.5, 2.5, Y - 2.5, 0, 4, R_GH - 2.5)
     for x, y in SAEULEN:
         minus(k, zyl(x, y, -1, 5, 1.7), zyl(x, y, -1, 2.0, 3.3))
-    for x in range(45, 206, 20):                                    # Schlitze für Kabelbinder (ESP32, ULN2003)
+    for x in range(45, 166, 20):                                    # Schlitze für Kabelbinder (ESP32, ULN2003)
         for y in (45, 75, 105):
             minus(k, quader(x - 1.6, x + 1.6, y - 3, y + 3, -1, 5))
+    # Stütze unters Deck neben dem Not-Aus (Oberseite in der Deckschräge, 0,2 mm Luft)
+    stuetze = zyl(176, 80 * CO, 3.9, 120, 4.5)
+    oben = auf_deck(quader(-10, 300, -10, 200, W_SITZ - 0.2, 150))
+    m = adsk.core.Matrix3D.create()
+    m.translation = V(0, 0, 0.4)                   # Boden liegt 4 mm unter dem Gehäuse
+    tbm.transform(oben, m)
+    minus(stuetze, oben, quader(160, 195, 0, 160, z_sitz(80 * CO + 4.5) + 4 - 1.2, 200))   # Spitze kappen
+    plus(k, stuetze)
     return k
 
 
@@ -191,6 +199,7 @@ def oled_ausschnitt(k):
     """Glastasche; die vier Schraubenlöcher sind zu ihr hin offen (sonst 0,8-mm-Stege)."""
     ou, ov = OLED
     minus(k, quader(ou - 13.8, ou + 13.8, ov - 10, ov + 10, -1, 10))
+    minus(k, quader(ou - 6.5, ou + 6.5, ov + 9, ov + 13.0, -1, 10))      # Stiftleiste (Lage am Modul prüfen)
     for du, dv in OLED_LOCH:
         minus(k, zyl(ou + du, ov + dv, -1, 10, 1.15),
               quader(ou + du - 1.15, ou + du + 1.15, min(ov + dv, ov + dv * 0.7), max(ov + dv, ov + dv * 0.7), -1, 10))
@@ -286,10 +295,10 @@ def feldplatte(name):
 
 def rahmen():
     ou, ov = OLED
-    k = rund(ou - 19, ou + 19, ov - 15.5, ov + 15.5, 0, 3.2, 3)
+    k = rund(ou - 19, ou + 19, ov - 15.5, ov + 15.5, 0, 4.0, 3)
     minus(k, quader(ou - 11.5, ou + 11.5, ov - 6.5, ov + 6.5, -1, 10))
     for du, dv in OLED_LOCH:
-        minus(k, zyl(ou + du, ov + dv, -1, 2.9, 0.85))           # M2 selbstschneidend
+        minus(k, zyl(ou + du, ov + dv, -1, 3.4, 0.85))           # M2 selbstschneidend
     return k
 
 
