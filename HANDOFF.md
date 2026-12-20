@@ -10,6 +10,7 @@
 - AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
 - Bauanleitung J2 (privates Artefakt): https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY
 ## Entscheidungen
+- 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel bleiben lose und verdrehen sich (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
 - 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Pult-Schrauben nennt der Nutzer beim Konstruieren; Kabel 2-adrig rot/schwarz. 15.12.: Grosse Aussenflächen eben.
 ## Offen
 - 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, CAD-Fehler), Halt der Einsätze testen. Vor Neudruck: `.3mf` hat alte Netze, Druckprüfung der Platten ungeklärt.
