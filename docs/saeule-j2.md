@@ -27,7 +27,7 @@ Reihenfolge im Fusion-Python: `basis_j1.py`, `arm_gestaltung_v4.py`, dann `saeul
 - **Parkanschlag:** M5 × 16 mit O-Ring 5 × 2 in jeder Platte. Er greift in eine Bogennut der Oberarmscheiben, der Arm schwenkt so von −47,5° bis +92°.
 - **Riemenschutz:** Band 1,5 mm über dem 5M-Riemen zwischen den Armscheiben (1,9 mm Luft). Oben ist er mit M3 ins Querjoch geschraubt, unten hält ihn ein Magnet auf der Fuss-Schale.
 - **Kabel:**
-  - **Kabel-Uhrfeder: reicht nicht** (Gutachten R1 K1, nachgerechnet: höchstens ca. ±97° statt ±170°). **Entscheid Nutzer 03.12.: Schleifring.** Gesucht: Kapsel-Schleifring Körper ≤ Ø 26 × 100 mm (sitzt im Hohlzapfen Ø 30 der Basis), Flansch ≤ Ø 55, ≥ 36 Kreise à 2 A, wenn möglich mit USB-2.0-Kanal. Halterung und Umbau der Dose folgen, sobald das Modell feststeht. Die Uhrfeder-Teile (Kern, Dose) bleiben bis dahin im CAD, **nicht drucken**.
+  - **Kabel-Uhrfeder: reicht nicht** (Gutachten R1 K1, nachgerechnet: höchstens ca. ±97° statt ±170°). **Gültig: Kabel an J1 bleiben lose und verdrehen sich (kein Schleifring, keine Uhrfeder).** Uhrfeder-Kern und Dose der Basis **nicht drucken**.
   - Danach läuft das Band in einer **offenen Rinne mit Klipsdeckel** über den Boden, durch die Kerbe der linken Platte und im **Kanal in der linken Wange** hoch bis z 178. Alle Bögen haben R 20.
 - **Schalen** (PLA weiss, 2 mm Wand, Magnete 6 × 3): Wange R und L (seitlich ab), Fuss (nach vorn ab), Rücken (nach oben ab). Aussen genau die freigegebene Form V6, ausser der 2 mm flacheren Schräge oben hinten an beiden Wangen (Entscheid Nutzer). **Rücken und Fuss seit 15.12.2026 neu** (`saeule_j2_ruecken_fuss.py`): Seiten ganz eben mit 2,5-mm-Fase oben, gleichmässige 2-mm-Wand, ohne Stützen druckbar. Der Fuss hat eine einzige ebene Oberseite (vorne 45°-Fase statt der 20°-Nase, dort bis 3 mm höher als V6; Oberarm über J2 −50…+90° mindestens 6 mm frei) und wird flach darauf gedruckt; der Riemenschutz liegt mit seiner Strebe darauf. Fuss mit 3 Magneten zum Boden und 1 zum Riemenschutz, Rücken mit 2 Magneten zum Querjoch und 1 in der Bodenleiste hinten.
 
@@ -43,7 +43,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 3. **Boden auf dem Tisch:** Platte R mit dem Motor (2 Schrauben aus Schritt 2 mit Scheibe in den versenkten Langlöchern, noch locker, Motor **ganz nach vorn zu J2**, Lage +1) **senkrecht von oben** auf die Füsse setzen und von unten mit 2 × M3 × 10 **mit Scheibe** verschrauben.
 4. **Platte L seitlich von aussen** einschieben. Die hintere Motorwelle geht dabei durch den grossen Durchgang. Dann von unten 2 × M3 × 10 mit Scheibe. Erst danach die Bremse von aussen auf die hintere Welle (Halter folgt).
 5. **Querjoch** von oben zwischen die Platten, je 1 × M3 × 10 von aussen in die Senkung der Platten.
-6. **Säule auf den Teller:** Zentrierring in die Nabe setzen (Kabel durch die Mitte, siehe Schleifring), dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
+6. **Säule auf den Teller:** Zentrierring in die Nabe setzen (Kabel lose durch die Mitte), dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
 7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 20 von unten nur ansetzen, Schieber **ganz oben**.
 8. **Oberarm-Paket** (Gutachten Oberarm R1 K1, im CAD als Bewegung geprüft 10.12.): **ausserhalb der Säule** vormontieren:
    - Z72 mit Kabeldose: 608 in die Nabe, 5M-Riemen und Riemenschutz auf den Zahnkranz (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben).
@@ -78,7 +78,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 | Montage | siehe oben, alle Wege frei |
 
 **Änderungen nach Gutachten Runde 1 (03.12., Protokoll `docs/reviews/2026-12-03-saeule-j2.md`):**
-- **K1 Uhrfeder** zu kurz → Schleifring (Entscheid Nutzer), Halterung folgt.
+- **K1 Uhrfeder** zu kurz → Kabel an J1 bleiben lose und verdrehen sich (kein Schleifring, keine Uhrfeder).
 - **K2 Schraubenköpfe im GT2-Riemen:** Schraubenköpfe jetzt als Körper geprüft. Motorschrauben vorne und Querjoch-Schrauben 3,5 mm versenkt (M3 × 10), kein Kopf berührt Riemen, Räder oder Schalen (Motor in allen Lagen 0 … −2). Dabei gefunden: Die **hinteren Motorschrauben** lagen hinter dem Plattenrand (nur 2-mm-Kragen) und ausserhalb der Form V6 → entfallen, Motor mit 2 Schrauben vorne.
 - **K3 Riemen auflegen:** Doppelrad ohne äussere Borde (GT2 führt das Motorritzel, 3M die Z80), Schieber 2 mm nach oben, neue Reihenfolge (Schritte 10–12).
 - **W1:** Motorweg nur noch 0 … −2 (weg von J2); Ritzel Nabe zum Motor, Welle ≤ 21 mm.
@@ -96,7 +96,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 - **K4 GT2 ohne Spielraum:** Motorweg jetzt **+1 … −2 mm** (`HUB_MOTOR` 1,5, `MO_VERSATZ` −0,5). Mit 326 straff bei 0 und Auflegen bei +1 (2 mm Luft), mit 328 straff bei −1. Die gekürzte Welle (≤ 21 mm, Ende y 56) bleibt in allen Lagen vor der Z80 (ab y 58). Im CAD geprüft: Motor, Bremse und Ritzel in +1 / 0 / −1 / −2 ohne Berührung, Motor zum 5M-Ritzel 4,4 mm.
 - **Dabei gefunden (nicht im Gutachten):** Die Bremse streifte schon im alten Weg (−1 … −2) den Kragen der Platte L und die Wangenschale L. Jetzt Durchgang und hintere Öffnung auch im Kragen, Wangenschale L innen 0,5 mm frei um die Bremse in allen Lagen. Die Haut der Schale bleibt aussen ganz (geprüft, Restwand dort ca. 1,2 mm; die Bremse ist noch ein Platzhalter Ø 40 × 30).
 - **K5 3M auflegen:** Z80 ohne äusseren Kegelbord, dafür **Bordscheibe_Z80** (PLA seit 07.12., Ø 78,5 × 1,2, 3 Blechschrauben 2,2 × 6,5 in den Speichen bei r 21). 3M wird parallel auf Z16 und Z80 geschoben (Schritt 13).
-- **W-neu 2 Boden:** erledigt am 13.12.: Schleifring entfällt, `Boden.stl` ist ohne Dose neu (Kabelloch Ø 30, Fase 4 mm, Rinne ab r 14, Wände ab r 19) und liegt im Hauptordner. Nur `Uhrfeder_Kern_Basis.stl` bleibt in `_nicht_drucken/`.
+- **W-neu 2 Boden:** erledigt am 13.12.: `Boden.stl` ist ohne Dose neu (Kabelloch Ø 30, Fase 4 mm, Rinne ab r 14, Wände ab r 19) und liegt im Hauptordner. Nur `Uhrfeder_Kern_Basis.stl` bleibt in `_nicht_drucken/`.
 - **W-neu 3 Motor:** Senkung Ø 7,8; Schraubenlänge nach gemessener Gewindetiefe (M3 × 8 oder × 10); **Motorkeil** als Satz 1,0 … 4,0 mm (formschlüssig gegen Wandern). Keil im CAD in Lage 0 kollisionsfrei (0,3 mm zum Motor, 1,8 mm zum GT2-Riemen, 2,7 mm zum Ritzel). Zwischen Senkung und Schieberfenster bleiben in Lage +1 ca. 6,7 mm (die Fensterseite zum Motor ist gerade, nicht schräg; Gutachten R3 korrigiert).
 - **W-neu 4:** Ritzellage ab Motorflansch angegeben (Schritt 2).
 - **W-neu 5 Boden-Leisten:** Rippe 8 × 10 mm auf jeder Leiste (x −81 … −73, |y| 23 … 34,8), 0,2 mm Luft zur Platte. Ohne Querschraube: Am gleichen Ort sitzt aussen der Fuss mit seinem senkrechten Einsatz, eine Querschraube hätte ihn gekreuzt. Fussschrauben jetzt M3 × 10.
@@ -105,7 +105,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 - **W7 Wärme:** Grenzwert Innenfläche der PLA-Rückenschale **höchstens 50 °C** nach 60 min Halten. Liegt sie darüber: Rückenschale in PETG oder Lüftungsschlitze in der Kerbe.
 - **Klein:** Toleranzstreifen Buchsenlöcher auf x 69 / 83 / 97 (3,8 mm Wand). Querjoch: 45°-Konsole unter der Lasche (Überhangprüfung: Stelle weg). Überhangprüfung meldet jetzt auch alles flacher als 60° (`ERGEBNIS60`). Kommentare (`Y_DR`, Fussschrauben, Kopfdatum) und `parameter.md`-Lochbild korrigiert. Herkunft der 100 N beim Parkanschlag in der Lastrechnung.
 - Die Klemmscheibe Z80 innen entfällt ganz, damit auch ihr Konflikt mit dem GT2-Riemen.
-- **Noch offen aus R2:** Einsatzlöcher Querjoch rund (Ø 4, unkritisch); Schleifring-Anforderungen W-neu 1 (siehe Offen).
+- **Noch offen aus R2:** Einsatzlöcher Querjoch rund (Ø 4, unkritisch); Schleifring-Anforderungen W-neu 1 (hinfällig, kein Schleifring).
 
 **Änderungen nach Gutachten Runde 3 (05.12., 7/10, letzte Runde):**
 - **K6 Reihenfolge:** GT2 spannen, Motorschrauben anziehen und Keil setzen direkt nach dem Auflegen (Schritt 11), weil die Z80 danach Schrauben und Keil verdeckt. Wartungshinweis in Schritt 14.
@@ -151,13 +151,7 @@ Last: J2 bis 11,8 Nm (1 kg gestreckt), Untersetzung 3,6 · 5 · 4 = 72. Riemenvo
 
 ## Offen
 
-- **Schleifring J1:** Modell wählen (Nutzer prüft Preise), dann Halterung im Hohlzapfen und Umbau der Dose. Anforderungen ergänzt (Gutachten R2 W-neu 1):
-  - **Flansch an der drehenden Säule** (Boden) festschrauben; die andere Seite im festen Hohlzapfen nur mit **Verdrehsicherung mit Spiel** (Lasche in Schlitz, ca. 0,5 mm), nie beidseitig starr.
-  - Litzen AWG 26 (bei 2 A üblich), Länge beider Seiten notieren, Zugentlastung beidseitig.
-  - Freie Länge im Hohlzapfen unten mit `basis_j1.py` nachmessen, wenn das Modell feststeht.
-  - USB 2.0 nur mit ausgewiesener USB-Spezifikation des Rings.
-  - **Vor dem Kauf besprechen:** Variante Treiber auf der Drehseite (durch den Ring nur 24 V/GND je 2–3 Ringe und Bus/USB, 8–12 Kreise statt 36; weniger Störquellen für die Treiber-Diagnose). Hängt am Kabelkonzept.
-  - Umbau danach: Dose und Schlitz aus dem Boden, Flanschsitz mit Lochkreis, Verdrehsicherung in der Basis, Rinnenanfang anpassen, Boden neu exportieren.
+- **Kabel J1:** Kabel an J1 bleiben lose und verdrehen sich (kein Schleifring, keine Uhrfeder); Teststück (Rohr Ø 30, Bündel von Hand ±170° drehen) noch offen.
 - **Gutachten Runde 3** (letzte).
 - **Bremse:** Datenblatt fehlt, darum gibt es noch keinen Halter. Lösen von Hand und Strom bei 24 V sind ebenfalls offen.
 - **Kaufteile messen:**
