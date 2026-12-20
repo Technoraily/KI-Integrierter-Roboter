@@ -297,6 +297,11 @@ def rahmen():
     ou, ov = OLED
     k = rund(ou - 19, ou + 19, ov - 15.5, ov + 15.5, 0, 4.0, 3)
     minus(k, quader(ou - 11.5, ou + 11.5, ov - 6.5, ov + 6.5, -1, 10))
+    # Fenster ringsum 45° angefast (3 mm), damit der Rand die Anzeige bei schrägem Blick nicht verdeckt
+    fase = quader(ou - 15, ou + 15, ov - 10, ov + 10, 1.0, 4.5)
+    for sx, sy, halb in ((1, 0, 11.5), (-1, 0, 11.5), (0, 1, 6.5), (0, -1, 6.5)):
+        halbraum_weg(fase, (ou + sx * halb, ov + sy * halb, 1.0), (sx, sy, -1))
+    minus(k, fase)
     for du, dv in OLED_LOCH:
         minus(k, zyl(ou + du, ov + dv, -1, 3.4, 0.85))           # M2 selbstschneidend
     return k

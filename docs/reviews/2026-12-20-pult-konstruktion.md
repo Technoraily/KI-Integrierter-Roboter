@@ -6,7 +6,7 @@ Unabhängiger Agent, ohne Fusion (Skript, Rechnung, STL-Netze, Bilder).
 - **Runde 2: 8/10, fertig konstruiert.**
 
 Offen (verhindert die Lochprobe nicht):
-1. OLED-Glas liegt ca. 6 mm tief: Fenster bei schrägem Blick teils verdeckt; Fenster evtl. anfasen, Lage am Modul messen.
+1. OLED-Glas liegt ca. 6 mm tief: Fenster bei schrägem Blick teils verdeckt; Fenster am 20.12. ringsum 45° / 3 mm angefast (nach Runde 2, nicht neu begutachtet); Lage am Modul messen.
 2. GX16-Flansch deckt die Tropfenspitze evtl. nicht ganz ab: am Teil prüfen.
 3. Stütze auf dem Boden (Ø 9 × 55 mm) bruchgefährdet, Fase am Fuss möglich; kein Kabel einklemmen.
 4. Keine Zugentlastung fürs USB-Kabel (mit dem Platinenhalter lösen).
