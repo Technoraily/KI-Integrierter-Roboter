@@ -4,7 +4,7 @@
 ## Stand
 - Nutzer baut jetzt die Säule J2. Zentrierring-Frage geklärt: Ring kommt in die Nut unten am **Säulenboden** (nie lose in den Teller, fällt aufs Lager): `docs/bauanleitung/zentrierring.md` + Bild. Spannring der Basis ist montiert.
 - Am gedruckten Boden ist ca. 1 cm der rechten Kabelrinnen-Wand am Loch abgebrochen: weiterverwenden, Kante schleifen.
-- **Z72 J2 (Trommel) fertig:** Gutachten 8/10 (`docs/reviews/2026-12-20-z72-j2.md`), druckpruefung OK, `Oberarm_J3/Trommel_J2.3mf` aktuell; Z72 + Gelenkscheibe R jetzt 4 Wände, 25 %. Schlitzkanten entgraten. Nichts gedruckt. **Erst Uhrfeder-Test.**
+- **Z72 J2 (Trommel) fertig:** Gutachten 8/10 (`docs/reviews/2026-12-20-z72-j2.md`), druckpruefung OK, Projekt `Oberarm_J3/Trommel_J2_mit_Uhrfedertest.3mf` (Platte 3 = Uhrfeder-Test; `Trommel_J2.3mf` hat Bambu am 20.12. mit altem Stand überschrieben); Z72 + Gelenkscheibe R jetzt 4 Wände, 25 %. Schlitzkanten entgraten. Nichts gedruckt. **Erst Uhrfeder-Test.**
 - **Rückenschale:** Nutzer findet sie unpassend. Entwurf `Saeule_J2/Schale_Ruecken_v2.stl` (Skript `saeule_j2_ruecken_v2.py`, druckpruefung OK, ohne Gutachten/Montageweg-Prüfung), optisch kaum besser -> nicht drucken. Wirklich passend nur, wenn Wangen + Rücken gemeinsam neu (Motorecke ragt über Wangenlinie).
 - Wellen-Zeichnungen für den Maschinisten fertig (`docs/zeichnungen/`); Wellen noch NICHT gekürzt.
 - AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
