@@ -14,7 +14,6 @@
 - 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Pult-Schrauben nennt der Nutzer beim Konstruieren; Kabel 2-adrig rot/schwarz. 15.12.: Grosse Aussenflächen eben.
 ## Offen
 - 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, CAD-Fehler), Halt der Einsätze testen. Vor Neudruck: `.3mf` hat alte Netze, Druckprüfung der Platten ungeklärt.
-- `docs/saeule-j2.md` Schritt 6 und Bauanleitung sagen noch «Zentrierring in die Nabe setzen» -> korrigieren.
 - Wellen J3: Blatt RA-J2-002 braucht 2 Stück.
 - Nach Lieferung: Knopf MF-B01, Ritzel messen, OLED-Lochmass, C14 mit Sicherung?, Aderendhülsen 0,5 mm², JST-XH-Belegung prüfen.
 - Druckprüfung findet auf 0 auslaufende Keile nicht; J3-Fuss (r_dose 40, noch Platzhalter) hat vermutlich dieselbe Haut wie Z72 vor 20.12.

@@ -43,7 +43,7 @@ Alle Einschiebewege wurden im CAD mit verschobenen Teilen geprüft: Platte R mit
 3. **Boden auf dem Tisch:** Platte R mit dem Motor (2 Schrauben aus Schritt 2 mit Scheibe in den versenkten Langlöchern, noch locker, Motor **ganz nach vorn zu J2**, Lage +1) **senkrecht von oben** auf die Füsse setzen und von unten mit 2 × M3 × 10 **mit Scheibe** verschrauben.
 4. **Platte L seitlich von aussen** einschieben. Die hintere Motorwelle geht dabei durch den grossen Durchgang. Dann von unten 2 × M3 × 10 mit Scheibe. Erst danach die Bremse von aussen auf die hintere Welle (Halter folgt).
 5. **Querjoch** von oben zwischen die Platten, je 1 × M3 × 10 von aussen in die Senkung der Platten.
-6. **Säule auf den Teller:** Zentrierring in die Nabe setzen (Kabel lose durch die Mitte), dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
+6. **Säule auf den Teller:** Der Zentrierring sitzt schon in der Nut unten am Boden (Schritt 1, nie lose in den Teller legen, er fällt aufs Lager, [Bild](bauanleitung/zentrierring.md)). Säule aufsetzen, Kabel lose durch die Mitte, dann **4 × M5 × 20 von oben**. Das geht nur jetzt: Über zwei der Schrauben liegt später Welle Z.
 7. **Lagerschieber** von aussen in die Fenster (die 60°-Flanke verhindert das Durchfallen), Spannschrauben M3 × 20 von unten nur ansetzen, Schieber **ganz oben**.
 8. **Oberarm-Paket** (Gutachten Oberarm R1 K1, im CAD als Bewegung geprüft 10.12.): **ausserhalb der Säule** vormontieren:
    - Z72 mit Kabeldose: 608 in die Nabe, 5M-Riemen und Riemenschutz auf den Zahnkranz (das Band umschliesst die Scheibe auf 232°, zwischen den Platten lässt es sich nicht mehr aufschieben).
