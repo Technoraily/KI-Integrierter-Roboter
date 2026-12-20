@@ -31,16 +31,20 @@ Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein G
 - **Wiederanlauf** nach einem Not-Aus nur von Hand: Pilztaster entriegeln, dann blauer Taster «Quittieren» (schaltet nur das Relais; der ESP32 erfährt «Relais EIN» über einen Optokoppler, nicht vom Knopf). Das Relais darf nie von selbst wieder einschalten (Selbsthaltung, Schaltplan: `docs/schema/notaus-selbsthaltung.png`, Gutachten R2 7/10).
 - **Nicht-Ziel:** Das Pult ist kein zertifiziertes Sicherheitsgerät. Es ist für einen beaufsichtigten Hobbyarm gedacht.
 
-## 1 Druckteile (alle noch zu konstruieren)
+## 1 Druckteile (konstruiert 20.12.2026, `cad/skripte/pult.py`)
 
-Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard @BBL A1», PLA, 0,20 mm, 3 Wände, 4 obere / 4 untere Schichten, Gyroid 15 %, **keine Stützen**, kein Brim, Nachbearbeitung: Grate entfernen, Löcher mit Schaber nachziehen. Das Gehäuse ist 1 Körper je Teil, Masse nach den echten Tastern.
+Einstellungen vollständig in `cad/export/stl/Pult/Druckeinstellungen.md` (A1, 0,4er Düse, «0.20mm Standard @BBL A1», PLA, keine Stützen). Lochmasse der Schalter noch **nicht an den Teilen geprüft**.
 
-| Pos. | Teil | Menge | Lage auf dem Bett | Hinweis |
-|---|---|---|---|---|
-| 1.1 | Frontplatte (Neigung ca. 20°) | 1 | Aussenseite unten, flach | Löcher für alle Bedienteile, Not-Aus Ø 22,2 mm; Innentiefe mindestens 49 mm hinter der Platte (Kontaktblöcke) |
-| 1.2 | Gehäuseunterteil | 1 | Boden unten | Wände, Einschmelzgewinde-Taschen M3, Kabeldurchführung hinten |
-| 1.3 | Bodenplatte (Gewicht, Füsse) | 1 | flach | Mutter- und Schraubenkopf-Taschen |
-| 1.4 | ESP32-Halter (NodeMCU-32S 25,5 × 51 mm, Lochmass am Board messen) | 1 | flach | Platz für USB-Buchse, OLED-Fenster in 1.1 |
+| Pos. | Teil | Menge | Farbe |
+|---|---|---|---|
+| 1.1 | Gehaeuse_Pult (250 × 155 × 77 mm) | 1 | grau/weiss |
+| 1.2 | Boden_Pult | 1 | schwarz |
+| 1.3 | Deck_Pult (4 Wände, 25 %) | 1 | schwarz |
+| 1.4 | Feld_System, Feld_Fahren, Feld_Programm | je 1 | grau, Schrift weiss |
+| 1.5 | Feld_NotHalt | 1 | **gelb (kaufen)**, Schrift schwarz |
+| 1.6 | Rahmen_OLED | 1 | schwarz |
+| 1.7 | Streifen_Pult | 1 | rot |
+| 1.8 | Halter für ESP32, ULN2003, Optokoppler | – | folgt nach dem Messen der Platinen (Kabelbinderschlitze im Boden sind vorbereitet) |
 
 ## 2 Kaufteile
 
@@ -68,12 +72,12 @@ Druckeinstellungen für alle: BambuLab A1, 0,4-mm-Düse, Basis «0.20mm Standard
 | Pos. | Teil | Menge | Verwendung | Status |
 |---|---|---|---|---|
 | 3.0 | **Schrauben (3.2–3.6) nennt der Nutzer, wenn das Pult konstruiert wird (16.12.); Pult wird auf seine Schrauben ausgelegt. Nichts dafür kaufen.** | – | – | – |
-| 3.1 | M3 Einschmelzgewinde (Ø 4,0 mm Bohrung, 5 mm lang) | 6 | Gehäuseunterteil für Frontplatte | im Warenkorb 16.12. (50 Stück) |
-| 3.2 | M3 × 8 (Vorschlag; Nutzer hat z. B. Linsenkopf) | 6 | Frontplatte an Unterteil (Platte 3 mm + Einsatz 5 mm) | **vor dem Konstruieren mit Nutzer festlegen** |
-| 3.3 | M3 Einschmelzgewinde | 4 | Bodenplatte | im Warenkorb (gleiche Packung) |
-| 3.4 | M3 × 10 (Vorschlag; Zylinderkopf in Senkung wäre möglich) | 4 | Bodenplatte an Unterteil | **vor dem Konstruieren mit Nutzer festlegen** |
-| 3.5 | M2,5 × 6 oder M2 × 6 Schrauben + Muttern | 4 | ESP32-Halter, nach Lochmass der Platine | **vor dem Konstruieren mit Nutzer festlegen** |
-| 3.6 | wahrscheinlich M2 (nicht M3: OLED-Löcher meist ca. Ø 2, ungeprüft, nach Lieferung messen) | 2–4 | OLED an Frontplatte | **vor dem Konstruieren mit Nutzer festlegen** |
+| 3.1 | M3 Einschmelzgewinde (Bohrung Ø 4,0) | 8 | Gehäuse: 4 oben (Deck), 4 unten (Boden) | im Warenkorb 16.12.; Bestand prüfen |
+| 3.2 | M3 × 8 | 4 | Deck an Gehäuse | da |
+| 3.3 | M3 × 12 | 4 | Boden an Gehäuse | da |
+| 3.4 | M2 × 8 selbstschneidend | 4 | OLED durch das Deck in den Rahmen (Lochmass 23 × 23,5 angenommen) | da |
+
+Die Farbplatten halten ohne Schrauben: die Muttern der Schalter klemmen sie ins Deck.
 
 ## 4 Elektrik, Verdrahtung
 

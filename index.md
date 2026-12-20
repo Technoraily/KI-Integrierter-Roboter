@@ -17,6 +17,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 20. Dezember 2026
 
+**Bedienpult** in Fusion konstruiert (250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten); noch nicht gedruckt.
+
+![Bedienpult](docs/bilder/pult_fusion_schraeg.png)
+
 **Trommel J2 druckfertig.** Das grosse Zahnrad am Gelenk J2 (mit Kabeldose) hat das Gutachten mit 8/10 bestanden. Eine hauchdünne Stelle am Kabelaustritt ist entfernt, und die Druckprüfung misst Wandstärken jetzt auch bei grossen Teilen ohne Fehlalarme. Gedruckt wird erst nach dem Uhrfeder-Test.
 
 Dazu neu: eine [Lochprobe fürs Bedienpult](cad/export/stl/Pult/Druckeinstellungen.md) mit erstem Entwurf der Frontplatte und eine bebilderte Bauanleitung für den Oberarm (noch nie nachgebaut).

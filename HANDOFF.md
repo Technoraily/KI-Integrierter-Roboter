@@ -20,8 +20,8 @@
 - Druckprüfung findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Toleranzstreifen PETG; Kabelkanal-Rastung beim ersten Druck; Uhrfeder-Test, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
-- Pult: neuer Entwurf (`docs/bilder/pult_entwurf/`, Taster Referenz/Speichern/Pause/Start) wartet auf das OK des Nutzers, danach Lochprobe drucken und Gehäuse konstruieren (250 × 160 mm, 15°).
-- Rücken J2 zurückgestellt; danach Uhrfeder-Test (Platte 3 in `Trommel_J2_mit_Uhrfedertest.3mf`).
+- Pult in Fusion konstruiert (`cad/skripte/pult.py`, STL in `cad/export/stl/Pult/`). Zuerst Lochprobe mit echten Schaltern, dann Deck/Felder drucken. Gelbes PLA fehlt.
+- Danach ESP32-/Platinenhalter nach Messen; Uhrfeder-Test (Platte 3 in `Trommel_J2_mit_Uhrfedertest.3mf`). Rücken J2 zurückgestellt.
 
 ## Dateien
 cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py; cad/export/stl/Saeule_J2/, Oberarm_J3/.
