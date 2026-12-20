@@ -119,8 +119,7 @@ Der blaue Quittier-Taster hat keinen GPIO: er schaltet nur das Relais im Gehäus
 
 ## 7 Testteile vor dem Gehäuse
 
-Kritisches zuerst klein: **Lochprobe** (Platte mit je drei Löchern für Not-Aus 22/22,3/22,6 mm, Taster 16 mm 16,0/16,2/16,4 mm, Poti 6 mm, Kippschalter 6 mm, Drehschalter, Schlüsselschalter). So sitzt jedes Teil beim ersten Gehäuse.
- **Konstruiert 20.12.** (`cad/export/stl/Pult/Lochprobe_Pult.stl`, Einstellungen dort); Frontplatten-Entwurf `docs/bilder/pult_layout.png`, noch nicht bestätigt.
+Kritisches zuerst klein: **Lochprobe** (Platte mit je drei Löchern für Not-Aus 22/22,3/22,6 mm, Taster 16 mm 16,0/16,2/16,4 mm, Poti 6 mm, Kippschalter 6 mm, Drehschalter, Schlüsselschalter). So sitzt jedes Teil beim ersten Gehäuse. **Konstruiert 20.12.** (`cad/export/stl/Pult/Lochprobe_Pult.stl`, Einstellungen dort); Frontplatten-Entwurf `docs/bilder/pult_layout.png`, noch nicht bestätigt.
 
 ## Was noch zu bestellen ist (ca. 65 CHF, ungeprüfte Schätzung, davon 6 CHF Relais für das Gehäuse)
 
