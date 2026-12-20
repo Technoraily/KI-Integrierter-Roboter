@@ -39,7 +39,7 @@ Einstellungen vollständig in `cad/export/stl/Pult/Druckeinstellungen.md` (A1, 0
 |---|---|---|---|
 | 1.1 | Gehaeuse_Pult (250 × 155 × 77 mm) | 1 | grau/weiss |
 | 1.2 | Boden_Pult | 1 | schwarz |
-| 1.3 | Deck_Pult (4 Wände, 25 %) | 1 | schwarz |
+| 1.3 | Deck_Pult (3 Wände, 15 %) | 1 | schwarz |
 | 1.4 | Feld_System, Feld_Fahren, Feld_Programm | je 1 | grau, Schrift weiss |
 | 1.5 | Feld_NotHalt | 1 | **gelb (kaufen)**, Schrift schwarz |
 | 1.6 | Rahmen_OLED | 1 | schwarz |

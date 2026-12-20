@@ -24,17 +24,17 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 | Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Platte_R | 1 | PETG weiss | 68 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
-| 1.2 | Platte_L | 1 | PETG weiss | 64 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (Kragen) unten | 7 M3-Einsätze (davon 3 von **aussen** bei r 24 für den Flansch der Kern-Kassette J2), 1 M5-Einschmelzmutter, 4 Magnete; Loch Ø 32,5 für die Kassette (Nabe L entfällt), Schalterwand J2 und Kabelbinder-Öse mitgedruckt (10.12.) |
-| 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
-| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 4 | 4 / 4 | 25 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
-| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG weiss | 45 | 4 | 4 / 4 | 25 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
+| 1.1 | Platte_R | 1 | PETG weiss | 68 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite (Kragen) unten | 2 M3-Einsätze, 1 M5-Einschmelzmutter, 4 Magnete |
+| 1.2 | Platte_L | 1 | PETG weiss | 64 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite (Kragen) unten | 7 M3-Einsätze (davon 3 von **aussen** bei r 24 für den Flansch der Kern-Kassette J2), 1 M5-Einschmelzmutter, 4 Magnete; Loch Ø 32,5 für die Kassette (Nabe L entfällt), Schalterwand J2 und Kabelbinder-Öse mitgedruckt (10.12.) |
+| 1.3 | Lagerschieber_R / _L | je 1 | **PLA** (07.12.) | 7 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite unten | 608 einpressen, 1 M3-Einsatz |
+| 1.4 | Doppelrad_GT2Z72_3MZ16 (**Testteil zuerst**) | 1 | **PLA** (07.12.) | 18 | 3 | 4 / 4 | 15 % Gyroid | keine | GT2-Seite unten | 2 × 688 einpressen, Gleitbuchse einkleben |
+| 1.5 | Scheibe_3M_Z80 (R2 K5: ohne Aussenbord; R4: Mutterschlitz) | 1 | PETG weiss | 45 | 3 | 4 / 4 | 15 % Gyroid | keine | Seite zur Platte unten | Mutter M3 in den Schlitz |
 | 1.5a | Bordscheibe_Z80 (R2 K5, lose, nach dem 3M-Riemen; R3/R4: 0,6-mm-Distanzring) | 1 | **PLA** (07.12.) | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Aussenseite unten (Ring oben) | – |
 | 1.5b | Motorkeil_1_0 … _4_0 (R2 W-neu 3, Satz 7 Stück mit Quetschrippen, einer wird gebraucht) | 7 | PETG weiss | 3 (alle) | 3 | 4 / 4 | 15 % Gyroid | keine | Kragen unten, **Brim 3 mm** | 1 Tropfen Sekundenkleber beim Einbau |
 | 1.6 | Huelse_WZ_links / _rechts | je 1 | **PLA** (07.12.) | 1 | 3 | – | 15 % Gyroid | keine | stehend | nach dem Messen des 5M-Ritzels evtl. neu (siehe 2.7) |
-| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; 13.12.: Kabelloch Ø 30; **neu 15.12.: hinten bis x −100,8, vorne bis 51,25, Mitte |y| 27,5, Magnete verlegt, Rastrille 0,35 × 1,8**) | 1 | PETG weiss | 55 | 4 | 4 / 4 | 25 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 4 Magnete (Fuss 3, Rücken 1) |
+| 1.7 | Boden (R1 W4: **PETG**; R2: Rippen auf den Leisten; 13.12.: Kabelloch Ø 30; **neu 15.12.: hinten bis x −100,8, vorne bis 51,25, Mitte |y| 27,5, Magnete verlegt, Rastrille 0,35 × 1,8**) | 1 | PETG weiss | 55 | 3 | 4 / 4 | 15 % Gyroid | **nur unter den 4 Leisten** (4 mm, nur auf Druckbett) | Unterseite unten | Zentrierring einkleben, 4 Magnete (Fuss 3, Rücken 1) |
 | 1.8 | Zentrierring_D65 | 1 | PLA weiss | 5 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | einkleben |
-| 1.9 | Querjoch | 1 | PLA weiss | 6 | 4 | 4 / 4 | 25 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
+| 1.9 | Querjoch | 1 | PLA weiss | 6 | 3 | 4 / 4 | 15 % Gyroid | keine | Oberseite unten | 3 M3-Einsätze, 2 Magnete |
 | 1.10 | Riemenschutz (**neu 15.12.**: Strebe 3 mm nach hinten, auf der ebenen Fuss-Oberseite; alten nicht mehr verwenden) | 1 | PLA weiss | 17 | 3 | 4 / 4 | 15 % Gyroid | keine | flach | 1 Magnet |
 | 1.11 | ~~Uhrfeder_Kern_Basis~~ **nicht drucken** (alte Idee; die Uhrfeder J2 ist jetzt die Kern-Kassette im Oberarm, `stuecklisten/oberarm-j3.md`) | 0 | – | – | – | – | – | – | – | – |
 | 1.12 | Deckel_Rinne_Boden (**neu 15.12.**: Schürzen 1,6, Nase 0,3 × 1,4 passend zur neuen Rille) | 1 | PLA weiss | 2 | 3 | 4 / 4 | 15 % Gyroid | keine | Deckelfläche unten | – |

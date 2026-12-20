@@ -13,8 +13,8 @@ Druckeinstellungen vollständig in `cad/export/stl/Schiene_Kette/Druckeinstellun
 
 | Teil | Wände | Infill | Obere / untere | Stützen | Brim |
 |---|---|---|---|---|---|
-| Sockel | 4 | 25 % Gyroid | 5 / 4 | aus | aus |
-| Deckel | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
+| Sockel | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Deckel | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
 
 ## 2 Kaufteile
 

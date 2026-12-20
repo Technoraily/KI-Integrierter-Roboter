@@ -164,7 +164,7 @@ s += [Paragraph("Schritt 0: Gekaufte Ritzel nachmessen", H1),
 s += [Paragraph("Schritt 1: Teile drucken", H1),
       Paragraph("Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil "
                 "<b>«0.20mm Standard @BBL A1»</b>; geändert wird nur, was hier steht. Gemeinsam für alle Teile: "
-                "Schichthöhe 0,20 mm, obere / untere Schichten 5 / 4, Infill Gyroid, <b>Stützen aus</b>, Brim aus "
+                "Schichthöhe 0,20 mm, obere / untere Schichten 4 / 4, Infill Gyroid, <b>Stützen aus</b>, Brim aus "
                 "(ausser angegeben), Textured PEI (bei Smooth PEI mit Klebestift). Alle Werte sind Startwerte.", TEXT),
       tabelle([
           ["Teil (STL)", "Mat.", "Lage auf dem Bett", "Wände", "Infill"],

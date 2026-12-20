@@ -27,15 +27,15 @@ Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schicht
 
 **Entscheid Nutzer 10.12. (Gutachten R1 W5):** PETG nur für die Platte R (Motor J3 sitzt darauf, Wärme bis ca. 50 °C) und die Kopien aus der Säule (Z80, Motorkeile). Z72, Gelenkscheibe R und Platte L in **PLA** (Lochleibung 9,3 MPa, PLA hält ca. 50 MPa).
 
-Standard 3 Wände, 4/4, 15 % Gyroid; nur die Platten (tragende Einsätze und Achsbohrungen, Lochleibung) 4 Wände, 4/4, 25 % Gyroid.
+Alle Teile 3 Wände, 4/4, 15 % Gyroid (Entscheid Nutzer 20.12.).
 
 | Pos. | Teil | Menge | Material | g ca. | Wände | oben/unten | Infill | Stützen | Lage auf dem Bett | Nacharbeit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PLA schwarz | 200 | 4 | 4 / 4 | 25 % Gyroid | keine | Zahnfläche y +14 unten, **Elefantenfuss-Ausgleich 0,15 mm** (Zähne beginnen auf dem Bett) | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
-| 1.2 | Gelenkscheibe_J2_R | 1 | PLA schwarz | 110 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
-| 1.3 | Platte_R (Oberarm) | 1 | PETG weiss | 80 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
-| 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PLA schwarz | 62 | 4 | 4 / 4 | 25 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
-| 1.5 | Querjoch_Oberarm | 1 | PLA weiss | 35 | 4 | 4 / 4 | 25 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
+| 1.1 | Z72_J2_mit_Kabeldose (Zahnrad 5M Z72 + linke Gelenkscheibe + Dose + Nocke J2) | 1 | PLA schwarz | 200 | 3 | 4 / 4 | 15 % Gyroid | keine | Zahnfläche y +14 unten, **Elefantenfuss-Ausgleich 0,15 mm** (Zähne beginnen auf dem Bett) | 9 M3-Einsätze (6 für die Gelenkscheibe R, 3 Polster), 608 in die Nabe |
+| 1.2 | Gelenkscheibe_J2_R | 1 | PLA schwarz | 110 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite (y 14) unten, Fase oben | 4 M3-Einsätze (Polster), 608 einpressen |
+| 1.3 | Platte_R (Oberarm) | 1 | PETG weiss | 80 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite unten | 1 M5-Einschmelzmutter (Anschlag J3) |
+| 1.4 | Platte_L (Oberarm, mit Wand Endschalter J3, Kabelschlitz J3) | 1 | PLA schwarz | 62 | 3 | 4 / 4 | 15 % Gyroid | keine | Innenseite unten | 3 M3-Einsätze (Kern J3 2, Nabe J3 1), 1 M5-Einschmelzmutter; 2 Kabelbinder-Ösen mitgedruckt |
+| 1.5 | Querjoch_Oberarm | 1 | PLA weiss | 35 | 3 | 4 / 4 | 15 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
 | 1.6 | Kabelkern_J2 (**Kassette**: Kern, Zapfen, Flansch aussen, D-Bohrung) | 1 | PLA weiss | 14 | 3 | 4 / 4 | 15 % Gyroid | keine | **Flansch aussen unten** (Tasche durchgehend, nur die Taschendecke ca. 8 mm als Brücke) | keine Einsätze; 3 × M3 × 12 von aussen in die Säulenplatte L |
 | 1.7 | Kabelkern_J3 | 1 | PLA weiss | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Plattenseite unten | – |
 | 1.8 | Innenrohr_J2 / _J3 (8,2 / 11,6 × 33) | je 1 | PLA weiss | 2 | 3 | – | 15 % Gyroid | keine | stehend | – |

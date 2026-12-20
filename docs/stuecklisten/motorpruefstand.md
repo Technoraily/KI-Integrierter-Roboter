@@ -19,10 +19,10 @@ Dateien in `cad/export/stl/Motorpruefstand/`. Zusammen rund 190 cm³ als Vollkö
 
 | Teil | Wände | Infill (Gyroid) | Obere / untere Schichten | Schichthöhe | Stützen |
 |---|---|---|---|---|---|
-| Motorhalter | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
-| Niederhalter | 3 | 15 % Gyroid | 5 / 4 | 0,20 mm | aus |
-| Waagebalken | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
-| Seiltrommel | 4 | 25 % Gyroid | 5 / 4 | 0,20 mm | aus |
+| Motorhalter | 3 | 15 % Gyroid | 4 / 4 | 0,20 mm | aus |
+| Niederhalter | 3 | 15 % Gyroid | 4 / 4 | 0,20 mm | aus |
+| Waagebalken | 3 | 15 % Gyroid | 4 / 4 | 0,20 mm | aus |
+| Seiltrommel | 3 | 15 % Gyroid | 4 / 4 | 0,20 mm | aus |
 
 ## 2 Schrauben
 

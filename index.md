@@ -17,6 +17,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 20. Dezember 2026
 
+**Uhrfeder-Test bestanden.** Die Kabel an Schulter und Ellbogen sollen sich in einer Dose wie eine Uhrfeder auf- und abwickeln. Ein Schnelltest mit einem gewöhnlichen Ladekabel zeigt: Der Drehweg reicht an beiden Gelenken. Mit dem echten Kabelband aus 37 Adern wird die Reibung noch geprüft. Neu entschieden: Alle Druckteile werden mit 3 Wänden und 15 % Füllung gedruckt.
+
+![Uhrfeder-Test](docs/bilder/uhrfedertest/kabel4.png)
+
 **Bedienpult** in Fusion konstruiert (250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten); noch nicht gedruckt. Bambu-Projekt mit allen Teilen liegt bereit (ca. 14,5 h Druckzeit).
 
 ![Bedienpult](docs/bilder/pult_fusion_schraeg.png)

@@ -14,9 +14,9 @@ Druckeinstellungen vollständig in `cad/export/stl/J2_Zubehoer/Druckeinstellunge
 
 | Teil | Wände | Infill | Obere / untere | Stützen | Brim |
 |---|---|---|---|---|---|
-| Schalterprobe | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
-| Querträger mit Schalter | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
-| Motorkabelklemme | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
+| Schalterprobe | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Querträger mit Schalter | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Motorkabelklemme | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
 
 ## 2 Kaufteile
 

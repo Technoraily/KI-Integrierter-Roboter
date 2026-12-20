@@ -20,13 +20,13 @@ Druckeinstellungen vollständig in `cad/export/stl/Toleranztest/`, `Standardteil
 
 | Teil | Wände | Infill | Obere / untere | Stützen | Brim |
 |---|---|---|---|---|---|
-| Toleranz_Platte | 4 | 25 % Gyroid | 5 / 4 | aus | aus |
-| Toleranz_Stehend | 3 | 15 % Gyroid | 5 / 4 | aus | 5 mm |
-| Passzapfen | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
-| Endschalter_Halter | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
-| Kabelhalter | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
-| NotAus_Gehaeuse | 4 | 25 % Gyroid | 5 / 4 | aus | aus |
-| NotAus_Deckel | 3 | 15 % Gyroid | 5 / 4 | aus | aus |
+| Toleranz_Platte | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Toleranz_Stehend | 3 | 15 % Gyroid | 4 / 4 | aus | 5 mm |
+| Passzapfen | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Endschalter_Halter | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| Kabelhalter | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| NotAus_Gehaeuse | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
+| NotAus_Deckel | 3 | 15 % Gyroid | 4 / 4 | aus | aus |
 
 ## 2 Schrauben und Kleinteile
 

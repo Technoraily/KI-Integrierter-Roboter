@@ -21,7 +21,7 @@ Alle: PLA, 0,20 mm, 4 obere / 4 untere Schichten, Gyroid, **keine Stützen**, ke
 |---|---|---|---|---|---|---|---|
 | `Gehaeuse_Pult.stl` | 1 | grau oder weiss | 3 | 15 % | stehend, Unterkante unten (wie exportiert; Bett-Ausnahme: offener Rahmen) | – | Grate; 8 Einschmelzgewinde M3 (4 oben, 4 unten) |
 | `Boden_Pult.stl` | 1 | schwarz | 3 | 15 % | flach, Senkungen unten | – | 4 Gummifüsse aufkleben |
-| `Deck_Pult.stl` | 1 | schwarz | 4 | 25 % | flach, Vertiefungen oben | – | Löcher mit Schaber nachziehen |
+| `Deck_Pult.stl` | 1 | schwarz | 3 | 15 % | flach, Vertiefungen oben | – | Löcher mit Schaber nachziehen |
 | `Feld_System.stl` | 1 | grau | 3 | 15 % | flach, Schrift oben | **bei Schicht 10 (Höhe 1,8 mm) auf weiss** | – |
 | `Feld_Fahren.stl` | 1 | grau | 3 | 15 % | flach, Schrift oben | bei Schicht 10 auf weiss | – |
 | `Feld_Programm.stl` | 1 | grau | 3 | 15 % | flach, Schrift oben | bei Schicht 10 auf weiss | – |

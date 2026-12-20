@@ -7,7 +7,7 @@ Drucker BambuLab A1, Düse 0,4 mm, Bambu Studio. Grundlage ist das Profil **«0.
 | Einstellung | Wert |
 |---|---|
 | Schichthöhe | 0,20 mm |
-| Obere / untere Schichten | 5 / 4 |
+| Obere / untere Schichten | 4 / 4 |
 | Infill-Muster | Gyroid |
 | Stützen | **aus** |
 | Brim | aus |
