@@ -6,7 +6,7 @@ mehr bis in den Slicer kommen. Diese Prüfung läuft vor jeder Freigabe eines Dr
 Prüft je Datei in der Drucklage (wie sie im STL liegt, oder mit --lage):
   1. Körper:        genau 1 zusammenhängendes Netz
   2. Stäbe/Splitter: Querschnitte in x, y und z; kleine Inseln (< A_STAB mm²), die sich über >= L_STAB mm fortsetzen
-  3. Wanddicke:     Material dünner als D_MIN (Kugel-Öffnung auf Voxeln)
+  3. Wanddicke:     Material dünner als D_MIN (Strahl senkrecht zur Fläche bis zur Gegenwand)
   4. Überhang:      Flächen flacher als 30° nach unten, die nicht auf dem Bett liegen; davon «nicht stützbar»,
                     wenn darunter weniger als 1,5 mm Platz ist (Bambu: «Überhänge, die nicht gestützt werden konnten»)
   5. Grossflächen:  jede grosse Fläche (>= 20 cm²) muss ganz eben sein, nicht leicht schräg/gewölbt/facettiert
@@ -35,7 +35,6 @@ H = 0.25          # Voxel in mm
 A_STAB = 12.0     # Insel im Querschnitt kleiner als das (mm²) = stabartig (2-mm-Wand im Querschnitt ist ein langer Streifen)
 L_STAB = 5.0      # ... und mindestens so lang (mm)
 D_MIN = 1.2       # Mindestwanddicke (mm), 3 Perimeter 0,4-mm-Düse
-V_DUENN = 3.0     # dünne Stelle erst ab diesem Volumen (mm³) melden (Kanten-Rauschen der Voxel)
 UEB_WINKEL = 30.0
 KEIL_MAX = 25.0   # dünne Wand nur, wenn Vorder- und Rückfläche weniger als so viel Grad gegeneinander geneigt sind
 SPALT_MIN = 1.5
@@ -168,27 +167,43 @@ def wanddicke(V, F, raster=2.0):
     O = P - NN * 1e-3
     D = -NN
     dick = np.full(len(P), np.inf)
+    # 20.12.2026: je Messpunkt nur die Dreiecke im Umkreis D_MIN prüfen (Raster). Gesucht wird nur eine Gegenwand näher
+    # als D_MIN, das Ergebnis ist darum dasselbe wie mit allen Dreiecken, aber auch bei grossen Netzen schnell. Vorher
+    # lief ab 20 000 Dreiecken eine Voxelmethode, die an Kanten Fehlalarme gab. LÜCKE: auf 0 auslaufende Keile (Flächen
+    # mehr als KEIL_MAX geneigt) findet der Strahl nicht (Z72 J2, Haut am Kabelaustritt) -> Bilder und Schnitte ansehen.
+    Z = 3.0
+    lo = np.floor((np.minimum(np.minimum(A, B), C) - D_MIN) / Z).astype(int)
+    hi = np.floor((np.maximum(np.maximum(A, B), C) + D_MIN) / Z).astype(int)
+    raster_ = {}
+    for t in range(len(F)):
+        for i in range(lo[t, 0], hi[t, 0] + 1):
+            for j in range(lo[t, 1], hi[t, 1] + 1):
+                for k in range(lo[t, 2], hi[t, 2] + 1):
+                    raster_.setdefault((i, j, k), []).append(t)
+    raster_ = {k: np.array(v) for k, v in raster_.items()}
     e1, e2 = B - A, C - A
-    for s in range(0, len(P), 400):
-        o, d = O[s:s + 400, None, :], D[s:s + 400, None, :]
-        pv = np.cross(d, e2[None])
-        det = (e1[None] * pv).sum(-1)
+    zellen = np.floor(P / Z).astype(int)
+    for s in range(len(P)):
+        c = raster_[tuple(zellen[s])]
+        d = D[s]
+        pv = np.cross(d, e2[c])
+        det = (e1[c] * pv).sum(-1)
         ok = np.abs(det) > 1e-12
         inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
-        tv = o - A[None]
+        tv = O[s] - A[c]
         u = (tv * pv).sum(-1) * inv
-        qv = np.cross(tv, e1[None])
-        v = (d * qv).sum(-1) * inv
-        tt = (e2[None] * qv).sum(-1) * inv
-        hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 1e-4)
-        tt = np.where(hit, tt, np.inf)
-        j = tt.argmin(1)
-        tmin = tt[np.arange(len(j)), j]
+        qv = np.cross(tv, e1[c])
+        v = (qv @ d) * inv
+        tt = (e2[c] * qv).sum(-1) * inv
+        hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 1e-4) & (tt < D_MIN)
+        if not hit.any():
+            continue
+        j = np.where(hit, tt, np.inf).argmin()
         # 14.12.2026: nur echte dünne Wände zählen = Gegenfläche fast parallel (Keilwinkel < KEIL_MAX). An einer schrägen
         # Kante (z. B. 2-mm-Wand endet unter 45° an einem offenen Rand) trifft der Strahl die Nachbarfläche nach wenigen
         # Zehnteln, obwohl die Wand 2 mm dick ist: das war ein Messfehler (Fehlalarme an allen offenen Rändern).
-        cosw = (NN[s:s + 400] * n[j]).sum(-1)              # Gegenwand-Normale zeigt nach aussen: parallel -> -1
-        dick[s:s + 400] = np.where(cosw < -math.cos(math.radians(KEIL_MAX)), tmin, np.inf)
+        if NN[s] @ n[c[j]] < -math.cos(math.radians(KEIL_MAX)):     # Gegenwand-Normale zeigt nach aussen: parallel -> -1
+            dick[s] = tt[j]
     return P, dick, W
 
 
@@ -248,28 +263,8 @@ def ueberhang(V, F):
     return A[ov].sum(), A[eng].sum(), eng, ov
 
 
-# ACHTUNG (14.12.): Die Voxel-Wandprüfung meldet an Kanten 1-Voxel-Linien (Fehlalarme); Ergebnis nur mit Querschnitten werten.
-# 14.12.2026: schnelle Varianten für grosse Netze (z. B. aus stl_mindestwand.py, ~200 000 Dreiecke). Die Strahl-/Schleifen-
-# Prüfungen oben wachsen etwa quadratisch mit der Dreieckszahl und liefen dort > 20 min. Gleiche Grenzen, auf Voxeln.
+# 14.12.2026: schnelle Überhang-Variante für grosse Netze (~200 000 Dreiecke), gleiche Grenzen, auf Voxeln.
 GROSS = 20000
-
-
-def duenn_voxel(occ, mn, h=H):
-    """Material, das eine Kugel D_MIN nicht ausfüllen kann (Öffnen), als Stellen ab V_DUENN mm³."""
-    r = D_MIN / 2 / h
-    R = int(math.ceil(r))
-    g = np.mgrid[-R:R + 1, -R:R + 1, -R:R + 1]
-    ball = (g ** 2).sum(0) <= r * r
-    weg = occ & ~ndimage.binary_opening(np.pad(occ, R + 1), structure=ball)[R + 1:-R - 1, R + 1:-R - 1, R + 1:-R - 1]
-    # einzelne Randvoxel (Rauschen an Kanten) ignorieren: nur Stellen, die auch nach einmaligem Öffnen der Kante bleiben
-    lab, n = ndimage.label(weg, structure=np.ones((3, 3, 3)))
-    out = []
-    for i, sl in enumerate(ndimage.find_objects(lab), 1):
-        vol = (lab[sl] == i).sum() * h ** 3
-        if vol >= V_DUENN:
-            pts = np.argwhere(lab == i) * h + mn
-            out.append(dict(fl=vol / h, dmin=float("nan"), lo=pts.min(0), ext=np.ptp(pts, 0), pts=pts))
-    return out
 
 
 def ueberhang_voxel(V, F, occ, mn, h=H):
@@ -469,11 +464,10 @@ def pruefe(pfad, png_ordner=None, liegend=False, stuetzen=False):
         befund.append(f"{teile} Körper statt 1")
     occ, mn = voxel(V, F)
     st, slab = staebe(occ)
+    du, _ = duenn(V, F)
     if len(F) > GROSS:
-        du = duenn_voxel(occ, mn)
         ges, nicht, eng, ov = ueberhang_voxel(V, F, occ, mn)
     else:
-        du, _ = duenn(V, F)
         ges, nicht, eng, ov = ueberhang(V, F)
     rot = []
     rausch = []

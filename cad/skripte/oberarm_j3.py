@@ -73,6 +73,7 @@ W_POLSTER = (40.0, 104.0)
 W_SCHRAUBEN_FUSS = (45.0, 62.0, 78.0, 98.0)       # rechts (Gelenkscheibe R)
 W_SCHRAUBEN_FUSS_L = (46.0, 61.0, 76.0)           # links nur 3: daneben der Bandaustritt bei 90°
 W_BAND_AUS = 90.0                                 # Bandaustritt aus der Dose (zum Arm hin)
+D_HAUT = 1.25                                     # dünnste Wand am Ende des Austritts-Schlitzes
 B_BAND_AUS = 12.0                                 # Breite Austritt: Bündel aus 37 Litzen ca. Ø 9,5 (kabelkonzept.md)
 
 # Kabelband (kabelkonzept.md): Litzen 0,25 mm² (Ø 1,2) nebeneinander, 13 je Lage, 3 Lagen = 16 x 3,6 mm.
@@ -324,6 +325,13 @@ def fuss(c, mit_bogennut=True, park=PARK_W, r_dose=R_DOSE, park_r=PARK_R, mit_po
     tbm.booleanOperation(z72, lippe, UNION)
     tbm.booleanOperation(z72, prisma_xz(q, -YP - 1.0, -17.0), DIFF)   # 19.12.: durch die Lippe, sonst 1-mm-Steg über der Öffnung
     tbm.booleanOperation(z72, prisma_xz(q2, -YP - 1.0, -17.0), DIFF)
+    # 20.12.: Schlitzende r 59,6 schneidet die 30°-Schräge der Dose -> Wand darüber begann mit Dicke 0 (Haut als
+    # 12-mm-Brücke). Fenster so weit öffnen, bis die Wand dort D_HAUT dick ist.
+    if r_dose == R_DOSE:
+        y_haut = -14.0 - (59.6 + D_HAUT - ro) / (62.0 - ro) * 9.15
+        q3 = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in (armpunkt(c, rr, W_BAND_AUS) for rr in (59.0, 66.0))
+              for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
+        tbm.booleanOperation(z72, prisma_xz(q3, y_haut, -17.0), DIFF)
     # Einsätze M3 für die Gelenkscheibe R (6 x r 25, von der Fläche y +14, 6 tief)
     for i in range(6):
         tbm.booleanOperation(z72, zyl_y(*armpunkt(c, 25.0, 30.0 + 60.0 * i), Y_ZAHN[1] + 1.0, Y_ZAHN[1] - 6.0, 2.0), DIFF)

@@ -69,6 +69,8 @@ def main():
             continue
         obj = re.search(r'<object id="%s".*?</object>' % oid, haupt, re.S).group(0)
         komp = re.findall(r'p:path="([^"]+)" objectid="(\d+)"', obj)
+        if not komp and "<mesh>" in obj:        # 20.12.2026: Netz direkt in 3dmodel.model (Trommel_J2.3mf)
+            komp = [("3D/3dmodel.model", oid)]
         if len(komp) != 1:
             print(f"  {name:34s} {len(komp)} Teile im Objekt – von Hand prüfen")
             befunde += 1
