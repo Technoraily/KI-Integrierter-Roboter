@@ -9,7 +9,7 @@ with sync_playwright() as p:
     s.goto(pathlib.Path("pult.html").resolve().as_uri())
     try:
         s.wait_for_function("window.fertig === true", timeout=45000)
-        for n in ("haupt", "bediener", "rechts", "seite", "hinten"):
+        for n in ("oben", "haupt", "bediener", "rechts", "seite", "hinten"):
             s.evaluate(f"window.sicht('{n}')")
             s.screenshot(path=f"{n}.png")
         print("ok")

@@ -4,6 +4,8 @@ Stand 12.12.2026. **Entwurf, noch nicht im CAD** (kein Skript, keine STL, kein G
 
 **Status:** *da* = vorhanden · *offen* = kaufen · *klären* = nachsehen oder am Teil messen.
 
+**Gestaltung (Stand 20.12.2026):** Entwurfsbilder in `docs/bilder/pult_entwurf/` (3D-Ansicht, noch keine Konstruktion), 250 × 160 mm, 15° Neigung. Vier Programm-Taster: **Referenz** (weiss), **Speichern** (weiss), **Pause** (gelb), **Start** (grün); blau = Quittieren. Offen: Einbautiefe unter dem Not-Aus (≥ 49 mm) und Druckbett-Reserve bei der Konstruktion prüfen.
+
 ## Vorgaben (Nutzer, 12.12.2026)
 
 - Das Pult steht **frei auf dem Tisch**, zuerst nur **per Kabel**. Später soll der Arm **auch per WLAN** über das Pult bedienbar sein.
@@ -117,7 +119,8 @@ Der blaue Quittier-Taster hat keinen GPIO: er schaltet nur das Relais im Gehäus
 
 ## 7 Testteile vor dem Gehäuse
 
-Kritisches zuerst klein: **Lochprobe** (Platte mit je drei Löchern für Not-Aus 22/22,3/22,6 mm, Taster 16 mm 16,0/16,2/16,4 mm, Poti 6 mm, Kippschalter 6 mm, Drehschalter, Schlüsselschalter). So sitzt jedes Teil beim ersten Gehäuse. **Konstruiert 20.12.** (`cad/export/stl/Pult/Lochprobe_Pult.stl`, Einstellungen dort); Frontplatten-Entwurf `docs/bilder/pult_layout.png`, noch nicht bestätigt.
+Kritisches zuerst klein: **Lochprobe** (Platte mit je drei Löchern für Not-Aus 22/22,3/22,6 mm, Taster 16 mm 16,0/16,2/16,4 mm, Poti 6 mm, Kippschalter 6 mm, Drehschalter, Schlüsselschalter). So sitzt jedes Teil beim ersten Gehäuse.
+ **Konstruiert 20.12.** (`cad/export/stl/Pult/Lochprobe_Pult.stl`, Einstellungen dort); Frontplatten-Entwurf `docs/bilder/pult_layout.png`, noch nicht bestätigt.
 
 ## Was noch zu bestellen ist (ca. 65 CHF, ungeprüfte Schätzung, davon 6 CHF Relais für das Gehäuse)
 

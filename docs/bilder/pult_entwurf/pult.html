@@ -45,20 +45,20 @@ const PX=u=>u*K, PY=v=>(D-v)*K;
 function feld(u0,u1,v0,v1,farbe,rand){c.beginPath();c.roundRect(PX(u0),PY(v1),(u1-u0)*K,(v1-v0)*K,6*K);c.fillStyle=farbe;c.fill();
  if(rand){c.lineWidth=0.5*K;c.strokeStyle=rand;c.stroke()}}
 function text(t,u,v,h,farbe="#e8eaee",fett=600,al="center"){c.fillStyle=farbe;c.font=`${fett} ${h*K}px "Bahnschrift","Segoe UI",sans-serif`;c.textAlign=al;c.textBaseline="middle";c.fillText(t,PX(u),PY(v))}
-feld(11,57,14,147,"#2b2f36","#454b55"); feld(62,176,52,147,"#2b2f36","#454b55"); feld(62,176,13,47,"#2b2f36","#454b55");
+feld(11,57,14,147,"#2b2f36","#454b55"); feld(62,176,55,147,"#2b2f36","#454b55"); feld(62,176,10,51,"#2b2f36","#454b55");
 feld(182,239,14,147,"#e3a400");
-text("SYSTEM",34,140,4.6,"#9aa3ae"); text("FAHREN",74,140,4.6,"#9aa3ae",600,"left"); text("PROGRAMM",121.5,43.6,3.6,"#9aa3ae");
-text("NOT-HALT",210.5,130,8.5,"#111",800); text("drehen zum Entriegeln",210.5,32,3.6,"#111");
+text("SYSTEM",34,140,4.6,"#9aa3ae"); text("FAHREN",74,140,4.6,"#9aa3ae",600,"left"); text("PROGRAMM",119,47,3.6,"#9aa3ae");
+text("NOT-HALT",210.5,130,8.5,"#111",800); 
 c.strokeStyle="#111";c.lineWidth=0.6*K;c.beginPath();c.arc(PX(210.5),PY(80),27*K,0,7);c.stroke();
 text("AUS",20,123,3.6);text("EIN",49,123,3.6);text("SCHLÜSSEL",34,90,3.8);text("QUITTIEREN",34,27,3.8);
-for(let i=0;i<7;i++){const a=(-135+i*45)*Math.PI/180, u=86+19*Math.sin(a), v=94+(i==3?24:19)*Math.cos(a); text(String(i+1),u,v,4.4)}
-text("ACHSE",86,69,4.2);
+for(let i=0;i<7;i++){const a=(-135+i*45)*Math.PI/180, u=86+19*Math.sin(a), v=94+(i==3?23:19)*Math.cos(a); text(String(i+1),u,v,4.4)}
+text("ACHSE",86,68,4.2);
 c.strokeStyle="#e8eaee";c.lineWidth=0.5*K;
-for(let i=0;i<=20;i++){const a=(-135+i*13.5)*Math.PI/180, r1=15.5, r2=i%5?17:18.6;c.beginPath();
+for(let i=0;i<=20;i++){const a=(-135+i*13.5)*Math.PI/180, r1=16, r2=i%5?17.6:19.2;c.beginPath();
  c.moveTo(PX(154+r1*Math.sin(a)),PY(94+r1*Math.cos(a)));c.lineTo(PX(154+r2*Math.sin(a)),PY(94+r2*Math.cos(a)));c.stroke()}
-text("MIN",139,77,3.4);text("MAX",169,77,3.4);text("TEMPO",154,69,4.2);
-text("−",108.5,76,8);text("+",129.5,76,8);text("JOG",119,60,4.2);
-[[84,"1"],[109,"2"],[134,"3"],[159,"4"]].forEach(([u,t])=>text(t,u,18,4));
+text("MIN",139,77,3.4);text("MAX",169,77,3.4);text("TEMPO",154,68,4.2);
+text("−",108.5,76,8);text("+",129.5,76,8);text("JOG",119,62,4.2);
+[[81,"REFERENZ"],[106,"SPEICHERN"],[132,"PAUSE"],[157,"START"]].forEach(([u,t])=>text(t,u,14.5,3.4));
 const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=16;
 const druck=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:0.6}));
 druck.rotation.x=-Math.PI/2;druck.position.set(0,1.9,Z(D/2));druck.receiveShadow=true;deck.add(druck);
@@ -68,16 +68,16 @@ function lathe(prof,m,u,v,y=H,seg=72){const g=new THREE.LatheGeometry(prof.map(p
 function taster(u,v,farbe){
  lathe([[0,0],[10.6,0],[10.6,1.6],[10.0,2.6],[8.6,3.0],[8.0,2.4],[8.0,1.0],[0,1.0]],chrom,u,v);
  lathe([[0,0],[7.5,0],[7.5,4.6],[7.0,5.6],[5.6,6.3],[3.0,6.8],[0,6.95]],kappe(farbe),u,v,H+0.8)}
-taster(84,30,0xf2f2ee);taster(109,30,0xf2f2ee);taster(134,30,0xf6c519);taster(159,30,0x1f9d4c);taster(34,42,0x1657c9);
+taster(81,30,0xf2f2ee);taster(106,30,0xf2f2ee);taster(132,30,0xf6c519);taster(157,30,0x1f9d4c);taster(34,42,0x1657c9);
 function knopf(u,v,winkel){
  lathe([[0,0],[13.4,0],[13.4,1.2],[12.6,2.0],[0,2.0]],alu,u,v);
- const g=new THREE.CylinderGeometry(10.6,11.6,13,240,1),p=g.attributes.position;
+ const g=new THREE.CylinderGeometry(10.6,11.6,9.5,240,1),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);if(r>1){const a=Math.atan2(z,x),f=1+0.035*Math.sign(Math.sin(a*30))*Math.min(1,Math.abs(Math.sin(a*30))*2.5);p.setX(i,x*f);p.setZ(i,z*f)}}
- g.computeVertexNormals();const k=mesh(g,schwarz,deck);k.position.set(X(u),H+8.5,Z(v));
- lathe([[0,0],[10.6,0],[10.6,0.6],[10.0,1.6],[8.8,2.0],[0,2.2]],schwarz,u,v,H+15);
- lathe([[0,0],[7.8,0],[7.8,0.5],[0,0.6]],alu,u,v,H+17.1);
+ g.computeVertexNormals();const k=mesh(g,schwarz,deck);k.position.set(X(u),H+6.75,Z(v));
+ lathe([[0,0],[10.6,0],[10.6,0.6],[10.0,1.6],[8.8,2.0],[0,2.2]],schwarz,u,v,H+11.5);
+ lathe([[0,0],[7.8,0],[7.8,0.5],[0,0.6]],alu,u,v,H+13.6);
  const z=mesh(new THREE.BoxGeometry(1.5,0.5,8),mat(0xffffff,{emissive:0xffffff,emissiveIntensity:0.35}),deck);
- const a=winkel*Math.PI/180;z.position.set(X(u)+5*Math.sin(a),H+17.9,Z(v)-5*Math.cos(a));z.rotation.y=-a}
+ const a=winkel*Math.PI/180;z.position.set(X(u)+5*Math.sin(a),H+14.4,Z(v)-5*Math.cos(a));z.rotation.y=-a}
 knopf(86,94,-90);knopf(154,94,-27);
 // Kipptaster
 lathe([[0,0],[7.6,0],[7.6,1.0],[6.8,1.6],[0,1.6]],chrom,119,76);
@@ -117,7 +117,7 @@ for(const [x,r] of [[-60,9.5],[-30,6]]){const g=new THREE.CylinderGeometry(r,r,6
  const g2=new THREE.CylinderGeometry(r*0.62,r*0.62,1,48);g2.rotateX(Math.PI/2);mesh(g2,schwarz).position.set(x,30,-DT/2-5.2)}
 
 const cam=new THREE.PerspectiveCamera(24,1600/1100,10,3000);
-const V={haupt:[[-260,360,520],[2,26,4]], bediener:[[0,470,400],[0,22,6]], rechts:[[430,250,360],[0,26,0]], seite:[[720,60,0],[0,34,0]], hinten:[[300,290,-500],[0,28,0]]};
+const V={oben:[[0,640,190],[0,30,0]], haupt:[[-260,360,520],[2,26,4]], bediener:[[0,470,400],[0,22,6]], rechts:[[430,250,360],[0,26,0]], seite:[[720,60,0],[0,34,0]], hinten:[[300,290,-500],[0,28,0]]};
 window.sicht=n=>{const [p,z]=V[n];cam.position.set(...p);cam.lookAt(...z);R.render(S,cam)};
 window.fertig=true;
 </script></body></html>
