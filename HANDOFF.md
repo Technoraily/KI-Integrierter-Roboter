@@ -20,7 +20,7 @@
 - Druckprüfung findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Toleranzstreifen PETG; Kabelkanal-Rastung beim ersten Druck; Uhrfeder-Test, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
-Nutzer entscheidet: (1) Rücken + Wangen J2 neu gestalten? (2) Frontplatten-Entwurf Pult ok, welche Schrauben? Dann Uhrfeder-Test (Platte 3) und Lochprobe drucken.
+Pult: Nutzer beantwortet als Nächstes Anordnung + Schrauben. Rücken J2 zurückgestellt (Nutzer meldet sich, wenn er stört). Dann Uhrfeder-Test (Platte 3) und Lochprobe drucken.
 ## Dateien
 cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py; cad/export/stl/Saeule_J2/, Oberarm_J3/.
 Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.
