@@ -327,11 +327,10 @@ def fuss(c, mit_bogennut=True, park=PARK_W, r_dose=R_DOSE, park_r=PARK_R, mit_po
     tbm.booleanOperation(z72, prisma_xz(q2, -YP - 1.0, -17.0), DIFF)
     # 20.12.: Schlitzende r 59,6 schneidet die 30°-Schräge der Dose -> Wand darüber begann mit Dicke 0 (Haut als
     # 12-mm-Brücke). Fenster so weit öffnen, bis die Wand dort D_HAUT dick ist.
-    if r_dose == R_DOSE:
-        y_haut = -14.0 - (59.6 + D_HAUT - ro) / (62.0 - ro) * 9.15
-        q3 = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in (armpunkt(c, rr, W_BAND_AUS) for rr in (59.0, 66.0))
-              for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
-        tbm.booleanOperation(z72, prisma_xz(q3, y_haut, -17.0), DIFF)
+    y_haut = -14.0 - (59.6 + D_HAUT - ro) / (62.0 - ro) * 9.15
+    q3 = [(p[0] + t * nrm[0], p[1] + t * nrm[1]) for p in (armpunkt(c, rr, W_BAND_AUS) for rr in (59.0, 66.0))
+          for t in (-B_BAND_AUS / 2, B_BAND_AUS / 2)]
+    tbm.booleanOperation(z72, prisma_xz(q3, y_haut, -17.0), DIFF)
     # Einsätze M3 für die Gelenkscheibe R (6 x r 25, von der Fläche y +14, 6 tief)
     for i in range(6):
         tbm.booleanOperation(z72, zyl_y(*armpunkt(c, 25.0, 30.0 + 60.0 * i), Y_ZAHN[1] + 1.0, Y_ZAHN[1] - 6.0, 2.0), DIFF)

@@ -31,6 +31,6 @@ Alle STL liegen schon in Drucklage (nicht drehen, nur auf dem Bett verteilen). B
 2. **B danach:** PLA, bewährte Masse, kein Risiko. Das Doppelrad ist ein Testteil: 688 einpressen, Buchse einkleben, beide Riemen auflegen.
 3. **C (PETG):** `Platte_L` erst nach dem Uhrfeder-Test (Loch Ø 32,5 und 3 Einsätze für die Kassette). **Boden:** Stützen nur unter den 4 Leisten hinten (Baum, «nur auf Druckbett»). Der Boden hängt am Kabel-Verdrilltest (Pos. 4.3).
 4. **D (Schalen weiss)** zuletzt, sie sind nur Verkleidung.
-5. **E (Oberarm):** `Z72_J2_mit_Kabeldose` mit Elefantenfuss-Ausgleich (schon im STL), `Querjoch_Oberarm` **stehend mit 5 mm Brim**, von den Distanzringen J3 den mit Spiel ≈ 0 nehmen. Bauanleitung Oberarm fehlt noch.
+5. **E (Oberarm):** `Z72_J2_mit_Kabeldose` mit Elefantenfuss-Ausgleich (schon im STL), `Querjoch_Oberarm` **stehend mit 5 mm Brim**, von den Distanzringen J3 den mit Spiel ≈ 0 nehmen. Bauanleitung: `docs/bauanleitung/quellen/oberarm_j3/`.
 6. **Basis J1:** `Nabe_Drehteller` und `Anschlagring_6810_oben` druckst du schon neu (nicht in dieser Liste).
 7. **PETG-Farbe:** weiss (Entscheid 14.12.). Der Plattenrand wird weiss wie die Schalen; keine schwarze Rolle kaufen.

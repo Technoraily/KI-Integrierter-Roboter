@@ -19,6 +19,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 **Trommel J2 druckfertig.** Das grosse Zahnrad am Gelenk J2 (mit Kabeldose) hat das Gutachten mit 8/10 bestanden. Eine hauchdünne Stelle am Kabelaustritt ist entfernt, und die Druckprüfung misst Wandstärken jetzt auch bei grossen Teilen ohne Fehlalarme. Gedruckt wird erst nach dem Uhrfeder-Test.
 
+Dazu neu: eine [Lochprobe fürs Bedienpult](cad/export/stl/Pult/Druckeinstellungen.md) mit erstem Entwurf der Frontplatte und eine bebilderte Bauanleitung für den Oberarm (noch nie nachgebaut).
+
+![Entwurf Bedienpult](docs/bilder/pult_layout.png)
+
 ### Stand: 19. Dezember 2026
 
 **Säule J2: Bauanleitung mit Bildern, Wellen-Zeichnungen, ein Fehler im CAD gefunden.** Für die Säule gibt es eine Schritt-für-Schritt-Anleitung mit Bildern aus dem CAD. Die Wellen für J2 und J3 sind als Zeichnungen für den Maschinisten fertig ([J2](docs/zeichnungen/Wellen_J2.pdf), [J3](docs/zeichnungen/Welle_J3_Achse.pdf)). Beim Drucken der beiden Säulenplatten zeigte sich, dass die vier Löcher für die Gewindeeinsätze in den Füssen fehlten: Sie wurden beim Zusammenfügen der Körper wieder gefüllt. Das Skript ist korrigiert und kontrolliert jetzt jedes dieser Löcher; die gedruckten Platten werden nach einem [Bohrplan](docs/zeichnungen/Bohrplan_Fuss_J2.pdf) nachgebohrt.

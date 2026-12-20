@@ -195,5 +195,5 @@ Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → 
 
 - **Testteil Uhrfeder drucken und testen** (gezeichnet 10.12., `testteil_uhrfeder.py`): Hub, Reibung, passen 37 Litzen durch die Tasche?
 - Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
-- Bauanleitung (Artefakt). STL und Druckeinstellungen erledigt 10.12. (`cad/export/stl/Oberarm_J3/`), Gutachten abgeschlossen 8/10.
+- Bauanleitung als Artefakt steht (20.12., `docs/bauanleitung/quellen/oberarm_j3/`, noch nie nachgebaut). STL und Druckeinstellungen erledigt 10.12. (`cad/export/stl/Oberarm_J3/`), Gutachten abgeschlossen 8/10.
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bauanleitung Oberarm J3</title>
+<meta name="claude:search" content="Klickbare Bauanleitung in 7 Schritten für den Oberarm eines selbstgebauten Roboterarms, mit Bildern aus dem CAD, Teilelisten je Schritt und Warnhinweisen. Entwurf vor dem ersten Zusammenbau.">
+<style>
+:root{--bg:#f6f6f4;--fg:#1c1c1a;--karte:#fff;--linie:#d9d9d4;--akz:#c4641c;--warn:#fff1e0}
+@media (prefers-color-scheme:dark){:root{--bg:#18191b;--fg:#ececea;--karte:#222427;--linie:#3a3d42;--akz:#f0933e;--warn:#3a2a17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--fg);border-radius:8px;padding:6px 14px;cursor:pointer}
+button[aria-current=true]{background:var(--akz);border-color:var(--akz);color:#fff}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:16px}
+img{width:100%;max-height:62vh;object-fit:contain;background:#fff;border-radius:8px}
+.warn{background:var(--warn);border-left:4px solid var(--akz);padding:8px 12px;border-radius:4px}
+.fuss{display:flex;justify-content:space-between;margin-top:12px}
+h3{margin:.8em 0 .2em;font-size:1rem}
+ul,ol{margin:.2em 0;padding-left:1.3em}
+</style>
+</head>
+<body>
+<main>
+<h1>Bauanleitung Oberarm (J2-Gelenk bis Ellbogen J3)</h1>
+<p>Stand 20.12.2026. <b>Orange</b> = in diesem Schritt neu (herausgezogen gezeichnet), grau = schon da. Noch nie zusammengebaut: Wo etwas klemmt, bitte melden.</p>
+<p class="warn">Vor dem Drucken der Z72 und der Kern-Kassette zuerst den <b>Uhrfeder-Test</b> machen.</p>
+<nav id="nav" aria-label="Schritte"></nav>
+<div class="karte" id="inhalt"></div>
+<div class="fuss"><button id="zur">Zurück</button><button id="vor">Weiter</button></div>
+</main>
+<script>
+const S=[
+{b:"1_druckteile",t:"Teile vorbereiten",teile:["Z72 mit Kabeldose, Gelenkscheibe R, Platte R (PETG), Platte L, Querjoch","24 × M3-Einschmelzgewinde, 2 × M5-Einschmelzmutter"],
+ g:["Einsätze einschmelzen: Z72 9, Gelenkscheibe R 4, Querjoch 6, Lagerschieber 2, Platte L 3 (Nabe J3 1, Kern J3 2).","Säulenplatte L: 3 Einsätze von aussen für die Kassette.","M5-Einschmelzmutter in Platte R und Platte L (Anschlag J3).","An der J2-Achse die Fläche feilen: 0,5 mm tief, 20 mm lang.","Schlitzkanten am Kabelaustritt der Z72 entgraten."]},
+{b:"2_paket",t:"Gelenk-Paket ausserhalb der Säule",teile:["2 × Kugellager 608ZZ","Innenrohr J2, Distanzring J2 (1,8)","6 × Zylinderschraube M3 × 20","Riemen 5M 410 × 25, Riemenschutz (im Bild nicht gezeichnet)","Stab Ø 8, etwas Fett"],
+ g:["608 in die Nabe der Z72 drücken.","5M-Riemen und Riemenschutz auf den Zahnkranz legen.","Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen.","6 × M3 × 20 nur handfest, Stab Ø 8 durch beide Lager stecken, dann über Kreuz anziehen.","Distanzring mit Fett an den Innenring des rechten Lagers kleben.","Kabelband in die Dose legen, aussen durch den Austritt; innen lose."],
+ w:"An die 6 Schrauben kommt man später nicht mehr."},
+{b:"3_in_die_saeule",t:"Paket in die Säule senken",teile:["Paket aus Schritt 2","Säule J2 (fertig aufgebaut)"],
+ g:["Arm auf J2 = +20° stellen (Marke auf der Z72 zur Marke der Säulenplatte L).","Paket gerade von oben zwischen die Säulenplatten senken."]},
+{b:"4_achse_kassette",t:"Achse J2 und Kern-Kassette",teile:["Achse J2 Ø 8 × 128","Kern-Kassette J2","Klemmscheibe","3 × Zylinderschraube M3 × 12","Passscheiben 8 × 12 nur bei mehr als 0,2 mm Spiel"],
+ g:["Zuerst die Achse von links durch das leere Loch Ø 32,5 schieben (Fläche auf 25°).","Dann die Kassette über das gefeilte Ende schieben, inneres Bandende und Litzen in die Tasche.","3 × M3 × 12 eindrehen, Klemmscheibe aufsetzen."],
+ w:"Erst die Achse, dann die Kassette."},
+{b:"5_antrieb_j3",t:"Antrieb J3 auf der Platte R",teile:["Platte R, Motor J3, Ritzel GT2 Z20, Motorkeil","4 × M3 × 10 mit Scheibe (Motor)","Lagerschieber, Welle Z3, 3M-Scheibe Z80 mit Bordscheibe, Ritzel 5M Z18, Hülsen","J3-Achse Ø 8 × 133, Doppelrad, Gleitbuchse, 2 × 688ZZ, Anlaufscheibe, Klemmscheiben","Riemen GT2 326 und 3M 318"],
+ g:["Motor innen ansetzen, Schrauben in den Langlöchern noch locker.","Welle Z3 mit Lagerschiebern, Z80 und Ritzel montieren.","J3-Achse, Doppelrad und Lager aufsetzen.","Beide Riemen auflegen, dann spannen und den Motorkeil einsetzen."],
+ w:"Den Platz unter der Z80 erreicht man nur jetzt."},
+{b:"6_querjoch_platte_r",t:"Querjoch und Platte R an den Fuss",teile:["Querjoch","3 × M3 × 10 (Querjoch)","4 × M3 × 10 (Polster der Gelenkscheibe R)"],
+ g:["Querjoch mit 3 × M3 × 10 an die Platte R.","Platte R auf die Polster der Gelenkscheibe R, 4 × M3 × 10.","Danach den Unterarm-Fuss mit dem Band J3 auf die Achse J3 setzen und den Anschlag M5 × 16 mit 2 O-Ringen eindrehen (Unterarm noch nicht konstruiert)."]},
+{b:"7_platte_l",t:"Platte L zuletzt",teile:["Platte L, Kern J3, Endschalter KW11 (2 × M2 × 12 mit Mutter)","5M-Riemen Ellbogen","2 × M3 × 20 (Kern J3), 1 × Gewindestift M3 × 6","3 × M3 × 10 (Polster), 3 × M3 × 10 (Querjoch)","Kabelbinder"],
+ g:["Vorher den Kern J3 mit 2 × M3 × 20 an die Platte schrauben.","Litzen J3 durch den Schlitz, inneres Bandende in die Tasche.","Platte mit Kern gerade auf die Achse in die Dose schieben.","3 × M3 × 10 ins Polster, 3 × M3 × 10 ins Querjoch.","Motorkabel durch das Loch Ø 6 unter dem Querjoch ziehen, erst danach den Stecker ancrimpen.","Kabelbündel an den 2 Ösen festbinden."],
+ w:"Die Schrauben des Kerns sind danach nicht mehr erreichbar."}];
+let i=0;
+const nav=document.getElementById("nav");
+S.forEach((s,n)=>{const k=document.createElement("button");k.textContent=n+1;k.setAttribute("aria-label",s.t);k.onclick=()=>zeige(n);nav.appendChild(k)});
+const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
+function zeige(n){
+ i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+ document.getElementById("inhalt").innerHTML="<h2>"+(i+1)+". "+s.t+"</h2><img src='jpg/"+s.b+".jpg' alt='Bild zu Schritt "+(i+1)+"'>"+(s.w?"<p class='warn'>"+s.w+"</p>":"")+"<h3>Teile</h3><ul>"+li(s.teile)+"</ul><h3>So geht es</h3><ol>"+li(s.g)+"</ol>";
+ [...nav.children].forEach((k,m)=>k.setAttribute("aria-current",m===i));
+ document.getElementById("zur").disabled=i===0;document.getElementById("vor").disabled=i===S.length-1;
+ try{localStorage.setItem("oa_schritt",i)}catch(e){}
+}
+document.getElementById("zur").onclick=()=>zeige(i-1);
+document.getElementById("vor").onclick=()=>zeige(i+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")zeige(i+1);if(e.key==="ArrowLeft")zeige(i-1)});
+let start=0;try{start=+localStorage.getItem("oa_schritt")||0}catch(e){}
+zeige(start);
+</script>
+</body>
+</html>

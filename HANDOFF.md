@@ -9,17 +9,18 @@
 - Wellen-Zeichnungen für den Maschinisten fertig (`docs/zeichnungen/`); Wellen noch NICHT gekürzt.
 - AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
 - Bauanleitung J2 (privates Artefakt): https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY
+- 20.12. Liste abgearbeitet: Zentrierring-Text, Pult-Lochprobe (`cad/export/stl/Pult/`) + Frontplatten-Entwurf `docs/bilder/pult_layout.png`, Säulen-Projekt nachgeführt, Bauanleitung Oberarm (privat, https://claude.ai/artifact/EiDfMxCzk39rWihHccMMhD), J3-Fuss-Haut behoben.
 ## Entscheidungen
 - 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel bleiben lose und verdrehen sich (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
 - 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Pult-Schrauben nennt der Nutzer beim Konstruieren; Kabel 2-adrig rot/schwarz. 15.12.: Grosse Aussenflächen eben.
 ## Offen
-- 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, CAD-Fehler), Halt der Einsätze testen. Vor Neudruck: `.3mf` hat alte Netze, Druckprüfung der Platten ungeklärt.
+- 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`, CAD-Fehler), Halt der Einsätze testen.
 - Wellen J3: Blatt RA-J2-002 braucht 2 Stück.
 - Nach Lieferung: Knopf MF-B01, Ritzel messen, OLED-Lochmass, C14 mit Sicherung?, Aderendhülsen 0,5 mm², JST-XH-Belegung prüfen.
-- Druckprüfung findet auf 0 auslaufende Keile nicht; J3-Fuss (r_dose 40, noch Platzhalter) hat vermutlich dieselbe Haut wie Z72 vor 20.12.
+- Druckprüfung findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Toleranzstreifen PETG; Kabelkanal-Rastung beim ersten Druck; Uhrfeder-Test, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
-Nutzer fragen: Säulenplatten eingebaut (Löcher gebohrt, Einsätze halten)? Sieht der Rücken dann ok aus (sonst Wangen+Rücken neu, vorher Bilder)? Sonst Uhrfeder-Test oder Pult ins CAD – Nutzer wählen lassen.
+Nutzer entscheidet: (1) Rücken + Wangen J2 neu gestalten? (2) Frontplatten-Entwurf Pult ok, welche Schrauben? Dann Uhrfeder-Test (Platte 3) und Lochprobe drucken.
 ## Dateien
 cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py; cad/export/stl/Saeule_J2/, Oberarm_J3/.
 Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.
