@@ -22,5 +22,5 @@
 ## Nächster Schritt
 Nutzer fragen: Säulenplatten eingebaut (Löcher gebohrt, Einsätze halten)? Sieht der Rücken dann ok aus (sonst Wangen+Rücken neu, vorher Bilder)? Sonst Uhrfeder-Test oder Pult ins CAD – Nutzer wählen lassen.
 ## Dateien
-cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py (grosse Netze: Voxelmethode); cad/export/stl/Saeule_J2/, Oberarm_J3/.
+cad/skripte/saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py; cad/export/stl/Saeule_J2/, Oberarm_J3/.
 Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.
