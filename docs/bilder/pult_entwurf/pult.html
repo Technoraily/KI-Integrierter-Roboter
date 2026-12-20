@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#e9eaec}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const W=250, D=160, HV=36, NEIG=15*Math.PI/180, DT=D*Math.cos(NEIG), HH=HV+DT*Math.tan(NEIG);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(1600,1100); R.shadowMap.enabled=true; R.shadowMap.type=THREE.VSMShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=0.95; document.body.appendChild(R.domElement);
+const S=new THREE.Scene(); S.background=new THREE.Color(0xe9eaec);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture; S.environmentIntensity=0.55;
+const sun=new THREE.DirectionalLight(0xffffff,1.9); sun.position.set(-180,420,160); sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:50,far:900});
+sun.shadow.radius=5; sun.shadow.blurSamples=16; sun.shadow.bias=-0.0005; S.add(sun);
+const boden=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.ShadowMaterial({opacity:0.22}));
+boden.rotation.x=-Math.PI/2; boden.position.y=-4; boden.receiveShadow=true; S.add(boden);
+
+const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:0.55,metalness:0},o));
+const hell=mat(0xc9ccd1,{roughness:0.62}), dunkel=mat(0x1f2227,{roughness:0.7}), schwarz=mat(0x0e0f11,{roughness:0.38,clearcoat:0.4}),
+ chrom=mat(0xd8dbe0,{metalness:1,roughness:0.22}), alu=mat(0xaeb3ba,{metalness:1,roughness:0.42}),
+ rot=mat(0xc4161c,{roughness:0.25,clearcoat:1}), rotmatt=mat(0xc4161c,{roughness:0.5});
+const kappe=c=>mat(c,{roughness:0.18,clearcoat:1,clearcoatRoughness:0.08,emissive:c,emissiveIntensity:0.12});
+function mesh(g,m,p=S){const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
+function rrect(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+ s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function block(w,d,h,r,fase){const g=new THREE.ExtrudeGeometry(rrect(w-2*fase,d-2*fase,r),{depth:h-2*fase,bevelThickness:fase,bevelSize:fase,bevelSegments:4,curveSegments:16});
+ g.rotateX(-Math.PI/2);g.translate(0,fase,0);return g}
+// Gehäuse: Keil (Höhe linear von vorn nach hinten)
+function keil(w,d,r,fase,y0,hv,hh,m){const g=block(w,d,100,r,fase),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const t=(d/2-p.getZ(i))/d, h=hv+(hh-hv)*t, y=p.getY(i);
+  p.setY(i, y0 + (y<50 ? y : h-(100-y)));} g.computeVertexNormals(); return mesh(g,m)}
+keil(W,DT,16,2.5,0,HV,HH,hell);
+mesh(block(W-10,DT-10,6,13,1),dunkel).position.y=-4;
+const akz=mesh(new THREE.BoxGeometry(150,4,1.2),rotmatt); akz.position.set(0,17,DT/2+0.2);
+
+// Deck (geneigt); Koordinaten u = quer (0..W), v = nach hinten (0..160)
+const deck=new THREE.Group(); deck.position.set(0,HV+0.2,DT/2); deck.rotation.x=NEIG; S.add(deck);
+const X=u=>u-W/2, Z=v=>-v;
+const dp=mesh(block(W-11,D-12,2.4,11,0.7),dunkel,deck); dp.position.set(0,-0.6,Z(D/2));
+// Aufdruck
+const K=8, cv=document.createElement("canvas"); cv.width=W*K; cv.height=D*K; const c=cv.getContext("2d");
+const PX=u=>u*K, PY=v=>(D-v)*K;
+function feld(u0,u1,v0,v1,farbe,rand){c.beginPath();c.roundRect(PX(u0),PY(v1),(u1-u0)*K,(v1-v0)*K,6*K);c.fillStyle=farbe;c.fill();
+ if(rand){c.lineWidth=0.5*K;c.strokeStyle=rand;c.stroke()}}
+function text(t,u,v,h,farbe="#e8eaee",fett=600,al="center"){c.fillStyle=farbe;c.font=`${fett} ${h*K}px "Bahnschrift","Segoe UI",sans-serif`;c.textAlign=al;c.textBaseline="middle";c.fillText(t,PX(u),PY(v))}
+feld(11,57,14,147,"#2b2f36","#454b55"); feld(62,176,52,147,"#2b2f36","#454b55"); feld(62,176,13,47,"#2b2f36","#454b55");
+feld(182,239,14,147,"#e3a400");
+text("SYSTEM",34,140,4.6,"#9aa3ae"); text("FAHREN",74,140,4.6,"#9aa3ae",600,"left"); text("PROGRAMM",121.5,43.6,3.6,"#9aa3ae");
+text("NOT-HALT",210.5,130,8.5,"#111",800); text("drehen zum Entriegeln",210.5,32,3.6,"#111");
+c.strokeStyle="#111";c.lineWidth=0.6*K;c.beginPath();c.arc(PX(210.5),PY(80),27*K,0,7);c.stroke();
+text("AUS",20,123,3.6);text("EIN",49,123,3.6);text("SCHLÜSSEL",34,90,3.8);text("QUITTIEREN",34,27,3.8);
+for(let i=0;i<7;i++){const a=(-135+i*45)*Math.PI/180, u=86+19*Math.sin(a), v=94+(i==3?24:19)*Math.cos(a); text(String(i+1),u,v,4.4)}
+text("ACHSE",86,69,4.2);
+c.strokeStyle="#e8eaee";c.lineWidth=0.5*K;
+for(let i=0;i<=20;i++){const a=(-135+i*13.5)*Math.PI/180, r1=15.5, r2=i%5?17:18.6;c.beginPath();
+ c.moveTo(PX(154+r1*Math.sin(a)),PY(94+r1*Math.cos(a)));c.lineTo(PX(154+r2*Math.sin(a)),PY(94+r2*Math.cos(a)));c.stroke()}
+text("MIN",139,77,3.4);text("MAX",169,77,3.4);text("TEMPO",154,69,4.2);
+text("−",108.5,76,8);text("+",129.5,76,8);text("JOG",119,60,4.2);
+[[84,"1"],[109,"2"],[134,"3"],[159,"4"]].forEach(([u,t])=>text(t,u,18,4));
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=16;
+const druck=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:0.6}));
+druck.rotation.x=-Math.PI/2;druck.position.set(0,1.9,Z(D/2));druck.receiveShadow=true;deck.add(druck);
+
+const H=1.9;
+function lathe(prof,m,u,v,y=H,seg=72){const g=new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),seg);const o=mesh(g,m,deck);o.position.set(X(u),y,Z(v));return o}
+function taster(u,v,farbe){
+ lathe([[0,0],[10.6,0],[10.6,1.6],[10.0,2.6],[8.6,3.0],[8.0,2.4],[8.0,1.0],[0,1.0]],chrom,u,v);
+ lathe([[0,0],[7.5,0],[7.5,4.6],[7.0,5.6],[5.6,6.3],[3.0,6.8],[0,6.95]],kappe(farbe),u,v,H+0.8)}
+taster(84,30,0xf2f2ee);taster(109,30,0xf2f2ee);taster(134,30,0xf6c519);taster(159,30,0x1f9d4c);taster(34,42,0x1657c9);
+function knopf(u,v,winkel){
+ lathe([[0,0],[13.4,0],[13.4,1.2],[12.6,2.0],[0,2.0]],alu,u,v);
+ const g=new THREE.CylinderGeometry(10.6,11.6,13,240,1),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);if(r>1){const a=Math.atan2(z,x),f=1+0.035*Math.sign(Math.sin(a*30))*Math.min(1,Math.abs(Math.sin(a*30))*2.5);p.setX(i,x*f);p.setZ(i,z*f)}}
+ g.computeVertexNormals();const k=mesh(g,schwarz,deck);k.position.set(X(u),H+8.5,Z(v));
+ lathe([[0,0],[10.6,0],[10.6,0.6],[10.0,1.6],[8.8,2.0],[0,2.2]],schwarz,u,v,H+15);
+ lathe([[0,0],[7.8,0],[7.8,0.5],[0,0.6]],alu,u,v,H+17.1);
+ const z=mesh(new THREE.BoxGeometry(1.5,0.5,8),mat(0xffffff,{emissive:0xffffff,emissiveIntensity:0.35}),deck);
+ const a=winkel*Math.PI/180;z.position.set(X(u)+5*Math.sin(a),H+17.9,Z(v)-5*Math.cos(a));z.rotation.y=-a}
+knopf(86,94,-90);knopf(154,94,-27);
+// Kipptaster
+lathe([[0,0],[7.6,0],[7.6,1.0],[6.8,1.6],[0,1.6]],chrom,119,76);
+lathe([[0,0],[5.2,0],[5.2,2.6],[0,2.6]],chrom,119,76,H+1.4,6);
+lathe([[0,0],[3.2,0],[3.2,2.4],[2.6,3],[0,3]],chrom,119,76,H+3.6);
+const hebel=new THREE.Group();hebel.position.set(X(119),H+5.5,Z(76));deck.add(hebel);
+const hg=new THREE.LatheGeometry([[0,0],[1.7,0],[2.9,13],[2.7,14.4],[1.7,15.4],[0,15.7]].map(p=>new THREE.Vector2(p[0],p[1])),48);
+mesh(hg,chrom,hebel);
+// Schlüsselschalter
+lathe([[0,0],[11,0],[11,1.8],[10.2,3],[0,3]],chrom,34,106);
+lathe([[0,0],[8.4,0],[8.4,6],[7.8,6.8],[0,6.8]],alu,34,106,H+1.6);
+const key=new THREE.Group();key.position.set(X(34),H+8.4,Z(106));key.rotation.y=-0.75;deck.add(key);
+mesh(new THREE.BoxGeometry(1.6,9,4.2),chrom,key).position.y=3;
+const kopf=mesh(new THREE.ExtrudeGeometry(rrect(13,11,4),{depth:2,bevelThickness:0.6,bevelSize:0.6,bevelSegments:3}),schwarz,key);
+kopf.position.set(0,12,0);kopf.rotation.y=Math.PI/2;kopf.position.x=-1;
+// Anzeige
+const fr=mesh(block(38,24,4,3,1),schwarz,deck);fr.position.set(X(119),H-0.4,Z(128));
+const od=document.createElement("canvas");od.width=512;od.height=280;const o=od.getContext("2d");
+o.fillStyle="#04070c";o.fillRect(0,0,512,280);o.fillStyle="#7fd4ff";o.font='700 64px Consolas,monospace';o.fillText("ACHSE  J2",24,78);
+o.font='40px Consolas,monospace';o.fillText("Tempo  40 %",24,142);o.fillStyle="#1d3a52";o.fillRect(24,164,460,26);o.fillStyle="#7fd4ff";o.fillRect(24,164,184,26);
+o.font='36px Consolas,monospace';o.fillText("USB \u25CF  Referenz ok",24,246);
+const ot=new THREE.CanvasTexture(od);ot.colorSpace=THREE.SRGBColorSpace;
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(31,17),new THREE.MeshBasicMaterial({map:ot,toneMapped:false}));scr.rotation.x=-Math.PI/2;scr.position.set(X(119),H+3.7,Z(128));deck.add(scr);
+// Not-Aus, Pilz 38,6
+lathe([[0,0],[17,0],[17,5],[15.5,6.4],[0,6.4]],schwarz,210.5,80);
+lathe([[0,0],[10.5,0],[10.5,11],[0,11]],rot,210.5,80,H+6);
+lathe([[0,0],[14,0],[18.2,1.2],[19.3,3.4],[19.2,6.2],[18,8.4],[14,10.4],[8,11.6],[0,12]],rot,210.5,80,H+14,96);
+const pf=document.createElement("canvas");pf.width=pf.height=512;const q=pf.getContext("2d");q.strokeStyle=q.fillStyle="#fff";q.lineWidth=30;q.lineCap="round";
+for(let i=0;i<3;i++){const a=i*2.094;q.beginPath();q.arc(256,256,150,a,a+1.35);q.stroke();const e=a+1.35,x=256+150*Math.cos(e),y=256+150*Math.sin(e),t=e+Math.PI/2;
+ q.beginPath();q.moveTo(x+62*Math.cos(t),y+62*Math.sin(t));q.lineTo(x+40*Math.cos(e),y+40*Math.sin(e));q.lineTo(x-40*Math.cos(e),y-40*Math.sin(e));q.fill()}
+const pt=new THREE.CanvasTexture(pf);pt.colorSpace=THREE.SRGBColorSpace;
+const pfm=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({map:pt,transparent:true,roughness:0.4}));pfm.rotation.x=-Math.PI/2;pfm.position.set(X(210.5),H+26.15,Z(80));deck.add(pfm);
+// Schrauben in den Ecken
+for(const [u,v] of [[9,9],[W-9,9],[9,D-9],[W-9,D-9]]){lathe([[0,0],[3,0],[3,1],[2.2,1.7],[1.4,1.7],[1.4,0.8],[0,0.8]],alu,u,v,H-0.9,40)}
+// Anschlüsse hinten
+for(const [x,r] of [[-60,9.5],[-30,6]]){const g=new THREE.CylinderGeometry(r,r,6,48);g.rotateX(Math.PI/2);mesh(g,chrom).position.set(x,30,-DT/2-2);
+ const g2=new THREE.CylinderGeometry(r*0.62,r*0.62,1,48);g2.rotateX(Math.PI/2);mesh(g2,schwarz).position.set(x,30,-DT/2-5.2)}
+
+const cam=new THREE.PerspectiveCamera(24,1600/1100,10,3000);
+const V={haupt:[[-260,360,520],[2,26,4]], bediener:[[0,470,400],[0,22,6]], rechts:[[430,250,360],[0,26,0]], seite:[[720,60,0],[0,34,0]], hinten:[[300,290,-500],[0,28,0]]};
+window.sicht=n=>{const [p,z]=V[n];cam.position.set(...p);cam.lookAt(...z);R.render(S,cam)};
+window.fertig=true;
+</script></body></html>
