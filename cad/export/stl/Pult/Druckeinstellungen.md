@@ -34,3 +34,5 @@ Rechtsklick auf das «+» und «Filamentwechsel» bzw. «Pause» wählen.
 
 Die Druckprüfung meldet bei den vier Feldplatten dünne Stellen nur in der Buchstabenschicht (Striche 0,34 bis
 1,2 mm). Das ist die Schrift selbst; in der Bambu-Vorschau prüfen, dass alle Zeichen Bahnen haben.
+
+**Fertiges Bambu-Projekt:** `Pult.3mf` (8 Platten, Einstellungen je Teil, Pause `M400 U1` bei 2,0 mm auf den Schriftplatten). Nach jeder neuen STL neu bauen: `python cad/skripte/pult_3mf.py`. In Bambu Studio geschnitten am 20.12.: zusammen ca. 14,5 h und 453 g.
