@@ -22,7 +22,7 @@
 - Druckprüfung findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Toleranzstreifen PETG; Kabelkanal-Rastung beim ersten Druck; Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
-- Z72 J2 + Gelenkscheibe R drucken (Platte 1 in `Trommel_J2_mit_Uhrfedertest.3mf`, Projekt neu öffnen); Schlitzkanten entgraten.
+- Z72 J2 + Gelenkscheibe R drucken (Platte 1 in `Trommel_J2_mit_Uhrfedertest.3mf`, Projekt neu öffnen; Bambu hatte den alten Stand zurückgespeichert, 20.12. abends korrigiert: vor dem Druck Abgleich prüfen); Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und Platte 2 (Lesetest) drucken, passende Spalten melden -> Lochmasse in `pult.py`; gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Rücken J2 zurückgestellt. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.
 
