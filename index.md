@@ -17,7 +17,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 20. Dezember 2026
 
-**Bedienpult** in Fusion konstruiert (250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten); noch nicht gedruckt.
+**Bedienpult** in Fusion konstruiert (250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten); noch nicht gedruckt. Bambu-Projekt mit allen Teilen liegt bereit (ca. 14,5 h Druckzeit).
 
 ![Bedienpult](docs/bilder/pult_fusion_schraeg.png)
 
