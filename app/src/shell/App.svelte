@@ -34,10 +34,9 @@
   import { untrack } from 'svelte'
   import { ArmVerbindung } from '../features/einrichten/arm.svelte'
   import ArmPanel from '../features/einrichten/ArmPanel.svelte'
+  import AusfuehrenPanel from '../features/ausfuehren/AusfuehrenPanel.svelte'
+  import { zeitplan } from '../core/programm/zeitplan'
   import NotHalt from '../features/einrichten/NotHalt.svelte'
-
-  // Wo jeder Schritt gebaut wird (Planung 16.1)
-  const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
 
   // Arbeitsstellung: J3 und J5 gebeugt, damit keine Handgelenk-Singularität (Planung 10.2a)
   const ARBEIT = [0, 30, 60, 0, 60, 0]
@@ -55,9 +54,10 @@
   const arm = new ArmVerbindung()
   const armAnsicht = $derived(schritt === 0 && arm.verbunden)
   const armBetrieb = $derived(!arm.verbunden ? null : arm.status.simulation ? 'J1 simuliert' : 'J1 verbunden')
-  // Schritt verlassen: der Arm fährt nie unbeobachtet weiter
+  // Schritt gewechselt: der Arm fährt nie unbeobachtet weiter (ein Programm macht Pause)
   $effect(() => {
-    if (schritt !== 0) untrack(() => arm.halt())
+    void schritt
+    untrack(() => arm.halt())
   })
   // KI-Schnittstelle (Planung 12.5): wirkt nur auf Projekt und simulierten Arm
   const ki = new KiSchnittstelle(projekt, {
@@ -95,7 +95,30 @@
   })
   // Freigabe nur für genau diesen Stand (Prüfwert) und ohne Fehler
   const freigegeben = $derived(!!sim && sim.proben.length > 0 && sim.fehler === 0 && sim.pruefwert === pruefwert(projekt.projekt, simStart))
-  const probe = $derived(sim && simulieren ? probeBei(sim, simZeit) : null)
+  // Ausführen (M7): J1 fährt am Gerät nach dem Zeitplan, die übrigen Achsen laufen im Bild zur selben Zeit mit
+  const ausfuehren = $derived(schritt === 4)
+  let anteil = $state(1)
+  let laufSim = $state.raw<Simulation | null>(null) // Stand beim Start, gilt bis zum nächsten Start
+  let laufAnteil = $state(1)
+  const laeuft = $derived(arm.status.taetigkeit === 'programm')
+  // Ergebnis nur zeigen, solange das Programm noch dasselbe ist
+  const zeigtLauf = $derived(!!arm.status.lauf && !!laufSim && (laeuft || laufSim === sim))
+  const runSim = $derived(zeigtLauf ? laufSim : sim)
+  const runAnteil = $derived(zeigtLauf ? laufAnteil : anteil)
+  const plan = $derived(runSim ? zeitplan(runSim, runAnteil) : null)
+  const startPlan = $derived(sim ? zeitplan(sim, anteil) : null)
+  function programmStarten(messen: boolean) {
+    if (!freigegeben || !sim || !startPlan) return
+    laufSim = sim
+    laufAnteil = anteil
+    arm.befehl({ art: 'programm', punkte: startPlan.punkte, messen })
+  }
+  const probe = $derived(
+    sim && simulieren ? probeBei(sim, simZeit)
+      : ausfuehren && runSim ? probeBei(runSim, zeigtLauf && plan ? arm.status.lauf!.zeit / plan.dehnung : 0)
+      : null,
+  )
+  const j1 = $derived(arm.verbunden ? arm.status.winkel : null)
   // Beim Betreten: Start = Stellung des Arms, Schieber an den Anfang
   $effect(() => {
     if (!simulieren) return void (simSpielt = false)
@@ -139,8 +162,9 @@
   const ablauf = $derived(berechneAblauf(projekt.projekt, winkel))
   $effect(() => {
     if (!szene) return
-    if (simulieren) {
-      szene.setzeSimBahn(sim ? sim.proben.map((x) => x.p) : [], sim ? sim.proben.map((x) => x.zustand) : [])
+    if (simulieren || ausfuehren) {
+      const s = simulieren ? sim : runSim
+      szene.setzeSimBahn(s ? s.proben.map((x) => x.p) : [], s ? s.proben.map((x) => x.zustand) : [])
       return
     }
     szene.setzeBahn(
@@ -164,7 +188,7 @@
   // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
   $effect(() => {
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
-    szene?.setzeArmGriff(!simulieren && !armAnsicht)
+    szene?.setzeArmGriff(!simulieren && !ausfuehren && !armAnsicht)
   })
   // Werkzeug: in der Simulation laut Probe (am Flansch oder im Ständer), sonst Zustand beim Programmstart
   $effect(() => {
@@ -309,7 +333,7 @@
       if (e.key === 'd' || e.key === 'D') return void (griffModus = 'rotate')
     }
     const b = TASTEN[e.key]
-    if (!b || jog.modus !== 'kartesisch' || simulieren || armAnsicht) return
+    if (!b || jog.modus !== 'kartesisch' || simulieren || ausfuehren || armAnsicht) return
     e.preventDefault()
     if (e.repeat) return
     if (runter) {
@@ -419,15 +443,10 @@
     {:else if programmieren}
       <ProgrammPanel steuerung={projekt} {ablauf} q={winkel} {anfahren} bind:reiter bind:punktSetzen />
       <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
+    {:else if ausfuehren}
+      <AusfuehrenPanel {arm} sim={laeuft ? runSim : sim} plan={laeuft ? plan : startPlan} projekt={projekt.projekt} {freigegeben} bind:anteil onstart={programmStarten} onschritt={(i) => (schritt = i)} />
     {:else}
-    {#if schritt === 0}
       <ArmPanel {arm} />
-    {:else}
-    <section>
-      <h2>{t.schritte[schritt]}</h2>
-      <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
-    </section>
-    {/if}
 
     {#if !armAnsicht}
     <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
@@ -446,7 +465,7 @@
 
   <main ondragover={(e) => { if (aufbauen) e.preventDefault() }} ondrop={modellDrop}>
     {#if aufbauen}<Werkzeugleiste steuerung={projekt} />{/if}
-    <Viewport winkel={probe ? probe.q : armAnsicht ? [arm.status.winkel ?? 0, ...winkel.slice(1)] : winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
+    <Viewport winkel={probe ? (ausfuehren && j1 !== null ? [j1, ...probe.q.slice(1)] : probe.q) : armAnsicht ? [arm.status.winkel ?? 0, ...winkel.slice(1)] : winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
     {#if simulieren}<SimZeitleiste {sim} bind:zeit={simZeit} bind:spielt={simSpielt} gewaehlt={projekt.auswahl} onschritt={(id, von) => springen(von, id)} />{/if}
     {#if arm.verbunden}<NotHalt {arm} />{/if}
     <Meldungsleiste {meldung} onschliessen={() => { arm.meldungWeg(); jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
@@ -517,11 +536,6 @@
     padding: 12px;
     border-bottom: 1px solid var(--linie);
   }
-  h2 {
-    margin: 0 0 6px;
-    font: 600 16px/1.2 var(--schrift-schmal);
-  }
-  section p { margin: 0; }
   .stellungen {
     display: flex;
     gap: 6px;

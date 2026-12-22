@@ -7,11 +7,19 @@ import { listen } from '@tauri-apps/api/event'
 import { istTauri } from '../../core/project/speicher'
 import type { Meldung } from '../../core/jog/jog'
 
+/** Programm am Arm; `zeit` und `dauer` in s am Gerät */
+export interface Lauf {
+  phase: 'anfahrt' | 'laeuft' | 'pause' | 'messen' | 'fertig' | 'abgebrochen'
+  zeit: number
+  dauer: number
+  folge_max: number
+  abweichung: number | null
+}
 export interface ArmStatus {
   phase: 'getrennt' | 'verbindet' | 'bereit' | 'stumm' | 'nothalt'
   simulation: boolean
   port: string
-  taetigkeit: 'halten' | 'fahren' | 'referenz' | 'pruefung' | null
+  taetigkeit: 'halten' | 'fahren' | 'referenz' | 'pruefung' | 'programm' | null
   winkel: number | null
   referenziert: boolean
   /** Anschlagschutz an: Grenzen und Halt bei Widerspruch zum Endschalter */
@@ -24,6 +32,7 @@ export interface ArmStatus {
   halbmond: number
   meldung: Meldung | null
   pruefung: { runde: number; runden: number; abweichung: number | null } | null
+  lauf: Lauf | null
 }
 export interface Anschluss {
   port: string
@@ -33,7 +42,7 @@ export interface Anschluss {
 
 const GETRENNT: ArmStatus = {
   phase: 'getrennt', simulation: false, port: '', taetigkeit: null, winkel: null, referenziert: false, schutz: true, grenze: 10,
-  tempo_max: 3, schalter: false, stift: 'X', umgekehrt: false, halbmond: 0, meldung: null, pruefung: null,
+  tempo_max: 3, schalter: false, stift: 'X', umgekehrt: false, halbmond: 0, meldung: null, pruefung: null, lauf: null,
 }
 export const SIMULATION = 'simulation'
 

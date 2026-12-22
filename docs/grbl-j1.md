@@ -86,3 +86,14 @@ Treiber und Motor stecken im Steckplatz **Z**, der Endschalter an **Z−**. Beid
 - Der Bereich ist nur in der Seite; die Firmware selbst begrenzt nichts ($20 = 0). Bei Verbindungsabbruch bremst die Seite nicht (GRBL fährt das laufende Fahrziel zu Ende; Fahrten sind kurz und langsam gewählt).
 - Die Stellung geht bei jedem Neustart oder Not-Aus verloren, der Arduino hat keinen Geber.
 - Mit einem einzigen Schalter je Achse schützt der Schalter nur eine Richtung (siehe `docs/app/planung.md`, Ebene 2).
+
+## Programme (App, Schritt «Ausführen»)
+
+J1 fährt den J1-Anteil des Programms, J2 bis J6 bewegen sich nur im 3D-Bild.
+
+- **Zeitplan:** aus der Simulation, für alle Achsen gleich gedehnt, bis J1 höchstens 12 °/s und 15 °/s² braucht (`app/src/core/programm/zeitplan.ts`). Zusätzlich 25, 50 oder 100 % Tempo.
+- **Voraussetzungen:** Referenz, Simulation ohne Fehler, J1 innerhalb ±168° (auch bei ausgeschaltetem Anschlagschutz), Rückfrage vor dem Start.
+- **Pause:** Knopf, Schrittwechsel, Fensterwechsel oder Ausfall der Oberfläche. «Weiter» fährt an derselben Stelle der Bahn weiter.
+- **Abbruch mit Meldung:** Abstand zum Zeitplan über 6° (31 mm in 300 mm Abstand) oder Endschalter passt mehr als 3° (16 mm) nicht zum Winkel. Im zweiten Fall ist eine neue Referenzfahrt nötig.
+- **Danach:** auf Wunsch wird die Flanke nachgemessen. Unter 0,2° (1 mm) gilt als «keine Schritte verloren».
+- **Geprüft** am nachgebildeten Arduino: Abstand zum Zeitplan höchstens 0,95°. **Am Gerät noch offen.**

@@ -469,3 +469,127 @@ fn vor_der_grenze_langsamer() {
         assert!(v > 1.0 && v < 3.2, "{v}");
     }
 }
+
+/// Zeitplan aus Fahrten mit Trapez-Tempo (höchstens `v` °/s, Rampe 15 °/s²) und Pausen dazwischen
+fn zeitplan(ziele: &[f64], v: f64, pause: f64) -> Vec<(f64, f64)> {
+    let (mut p, mut t, mut w) = (vec![(0.0, ziele[0])], 0.0, ziele[0]);
+    for &z in &ziele[1..] {
+        let weg: f64 = (z - w).abs();
+        let v = v.min((weg * 15.0).sqrt());
+        let r = v / 15.0;
+        let d = weg / v + r;
+        let n = (d / 0.02).ceil() as usize;
+        for i in 1..=n {
+            let s = d * i as f64 / n as f64;
+            let x = if s < r { 7.5 * s * s } else if s > d - r { weg - 7.5 * (d - s) * (d - s) } else { v * (s - r / 2.0) };
+            p.push((t + s, w + (z - w).signum() * x));
+        }
+        t += d;
+        if pause > 0.0 {
+            t += pause;
+            p.push((t, z));
+        }
+        w = z;
+    }
+    p
+}
+const PLAN_AB: u64 = 40_000;
+fn mit_programm(ziele: &[f64], v: f64, pause: f64, messen: bool, danach: Vec<(u64, Befehl)>) -> Aufbau {
+    let punkte = zeitplan(ziele, v, pause);
+    let ende = PLAN_AB + 90_000 + (punkte.last().unwrap().0 * 1000.0) as u64;
+    let mut plan = vec![(1000, Befehl::Referenz), (PLAN_AB, Befehl::Programm { punkte, messen })];
+    plan.extend(danach);
+    aufbau(0.0, ende, plan)
+}
+
+#[test]
+fn programm_folgt_dem_zeitplan() {
+    for (ziele, pause) in [(vec![0.0, 90.0, -120.0, 30.0], 1.0), (vec![0.0, 60.0, -60.0, 60.0, 0.0], 0.0), (vec![20.0, 21.0, 20.0, 168.0], 0.3)] {
+        let l = mit_programm(&ziele, 12.0, pause, false, vec![]).los();
+        let lauf = l.status.lauf.clone().unwrap();
+        assert_eq!(lauf.phase, "fertig", "{ziele:?} {:?}", l.status.meldung);
+        println!("{ziele:?}: Folgeabstand {:.2}°", lauf.folge_max);
+        assert!(lauf.folge_max < 1.5, "{ziele:?}: {}", lauf.folge_max);
+        nah(l.sim.nabe(), *ziele.last().unwrap(), 0.06);
+        assert!(l.sim.v_max < 14.0 && !l.sim.am_anschlag, "{}", l.sim.v_max);
+        assert_eq!(l.status.taetigkeit, None);
+    }
+}
+
+#[test]
+fn programm_misst_am_schluss_nach() {
+    let l = mit_programm(&[0.0, 45.0, -45.0], 12.0, 0.5, true, vec![]).los();
+    let lauf = l.status.lauf.unwrap();
+    assert_eq!(lauf.phase, "fertig");
+    nah(lauf.abweichung.unwrap(), 0.0, 0.05);
+    nah(l.sim.nabe(), 0.0, 0.06);
+    let mut a = mit_programm(&[0.0, 45.0, -45.0], 12.0, 0.5, true, vec![]);
+    a.eingriffe.push((PLAN_AB + 3000, Box::new(|s| s.versatz -= 0.72)));
+    nah(a.los().status.lauf.unwrap().abweichung.unwrap(), 0.72, 0.05);
+}
+
+#[test]
+fn programm_pause_weiter_und_abbruch() {
+    for t in [1500, 3000, 6200, 8000, 9500] {
+        let halt = PLAN_AB + t;
+        let l = mit_programm(&[0.0, 60.0, -60.0], 12.0, 1.0, false, vec![(halt, Befehl::Halt)]).los();
+        let steht = l.sim.nabe();
+        // letzter Stand vor dem Trennen am Testende
+        let s = l.verlauf.iter().rev().find(|s| s.lauf.as_ref().unwrap().phase != "abgebrochen").unwrap();
+        let lauf = s.lauf.clone().unwrap();
+        assert_eq!((lauf.phase, s.taetigkeit), ("pause", Some("programm")));
+        let plan = zeitplan(&[0.0, 60.0, -60.0], 12.0, 1.0);
+        nah(winkel_bei(&plan, lauf.zeit), steht, 0.6);
+        assert!(l.status.referenziert);
+
+        let l = mit_programm(&[0.0, 60.0, -60.0], 12.0, 1.0, false, vec![(halt, Befehl::Halt), (halt + 5000, Befehl::Weiter)]).los();
+        let lauf = l.status.lauf.unwrap();
+        assert_eq!(lauf.phase, "fertig", "Halt nach {t} ms: {:?}", l.status.meldung);
+        println!("Halt nach {t} ms: Folgeabstand {:.2}°", lauf.folge_max);
+        assert!(lauf.folge_max < 2.5, "Halt nach {t} ms: {}", lauf.folge_max);
+        nah(l.sim.nabe(), -60.0, 0.06);
+
+        let l = mit_programm(&[0.0, 60.0, -60.0], 12.0, 1.0, false, vec![(halt, Befehl::Halt), (halt + 3000, Befehl::Abbruch), (halt + 4000, Befehl::FahreZu { winkel: 5.0, tempo: 6.0 })]).los();
+        assert!(l.verlauf.iter().any(|s| s.lauf.as_ref().is_some_and(|x| x.phase == "abgebrochen")));
+        nah(l.sim.nabe(), 5.0, 0.06);
+    }
+}
+
+#[test]
+fn programm_wird_vorher_geprueft() {
+    let los = |referenz: bool, punkte: Vec<(f64, f64)>| {
+        let mut plan = vec![(30_000, Befehl::Schutz { an: false }), (PLAN_AB, Befehl::Programm { punkte, messen: false })];
+        if referenz { plan.insert(0, (1000, Befehl::Referenz)) }
+        let l = aufbau(0.0, 60_000, plan).los();
+        assert!(l.status.lauf.is_none());
+        assert!(l.sim.nabe().abs() < 0.06);
+        l.status.meldung.unwrap().was
+    };
+    assert!(los(false, vec![(0.0, 0.0), (5.0, 5.0)]).contains("braucht eine Referenz"));
+    assert!(los(true, vec![(0.0, 0.0), (60.0, 170.0)]).contains("Grenze")); // auch ohne Anschlagschutz
+    assert!(los(true, vec![(0.0, 0.0), (1.0, 30.0)]).contains("zu schnell"));
+    assert!(los(true, vec![(0.0, 0.0), (0.0, 5.0)]).contains("ungültig"));
+    assert!(los(true, vec![(0.0, 0.0), (1.0, f64::NAN)]).contains("ungültig"));
+    assert!(los(true, vec![]).contains("ungültig"));
+}
+
+#[test]
+fn programm_haelt_bei_ausfall_und_schrittverlust() {
+    // Oberfläche tot: Pause, nicht weiterfahren
+    let mut a = mit_programm(&[0.0, 100.0], 12.0, 0.0, false, vec![]);
+    a.lebt_bis = PLAN_AB + 3000;
+    let l = a.los();
+    assert!(l.verlauf.iter().any(|s| s.lauf.as_ref().is_some_and(|x| x.phase == "pause")));
+    assert!(l.sim.nabe() < 60.0);
+    // Not-Halt
+    let l = mit_programm(&[0.0, 100.0], 12.0, 0.0, false, vec![(PLAN_AB + 4000, Befehl::NotHalt)]).los();
+    assert_eq!((l.status.phase, l.status.lauf.unwrap().phase), ("nothalt", "abgebrochen"));
+    assert!(l.sim.nabe() < 45.0);
+    // grosser Schrittverlust: an der Flanke bemerkt
+    let mut a = mit_programm(&[0.0, 60.0, -60.0], 12.0, 0.0, false, vec![]);
+    a.eingriffe.push((PLAN_AB + 3000, Box::new(|s| s.versatz -= 8.0)));
+    let l = a.los();
+    assert_eq!(l.status.lauf.unwrap().phase, "abgebrochen");
+    assert!(!l.status.referenziert && l.status.meldung.unwrap().was.contains("Schritte verloren"));
+    assert!(l.sim.nabe() > -20.0, "{}", l.sim.nabe());
+}

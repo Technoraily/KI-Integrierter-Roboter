@@ -527,7 +527,8 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
     const dt = b.dauer / n
     const linear = b.art === 'linear'
     const qa = [...q]
-    const qz = naheAn(b.q, qa)
+    // Gelenkfahrt: immer innerhalb der Grenzen, auch wenn der Weg über ±180° kürzer wäre (dort ist der Anschlag)
+    const qz = linear ? naheAn(b.q, qa) : [...b.q]
     const ma = vorwaerts(qa)
     const mz = vorwaerts(b.q)
     const qa4 = quat(ma)

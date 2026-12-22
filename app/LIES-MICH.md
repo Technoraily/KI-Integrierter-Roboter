@@ -36,4 +36,4 @@ Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusät
 - In 3D an den Pfeilen am Flansch ziehen: der Arm folgt.
 - Oberflächentests: `npm run test:e2e` (nutzt Microsoft Edge).
 
-Noch **nicht**: Programme am echten Arm ausführen (M7), andere Achsen als J1.
+Programme laufen im Schritt «Ausführen»: J1 fährt am Gerät (bisher nur am nachgebildeten Arduino geprüft), J2 bis J6 nur im 3D-Bild. Noch **nicht**: andere Achsen als J1.

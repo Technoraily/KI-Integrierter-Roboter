@@ -39,7 +39,7 @@
   /** Weg in mm bei 300 mm Abstand von der J1-Achse (Planung 13) */
   const weg = (g: number) => zahlText((Math.abs(g) * 300 * Math.PI) / 180)
   const w1 = (g: number) => (g < 0 ? '−' : '') + Math.abs(g).toFixed(1).replace('.', ',')
-  const TUT = { halten: 'fährt', fahren: 'fährt', referenz: 'Referenzfahrt', pruefung: 'Schrittprüfung' }
+  const TUT = { halten: 'fährt', fahren: 'fährt', referenz: 'Referenzfahrt', pruefung: 'Schrittprüfung', programm: 'Programm' }
   const PHASE = { getrennt: 'getrennt', verbindet: 'verbindet …', bereit: 'bereit', stumm: 'keine Antwort', nothalt: 'Not-Halt' }
 
   function druck(r: 1 | -1) {

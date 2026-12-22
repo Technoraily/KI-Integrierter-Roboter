@@ -53,6 +53,14 @@ const VOR: f64 = 2.5;
 /// Suchweg, solange die Seite des Halbmonds unbekannt ist (Start nahe der Mitte)
 const SUCHE_NAH: f64 = 40.0;
 
+/// Programm: Länge eines Fahrstücks und Anlauf nach einer Pause in s
+const TAKT: f64 = 0.1;
+const ANLAUF: f64 = 1.0;
+/// Weiter darf J1 dem Zeitplan nicht hinterherfahren (Grad)
+const FOLGE_MAX: f64 = 6.0;
+/// kleinere Wege als etwa ein Mikroschritt gelten als Stillstand
+const RUHE: f64 = 0.01;
+
 const STATUS_MS: u64 = 40;
 const HALTEN_MS: u64 = 150;
 const LEBT_MS: u64 = 1000;
@@ -84,6 +92,11 @@ pub enum Befehl {
     Stift { stift: char },
     /// Anschlagschutz ein- oder ausschalten (aus = der Nutzer fährt auf eigene Verantwortung)
     Schutz { an: bool },
+    /// Programm abfahren: Stützstellen (Zeit in s, Winkel in °), dazwischen gerade. `messen` = danach die Flanke prüfen
+    Programm { punkte: Vec<(f64, f64)>, messen: bool },
+    /// nach einer Pause (= `Halt` während des Programms)
+    Weiter,
+    Abbruch,
     Trennen,
 }
 
@@ -102,13 +115,26 @@ pub struct Pruefstand {
     pub abweichung: Option<f64>,
 }
 
+/// Stand eines Programms am Arm
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Lauf {
+    /// anfahrt, laeuft, pause, messen, fertig oder abgebrochen
+    pub phase: &'static str,
+    pub zeit: f64,
+    pub dauer: f64,
+    /// grösster Abstand zwischen Zeitplan und gemeldeter Stellung in Grad
+    pub folge_max: f64,
+    /// Abweichung der Flanke nach dem Programm in Grad
+    pub abweichung: Option<f64>,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct ArmStatus {
     /// getrennt, verbindet, bereit, stumm oder nothalt
     pub phase: &'static str,
     pub simulation: bool,
     pub port: String,
-    /// halten, fahren, referenz, pruefung oder null
+    /// halten, fahren, referenz, pruefung, programm oder null
     pub taetigkeit: Option<&'static str>,
     pub winkel: Option<f64>,
     pub referenziert: bool,
@@ -122,6 +148,7 @@ pub struct ArmStatus {
     pub halbmond: i8,
     pub meldung: Option<Meldung>,
     pub pruefung: Option<Pruefstand>,
+    pub lauf: Option<Lauf>,
 }
 
 impl ArmStatus {
@@ -129,7 +156,7 @@ impl ArmStatus {
         ArmStatus {
             phase: "getrennt", simulation: false, port: String::new(), taetigkeit: None, winkel: None,
             referenziert: false, schutz: true, grenze: GRENZE_ROH, tempo_max: TEMPO_ROH, schalter: false, stift: 'X',
-            umgekehrt: false, halbmond: 0, meldung: None, pruefung: None,
+            umgekehrt: false, halbmond: 0, meldung: None, pruefung: None, lauf: None,
         }
     }
 }
@@ -156,6 +183,15 @@ fn fehler(was: impl Into<String>, tun: impl Into<String>) -> Stopp {
 }
 fn zahl(w: f64, stellen: usize) -> String {
     format!("{w:.stellen$}").replace('.', ",").replace('-', "−")
+}
+
+/// Winkel des Zeitplans zur Zeit t, gerade zwischen den Stützstellen
+fn winkel_bei(p: &[(f64, f64)], t: f64) -> f64 {
+    let i = p.partition_point(|x| x.0 <= t);
+    if i == 0 { return p[0].1 }
+    if i == p.len() { return p[i - 1].1 }
+    let (a, b) = (p[i - 1], p[i]);
+    a.1 + (b.1 - a.1) * (t - a.0) / (b.0 - a.0)
 }
 
 /// Inhalt des Startblocks $N0 (gleich wie in software/j1_einfach.html): ein harmloses Warten,
@@ -293,7 +329,12 @@ impl<L: Leitung> Kern<L> {
         self.wache = false;
         let lage = |k: &Self| format!("{:.2}° ({}, Schalter {})", k.mpos - k.null,
             if k.status.referenziert { "referenziert" } else { "ohne Referenz" }, if k.status.schalter { "gedrückt" } else { "frei" });
-        (self.protokoll)(&format!("{b:?} ab {}", lage(self)));
+        let was = match &b {
+            Befehl::Programm { punkte, messen } => format!("Programm ({} Stützstellen, {:.1} s, messen {messen})", punkte.len(), punkte.last().map_or(0.0, |p| p.0)),
+            b => format!("{b:?}"),
+        };
+        if !matches!(b, Befehl::Schutz { .. }) { self.status.lauf = None }
+        (self.protokoll)(&format!("{was} ab {}", lage(self)));
         let e = self.fuehre_aus_ohne_protokoll(b);
         (self.protokoll)(&format!("bei {}{}", lage(self), if e.is_err() { ", abgebrochen" } else { "" }));
         e
@@ -345,6 +386,13 @@ impl<L: Leitung> Kern<L> {
                 self.status.stift = stift;
                 self.stellung_unbekannt();
                 self.merke()
+            }
+            Befehl::Programm { punkte, messen } => {
+                let e = self.programm(&punkte, messen);
+                if let Some(l) = &mut self.status.lauf {
+                    if l.phase != "fertig" { l.phase = "abgebrochen" }
+                }
+                e
             }
             Befehl::Schutz { an } => {
                 self.status.schutz = an;
@@ -589,13 +637,16 @@ impl<L: Leitung> Kern<L> {
     fn schalter_passt(&self, rest: f64) -> bool {
         let h = self.status.halbmond as f64;
         let an = self.status.schalter;
-        let falsch = |null: f64, spiel: f64| {
-            let w = (self.mpos - null) * h - FLANKE;
-            w.abs() > spiel && an != (w > 0.0)
-        };
+        let falsch = |null: f64, spiel: f64| self.widerspruch(null, spiel);
         let weg_von_der_flanke = rest * h * if an { 1.0 } else { -1.0 } > 0.0;
         let misst = self.status.taetigkeit == Some("pruefung");
         !falsch(self.null_ref, KORREKTUR_MAX) && (misst || !weg_von_der_flanke || !falsch(self.null, KORREKTUR_AB))
+    }
+
+    /// Schalter und Winkel passen mehr als `spiel` Grad neben der Flanke nicht zusammen
+    fn widerspruch(&self, null: f64, spiel: f64) -> bool {
+        let w = (self.mpos - null) * self.status.halbmond as f64 - FLANKE;
+        w.abs() > spiel && self.status.schalter != (w > 0.0)
     }
 
     /// Der Schalter hat während der Fahrt gewechselt: J1 steht jetzt sicher an der Flanke. Weicht der
@@ -793,6 +844,180 @@ impl<L: Leitung> Kern<L> {
         Ok(())
     }
 
+    // ---------- Programm ----------
+
+    fn lauf(&mut self, f: impl FnOnce(&mut Lauf)) {
+        if let Some(l) = &mut self.status.lauf { f(l) }
+        self.zeige();
+    }
+
+    /// Fährt J1 nach einem Zeitplan ab. Die Grenze ±GRENZE_REF gilt hier immer, auch ohne Anschlagschutz.
+    fn programm(&mut self, p: &[(f64, f64)], messen: bool) -> Erg<()> {
+        let nein = |k: &mut Self, was: &str, tun: &str| {
+            k.sage(meldung("warnung", was, tun));
+            Ok(())
+        };
+        if !self.status.referenziert {
+            return nein(self, "Ein Programm braucht eine Referenz.", "Im Schritt «Einrichten» die Referenzfahrt machen.");
+        }
+        let gueltig = p.len() >= 2 && p[0].0 == 0.0 && p.iter().all(|x| x.0.is_finite() && x.1.is_finite()) && p.windows(2).all(|w| w[1].0 > w[0].0);
+        if !gueltig {
+            return nein(self, "Der Zeitplan des Programms ist ungültig.", "Programm neu simulieren.");
+        }
+        if p.iter().any(|x| x.1.abs() > GRENZE_REF + 1e-6) {
+            return nein(self, "Das Programm fährt J1 über die Grenze hinaus.", "Punkte so legen, dass J1 innerhalb ±168° bleibt.");
+        }
+        if p.windows(2).any(|w| (w[1].1 - w[0].1).abs() / (w[1].0 - w[0].0) > TEMPO_REF * 1.05) {
+            return nein(self, "Das Programm fährt J1 zu schnell.", "Tempo kleiner wählen.");
+        }
+        self.status.lauf = Some(Lauf { phase: "anfahrt", zeit: 0.0, dauer: p[p.len() - 1].0, folge_max: 0.0, abweichung: None });
+        self.taetig("programm");
+        self.strecke(self.null + p[0].1, V_GROB, None, false)?;
+        let mut zeit = 0.0;
+        loop {
+            self.lauf(|l| l.phase = "laeuft");
+            match self.abfahren(p, &mut zeit) {
+                Ok(()) => break,
+                // Fehler beenden das Programm, ein gewöhnlicher Halt ist eine Pause
+                Err(Stopp::Halt(m)) if !m.as_ref().is_some_and(|m| m.art == "fehler") => self.pause(p, &mut zeit, m)?,
+                Err(e) => return Err(e),
+            }
+            if zeit < 0.0 {
+                self.sage(meldung("hinweis", "Programm abgebrochen. J1 steht, die Stellung bleibt gültig.", "Neu starten oder von Hand fahren."));
+                return Ok(());
+            }
+        }
+        if messen {
+            self.lauf(|l| l.phase = "messen");
+            let soll = self.null + self.status.halbmond as f64 * FLANKE;
+            let z = self.flanke()?;
+            self.in_die_mitte(z)?;
+            self.lauf(|l| l.abweichung = Some(z - soll));
+        }
+        self.lauf(|l| l.phase = "fertig");
+        if let Some(l) = &self.status.lauf {
+            (self.protokoll)(&format!("Programm fertig: grösster Folgeabstand {:.3}°, Abweichung {:.3?}", l.folge_max, l.abweichung));
+        }
+        Ok(())
+    }
+
+    /// Bremsen, warten auf «Weiter» oder «Abbruch» (dann ist `zeit` danach negativ).
+    fn pause(&mut self, p: &[(f64, f64)], zeit: &mut f64, m: Option<Meldung>) -> Erg<()> {
+        self.bremse()?;
+        // Der Bremsweg liegt auf der Bahn: dort weitermachen, wo J1 jetzt steht
+        let w = self.mpos - self.null;
+        let bis = (*zeit + 2.0).min(p[p.len() - 1].0);
+        let (mut t, mut beste) = (*zeit, (winkel_bei(p, *zeit) - w).abs());
+        while t < bis && beste > RUHE {
+            t += 0.01;
+            let d = (winkel_bei(p, t.min(bis)) - w).abs();
+            if d < beste - 1e-6 { (beste, *zeit) = (d, t.min(bis)) }
+        }
+        let bei = *zeit;
+        (self.protokoll)(&format!("Pause bei {bei:.2} s, {w:.2}°"));
+        self.lauf(|l| (l.phase, l.zeit) = ("pause", bei));
+        if let Some(m) = m { self.sage(m) }
+        loop {
+            match self.auftrag.take() {
+                Some(Befehl::Weiter) => break,
+                Some(Befehl::Abbruch) => {
+                    *zeit = -1.0;
+                    return Ok(());
+                }
+                _ => {}
+            }
+            self.pumpe()?;
+            if self.zustand == "Alarm" { return Err(Stopp::NotHalt) }
+        }
+        self.status.meldung = None;
+        self.faehrt = true;
+        self.lebt = self.leitung.jetzt();
+        Ok(())
+    }
+
+    /// Schickt die Fahrstücke mit etwas Vorlauf und vergleicht laufend mit der Uhr. `zeit` = Programmzeit.
+    fn abfahren(&mut self, p: &[(f64, f64)], zeit: &mut f64) -> Erg<()> {
+        let ende = p[p.len() - 1].0;
+        let start = *zeit;
+        let anlauf = if start > 0.0 { ANLAUF } else { 0.0 };
+        if start > 0.0 {
+            self.strecke(self.null + winkel_bei(p, start), TEMPO_ROH, None, false)?;
+        }
+        let t0 = self.leitung.jetzt();
+        // Programmzeit zur Uhrzeit; nach einer Pause läuft sie sanft an
+        let uhr = |ms: u64| {
+            let w = ms.saturating_sub(t0) as f64 / 1000.0;
+            (start + if w < anlauf { w * w / (2.0 * anlauf) } else { w - anlauf / 2.0 }).min(ende)
+        };
+        let takt = |t: f64| if t - start < anlauf / 2.0 { (2.0 * (t - start + TAKT / 2.0) / anlauf).sqrt().clamp(0.2, 1.0) } else { 1.0 };
+        let mut bis = start;
+        let mut gesendet = self.mpos;
+        let mut ruht = true;
+        let mut folge = 0.0;
+        let mut nr = self.status_nr;
+        let mut gesehen = nr;
+        self.fehlercode = None;
+        loop {
+            self.pumpe()?;
+            if self.zustand == "Alarm" {
+                return Err(Stopp::NotHalt);
+            }
+            if let Some(f) = self.fehlercode.take() {
+                return Err(fehler(format!("Der Arduino lehnt die Fahrt ab ({f})."), "Trennen und neu verbinden."));
+            }
+            let jetzt = uhr(self.leitung.jetzt());
+            *zeit = jetzt;
+            if self.status_nr > gesehen {
+                gesehen = self.status_nr;
+                folge = self.null + winkel_bei(p, uhr(self.status_zeit)) - self.mpos;
+                let f: f64 = folge;
+                self.lauf(|l| {
+                    l.zeit = jetzt;
+                    l.folge_max = l.folge_max.max(f.abs());
+                });
+                if self.widerspruch(self.null, KORREKTUR_AB) {
+                    self.halte_an()?;
+                    self.stellung_unbekannt();
+                    return Err(fehler("Der Endschalter passt nicht zum Winkel: J1 hat vermutlich Schritte verloren. Programm abgebrochen.",
+                        "Bereich prüfen, neu referenzieren und langsamer fahren."));
+                }
+                if folge.abs() > FOLGE_MAX {
+                    return Err(fehler(format!("J1 kommt dem Programm nicht nach ({}° Abstand). Programm abgebrochen.", zahl(folge, 1)), "Tempo kleiner wählen."));
+                }
+            }
+            if self.offen > 0 {
+                continue;
+            }
+            if bis < ende {
+                let naechste = (bis + TAKT).min(ende);
+                let z = self.null + winkel_bei(p, naechste);
+                let weg = z - gesendet;
+                // Tempo am schnelleren Ende des Stücks: GRBL braucht einen Teil davon zum Beschleunigen
+                let steigung = |t: f64| (winkel_bei(p, t + 0.01) - winkel_bei(p, t - 0.01)).abs() / 0.02;
+                let v = (weg.abs() / (naechste - bis)).max(steigung(bis)).max(steigung(naechste)) * takt(bis);
+                // Aus dem Stand erst zur richtigen Zeit losfahren, in Fahrt mit genug Vorlauf für den Bremsweg
+                let vorlauf = if ruht { 0.0 } else { 0.25 + 0.65 * v / BESCHLEUNIGUNG };
+                if jetzt < bis - vorlauf {
+                    continue;
+                }
+                bis = naechste;
+                if weg.abs() < RUHE {
+                    ruht = true;
+                    continue;
+                }
+                ruht = false;
+                // Rückstand auf die Uhr etwa in einer Sekunde aufholen
+                let v = v * (1.0 + folge * weg.signum() / v.max(2.0)).clamp(0.8, 1.25);
+                gesendet = z;
+                self.roh(format!("$J=G90G21{ACHSE}{z:.3}F{:.1}\n", (v * 60.0).max(6.0)).as_bytes())?;
+                self.offen += 1;
+                nr = self.status_nr;
+            } else if jetzt >= ende && self.zustand == "Idle" && self.status_nr >= nr + 3 {
+                return self.strecke(self.null + winkel_bei(p, ende), V_MITTEL, None, false).map(|_| ());
+            }
+        }
+    }
+
     // ---------- Leitung ----------
 
     fn roh(&mut self, daten: &[u8]) -> Erg<()> {
@@ -936,7 +1161,7 @@ impl<L: Leitung> Kern<L> {
         self.mpos = pos;
         let vorher = std::mem::replace(&mut self.status.schalter, pins.contains(self.status.stift));
         // nur in Fahrt: Im Stand kann jemand die Rolle von Hand drücken
-        if self.wache && self.status.referenziert && self.status.taetigkeit != Some("pruefung") && self.status.schalter != vorher {
+        if self.wache && self.status.referenziert && !matches!(self.status.taetigkeit, Some("pruefung" | "programm")) && self.status.schalter != vorher {
             self.korrigiere(bewegt);
         }
         self.status_nr += 1;

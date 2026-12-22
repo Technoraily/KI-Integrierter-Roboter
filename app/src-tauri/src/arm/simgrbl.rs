@@ -1,12 +1,14 @@
 //! Nachgebildeter Arduino mit GRBL 1.1 und J1-Mechanik (Halbmond, Endschalter, fester Anschlag).
 //! Dient den Tests (virtuelle Zeit) und der Wahl «Simulation» in der App.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 
 /// Winkel, bei dem der Schalter auslöst (am Gerät bestimmt, docs/grbl-j1.md) und wieder frei wird.
 pub const FLANKE: f64 = 3.5;
 const FREI: f64 = 2.6;
 const ANSCHLAG: f64 = 173.0;
+
+const PLAN: usize = 15;
 
 pub struct SimGrbl {
     pub pos: f64,
@@ -15,8 +17,9 @@ pub struct SimGrbl {
     /// Halbmond auf der Plus-Seite der echten Winkel (+1) oder der Minus-Seite (−1)
     pub halbmond: f64,
     v: f64,
-    feed: f64,
-    ziel: f64,
+    /// Fahrstücke (Ziel, Tempo) wie im Planer von GRBL; höchstens PLAN, danach wartet das «ok»
+    plan: VecDeque<(f64, f64)>,
+    wartet: Option<(f64, f64)>,
     zustand: &'static str,
     bremst: bool,
     schalter: bool,
@@ -40,7 +43,7 @@ impl SimGrbl {
             (102, 250.0), (112, 500.0), (122, 10.0), (132, 200.0),
         ];
         let mut s = SimGrbl {
-            pos: 0.0, versatz: start, halbmond: 1.0, v: 0.0, feed: 0.0, ziel: 0.0, zustand: "Idle", bremst: false,
+            pos: 0.0, versatz: start, halbmond: 1.0, v: 0.0, plan: VecDeque::new(), wartet: None, zustand: "Idle", bremst: false,
             schalter: false, draht_ab: false, am_anschlag: false, v_max: 0.0, stumm: false,
             einstellungen: einstellungen.into(), n0: String::new(), geschrieben: 0,
             eingang: String::new(), ausgang: vec![],
@@ -88,7 +91,10 @@ impl SimGrbl {
 
     fn ruhe(&mut self) {
         self.v = 0.0;
-        self.ziel = self.pos;
+        self.plan.clear();
+        if self.wartet.take().is_some() {
+            self.sage("ok");
+        }
         self.bremst = false;
     }
 
@@ -97,19 +103,46 @@ impl SimGrbl {
             return;
         }
         let a = self.einstellungen[&122];
-        let rest = self.ziel - self.pos;
+        let Some(&(ziel, feed)) = self.plan.front() else {
+            self.ruhe();
+            self.zustand = "Idle";
+            return;
+        };
+        let richtung = (ziel - self.pos).signum();
         if self.bremst {
             self.v = (self.v - a * dt).max(0.0);
         } else {
-            self.v = (self.v + a * dt).min(self.feed).min((2.0 * a * rest.abs()).sqrt());
+            // Vorausschau: vor langsameren Stücken, vor der Umkehr und am Ende des Vorrats rechtzeitig bremsen
+            let (mut v, mut d, mut p) = (feed, (ziel - self.pos).abs(), ziel);
+            for &(z, f) in self.plan.iter().skip(1) {
+                if (z - p) * richtung < 0.0 { break }
+                v = v.min((f * f + 2.0 * a * d).sqrt());
+                d += (z - p).abs();
+                p = z;
+            }
+            self.v = (self.v + a * dt).min(v).min((2.0 * a * d).sqrt());
         }
         self.v_max = self.v_max.max(self.v);
-        let weg = (self.v * dt).min(rest.abs());
-        self.pos += rest.signum() * weg;
-        if (self.bremst && self.v == 0.0) || (self.ziel - self.pos).abs() < 1e-3 {
-            if !self.bremst {
-                self.pos = self.ziel;
+        let mut weg = self.v * dt;
+        while let Some(&(z, _)) = self.plan.front() {
+            let rest = z - self.pos;
+            if rest * richtung < 0.0 {
+                self.v = 0.0; // Umkehr
+                break;
             }
+            if rest.abs() > weg.max(1e-3) {
+                self.pos += richtung * weg;
+                break;
+            }
+            weg = (weg - rest.abs()).max(0.0);
+            self.pos = z;
+            self.plan.pop_front();
+            if let Some(w) = self.wartet.take() {
+                self.plan.push_back(w);
+                self.sage("ok");
+            }
+        }
+        if (self.bremst && self.v == 0.0) || self.plan.is_empty() {
             self.ruhe();
             self.zustand = "Idle";
         }
@@ -170,9 +203,13 @@ impl SimGrbl {
             }
             let (ziel, f) = j.split_once('F').expect("Jog mit Vorschub");
             if !self.bremst {
-                self.ziel = ziel.parse().unwrap();
-                self.feed = (f.parse::<f64>().unwrap()).min(self.einstellungen[&112]) / 60.0;
+                let stueck = (ziel.parse().unwrap(), f.parse::<f64>().unwrap().min(self.einstellungen[&112]) / 60.0);
                 self.zustand = "Jog";
+                if self.plan.len() >= PLAN {
+                    self.wartet = Some(stueck);
+                    return;
+                }
+                self.plan.push_back(stueck);
             }
         } else if z == "$$" {
             for (k, v) in self.einstellungen.clone() {

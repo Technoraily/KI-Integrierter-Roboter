@@ -5,6 +5,9 @@ import { lageAufFlaeche, lageIm, zweigFuer } from '../src/core/project/punkte'
 import { neuesObjekt, neueZone } from '../src/core/zelle/zelle'
 import { gliedQuader, probeBei, pruefwert, simuliere, trapez, ueberlappen } from '../src/core/sim/simulation'
 import { berechneAblauf } from '../src/core/programm/ablauf'
+import { vorwaerts } from '../src/core/kinematics/kinematik'
+import { zweigVon } from '../src/core/project/punkte'
+import { lageAusMatrix } from '../src/core/project/punkte'
 
 const ARBEIT = [0, 30, 60, 0, 60, 0]
 
@@ -131,5 +134,23 @@ describe('Pick&Place ohne Objekt', () => {
     expect(ablauf.warnungen.has(text)).toBe(true)
     const sim = simuliere(p, ARBEIT)
     expect(sim.meldungen.find((m) => m.was.includes('ins Leere'))?.art).toBe('warnung')
+  })
+})
+
+describe('Gelenkfahrt über den Bereich', () => {
+  it('fährt von +140° nach −60° über die Mitte, nie durch den Anschlag bei ±180°', () => {
+    const p = leeresProjekt()
+    const ziele = [[140, 0, 80, 0, 50, 120], [-60, 30, 60, 0, 60, -120]]
+    ziele.forEach((q, i) => {
+      const lage = lageAusMatrix(vorwaerts(q))
+      p.punkte.push({ id: `p_${i}`, name: `P${i}`, lage, zweig: zweigVon(q) })
+      p.aufgaben[0].schritte.push({ id: `s_${i}`, typ: 'fahren', ziel: `p_${i}`, art: 'ptp' })
+    })
+    const sim = simuliere(p, ARBEIT)
+    expect(sim.meldungen.filter((m) => m.was.startsWith('Gelenk'))).toEqual([])
+    const j1 = sim.proben.map((x) => x.q[0])
+    expect(Math.max(...j1)).toBeCloseTo(140, 3)
+    expect(j1.at(-1)).toBeCloseTo(-60, 3)
+    expect(Math.min(...j1)).toBeCloseTo(-60, 3)
   })
 })
