@@ -19,4 +19,15 @@
 
 ## Runde 2
 
-Ausstehend.
+**8/10.** Alle Teile druckbar ausser `Rad_J5_Z60`, das auf die Hand wartet.
+
+| Nr. | Mangel | Erledigung |
+|---|---|---|
+| C1 | 3°-Kegel trägt nicht sicher zuerst | 8° je Seite, Schultern 1 mm Luft; Testpaar mit der Hand drucken |
+| C2 | M5 kann die Nabe sprengen | ca. 1 Nm vorgegeben |
+| C3 | Motorschlitz ohne Reserve | Säulen innen auf ±22,8 |
+| C4 | Einsatz der Madenschraube 2,3 mm Material | in der Prüfung, Ausnahme begründet |
+| C5 | Bund der inneren Buchse steht über | Kegel bis zum Rand |
+| C6, C9 | Schlüssel, Montagefolge | nur bei losem GT2 spannen, Folge ergänzt |
+| C7 | Klick genau bei 110° | Schalter nur beim Referenzieren auswerten |
+| C8 | Kamera radseitig nur bis unter 100° | Sperre in der Steuerung vorgemerkt |

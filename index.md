@@ -21,10 +21,14 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Roboter-Studio: Achstest J1 nach Referenzfahrt und Schrittprüfung (Simulation)](docs/bilder/app_achstest_j1.png)
 
-**Unterarm: Die ersten zwei Teile sind druckbereit** ([Druckeinstellungen](cad/export/stl/Unterarm_J4/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/unterarm.md)).
+**Unterarm: Fuss, Seitenplatten und Getriebe J4 sind druckbereit, der vordere Teil mit J5 ist konstruiert** ([Druckeinstellungen](cad/export/stl/Unterarm_J4/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/unterarm.md)).
 
-- **Unterarm-Fuss** am Ellbogen (Zahnrad mit Kabeldose, Gelenkscheibe) und **zwei Seitenplatten** sind konstruiert, Gutachten nach 2 Runden 8/10. Der Fuss kann gedruckt werden, die Platten warten auf das Gehäuse J4.
-- **Antrieb J4** (Unterarm-Drehung) festgelegt: vorhandener NEMA-17-Motor schräg hinten links, Untersetzung 14,4:1. Gehäuse, Räder und Riemenspanner sind konstruiert, Gutachten steht aus.
+- **Unterarm-Fuss** am Ellbogen (Zahnrad mit Kabeldose, Gelenkscheibe) und **zwei Seitenplatten** sind konstruiert, Gutachten nach 2 Runden 8/10. Beides kann gedruckt werden.
+- **Antrieb J4** (Unterarm-Drehung) festgelegt: vorhandener NEMA-17-Motor schräg hinten links, Untersetzung 14,4:1. Gehäuse, Räder, Riemenspanner und Anschlag bei ±184° sind konstruiert, Gutachten nach 2 Runden 8/10, druckbar.
+- **Vorderer Unterarm mit J5** (Handgelenk, ±110°, Untersetzung 18,75:1): konstruiert, Gutachten nach 2 Runden 8/10 ([Druckeinstellungen](cad/export/stl/Unterarm_J5/Druckeinstellungen.md)). Gedruckt wird er erst, wenn die Hand konstruiert ist, weil beide zusammenpassen müssen.
+- **Nutzlast bleibt 1 kg.** Mit den echten Massen des Unterarms hat die Schulter J2 dabei rechnerisch 1,38-fache Sicherheit.
+
+![Vorderer Unterarm mit dem Antrieb J5](cad/renders/unterarm_vorn_j5_rechts.png)
 
 ![Getriebe J4 mit abgenommenem Deckel](cad/renders/unterarm_getriebe_j4_offen.png)
 

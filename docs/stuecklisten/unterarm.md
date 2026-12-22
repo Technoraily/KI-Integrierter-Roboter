@@ -20,12 +20,12 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 | 1.8 | Exzenter_J4 | 2 | PLA schwarz | **druckbar** (8/10) | Scheibe unten | – |
 | 1.9 | Pendel_J4 | 1 | PLA rot | **druckbar** (8/10) | flach | – |
 | 1.10 | Anschlagbock_J4 | 1 | PLA schwarz | **druckbar** (8/10) | Deckplatte unten | Zapfen entgraten |
-| 1.11 | Gabel_J5_R / _L | je 1 | PLA weiss | warten auf Gutachten | Aussenseite unten | R: 6 M3-Einsätze |
-| 1.12 | Rad_J5_Z60, Doppelrad_J5 | je 1 | PLA schwarz | warten auf Gutachten | Aussenseite / GT2-Seite unten | – |
-| 1.13 | Lasche_J5, Zapfen_J5 | je 1 | PLA schwarz | warten auf Gutachten | Aussenseite / Bund unten | Lasche 1 M3-Einsatz (seitlich) |
-| 1.14 | Buchse_J5_innen, Buchse_J5_aussen | je 1 | PLA schwarz | warten auf Gutachten | Nase / Bund unten | innere auf die Welle kleben |
-| 1.14a | Schluessel_J5 (Werkzeug) | 1 | PLA rot | warten auf Gutachten | Griff unten | – |
-| 1.15 | Nase_J4 | 1 | PLA rot | warten auf Gutachten | liegend, Rückseite unten | Brim 3 mm |
+| 1.11 | Gabel_J5_R / _L | je 1 | PLA weiss | Gutachten 8/10, warten auf Hand | Aussenseite unten | R: 6 M3-Einsätze |
+| 1.12 | Rad_J5_Z60, Doppelrad_J5 | je 1 | PLA schwarz | Gutachten 8/10, warten auf Hand | Aussenseite / GT2-Seite unten | – |
+| 1.13 | Lasche_J5, Zapfen_J5 | je 1 | PLA schwarz | Gutachten 8/10, warten auf Hand | Aussenseite / Bund unten | Lasche 1 M3-Einsatz (seitlich) |
+| 1.14 | Buchse_J5_innen, Buchse_J5_aussen | je 1 | PLA schwarz | Gutachten 8/10, warten auf Hand | Nase / Bund unten | innere auf die Welle kleben |
+| 1.14a | Schluessel_J5 (Werkzeug) | 1 | PLA rot | Gutachten 8/10, warten auf Hand | Griff unten | – |
+| 1.15 | Nase_J4 | 1 | PLA rot | Gutachten 8/10, warten auf Hand | liegend, Rückseite unten | Brim 3 mm |
 
 ## 2 Lager, Riemen
 
@@ -40,7 +40,7 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 | 2.2e | Rillenkugellager 6806 (30 × 42 × 7) | 1 | J5: Gabel L, Kabel durch die Mitte | offen |
 | 2.2f | 688ZZ (2), Gleitbuchse SF-1 0810 (1), Anlaufscheibe 8 × 14 × 0,5 (1) | 1 Satz | Doppelrad J5 | offen |
 | 2.2g | D-Welle Ø 8 (Abflachung 0,5 mm auf der ganzen Länge), 54 mm | 1 | Zwischenwelle J5, dreht beide Spannbuchsen | offen |
-| 2.2h | Passscheibe DIN 988, 20 × 28 × 0,3 | 1 | J5 zwischen Hand und Lager R, bei Bedarf | offen |
+| 2.2h | Passscheibe DIN 988, 20 × 28 × 0,3 | 1 | J5 zwischen Rad Z60 und Lager R (nie zwischen Hand und Lager), bei Bedarf | offen |
 | 2.3 | Zahnriemen GT2 geschlossen 200 mm, 10 breit | 1 | J4 Stufe 1 | offen, erst nach dem Gehäuse J4 bestellen |
 | 2.4 | Zahnriemen HTD-3M 219 mm (73 Zähne), 15 breit | 1 | J4 Stufe 2 | offen, erst nach dem Gehäuse J4 bestellen |
 | 2.5 | Zahnriemen GT2 geschlossen 180 mm (90 Zähne), 10 breit | 1 | J5 Stufe 1 | offen, im Handel gefunden |

@@ -1,6 +1,6 @@
 # Vorderer Unterarm mit J5 – Druckeinstellungen (22.12.2026)
 
-**NOCH NICHT DRUCKEN:** Gutachten R1 5/10, die Teile sind danach neu aufgebaut, R2 steht aus, und die Hand (Gegenstück zu `Rad_J5_Z60` und zum Lager 6806) ist noch nicht konstruiert.
+**Gutachten R2 8/10 (22.12.2026), trotzdem noch warten:** `Rad_J5_Z60` darf erst nach der Konstruktion der Hand gedruckt werden (Kegelsechskant, zuerst als kurzes Testpaar). Auch die Gabeln besser erst dann, weil die Hand sie noch ändern könnte.
 
 Skript `cad/skripte/unterarm_vorn_j5.py`. Die STL liegen in **Drucklage** (Bettseite unten): im Slicer nicht drehen.
 
@@ -26,9 +26,9 @@ Drucker BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», texturiert
 2. Gabel R mit 5 Senkschrauben ans Rad J4 schrauben, Kabel durch das Loch ziehen.
 3. Ritzel auf den Motor, Motor von links einschieben, 3 Schrauben lose.
 4. Hand in das Lager R stecken, Gabel L mit dem 6806 darüber, 4 × M3 × 10 von aussen.
-5. Innere Buchse mit Sekundenkleber auf die D-Welle kleben, von aussen in die Gabel stecken. Doppelrad mit GT2-Riemen, dann Rad Z60 mit 3M-Riemen aufschieben.
-6. Anlaufscheibe, äussere Buchse in die Lasche, Lasche aufsetzen, 2 Senkschrauben **lose**, Zapfen, M5 × 35 anziehen, dann die 2 Senkschrauben anziehen.
-7. **Zuerst den 3M-Riemen spannen:** Welle mit dem Schlüssel drehen, Madenschraube anziehen. **Danach den GT2-Riemen** am Motor spannen.
+5. Innere Buchse mit Sekundenkleber auf die D-Welle kleben, das Wellenende 0,8 mm innerhalb der Buchse, von aussen in die Gabel stecken. **Welle in die lockerste Stellung drehen** (Zwischenwelle am nächsten bei J5), Drehrichtung «straff» anzeichnen. Doppelrad mit GT2-Riemen, dann Rad Z60 mit 3M-Riemen aufschieben.
+6. Anlaufscheibe, äussere Buchse in die Lasche, Lasche aufsetzen, 2 Senkschrauben **lose**, Zapfen, M5 × 35 **nur mit ca. 1 Nm** anziehen (kurzer Inbus, zwei Finger; der Kegel sprengt sonst die Nabe), dann die 2 Senkschrauben anziehen.
+7. **Zuerst den 3M-Riemen spannen:** Welle mit dem Schlüssel drehen, solange der GT2-Riemen noch lose ist, Madenschraube nur leicht anziehen. **Danach den GT2-Riemen** am Motor spannen.
 8. Schalter und Kabelbinder zuletzt.
 
 Gewicht: gerechnet ca. 110 g zusammen, im Slicer noch nicht ermittelt.

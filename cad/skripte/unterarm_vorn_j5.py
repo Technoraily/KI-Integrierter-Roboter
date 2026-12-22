@@ -57,7 +57,7 @@ def rad_q(c, y0, y1, zz, teil, pld, tiefe, rg):
 
 nBU = (-e53[1], e53[0])                                # Mittelstellung des Exzenters: quer zur Spannrichtung
 BU5 = (ZW5[0] - E_BU * nBU[0], ZW5[1] - E_BU * nBU[1])  # Mitte der Buchsenlöcher
-SK_X, SK_W = 16.0, 3.0                                 # Handzapfen: Schlüsselweite am Lager, Kegel 3° je Seite (spielfrei)
+SK_X, SK_W = 16.0, 8.0                                 # Handzapfen: Schlüsselweite bei y 31,0, Kegel 8° je Seite. Nur der Kegel trägt, Schultern haben 1 mm Luft
 A_END = 111.5                                          # Anschlag; nutzbar +-110°, Schalter klickt ca. 1,5° vorher
 
 
@@ -84,7 +84,7 @@ def d_loch(c, y0, y1, r):                              # D-Welle 8 mit 0,5 Abfla
 gr = zyl_u(0, 0, 174.0, 177.0, 24.8)
 WEG(gr, pyz([(19.6, 173.9), (25.0, 177.02), (26.0, 177.02), (26.0, 173.9)], -26.0, 26.0))   # unten 60° statt freier Kante
 VER(gr, zyl_u(0, 0, 176.9, 180.0, 24.8), qu(-34.0, 34.0, -25.0, 33.0, 177.0, 180.0))      # ausserhalb r 25 nichts unter u 177 (Gutachten J4 R1 Nr. 9)
-VER(gr, qu(22.4, 34.0, -25.0, 33.0, 179.0, 196.6), qu(-34.0, -22.4, -25.0, 33.0, 179.0, 196.6))
+VER(gr, qu(22.8, 34.0, -25.0, 33.0, 179.0, 196.6), qu(-34.0, -22.8, -25.0, 33.0, 179.0, 196.6))
 VER(gr, huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 200.0), (31.0, 207.0), (-34.0, 200.0), (-30.0, 226.0)] + kr(BU5, 9.7, 48) + kr((0.0, U5), 20.0, 32), 25.0, 33.0))
 for g in range(100, 113):                               # Freigang innen für den schwenkenden Werkzeugflansch (Ø 70 ab 45 mm vor J5)
     _m = adsk.core.Matrix3D.create()
@@ -109,7 +109,7 @@ LF5 = [(28.4, 183.4), (28.4, 191.4)]                   # Fuss der Lasche
 for x, u in LF5:
     WEG(gr, zq(x, u, 26.5, 34.0, 2.0))
 WEG(gr, zq(0, U5, 24.0, Y_LG, 16.1), zq(0, U5, 24.0, 34.0, 14.0))
-SL5 = [(28.2, 182.5), (28.2, 191.0), (-28.2, 182.5), (-28.2, 191.0)]
+SL5 = [(28.4, 182.5), (28.4, 191.0), (-28.4, 182.5), (-28.4, 191.0)]
 for x, u in SL5:
     WEG(gr, zq(x, u, -26.0, -18.5, 2.0))
 # ---------------- Gabel L: Lager 6806, Anschlagkanten bei +-111,5°
@@ -163,8 +163,10 @@ WEG(za, zq(0, U5, 55.0, 77.0, 2.7), zq(0, U5, 72.0, 77.0, 4.8))
 
 
 bu1 = zq(*BU5, 25.2, 33.1, R_BU)                         # innen: Bund liegt aussen auf der Gabel, Nase Ø 10 am Innenring des 688
-VER(bu1, tbm.createCylinderOrCone(P(BU5[0], 33.0, Z0 + BU5[1]), 8.0 * MM, P(BU5[0], 34.2, Z0 + BU5[1]), 8.0 * MM),
-    tbm.createCylinderOrCone(P(ZW5[0], 34.1, Z0 + ZW5[1]), 7.0 * MM, P(ZW5[0], 36.1, Z0 + ZW5[1]), 5.0 * MM))
+_bk = tbm.createCylinderOrCone(P(ZW5[0], 33.5, Z0 + ZW5[1]), 8.0 * MM, P(ZW5[0], 36.1, Z0 + ZW5[1]), 5.0 * MM)
+VER(_bk, zq(*ZW5, 33.0, 33.51, 8.0))
+tbm.booleanOperation(_bk, zq(*BU5, 32.0, 37.0, 7.4), INTER)                    # Kegel läuft bis zum Bundrand, kein Absatz im Druck
+VER(bu1, _bk)
 WEG(bu1, d_loch(ZW5, 24.0, 37.0, 4.05))
 bu2 = zq(*BU5, 66.2, 67.9, 8.0)                          # aussen: Bund in der Lasche, davor die Anlaufscheibe
 VER(bu2, zq(*BU5, 67.8, 76.3, R_BU))
@@ -206,13 +208,13 @@ K5 = {"Motor_J5": qu(M5[0] - 21.15, M5[0] + 21.15, -9.0, 25.0, M5[1] - 21.15, M5
 # Hand als Kontrollkörper (Zapfen R mit Sechskant, Zapfen L hohl für die Kabel, Anschlagstift M5), dreht mit J5
 hz_r = zq(0, U5, 24.2, Y_LG, 9.98)
 WEG(hz_r, zq(0, U5, 20.0, 60.0, 2.7))
-WEG(hz_r, zq(0, U5, Y_LG - 0.3, 33.0, 12.0))         # 0,3 Luft: der Kegel zieht fest, nicht der Bund
-VER(hz_r, sechskegel(SK_X - 0.04, Y_LG - 0.4, 45.0))
+WEG(hz_r, zq(0, U5, Y_LG - 1.2, 33.0, 12.0), zq(0, U5, 23.0, 23.4, 12.0))         # Luft zum Rad: zuerst trägt der Kegel
+VER(hz_r, sechskegel(SK_X - 0.02 + 1.6 * math.tan(math.radians(SK_W)), Y_LG - 1.2, 45.0))
 WEG(hz_r, zq(0, U5, 20.0, 60.0, 2.7))
 hz_l = zq(0, U5, -34.0, -24.2, 14.98)
 WEG(hz_l, zq(0, U5, -40.0, -20.0, 9.0))
 H5 = {"Handzapfen_R": hz_r, "Handzapfen_L": hz_l, "Anschlagstift": zq(0, U5 + R_STIFT, -39.0, -24.6, D_STIFT / 2),
-      "Handkoerper": _eins(zq(0, U5, -24.2, 24.2, 17.0), qu(-20, 20, -24.2, 24.2, U5, U5 + 45)), "Flansch_Wechsler": zyl_u(0, 0, U5 + 45, U5 + 76.4, 35.0)}
+      "Handkoerper": _eins(zq(0, U5, -24.2, 23.4, 17.0), qu(-20, 20, -24.2, 23.4, U5, U5 + 45)), "Flansch_Wechsler": zyl_u(0, 0, U5 + 45, U5 + 76.4, 35.0)}
 
 # ---------------- Prüfungen
 SCHNITT_FEHLER.clear()
@@ -294,6 +296,8 @@ for i, p in enumerate(SW5_L):
     _loch("KW11_%d" % i, gl, lambda a, r, p=p: (p[0] + r * math.cos(a), -30.0, Z0 + p[1] + r * math.sin(a)), 0.85, 3.5)
 _loch("Buchse_R", gr, lambda a, r: (BU5[0] + r * math.cos(a), 28.0, Z0 + BU5[1] + r * math.sin(a)), R_BU + 0.05, 1.5)      # nur zum Werkzeugflansch hin dünner, sonst 3,6
 _loch("Lager_R", gr, lambda a, r: (r * math.cos(a), 28.0, Z0 + U5 + r * math.sin(a)), 16.1, 3.5)
+# Einsatz der Madenschraube: 2,3 mm bis zur Aussenfläche. Ausnahme zu 3,5 mm: Die Schraube wird nur leicht angezogen (Haltemoment ca. 0,1 Nm nötig)
+_loch("Made", la, lambda a, r: (BU5[0] + 9.8 * _dm[0] - r * math.cos(a) * _dm[1], 72.2 + r * math.sin(a), Z0 + BU5[1] + 9.8 * _dm[1] + r * math.cos(a) * _dm[0]), 2.0, 2.2)
 # ---------------- Ablegen und STL
 for i in range(OA.occurrences.count - 1, -1, -1):
     if OA.occurrences.item(i).component.name == "Unterarm_vorn_J5":
