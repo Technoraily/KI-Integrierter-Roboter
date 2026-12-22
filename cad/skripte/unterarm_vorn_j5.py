@@ -3,7 +3,7 @@
 Dreht mit J4. x vorn, y rechts, u entlang des Unterarms, J5-Achse quer bei u 255. Antrieb 18,75:1 (GT2 16:80, 3M 16:60).
 Teile (Drucklage):
   Gabel_J5_R      Flansch zum Rad J4 (u 174..180), zwei Säulen neben dem Motor, Platte R |y| 25..33 (Aussenseite unten)
-  Gabel_J5_L      Platte L (Aussenseite unten), Lager 6806 mit Kabeldurchgang, Anschlagkanten für +-111,5°, Schalter KW11
+  Gabel_J5_L      Platte L (Aussenseite unten), Lager 6806 mit Kabeldurchgang, Anschlagkanten für +111,5° / -86,5°, Schalter KW11
   Rad_J5_Z60      Zahnkranz 3M + Nabe r 13 mit Sechskant für den Handzapfen (Aussenseite unten)
   Doppelrad_J5    GT2 Z80 + 3M Z16, innen wie das Doppelrad der Säule (2 x 688, Gleitbuchse 0810)
   Lasche_J5       hält Zwischenwelle und J5-Achse aussen zusammen (6804) und steht mit einem Fuss auf der Gabel R (2 x M3 x 10 Senkkopf)
@@ -58,7 +58,7 @@ def rad_q(c, y0, y1, zz, teil, pld, tiefe, rg):
 nBU = (-e53[1], e53[0])                                # Mittelstellung des Exzenters: quer zur Spannrichtung
 BU5 = (ZW5[0] - E_BU * nBU[0], ZW5[1] - E_BU * nBU[1])  # Mitte der Buchsenlöcher
 SK_X, SK_W = 16.0, 8.0                                 # Handzapfen: Schlüsselweite bei y 31,0, Kegel 8° je Seite. Nur der Kegel trägt, Schultern haben 1 mm Luft
-A_END = 111.5                                          # Anschlag; nutzbar +-110°, Schalter klickt ca. 1,5° vorher
+A_END, A_OBEN = 111.5, 86.5                             # Anschlag unten / oben (oben trifft sonst Motor J6 bei 89° auf Motor J5); nutzbar +110° / -85°, Schalter unten klickt ca. 1,5° vorher
 
 
 def sechskegel(sw, y0, y1):                            # Sechskant um J5, wird von y0 nach y1 schmaler
@@ -112,11 +112,13 @@ WEG(gr, zq(0, U5, 24.0, Y_LG, 16.1), zq(0, U5, 24.0, 34.0, 14.0))
 SL5 = [(28.4, 182.5), (28.4, 191.0), (-28.4, 182.5), (-28.4, 191.0)]
 for x, u in SL5:
     WEG(gr, zq(x, u, -26.0, -18.5, 2.0))
-# ---------------- Gabel L: Lager 6806, Anschlagkanten bei +-111,5°
+# ---------------- Gabel L: Lager 6806, Anschlagkanten bei +111,5° / -86,5°
 R_STIFT, D_STIFT = 29.0, 5.0                           # Stift an der Hand (M5-Schraube), schlägt an die Kante
 _w = math.radians(A_END)
 _kante = lambda s, r: (s * (r * math.sin(_w) - D_STIFT / 2 * -math.cos(_w)), U5 + r * math.cos(_w) - D_STIFT / 2 * math.sin(_w))
-gl = huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 202.0), (-34.0, 202.0), (30.8, 208.0), (-30.8, 208.0), (30.8, 228.0), (-30.8, 228.0), _kante(1, 32.0), _kante(-1, 32.0), _kante(1, 26.0), _kante(-1, 26.0)], -33.0, -25.0)
+_wo = math.radians(A_OBEN)
+_kante_o = lambda r: (-(r * math.sin(_wo) + D_STIFT / 2 * math.cos(_wo)), U5 + r * math.cos(_wo) - D_STIFT / 2 * math.sin(_wo))
+gl = huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 202.0), (-34.0, 202.0), (30.8, 208.0), (-30.8, 208.0), (30.8, 228.0), (-30.8, 228.0), _kante(1, 32.0), _kante_o(32.0), _kante(1, 26.0), _kante_o(26.0)], -33.0, -25.0)
 VER(gl, zq(0, U5, -33.0, -25.0, 24.8))
 WEG(gl, zq(0, U5, -Y_LG, -24.0, 21.1), zq(0, U5, -34.0, -24.0, 18.5))
 for x, u in SL5:

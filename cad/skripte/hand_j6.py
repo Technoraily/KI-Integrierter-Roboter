@@ -5,7 +5,7 @@ Teile (Drucklage):
   Handkoerper     Block um J5 mit Kegelsechskant zum Rad J5 (links y- unten), Platz für Klemmring und Kabel, M5-Mutter innen
   Handzapfen_L    Zapfen für das Lager 6806 mit Kabelloch Ø 15 (Flansch unten), 4 x M3 x 16 Senkkopf
   Lagerkopf_J6    trägt 2 x 6803 und den Motor (vorn unten, 2 Schrauben), 4 x M3 x 10 an den Handkörper; Anschlagschraube J5 M5
-  Rad_J6_Z80      GT2 Z80 mit Hohlwelle Ø 17/12 (vorn unten), 6 Einsätze für den Kopf
+  Rad_J6_Z80      GT2 Z80 mit Hohlwelle Ø 17/12 (vorn unten), 5 Einsätze für den Kopf
   Haltering_J6    hält den Aussenring des hinteren Lagers, geklemmt zwischen Lagerkopf und Handkörper
   Klemmring_J6, Distanzhuelse_J6   halten die Innenringe auf der Hohlwelle (2 Madenschrauben M3 x 6)
 """
@@ -17,7 +17,7 @@ S_HK = [(-12.8, -18.6), (-12.8, 18.6), (14.0, -18.6), (14.0, 18.6)]
 hk = zq(0, U5, -Y_HL, Y_H, 17.0)
 VER(hk, hq(XO, XU, -Y_HL, Y_H, 0.0, W_T))
 VER(hk, zq(0, U5, Y_H - 0.1, Y_LG - 1.2, 9.96), sechskegel(SK_X - 0.02 + 1.6 * math.tan(math.radians(SK_W)), Y_LG - 1.2, 45.0))
-WEG(hk, hu(0, 0, 12.5, W_T + 1, 14.8), kon(4.0, 7.0, 12.51, 14.8), hu(0, 0, -3.0, 6.0, 7.0))
+WEG(hk, hu(0, 0, 12.5, W_T + 1, 14.8), kon(4.0, 7.0, 12.51, 14.8), hu(0, 0, -3.0, 6.0, 7.0), hu(0, 0, W_T - 1.1, W_T + 1, 16.1))
 WEG(hk, zq(0, U5, -Y_H - 1, 9.0, 7.5), zq(0, U5, 5.9, 60.0, 2.7))
 _mu = py([(8.2 / math.sqrt(3) * math.cos(math.radians(60 * i)), U5 + 8.2 / math.sqrt(3) * math.sin(math.radians(60 * i))) for i in range(6)], 5.0, 37.0)
 WEG(hk, _mu, tbm.createCylinderOrCone(P(0, 36.99, Z0 + U5), 4.1 * MM, P(0, 38.6, Z0 + U5), 2.7 * MM))
@@ -53,21 +53,21 @@ r80 = hu(0, 0, W_R[0], W_R[1] - 0.8, _ra6)
 for i in range(80):
     a_ = 2 * math.pi * i / 80
     WEG(r80, hu((_ra6 - 0.15) * math.cos(a_), (_ra6 - 0.15) * math.sin(a_), W_R[0] - 1, W_R[1], 0.6))
-VER(r80, hu(0, 0, W_R[1] - 0.81, W_R[1] + 0.4, _ra6 + 1.5), hu(0, 0, 51.4, W_R[0] + 0.1, 10.0), hu(0, 0, 15.5, 52.0, 8.46))
-WEG(r80, hu(0, 0, 14.0, 66.0, 6.0))
-S_KO = [(17.0 * math.cos(math.radians(60 * i)), 17.0 * math.sin(math.radians(60 * i))) for i in range(6)]
+VER(r80, hu(0, 0, W_R[1] - 0.81, W_R[1] + 0.4, _ra6 + 1.5), hu(0, 0, 51.4, W_R[0] + 0.1, 10.0), hu(0, 0, 14.5, 52.0, 8.46))
+WEG(r80, hu(0, 0, 13.0, 66.0, 6.0))
+S_KO = [(6.0, 20.2), (-12.0, 15.0), (-18.5, 0.0), (-12.0, -15.0), (2.0, -18.5)]          # wie S_K6 im Kopf (rechts liegt der Servo)
 for x, y in S_KO:
     WEG(r80, hu(x, y, W_R[1] - 6.1, 66.0, 2.0))
 # Klemmring, Distanzhülse
-km = hu(0, 0, 15.5, 23.5, 14.2)
-VER(km, hu(0, 0, 23.4, 26.1, 10.0))
-WEG(km, hu(0, 0, 14.0, 27.0, 8.56))
-_quer = lambda r, a, b: tbm.createCylinderOrCone(P(0, a, Z0 + U5 + 19.5), r * MM, P(0, b, Z0 + U5 + 19.5), r * MM)
+km = hu(0, 0, 14.5, 22.5, 14.2)
+VER(km, hu(0, 0, 22.4, 26.1, 10.0))
+WEG(km, hu(0, 0, 13.0, 27.0, 8.56))
+_quer = lambda r, a, b: tbm.createCylinderOrCone(P(0, a, Z0 + U5 + 18.5), r * MM, P(0, b, Z0 + U5 + 18.5), r * MM)
 WEG(km, _quer(2.0, -15.0, 15.0))                       # 2 M3-Einsätze, Madenschrauben M3 x 6 greifen in die Löcher der Hohlwelle
 WEG(r80, _quer(1.6, -12.0, 12.0))
-hr = hu(0, 0, W_T, 25.1, 16.0)
+hr = hu(0, 0, W_T - 1.0, 25.1, 16.0)
 VER(hr, hu(0, 0, 25.0, 26.05, 12.96))
-WEG(hr, hu(0, 0, 23.0, 27.0, 11.0))
+WEG(hr, hu(0, 0, 22.0, 27.0, 11.0))
 dh = hu(0, 0, 31.1, 46.4, 10.2)
 WEG(dh, hu(0, 0, 30.0, 47.0, 8.6))
 T6 = {"Handkoerper": (hk, 90), "Handzapfen_L": (zl, -90), "Lagerkopf_J6": (lk, 180), "Rad_J6_Z80": (r80, 180), "Klemmring_J6": (km, 0), "Distanzhuelse_J6": (dh, 0), "Haltering_J6": (hr, 0)}
@@ -94,7 +94,7 @@ fest6 = [(n, k) for n, (k, _r) in T5.items() if n not in ("Schluessel_J5", "Nase
 SCHWENK_H = {}
 for n, k in {**{n: v[0] for n, v in T6.items() if n in ("Handkoerper", "Handzapfen_L", "Lagerkopf_J6", "Rad_J6_Z80")}, "Motor_J6": K6["Motor_J6"], "Ritzel_J6": K6["Ritzel_J6"], "Anschlag_M5": K6["Anschlag_M5"]}.items():
     for vz in (1, -1):
-        for g in (0, 30, 60, 80, 84, 86, 88, 89, 90, 100, 108, 111):
+        for g in (0, 30, 60, 80, 84, 85, 86, 87, 88, 89, 90, 100, 108, 110, 111, 112):
             m = adsk.core.Matrix3D.create()
             m.setToRotation(math.radians(vz * g), V(0, 1, 0), P(0, 0, Z0 + U5))
             q = tbm.copy(k)
