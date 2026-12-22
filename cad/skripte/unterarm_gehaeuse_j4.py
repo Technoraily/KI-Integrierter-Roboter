@@ -6,7 +6,10 @@ u = Abstand zu J3 entlang des Unterarms. Teile (Drucklage):
   Rad_J4_Z64         u 143,1..174  Zahnkranz 3M Z64 + Zapfen r 20 für Lager B, oben 6 Einsätze für den vorderen Unterarm
   Zapfen_J4          u 121,6..157   r 15 im Lager A, Absatz r 15,8 hält das Rad; gesteckt, zwischen den Lagern gefangen
   Exzenter_J4 (2x)   hält die Stange Ø 8 des Doppelrads, e = 1,2: spannt den 3M-Riemen, 24 Stellungen
+  Pendel_J4, Anschlagbock_J4  Endanschlag bei +-184° (J4 dreht +-180°, ein fester Anschlag ginge nicht) und Endschalter KW11
 GT2 wird über die Langlöcher des Motors gespannt (+-2,5 mm).
+Anschlag: Die Nase am vorderen Flansch (NASE_J4, gehört zum Teil Flansch_vorn) drückt das Pendel je nach Drehrichtung zur
+einen oder anderen Seite, bis es am Bock ansteht. Nur bei positiver Drehung drückt sein Schwanz den Schalter: Klick bei ca. +180°.
 """
 E_EX, R_EX, R_EXF, R_EXS = 1.2, 8.0, 18.2, 13.5
 ud4 = (D4[0] / math.hypot(*D4), D4[1] / math.hypot(*D4))
@@ -104,10 +107,14 @@ for w in (-115.0, -114.0, -113.0, -112.0, -111.0, -110.0):
         if q.boundingBox.intersects(gu.boundingBox):
             WEG(gu, q)
 # ---------------- Gehäuse oben
+# Pendelanschlag: Richtung, Radius Drehpunkt, Länge der Spitze, halbe Breite, Ausschlag
+PH, RP_P, L_SP, B_P, BETA = math.radians(220.0), 50.0, 29.2, 3.2, 13.8
+lok = lambda r, t: (r * math.cos(PH) - t * math.sin(PH), r * math.sin(PH) + t * math.cos(PH))
 def umriss_oben(d):
     q = kr((0, 0), 39.8 - d, 24) + kr(D4, 18.4 - d)
     for p in PFOSTEN:
         q += kr(p, 5.6 - min(d, 2.4))
+    q += kr(lok(RP_P, 0.0), 6.2 - min(d, 2.4))        # Fleisch um den Drehpunkt des Pendels
     return huelle_xy(q)
 
 
@@ -116,6 +123,68 @@ WEG(go, pu(umriss_oben(2.4), U_T - 1, 161.0))
 for i, p in enumerate(PFOSTEN):
     VER(go, zyl_u(*p, U_T - (1.8 if i > 1 else 0.0), 169.0, 5.6))
     WEG(go, zyl_u(*p, U_T - 3.0, U_T + 6.5, 2.0))
+# ---------------- Anschlag und Schalter J4 (Oberseite Wand B, Richtung PH, lokal r = radial, t = quer dazu)
+D_ROLLE, SPIEL_R = 14.0, 0.4                          # Rolle 14 mm hinter dem Drehpunkt, 0,4 mm Luft in Mittelstellung
+T_ROLLE = -(B_P + SPIEL_R + 2.35)
+T_KANTE = T_ROLLE + 2.35 - 10.0                       # Hebelkante des Schalters (Rolle frei 10,0 darüber)
+R_SW = (RP_P + D_ROLLE + 0.6 - 19.9, RP_P + D_ROLLE + 0.6)
+SW_LOCH = [lok(R_SW[1] - x, T_KANTE - 3.1) for x in (5.1, 14.6)]
+BOCK_S = [lok(RP_P, 0.0), lok(37.0, 11.5), lok(37.0, -11.5)]          # M3 x 12 Senkkopf, der erste ist der Drehpunkt
+for p in BOCK_S:
+    WEG(go, zyl_u(*p, 162.8, 170.0, 2.0))
+for p in SW_LOCH:
+    WEG(go, zyl_u(*p, 162.6, 170.0, 0.85))            # M2 x 12 schneidet sich 5,6 mm ins PLA
+for x in (-57.5, -51.5):                              # Kabelbinder für das Schalterkabel
+    WEG(go, quader_u(x - 1.0, x + 1.0, -6.0, -2.0, 160.0, 170.0))
+
+
+def dreh_p(k, grad):                                  # um den Drehpunkt des Pendels
+    q = tbm.copy(k)
+    m = adsk.core.Matrix3D.create()
+    m.setToRotation(math.radians(grad), V(0, 0, 1), P(*BOCK_S[0], 0))
+    tbm.transform(q, m)
+    return q
+
+
+def dreh_u(k, grad):                                  # um die Achse J4
+    q = tbm.copy(k)
+    m = adsk.core.Matrix3D.create()
+    m.setToRotation(math.radians(grad), V(0, 0, 1), P(0, 0, 0))
+    tbm.transform(q, m)
+    return q
+
+
+# Pendel: gerader Hebel, Spitze als Bogen um den Drehpunkt (r 20,8 zur Achse), Auge Ø 14
+_ws = math.asin(B_P / L_SP)
+_sp = [lok(RP_P - L_SP * math.cos(a), L_SP * math.sin(a)) for a in (_ws * i / 4.0 for i in range(-4, 5))]
+pendel = pu([lok(RP_P + 17.5, -B_P)] + _sp + [lok(RP_P + 17.5, B_P)], 169.4, 172.6)
+VER(pendel, zyl_u(*BOCK_S[0], 169.4, 172.6, 7.0))
+WEG(pendel, zyl_u(*BOCK_S[0], 169.0, 173.0, 3.65))
+# Bock: Deckplatte 2,3 dick (liegt auf dem Bett), 2 Backen, Zapfen Ø 7 als Lager des Pendels
+_cb, _sb = math.cos(math.radians(BETA)), math.sin(math.radians(BETA))
+def backe(v):
+    f = lambda a: lok(RP_P - a * _cb - B_P * _sb * -1.0, v * (a * _sb + B_P * _cb))      # Flanke des Pendels bei vollem Ausschlag
+    return pu([f(7.99), f(21.17), lok(30.2, v * 17.0), lok(43.0, v * 17.0)], 169.0, 173.0)
+
+
+# einfaches T aus rechten Winkeln, im Slicer gerade ausgerichtet (zwei Fassungen mit schrägen Ecken gaben Splitter)
+_eck = lambda r0, r1, tt: pu([lok(r0, -tt), lok(r1, -tt), lok(r1, tt), lok(r0, tt)], 172.9, 175.2)
+bock = _eck(30.2, 43.0, 17.0)
+VER(bock, _eck(42.0, RP_P, 7.0), zyl_u(*BOCK_S[0], 172.9, 175.2, 7.0))
+VER(bock, backe(1.0), backe(-1.0), zyl_u(*BOCK_S[0], 169.0, 173.0, 3.5))
+for p in BOCK_S:
+    WEG(bock, zyl_u(*p, 168.0, 176.0, 1.7), tbm.createCylinderOrCone(P(*p, Z0 + 173.4), 1.7 * MM, P(*p, Z0 + 175.3), 3.3 * MM))
+NASE_J4 = dict(r=(20.5, 24.8), u=(169.8, 174.5), winkel=math.degrees(PH) + 180.0)      # an Flansch_vorn, Lage bei J4 = 0
+_nw = math.radians(NASE_J4["winkel"])
+_nq = lambda r, t: (r * math.cos(_nw) - t * math.sin(_nw), r * math.sin(_nw) + t * math.cos(_nw))
+# Flanken der Nase liegen am Ende (184°) flach am ausgeschlagenen Pendel an: innen 2,65, aussen 1,3 mm halbe Breite
+_nf = []
+for r in (20.5, 24.8):
+    t_ = (RP_P - r) * math.tan(math.radians(BETA)) - B_P / _cb                      # Flanke im Rahmen des Pendels bei Radius ~r
+    w_ = math.atan2(t_, r) - math.radians(4.0)
+    _nf.append((math.hypot(r, t_), w_))
+nase = pu([_nq(r * math.cos(w), v * r * math.sin(w)) for v, (r, w) in ((-1, _nf[0]), (-1, _nf[1]), (1, _nf[1]), (1, _nf[0]))], *NASE_J4["u"])
+NASE_J4["halbe_breite"] = [round(r * math.sin(w), 2) for r, w in _nf]
 WEG(go, zyl_u(0, 0, 160.0, 170.0, 23.5), zyl_u(0, 0, 160.0, 167.4, 26.1), zyl_u(*D4, 160.0, 170.0, R_EX + 0.1))
 for p in EX_P:
     WEG(go, zyl_u(*p, 163.0, 170.0, 2.0))
@@ -149,7 +218,7 @@ def exzenter(u_f, s):                                 # u_f = Aussenfläche der 
 
 ex_u, ex_o = exzenter(120.0, -1), exzenter(169.0, 1)
 G4 = {"Gehaeuse_J4_unten": (gu, 0), "Gehaeuse_J4_oben": (go, 180), "Rad_J4_Z64": (rad, 0), "Zapfen_J4": (zapfen, 180),
-      "Exzenter_J4": (ex_u, 0), "Exzenter_J4_oben_Kontrolle": (ex_o, 180)}
+      "Exzenter_J4": (ex_u, 0), "Pendel_J4": (pendel, 0), "Anschlagbock_J4": (bock, 180), "Exzenter_J4_oben_Kontrolle": (ex_o, 180)}
 # ---------------- Nachbarn als Kaufteile
 def ring_u(u0, u1, ra, ri):
     k = zyl_u(0, 0, u0, u1, ra)
@@ -160,6 +229,12 @@ def ring_u(u0, u1, ra, ri):
 KAUF = {"Lager_6806_A": ring_u(121.6, 128.6, 21.0, 15.0), "Lager_6808_B": ring_u(160.4, 167.4, 26.0, 20.0),
         "Motor_J4": BR["Motor_J4"], "Stange_J4": zyl_u(D4[0] + E_EX * ud4[0], D4[1] + E_EX * ud4[1], 119.0, 170.0, 4.0),
         "Seitenplatte_R": PLATTEN["Seitenplatte_R"][0], "Seitenplatte_L": PLATTEN["Seitenplatte_L"][0]}
+_sk = lambda r0, r1, t0, t1, u0, u1: pu([lok(r0, t0), lok(r1, t0), lok(r1, t1), lok(r0, t1)], u0, u1)
+KAUF["Endschalter_KW11"] = _sk(*R_SW, T_KANTE - 9.5, T_KANTE, 169.0, 175.4)
+for i, p in enumerate(SW_LOCH):
+    KAUF["Kopf_M2_%d" % i] = zyl_u(*p, 175.4, 177.4, 1.95)
+KAUF["Rolle_KW11"] = zyl_u(*lok(RP_P + D_ROLLE, T_ROLLE), 170.0, 174.4, 2.35)
+KAUF["Nase_J4_Kontrolle"] = nase
 _dq = [b for b in OA.bRepBodies if b.name.startswith("Doppelrad_GT2Z72")][0]
 _dk = tbm.copy(_dq)                                    # y -> u: Achse J3 (x 0, z 400) auf D4, y 43,8 -> u 129
 _m = adsk.core.Matrix3D.create()
@@ -197,14 +272,53 @@ SCHWENK4 = {}
 for w in (-113.0, -111.0, -90.0, -60.0, 0.0, 60.0, 90.0, 120.0, 136.0, 138.0):
     m = adsk.core.Matrix3D.create()
     m.setToRotation(math.radians(w), V(0, 1, 0), P(J3C[0], 0, J3C[1]))
-    for n in ("Gehaeuse_J4_unten", "Gehaeuse_J4_oben", "Exzenter_J4"):
-        q = tbm.copy(G4[n][0])
+    for n in ("Gehaeuse_J4_unten", "Gehaeuse_J4_oben", "Exzenter_J4", "Exzenter_J4_oben_Kontrolle", "Pendel_J4", "Anschlagbock_J4",
+              "Endschalter_KW11", "Kopf_M2_0", "Kopf_M2_1"):
+        q = tbm.copy(G4[n][0] if n in G4 else KAUF[n])
         tbm.transform(q, m)
         for fn, f in _f3:
             if q.boundingBox.intersects(f.boundingBox):
                 v = _schnitt(q, f, (n, fn, w))
                 if v > 0.5:
                     SCHWENK4.setdefault(n + " / " + fn, []).append((w, round(v, 1)))
+# Anschlag: Nase einmal ganz herum gegen alles Feste; Pendel in 3 Lagen; Kontakt am Ende
+ANSCHLAG = {"rund": {}, "pendel": {}, "ende": {}}
+_festB = {"oben": go, "bock": bock, "exz": ex_o, "schalter": KAUF["Endschalter_KW11"], "rolle": KAUF["Rolle_KW11"],
+          "exz_kopf": tbm.copy(zyl_u(*EX_P[0], 172.0, 175.0, 2.8))}
+for p in EX_P[1:]:
+    VER(_festB["exz_kopf"], zyl_u(*p, 172.0, 175.0, 2.8))
+_flv = zyl_u(0, 0, 174.0, 180.0, 24.8)
+for w in range(0, 360, 6):
+    q = dreh_u(nase, w)
+    for n, f in _festB.items():
+        if q.boundingBox.intersects(f.boundingBox) and _schnitt(q, f, ("nase", n)) > 0.3:
+            ANSCHLAG["rund"].setdefault(n, []).append(w)
+for w in (-BETA, -7.0, 0.0, 7.0, BETA):
+    q = dreh_p(pendel, w)
+    for n, f in list(_festB.items()) + [("rad", rad), ("flansch", _flv)]:
+        v = _schnitt(q, f, ("pendel", n)) if q.boundingBox.intersects(f.boundingBox) else 0.0
+        if v > 0.3:
+            ANSCHLAG["pendel"].setdefault(n, []).append((w, round(v, 1)))
+for vz in (1, -1):                                    # Drehsinn: Nase fährt mit +, das Pendel schwenkt entgegen
+    for w in (182.0, 183.0, 183.8, 184.2, 185.0):
+        q = dreh_u(nase, vz * w)
+        ANSCHLAG["ende"][vz * w] = [round(_schnitt(q, dreh_p(pendel, b), "ende"), 1) for b in (-BETA, BETA)]
+# Schaltpunkt: Hebelwinkel, bei dem die Rolle 2,5 mm gedrückt ist, und die Drehung, bei der die Nase dieses Pendel berührt
+_h = lambda b: (B_P + 2.35 + D_ROLLE * math.sin(b)) / math.cos(b) - (B_P + 2.35 + SPIEL_R)
+_bk = next(i / 100.0 for i in range(2000) if _h(math.radians(i / 100.0)) >= 2.5)
+ANSCHLAG["klick_pendel_grad"], ANSCHLAG["rollenweg_ende"] = _bk, round(_h(math.radians(BETA)), 2)
+_pk = dreh_p(pendel, -_bk)
+ANSCHLAG["klick_J4_grad"] = next((w / 4.0 for w in range(680, 760) if _schnitt(dreh_u(nase, w / 4.0), _pk, "klick") > 0.1), None)
+# Löcher nachprüfen: Punkte in der Lochmitte und Fleisch rundum (3,5 mm um M3, 2 mm um M2)
+LOCH4 = {}
+for nm, k, pp, uu, r0, wand in (("Bock->Wand", go, BOCK_S, (163.5, 168.5), 2.0, 3.5), ("KW11->Wand", go, SW_LOCH, (163.5, 168.5), 0.85, 2.0),
+                                ("Bock", bock, BOCK_S, (169.5, 172.5), 1.7, 1.6)):
+    for i, p in enumerate(pp):
+        frei = all(PUNKT(k, *p, Z0 + u) for u in uu)
+        r = r0 + 0.2
+        while r < 12 and not any(PUNKT(k, p[0] + r * math.cos(a / 12.0 * math.pi), p[1] + r * math.sin(a / 12.0 * math.pi), Z0 + uu[0]) for a in range(24)):
+            r += 0.1
+        LOCH4["%s %d" % (nm, i)] = (frei, round(r - r0, 1), r - r0 >= wand - 0.05)
 # ---------------- Ablegen
 for i in range(OA.occurrences.count - 1, -1, -1):
     if OA.occurrences.item(i).component.name == "Unterarm_J4_Getriebe":
@@ -216,7 +330,7 @@ for n, k in KAUF.items():
     if not n.startswith(("Seiten", "Riemen")):
         ablegen(UG4, n, tbm.copy(k), "Motor" if "Motor" in n else "Stahl")
 einfuegen()
-ERGEBNIS_G4 = {"innen": INNEN4, "schwenk": SCHWENK4, "fehler": list(SCHNITT_FEHLER),
+ERGEBNIS_G4 = {"innen": INNEN4, "schwenk": SCHWENK4, "anschlag": ANSCHLAG, "loecher": LOCH4, "fehler": list(SCHNITT_FEHLER),
                "teile": {n: (k.lumps.count, round(k.volume * 1.24)) for n, (k, _w) in G4.items()}}
 
 # ---------------- STL in Drucklage
@@ -232,6 +346,10 @@ def stl_ablage(occ, teile):                           # teile: Name -> (Körper,
         if n.endswith("_Kontrolle"):
             continue
         q = tbm.copy(k)
+        if n in ("Anschlagbock_J4", "Pendel_J4"):     # Kanten parallel zum Bett ausrichten
+            m = adsk.core.Matrix3D.create()
+            m.setToRotation(-PH, V(0, 0, 1), P(0, 0, 0))
+            tbm.transform(q, m)
         m = adsk.core.Matrix3D.create()
         m.setToRotation(math.radians(w), V(1, 0, 0), P(0, 0, 0))
         tbm.transform(q, m)
