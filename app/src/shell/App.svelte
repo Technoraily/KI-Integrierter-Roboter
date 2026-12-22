@@ -39,6 +39,8 @@
   import Assistent from '../features/einrichten/Assistent.svelte'
   import ErsteAufgabe from '../features/einstieg/ErsteAufgabe.svelte'
   import Tastenhilfe from '../features/einstieg/Tastenhilfe.svelte'
+  import Umschalter from '../ui/Umschalter.svelte'
+  import { einstellungen, type Darstellung, type Stufe } from '../ui/einstellungen.svelte'
   import NotHalt from '../features/einrichten/NotHalt.svelte'
 
   // Arbeitsstellung: J3 und J5 gebeugt, damit keine Handgelenk-Singularität (Planung 10.2a)
@@ -224,6 +226,9 @@
   })
   $effect(() => {
     szene?.setzeGriffModus(griffModus)
+  })
+  $effect(() => {
+    szene?.setzeDunkel(einstellungen.dunkel)
   })
   function szeneBereit(s: ArmSzene) {
     szene = s
@@ -512,7 +517,11 @@
   {/if}
 
   <footer>
-    <span class="leise">{t.app} · {profil.name}</span>
+    <span class="wahl">
+      <Umschalter name="Detailstufe" werte={['einfach', 'erweitert'] as Stufe[]} wert={einstellungen.stufe} onwahl={(s) => einstellungen.setzeStufe(s)} beschriftung={(s) => (s === 'einfach' ? 'Einfach' : 'Erweitert')} />
+      <Umschalter name="Darstellung" werte={['system', 'hell', 'dunkel'] as Darstellung[]} wert={einstellungen.darstellung} onwahl={(d) => einstellungen.setzeDarstellung(d)} beschriftung={(d) => ({ system: 'wie Windows', hell: 'Hell', dunkel: 'Dunkel' })[d]} />
+      <span class="leise">{t.app} · {profil.name}</span>
+    </span>
     <span class="leise">{grafik}</span>
   </footer>
 </div>
@@ -521,7 +530,7 @@
   .fenster {
     display: grid;
     grid-template-columns: 340px 1fr;
-    grid-template-rows: 40px 1fr 24px;
+    grid-template-rows: 40px 1fr 30px;
     grid-template-areas: 'kopf kopf' 'seite ansicht' 'fuss fuss';
     height: 100%;
     min-width: 1280px;
@@ -536,7 +545,7 @@
     grid-area: kopf;
     display: flex;
     align-items: stretch;
-    gap: 24px;
+    gap: 14px;
     padding: 0 12px;
     background: var(--flaeche-1);
     border-bottom: var(--rand-stark);
@@ -546,7 +555,6 @@
     align-items: center;
     gap: 8px;
     align-self: center;
-    width: 316px;
   }
   .modus {
     align-self: center;
@@ -555,6 +563,7 @@
     border: 1px solid var(--text-leise);
     border-radius: var(--r-feld);
     padding: 2px 8px;
+    white-space: nowrap;
   }
   aside {
     grid-area: seite;
@@ -594,6 +603,7 @@
     min-width: 0;
     min-height: 0;
   }
+  .wahl { display: flex; align-items: center; gap: 10px; }
   footer {
     grid-area: fuss;
     display: flex;

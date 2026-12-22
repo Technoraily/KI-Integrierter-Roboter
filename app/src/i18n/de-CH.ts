@@ -6,7 +6,6 @@ export const de = {
   gelenke: 'Gelenke',
   nullstellung: 'Nullstellung',
   arbeitsstellung: 'Arbeitsstellung',
-  flansch: 'Flansch (TCP ohne Werkzeug)',
   vorschauHinweis:
     'Vorschau: Gelenke von Hand stellen. Kinematik-Prüfung, Kollision und Programme folgen in M1 bis M6.',
   webgl2Fehlt:

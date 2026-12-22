@@ -3,6 +3,8 @@
   import Grenzbalken from '../../ui/Grenzbalken.svelte'
   import HalteTaste from '../../ui/HalteTaste.svelte'
   import Umschalter from '../../ui/Umschalter.svelte'
+  import Begriff from '../../ui/Begriff.svelte'
+  import { einstellungen } from '../../ui/einstellungen.svelte'
   import { profil, grenzzustand } from '../../core/robot/profil'
   import { vorwaerts } from '../../core/kinematics/kinematik'
   import { KARTESISCH, type Bezug, type Jog, type JogModus } from '../../core/jog/jog'
@@ -89,7 +91,7 @@
     <span class="leise">{t.jog.schritt}</span>
     <Umschalter name={t.jog.schritt} werte={schritte} wert={schritt} onwahl={setzeSchritt}
       beschriftung={(s) => (s === null ? '∞' : String(s).replace('.', ','))} />
-    {#if modus === 'kartesisch'}
+    {#if modus === 'kartesisch' && (einstellungen.erweitert || bezug !== 'basis')}
       <span class="leise">{t.jog.bezug}</span>
       <Umschalter name={t.jog.bezug} werte={['basis', 'werkzeug'] as Bezug[]} wert={bezug} onwahl={setzeBezug}
         beschriftung={(b) => (b === 'basis' ? t.jog.basis : t.jog.werkzeug)} />
@@ -142,7 +144,7 @@
 
   {#if modus === 'gelenk'}
     <dl class="lage">
-      <dt class="leise">{t.flansch}</dt>
+      <dt class="leise">Flansch (<Begriff begriff="tcp" wort="TCP" /> ohne Werkzeug)</dt>
       <dd class="zahl">
         {#each ['x', 'y', 'z'] as achse, i}
           <span><span class="leise">{achse}</span> {fmt(tcp[i])}<span class="leise">&nbsp;mm</span></span>

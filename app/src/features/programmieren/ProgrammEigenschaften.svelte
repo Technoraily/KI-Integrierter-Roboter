@@ -5,6 +5,8 @@
   import type { SchrittT, Tempo } from '../../core/project/schema'
   import { alleSchritte, stellungVonPunkt, weltLage } from '../../core/project/punkte'
   import Zahlfeld from '../../ui/Zahlfeld.svelte'
+  import Begriff from '../../ui/Begriff.svelte'
+  import { einstellungen } from '../../ui/einstellungen.svelte'
   import { WERKZEUGPROFILE } from '../../core/robot/werkzeuge'
   import { SYMBOL } from '../aufbauen/symbole'
   import { SCHRITT_NAME, sekunden, symbolVon } from './texte'
@@ -20,6 +22,8 @@
   const schritt = $derived(alleSchritte(p.aufgaben[0]?.schritte ?? []).find((s) => s.id === steuerung.auswahl))
   const punkt = $derived(p.punkte.find((x) => x.id === steuerung.auswahl))
   const nur = $derived(steuerung.nurLesen)
+  // Einfache Ansicht (Planung 4.4): verborgene Werte bleiben, wie sie sind
+  const mehr = $derived(einstellungen.erweitert)
   const objekte = $derived(p.zelle.objekte.filter((o) => o.typ !== 'tisch'))
   const TEMPI: Tempo[] = ['langsam', 'normal', 'schnell']
   const ACHSE = ['x', 'y', 'z'] as const
@@ -46,6 +50,10 @@
   </label>
 {/snippet}
 
+{#snippet verborgen(text: string)}
+  <p class="leise klein">{text}, änderbar unter «Erweitert» (unten links).</p>
+{/snippet}
+
 {#snippet tempoWahl(wert: Tempo | undefined, setze: (t: Tempo) => void)}
   <span class="leise beschr">Tempo</span>
   <div class="gruppe" role="group" aria-label="Tempo">
@@ -66,19 +74,23 @@
     {#if schritt.typ === 'fahren'}
       {@const s = schritt}
       {@render punktWahl(s.ziel, 'Ziel', (id) => aendern('Ziel ändern', (x) => void ((x as Mit<'fahren'>).ziel = id)))}
+      {#if mehr}
       <span class="leise beschr">Fahrart</span>
       <div class="gruppe" role="group" aria-label="Fahrart">
         <button class:aktiv={s.art === 'ptp'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'ptp'))}>Gelenk</button>
         <button class:aktiv={s.art === 'linear'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'linear'))}>Gerade</button>
       </div>
       <p class="leise klein">{s.art === 'ptp' ? 'Gelenkfahrt: schnellster Weg für die Gelenke, der Flansch fährt dabei einen Bogen (gestrichelt).' : 'Gerade: der Flansch fährt auf einer Geraden, z. B. zum Absenken.'}</p>
+      {:else}{@render verborgen(s.art === 'ptp' ? 'Fahrart Gelenk' : 'Fahrart Gerade')}{/if}
       {@render tempoWahl(s.tempo, (t) => aendern('Tempo', (x) => void ((x as Mit<'fahren'>).tempo = t)))}
     {:else if schritt.typ === 'pickplace'}
       {@const s = schritt}
       {@render punktWahl(s.aufnahme, 'Aufnahme', (id) => aendern('Aufnahme ändern', (x) => void ((x as Mit<'pickplace'>).aufnahme = id)))}
       {@render punktWahl(s.ablage, 'Ablage', (id) => aendern('Ablage ändern', (x) => void ((x as Mit<'pickplace'>).ablage = id)))}
+      {#if mehr}
       <Zahlfeld beschriftung="Anfahrhöhe" wert={s.anfahrhoehe_mm} min={0} onwert={(v) => aendern('Anfahrhöhe', (x) => void ((x as Mit<'pickplace'>).anfahrhoehe_mm = v))} />
       <Zahlfeld beschriftung="Hub (Gabel)" wert={s.hub_mm ?? 0} min={0} onwert={(v) => aendern('Hub', (x) => void ((x as Mit<'pickplace'>).hub_mm = v))} />
+      {:else}{@render verborgen(`Anfahrhöhe ${s.anfahrhoehe_mm} mm${s.hub_mm ? `, Hub ${s.hub_mm} mm` : ''}`)}{/if}
       <p class="leise klein">Wie bei Industrierobotern: Der Arm fährt um die Anfahrhöhe vor den Punkt (entgegen der Greiferachse, beim Greifen von oben also darüber), fährt gerade ein, greift, zieht gerade zurück, macht dasselbe an der Ablage und lässt los.</p>
       {@render tempoWahl(s.tempo, (t) => aendern('Tempo', (x) => void ((x as Mit<'pickplace'>).tempo = t)))}
     {:else if schritt.typ === 'greifer'}
@@ -101,7 +113,9 @@
         </select>
       </label>
       {@render punktWahl(s.platz, 'Platz im Ständer', (id) => aendern('Platz ändern', (x) => void ((x as Mit<'werkzeug'>).platz = id)))}
+      {#if mehr}
       <Zahlfeld beschriftung="Ausheben" wert={s.anfahrt_mm ?? 90} min={0} onwert={(v) => aendern('Ausheben', (x) => void ((x as Mit<'werkzeug'>).anfahrt_mm = v))} />
+      {:else}{@render verborgen(`Ausheben ${s.anfahrt_mm ?? 90} mm`)}{/if}
       <p class="leise klein">Werkzeugwechsel wie im Industrieroboter: über dem Platz anfahren, gerade andocken, verriegeln und gerade heraus heben (beim Ablegen umgekehrt). Der Platz ist die Flanschlage im angedockten Zustand.</p>
     {:else if schritt.typ === 'warten'}
       {@const s = schritt}
@@ -142,6 +156,7 @@
         {#each objekte as o (o.id)}<option value={o.id}>wandert mit «{o.name}»</option>{/each}
       </select>
     </label>
+    {#if mehr}
     <h3>Lage <span class="leise">{punkt.bezug ? 'im Objekt' : 'in der Welt'}, Flansch</span></h3>
     <div class="reihe drei">
       {#each [0, 1, 2] as i}<Zahlfeld beschriftung={ACHSE[i]} wert={punkt.lage.xyz[i]} onwert={(v) => punktLage('xyz', i, v)} />{/each}
@@ -153,7 +168,8 @@
       {@const w = weltLage(p, punkt)}
       {#if w}<p class="leise klein">In der Welt: x {Math.round(w.xyz[0])} · y {Math.round(w.xyz[1])} · z {Math.round(w.xyz[2])} mm</p>{/if}
     {/if}
-    <p class="leise klein">Armhaltung: Schulter {punkt.zweig.schulter}, Ellbogen {punkt.zweig.ellbogen}, Hand {punkt.zweig.hand}. So fährt der Arm den Punkt immer gleich an.</p>
+    <p class="leise klein"><Begriff begriff="armhaltung" wort="Armhaltung" />: Schulter {punkt.zweig.schulter}, Ellbogen {punkt.zweig.ellbogen}, Hand {punkt.zweig.hand}. So fährt der Arm den Punkt immer gleich an.</p>
+    {/if}
     {#if erreichbar && 'grund' in erreichbar}
       <p class="problem"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.warnung} /></svg>{erreichbar.grund}</p>
     {/if}

@@ -49,6 +49,7 @@
     flex-direction: column;
     align-items: flex-end;
     line-height: 1.1;
+    white-space: nowrap;
   }
   .name {
     max-width: 260px;

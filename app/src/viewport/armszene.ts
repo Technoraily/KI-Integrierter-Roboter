@@ -61,8 +61,13 @@ export class ArmSzene {
 
   private gelenkFarbe: number[] = []
   private rasterMat: { fein: THREE.LineBasicMaterial; grob: THREE.LineBasicMaterial; ring: THREE.LineBasicMaterial[] } | null = null
-  private dunkelAbfrage = window.matchMedia('(prefers-color-scheme: dark)')
-  private farbwechsel = () => this.umgebungsfarben()
+  private istDunkel = document.documentElement.dataset.thema === 'dunkel'
+
+  setzeDunkel(an: boolean) {
+    if (an === this.istDunkel) return
+    this.istDunkel = an
+    this.umgebungsfarben()
+  }
 
   constructor(private behaelter: HTMLElement, canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true })
@@ -176,7 +181,6 @@ export class ArmSzene {
 
     this.rasterMat = { fein: fein.material as THREE.LineBasicMaterial, grob: grob.material as THREE.LineBasicMaterial, ring: [ringMat, teilMat] }
     this.umgebungsfarben()
-    this.dunkelAbfrage.addEventListener('change', this.farbwechsel)
 
     const boden = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.22 }))
     boden.receiveShadow = true
@@ -192,7 +196,7 @@ export class ArmSzene {
   /** Raster und Reichweitenring passend zu Hell/Dunkel des Betriebssystems. */
   private umgebungsfarben() {
     if (!this.rasterMat) return
-    const u = this.dunkelAbfrage.matches ? DUNKEL : HELL
+    const u = this.istDunkel ? DUNKEL : HELL
     const setze = (ma: THREE.LineBasicMaterial, farbe: number, deck = 1) => {
       ma.color.setHex(farbe)
       ma.vertexColors = false
@@ -625,7 +629,6 @@ export class ArmSzene {
 
   aufraeumen() {
     this.beobachter.disconnect()
-    this.dunkelAbfrage.removeEventListener('change', this.farbwechsel)
     this.griffSteuerung.dispose()
     this.objektSteuerung.dispose()
     this.renderer.domElement.removeEventListener('pointerdown', this.drueckt)

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Begriff from '../../ui/Begriff.svelte'
   // Linke Seite im Schritt «Simulieren» (Planung 5.4): Ergebnis der Prüfung und Meldungsliste.
   // Ein Klick springt zum Zeitpunkt und wählt den Schritt.
   import type { Simulation } from '../../core/sim/simulation'
@@ -71,7 +72,7 @@
       {/each}
     </ol>
   {:else if sim && !leer}
-    <p class="leer">Keine Meldungen. Geprüft wurden Gelenkgrenzen, Reichweite, Zweigwechsel, Gelenktempo, Singularitäten, Kollision (grob) und Schutzzonen.</p>
+    <p class="leer">Keine Meldungen. Geprüft wurden Gelenkgrenzen, Reichweite, Zweigwechsel, Gelenktempo, <Begriff begriff="singularitaet" wort="Singularitäten" />, Kollision (grob) und Schutzzonen.</p>
   {/if}
 </div>
 
