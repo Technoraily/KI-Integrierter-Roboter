@@ -2,13 +2,13 @@
 
 Druck: Innenseite (|y| 25) auf dem Bett. 8 mm dick, |y| 25..33. Unten je 4 x M3 x 10 in den Fuss (r 53,5), oben M3 x 10
 seitlich in die Blöcke des J4-Gehäuses (Block |y| 17..25, u 120..142, x bis 36: Einsätze 6,5 tief, frei von Lager A r 21).
-Links: Kabelkerbe 12 breit, darüber ein Steg 5 dick (Durchgang 10 x 11 mm, 10-mm-Brücke), 2 Schlitze für einen Kabelbinder.
+Links: Kabelkerbe 12 breit, darüber ein Steg 6 dick (Durchgang 10 x 10 mm, 10-mm-Brücke), 2 Schlitze für einen Kabelbinder.
 """
 Y_PL = (25.0, 33.0)
 X_VORN = 36.0
 X_HINTEN = {1: -17.0, -1: M4[0] + 21.15 + 2.2}           # links neben Motor J4 vorbei
 OBEN = {1: [(17, 126), (30, 126), (17, 136.5), (30, 136.5), (-10, 136.5)], -1: [(17, 126), (30, 126), (17, 136.5), (30, 136.5)]}
-U_KERBE, U_STEG = 64.0, 77.0
+U_KERBE, U_STEG = 60.0, 77.0             # Gutachten R2 B1: Steg 17 hoch, 6 dick
 
 
 def _yq(s, a, b):
@@ -32,8 +32,13 @@ for s, n in ((1, "Seitenplatte_R"), (-1, "Seitenplatte_L")):
                                            armpunkt(J3C, 42.8, ww + 3.6 * d)], *_yq(s, 20.0, 40.0)), DIFF)
     if s < 0:
         tbm.booleanOperation(k, quader(-6.0, 6.0, -40.0, -20.0, Z0 + 30.0, Z0 + U_KERBE), DIFF)
-        tbm.booleanOperation(k, quader(-5.0, 5.0, -28.0, -20.0, Z0 + U_KERBE - 1.0, Z0 + U_STEG), DIFF)   # nur unter dem Steg, sonst Kragarm
-        for x in (9.0, 19.0):
+        tbm.booleanOperation(k, quader(-5.0, 5.0, -27.0, -20.0, Z0 + U_KERBE - 1.0, Z0 + U_STEG), DIFF)   # nur unter dem Steg, sonst Kragarm
+        # R2 B1: Innenecke zum Motor 3 x 3 schräg; B2: Rille aussen für den Kabelbinder (Kopf innen); B3: Schlitze zur Mitte
+        xh = X_HINTEN[-1]
+        tbm.booleanOperation(k, prisma_xz([(xh - 3.0, Z0 + U_STEG - 0.5), (xh + 0.5, Z0 + U_STEG - 0.5), (xh + 0.5, Z0 + U_STEG + 3.0),
+                                           (xh, Z0 + U_STEG + 3.0), (xh - 3.0, Z0 + U_STEG)], *_yq(s, *Y_PL)), UNION)
+        tbm.booleanOperation(k, quader(2.0, 14.0, -40.0, -31.5, Z0 + 83.5, Z0 + 88.5), DIFF)
+        for x in (3.0, 13.0):
             tbm.booleanOperation(k, quader(x - 1.0, x + 1.0, -40.0, -20.0, Z0 + 84.0, Z0 + 88.0), DIFF)
     loecher = [armpunkt(J3C, R_SCHR_UA, w) for w in W_SCHR_UA] + [(x, Z0 + u) for x, u in OBEN[s]]
     for x, z in loecher:

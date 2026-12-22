@@ -1,6 +1,8 @@
 # Unterarm – Druckeinstellungen (22.12.2026)
 
-**NOCH NICHT DRUCKEN.** Gutachten Runde 1 gab 7/10, Runde 2 (mit Seitenplatten) läuft.
+**Druckbar (Gutachten R2 8/10):** `Z72_J3_mit_Kabeldose` und `Gelenkscheibe_J3_R`. Restrisiko: Das echte Kabelband ist noch nicht getestet, nur Ersatzkabel.
+
+**NOCH NICHT DRUCKEN:** `Seitenplatte_R` und `Seitenplatte_L`. Ihre oberen Löcher hängen am Gehäuse J4, das noch fehlt.
 
 Skripte `cad/skripte/unterarm_fuss_j3.py` (nach `oberarm_j3.py`), `unterarm_j4_bauraum.py`, `unterarm_platten.py`. Die STL liegen schon in **Drucklage** (Bettseite unten, auf z = 0): im Slicer nicht drehen.
 Geprüft am 22.12.2026: je 1 Körper, alle Löcher frei, `druckpruefung.py` OK, Schwenk in 15 Lagen von −113° bis +138° ohne Berührung mit dem Oberarm (ausser den Gummiringen hinter dem Anschlag, gewollt).

@@ -59,12 +59,18 @@ _gewollt = {frozenset(p) for p in (("Rohr_J4", "Rad_3M_Z64_J4"), ("Rohr_J4", "La
 _ohne_g = [n for n in BR if n != "Gehaeuse_J4"]
 
 
+FEHLER_J4 = []
+
+
 def schnitt(a, b):
     k = tbm.copy(a)
     try:
-        tbm.booleanOperation(k, b, INTER)
+        if not tbm.booleanOperation(k, b, INTER):
+            FEHLER_J4.append("False")
+            return 0.0
         return k.volume * 1000.0
-    except Exception:
+    except Exception as ex:
+        FEHLER_J4.append(str(ex)[:80])          # Gutachten R2 B4: ein gescheiterter Schnitt gilt nicht als «frei»
         return 0.0
 
 
@@ -95,5 +101,5 @@ for n, k in BR.items():
         ablegen(U4, n, k, "Motor" if n.startswith("Motor_") else "Stahl" if "Lager" in n or "ritzel" in n else
                 "Weiss" if n.startswith(("Seiten", "Dreh")) else "Grau")
 einfuegen()
-ERGEBNIS_J4 = {"M4": [round(v, 1) for v in M4], "D4": [round(v, 1) for v in D4], "innen": INNEN,
+ERGEBNIS_J4 = {"Schnittfehler": FEHLER_J4, "M4": [round(v, 1) for v in M4], "D4": [round(v, 1) for v in D4], "innen": INNEN,
                "schwenk": {" / ".join(k): v for k, v in SCHWENK.items()}}

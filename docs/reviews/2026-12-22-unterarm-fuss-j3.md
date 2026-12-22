@@ -1,6 +1,6 @@
 # Gutachten Unterarm-Fuss J3 (Z72 mit Kabeldose, Gelenkscheibe R), 22.12.2026 – Runde 1: 7/10
 
-Unabhängiger Agent. **Noch nicht druckreif**, weil die Seitenplatten des Unterarms fehlen. Die zwei Teile selbst sind stützfrei druckbar.
+Unabhängiger Agent. Stand nach Runde 1, überholt durch Runde 2 unten: noch nicht druckreif, weil die Seitenplatten des Unterarms fehlten. Die zwei Teile selbst sind stützfrei druckbar.
 
 | Befund | Stand |
 |---|---|
@@ -13,3 +13,16 @@ Unabhängiger Agent. **Noch nicht druckreif**, weil die Seitenplatten des Untera
 | klein 2 Dünne Ringe 1,9–2,9 mm | belassen, wenig belastet; Schlitzkanten entgraten |
 
 Nicht geprüft: Riemeneingriff, Verhalten des Bandes, Slicer-Vorschau, Steifigkeit der Seitenplatten, echter Druck.
+
+## Runde 2 (Fuss mit Seitenplatten): 8/10
+
+**Freigegeben:** Z72_J3_mit_Kabeldose, Gelenkscheibe_J3_R. **Warten auf das Gehäuse J4:** Seitenplatten R und L. K1 und W1 erledigt.
+
+| Befund | Stand (nach dem Gutachten geändert, nicht nochmals begutachtet) |
+|---|---|
+| B1 Scharfe Innenecke Platte L: 48 MPa, wenn nur links trägt (beide Seiten ca. 24, PLA ca. 50) | Schräge 3 × 3, Steg 6 dick und 17 hoch. Neue Spannung nicht gerechnet |
+| B2 Kabelbinder ragt in den 2-mm-Spalt zur Oberarm-Platte | Rille aussen 1,5 tief, Kopf innen |
+| B3 Kabelbinder 14 mm seitlich versetzt | Schlitze neu bei x 3 und 13 |
+| B4 Bauraum-Skript wertete Schnittfehler als frei | behoben, 0 Fehler, Ergebnis unverändert |
+| B5 Schwenk nur bei J2 = 0 | geprüft bei J2 −52 / 0 / +92 und je 5 Lagen J3: Fuss, Platten, Motor frei. Platzhalter-Gehäuse J4 stösst bei J2 +92 / J3 +136 an den Säulenfuss. Schraubenköpfe und Kabel weiter ungeprüft |
+| B6 Blöcke am Gehäuse J4 versperren den geraden Kabelweg | Vorgabe: Bündel zwischen u 88 und 120 nach innen zum Hohlrohr |

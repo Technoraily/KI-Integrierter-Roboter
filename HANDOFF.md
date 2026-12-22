@@ -9,7 +9,7 @@
 - **Rückenschale J2:** zurückgestellt, Entwurf v2 nicht drucken. Passt nur, wenn Wangen und Rücken gemeinsam neu entstehen (Motorecke ragt über die Wangenlinie).
 - Wellen-Zeichnungen fertig (`docs/zeichnungen/`), Wellen noch nicht gekürzt. AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
 - Bauanleitungen (privat): J2 https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY, Oberarm https://claude.ai/artifact/EiDfMxCzk39rWihHccMMhD, Uhrfeder https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm
-- **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Druckprüfung OK, Gutachten R1 7/10, R2 läuft. Nicht drucken vor 8/10. J4 nur Bauraum (`unterarm_j4_bauraum.py`). Auftrag: `docs/arbeitsauftrag-unterarm.md`.
+- **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Gutachten R2 8/10. **Fuss (Z72 J3 + Gelenkscheibe J3 R) druckbereit, Platten warten aufs Gehäuse J4.** Stückliste `unterarm.md`. J4 nur Bauraum (`unterarm_j4_bauraum.py`). Auftrag: `docs/arbeitsauftrag-unterarm.md`.
 ## Entscheidungen
 - 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,54-fach: Unterarm leicht halten.
 - 22.12.: CLAUDE.md und Gedächtnis gestrafft, Regeln stehen nur noch in CLAUDE.md.
@@ -25,7 +25,7 @@
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
 - M3 × 10: Nutzer hat nur 5, Unterarm braucht bis jetzt 17 (später kaufen).
 ## Nächster Schritt
-- Claude: Gutachten R2 auswerten, dann Gehäuse J4 (2 × 6806, Riemenspanner, Anschlag, Schalter), danach Hand J5/J6.
+- Claude: Gehäuse J4 (2 × 6806, Riemenspanner, Anschlag, Schalter; bei J2 +92 / J3 +136 Kollision mit Säulenfuss beachten), danach Hand J5/J6.
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.
