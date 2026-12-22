@@ -70,11 +70,18 @@ MASSEN = (
     Masse("Motor J3 (Oberarm hinten)", 2, (-0.060, 0, 0.101), 0.30),
     Masse("Welle Z3, Z80, Z18, Lager", 2, (-0.014, 0, 0.120), 0.12),
     Masse("Doppelrad J3 + Riemen", 2, (0, 0, 0.200), 0.08),
-    Masse("Ellbogen Scheibe + Lager", 2, (0, 0, 0.200), 0.20),
-    Masse("Unterarm Struktur", 3, (0, 0, 0.107), 0.265),  # 22.12.2026: Unterarm 255 statt 240, Masse und Lage x 1,06
-    Masse("Motor J4 + Stufe", 3, (0, 0, 0.115), 0.38),  # 22.12.2026: Motor bei 80..120, Stufe bei 120..169 mm (vorher 30 mm)
-    Masse("Motor J5", 4, (0, 0, 0.2015), 0.22),  # 22.12.2026: sitzt vorn vor J4 (vorher faelschlich 60 mm)
-    Masse("Stufe J5", 4, (0, 0, 0.222), 0.08),
+    # 22.12.2026: Unterarm aus den echten Teilen (STL-Volumen, 3 Wände, 15 % Gyroid) und Kaufteilen gerechnet.
+    # Die frühere Position «Ellbogen Scheibe + Lager» (0,20) steckt jetzt im Fuss J3.
+    Masse("Fuss J3 (Z72, Gelenkscheibe, Lager)", 3, (0, 0, 0.010), 0.231),
+    Masse("Seitenplatten Unterarm", 3, (0, 0, 0.089), 0.043),
+    Masse("Motor J4", 3, (0, 0, 0.100), 0.30),
+    Masse("Gehäuse J4", 3, (0, 0, 0.146), 0.111),
+    Masse("Stufe J4 (Doppelrad, Lager, Stange, Schrauben)", 3, (0, 0, 0.146), 0.147),
+    Masse("Rad und Zapfen J4", 4, (0, 0, 0.155), 0.042),
+    Masse("Gabeln J5", 4, (0, 0, 0.208), 0.072),
+    Masse("Motor J5", 4, (0, 0, 0.2023), 0.22),
+    Masse("Stufe J5 (Doppelrad, Lasche, Lager, Stange)", 4, (0, 0, 0.225), 0.098),
+    Masse("Rad J5, Zapfen, Lager", 5, (0, 0, 0.000), 0.078),
     Masse("Handgelenk Gehäuse", 5, (0, 0, 0.000), 0.12),
     Masse("Motor J6 + Stufe", 5, (0, 0, 0.020), 0.18),
     Masse("Riegel-Servo", 5, (0, 0, 0.020), 0.014),  # Werkzeugwechsler, Entscheid 26.11.2026

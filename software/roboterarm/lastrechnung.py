@@ -15,8 +15,8 @@ from .kinematik import ACHSEN, gliedlagen
 
 G = 9.81
 SICHERHEIT_SOLL = 1.5
-# J2 bei 1 kg: 1,46 vom Nutzer am 22.12.2026 angenommen (1 kg wird kaum ausgenutzt); alle anderen bleiben bei 1,5
-SICHERHEIT_AUSNAHME = {"J2": 1.45}
+# J2 bei 1 kg: Entscheid Nutzer 22.12.2026: 1 kg bleibt, ca. 1,4-fach genügt (gerechnet 1,38 mit echten Unterarm-Massen); alle anderen bleiben bei 1,5
+SICHERHEIT_AUSNAHME = {"J2": 1.35}
 
 
 def _gliedmassen(nutzlast: float) -> np.ndarray:

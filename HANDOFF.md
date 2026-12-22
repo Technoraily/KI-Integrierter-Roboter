@@ -13,13 +13,12 @@
 - **Vorderer Unterarm J5 (22.12.):** `unterarm_vorn_j5.py`, 9 STL in `Unterarm_J5/`: Gabel R/L, Rad Z60, Doppelrad, Lasche, Zapfen, 2 Buchsen, Nase J4. Kollisionsfrei, Anschlag ±110°, **Gutachten R1 läuft, noch nicht drucken**. Schnittstelle Hand: Sechskant SW 16 (y 31,4..45) mit M5 × 35, links Lager 6806, Anschlagstift M5 bei r 29.
 - **App, Achstest J1 (22.12.):** Schritt «Einrichten» verbindet den Arduino (GRBL), fährt, referenziert, prüft Schrittverlust, Not-Halt (`app/src-tauri/src/arm/`, `docs/grbl-j1.md`). Nur gegen simulierten Arduino getestet, **am Gerät noch offen**.
 ## Entscheidungen
-- 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,46-fach (Ziel 1,5): Unterarm leicht halten.
+- 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. **Nutzlast bleibt 1 kg** (Entscheid Nutzer), J2 dabei 1,38-fach mit echten Unterarm-Massen (Grenze 1,35 in `lastrechnung.py`): Hand leicht halten.
 - 22.12.: CLAUDE.md und Gedächtnis gestrafft, Regeln stehen nur noch in CLAUDE.md.
 - 20.12.: Alle Druckteile 3 Wände / 15 % Gyroid, auch tragende (ungetestet). Pult 250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten, Taster Referenz/Speichern/Pause/Start.
 - 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel verdrehen sich lose (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
 - 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Octopus Pro F446 erst kaufen, wenn mehr Achsen laufen; Pult-Kabel 2-adrig rot/schwarz.
 ## Offen
-- **J2 bei 1 kg mit echten Massen nur noch ca. 1,35–1,40-fach** (Unterarm ca. 350 g schwerer als geschätzt; 1,45 bis ca. 0,9 kg). Nutzer hat 1,46 angenommen: Entscheid einholen, dann `parameter.py`, Fixtures der App nachführen. Handmasse ist noch geschätzt.
 - 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`), Halt der Einsätze testen.
 - Nach dem ersten Lasttest Einsätze und Lagerspiel prüfen (wegen 3 Wände / 15 %).
 - Wellen J3: Blatt RA-J2-002 braucht 2 Stück. Greifer-Knopf am Pult: Frage offen.
