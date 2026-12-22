@@ -17,21 +17,23 @@ S_HK = [(-12.8, -18.6), (-12.8, 18.6), (14.0, -18.6), (14.0, 18.6)]
 hk = zq(0, U5, -Y_HL, Y_H, 17.0)
 VER(hk, hq(XO, XU, -Y_HL, Y_H, 0.0, W_T))
 VER(hk, zq(0, U5, Y_H - 0.1, Y_LG - 1.2, 9.96), sechskegel(SK_X - 0.02 + 1.6 * math.tan(math.radians(SK_W)), Y_LG - 1.2, 45.0))
-WEG(hk, hu(0, 0, 12.5, W_T + 1, 14.8), kon(4.0, 7.0, 12.51, 14.8), hu(0, 0, -3.0, 6.0, 7.0), hu(0, 0, W_T - 1.1, W_T + 1, 16.1))
-WEG(hk, zq(0, U5, -Y_H - 1, 9.0, 7.5), zq(0, U5, 5.9, 60.0, 2.7))
+VER(hk, zq(0, U5, Y_H - 0.1, Y_H + 0.9, 11.8))          # Bund: stützt nur den Innenring des 6804
+WEG(hk, hu(0, 0, 12.5, W_T + 1, 14.8), hp([(-10.47, 10.47), (10.47, 10.47), (4.2, 16.74), (-4.2, 16.74)], 12.5, W_T + 1), kon(4.0, 7.0, 12.51, 14.8), hu(0, 0, -3.0, 6.0, 7.0), hu(0, 0, W_T - 1.1, W_T + 1, 16.1))
+WEG(hk, zq(0, U5, -Y_H - 1, 9.0, 7.5), zq(0, U5, 37.4, 60.0, 2.7))
 _mu = py([(8.2 / math.sqrt(3) * math.cos(math.radians(60 * i)), U5 + 8.2 / math.sqrt(3) * math.sin(math.radians(60 * i))) for i in range(6)], 5.0, 37.0)
-WEG(hk, _mu, tbm.createCylinderOrCone(P(0, 36.99, Z0 + U5), 4.1 * MM, P(0, 38.6, Z0 + U5), 2.7 * MM))
-S_ZL = [(11.2 * math.cos(math.radians(a)), 11.2 * math.sin(math.radians(a))) for a in (45, 135, 225, 315)]
+WEG(hk, _mu)                                            # Mutter trägt plan; 0,4 mm Haut (Brücke 8 mm) nach dem Druck durchstechen
+S_ZL = [(10.9 * math.cos(math.radians(a)), 10.9 * math.sin(math.radians(a))) for a in (45, 135, 225, 315)]
 for x, w in S_ZL:
     WEG(hk, zq(x, U5 + w, -Y_H - 1, -Y_HL + 6.5, 2.0))
 for x, y in S_HK:
     WEG(hk, hu(x, y, W_T - 6.5, W_T + 1, 2.0))
+WEG(hk, zq(0, U5 + 18.5, -40.0, 40.0, 1.9))            # Zugang zu den 2 Madenschrauben des Klemmrings
 # Zapfen links
 zl = zq(0, U5, -34.0, -Y_HL, 14.96)
 VER(zl, zq(0, U5, -24.2, -Y_HL, 16.8))
 WEG(zl, zq(0, U5, -35.0, -20.0, 7.5))
 for x, w in S_ZL:
-    WEG(zl, zq(x, U5 + w, -35.0, -20.0, 1.7), tbm.createCylinderOrCone(P(x, -34.1, Z0 + U5 + w), 3.3 * MM, P(x, -32.3, Z0 + U5 + w), 1.7 * MM))
+    WEG(zl, zq(x, U5 + w, -35.0, -20.0, 1.7), tbm.createCylinderOrCone(P(x, -34.1, Z0 + U5 + w), 3.1 * MM, P(x, -32.7, Z0 + U5 + w), 1.7 * MM))
 # Lagerkopf
 W_P = (W_MF, 53.0)
 lk = hq(XO, XU, -Y_H, Y_H, W_T, W_P[1])
@@ -62,17 +64,17 @@ for x, y in S_BL:
     WEG(mb, hu(x, y, W_MF - 11.0, W_MF + 1, 1.3))      # M3 schneidet sich ins PLA
 # Riemenschutz: U-Wand vor dem Ritzel
 rs = hq(-C_J6 - 21.2, -38.5, -Y_H, Y_H, W_P[1], 63.4)
-WEG(rs, hq(-C_J6 - 19.2, -38.0, -Y_H + 2.0, Y_H - 2.0, W_P[1] + 2.0, 65.0), hq(-51.5, -38.0, -16.8, 16.8, 52.0, 65.0), hq(-48.5, -38.0, -24.0, 24.0, W_P[1] + 2.0, 65.0))
+WEG(rs, hq(-C_J6 - 19.2, -38.0, -Y_H + 2.0, Y_H - 2.0, W_P[1] + 2.0, 65.0), hq(-54.6, -38.0, -16.8, 16.8, 52.0, 65.0), hq(-48.5, -38.0, -24.0, 24.0, W_P[1] + 2.0, 65.0))
 for x, y in S_BL:
     WEG(rs, hu(x, y, 52.0, 56.0, 1.7), hu(x, y, W_P[1] + 2.0, 65.0, 3.3))
 # Halter und Schalter KW11 für den Nullpunkt J6, Nocken sitzt hinten am Kopf
 hs = py([(x, U5 + w) for x, w in ((-20.5, 53.7), (9.0, 53.7), (9.0, 43.0), (6.0, 39.5), (-9.0, 39.5), (-20.5, 47.0))], Y_H, Y_H + 3.0)
 W_KS = 54.8                                             # Oberkante Schalter; Nocken drückt die Rolle 3,2 mm
 for x, w in S_KH:
-    WEG(hs, zq(x, U5 + w, 20.0, 30.0, 1.7))
+    WEG(hs, zq(x, U5 + w, 20.0, 30.0, 1.7), tbm.createCylinderOrCone(P(x, Y_H + 1.6, Z0 + U5 + w), 1.7 * MM, P(x, Y_H + 3.05, Z0 + U5 + w), 3.15 * MM))   # Senkkopf, der Schalter liegt darüber
 for x in (-4.5, -14.0):
     WEG(hs, zq(x, U5 + W_KS - 3.1, 20.0, 30.0, 0.85))
-    WEG(lk, zq(x, U5 + W_KS - 3.1, Y_H - 1.8, Y_H + 1, 1.3))      # Platz für die Schraubenspitze
+    WEG(lk, hq(x - 1.3, x + 1.3, Y_H - 1.8, Y_H + 1, W_KS - 4.4, 54.0))      # Platz für die Schraubenspitze
 # Rad J6 mit Hohlwelle
 W_R = (54.0, 62.0)
 _ra6 = 80 * 2.0 / math.pi / 2 - 0.254
@@ -95,6 +97,7 @@ WEG(r80, _quer(1.6, -12.0, 12.0))
 hr = hu(0, 0, W_T - 1.0, 25.1, 16.0)
 VER(hr, hu(0, 0, 25.0, 26.05, 12.96))
 WEG(hr, hu(0, 0, 22.0, 27.0, 11.0))
+WEG(r80, hq(5.0, 8.8, -4.5, 4.5, 60.8, 63.0))          # Platz für den Kabelbinder am Kopfdeckel
 dh = hu(0, 0, 31.1, 46.4, 10.2)
 WEG(dh, hu(0, 0, 30.0, 47.0, 8.6))
 T6 = {"Handkoerper": (hk, 90), "Handzapfen_L": (zl, -90), "Lagerkopf_J6": (lk, 180), "Rad_J6_Z80": (r80, 180), "Klemmring_J6": (km, 0), "Distanzhuelse_J6": (dh, 0), "Haltering_J6": (hr, 0), "Motorblende_J6": (mb, 180), "Riemenschutz_J6": (rs, 0), "Halter_KW11_J6": (hs, 90)}
@@ -136,7 +139,7 @@ for i in range(OA.occurrences.count - 1, -1, -1):
         OA.occurrences.item(i).deleteMe()
 UH6 = komp_dreh(OA, "Hand_J6", 0.0, *J3C)
 for n, (k, _r) in T6.items():
-    ablegen(UH6, n, tbm.copy(k), "Weiss" if n in ("Handkoerper", "Lagerkopf_J6", "Motorblende_J6") else "Anthrazit")
+    ablegen(UH6, n, tbm.copy(k), "Weiss" if n in ("Handkoerper", "Lagerkopf_J6", "Motorblende_J6") else "Rot" if n == "Riemenschutz_J6" else "Anthrazit")
 for n, k in K6.items():
     ablegen(UH6, n, tbm.copy(k), "Motor" if "Motor" in n else "Stahl")
 einfuegen()

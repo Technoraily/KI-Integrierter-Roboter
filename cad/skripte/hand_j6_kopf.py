@@ -22,10 +22,11 @@ WX, WW = SX + 6.0, 73.4
 servo = kq(SX, SX + 22.8, SY, SY + 22.5, *SW_)
 VER(servo, kq(SX - 0.7, SX + 27.5, SY + 15.5, SY + 18.0, *SW_), zq(WX, UK + WW, SY + 22.4, SY + 26.5, 5.9), zq(WX, UK + WW, SY + 26.4, SY + 30.0, 2.4))
 # Kopf
-ko = ku(0, 0, WR0, WK, RK6)
+ZWOELF = [pol(40.7, 30 * i) for i in range(12)]         # 12-Eck passend zum Arm, Ecke bei 0 Grad (Servo-Ohr)
+ko = kp(ZWOELF, WR0, WK)
 WEG(ko, kq(SX - 0.3, SX + 23.1, SY - 0.3, SY + 22.8, WR0 - 1, 79.6), kq(SX - 5.0, SX + 27.8, SY + 15.2, SY + 18.3, WR0 - 1, 79.6))
 WEG(ko, kq(SX - 0.5, SX + 14.0, SY + 22.0, 15.2, WR0 - 1, 79.6))                    # Kurbelraum
-WEG(ko, kq(-12.8, 10.4, -7.7, 7.7, WR0 - 1, 79.6), kq(-11.4, 2.4, -9.8, 9.8, WR0 - 1, 76.3), kq(-19.3, -12.6, -6.6, 6.6, WR0 - 1, 79.6), kq(-22.8, -19.0, -5.0, 5.0, WR0 - 1, 79.6), kq(-4.3, 23.6, 7.0, 15.2, 73.8, 79.6), kq(-4.3, 23.6, 7.0, 15.2, WR0 - 1, 79.6))
+WEG(ko, kq(-12.8, 10.4, -7.7, 7.7, WR0 - 1, 79.6), kq(-11.4, 2.4, -9.8, 9.8, WR0 - 1, 76.3), kq(-12.4, -6.2, -1.4, 11.8, WR0 - 1, 76.3), kq(-4.3, 23.6, 7.0, 15.2, 73.8, 79.6), kq(-4.3, 23.6, 7.0, 15.2, WR0 - 1, 79.6))
 WEG(ko, ku(0, 0, 70.0, 90.0, 3.9), kk(83.0, 3.9, 84.01, 5.0))
 for g in KUG6:
     WEG(ko, ku(*pol(27.0, g), WK - 3.0, WK + 1, 3.1))
@@ -37,17 +38,24 @@ WEG(ko, kp([(-9.0, -11.0), (-4.0, -11.0), (-4.0, -7.0), (-9.0, -7.0)], WR0 - 1, 
 WEG(ko, kp([pol(29.5, 243), pol(29.5, 297)] + [pol(36.8, 243 + 6 * i) for i in range(10)], WR0 - 1, 72.0), kq(-7.6, -2.6, -32.0, -7.0, WR0 - 1, 71.0))   # Kabelraum Kontakte
 WEG(ko, ku(*pol(33.0, 90), WK - 4.5, WK + 1, 1.55))                                 # Codierstift 3 x 6
 for x, y in S_K6:
-    WEG(ko, ku(x, y, WR0 - 1, 90.0, 1.7), ku(x, y, 70.4, 90.0, 3.1))
-for g in (106.0, 122.0):                                # Kamerahalter: 2 Einsätze von der Seite in den Rand
-    WEG(ko, tbm.createCylinderOrCone(P(*pol(33.5, g), Z0 + UK + 71.0), 2.0 * MM, P(*pol(41.0, g), Z0 + UK + 71.0), 2.0 * MM))
-for d_, h_ in ((9.0, 0.9), (7.0, 1.8), (5.0, 2.6)):     # Nocken für den Nullpunkt J6 (gestuft als Rampe)
-    VER(ko, kp([pol(r_, 90 + s * d_) for r_ in (27.9, 29.7) for s in (-1, 1)], WR0 - h_, WR0 + 0.1))
+    WEG(ko, ku(x, y, WR0 - 1, 90.0, 1.7), ku(x, y, 71.0, 90.0, 3.1), kk(69.6, 1.7, 71.01, 3.1, x, y))
+for g in (97.0, 113.0):                                # Kamerahalter: 2 Einsätze von der Seite in den Rand
+    WEG(ko, tbm.createCylinderOrCone(P(*pol(33.5, g), Z0 + UK + 72.5), 2.0 * MM, P(*pol(41.0, g), Z0 + UK + 72.5), 2.0 * MM))
+# Nullpunkt J6: halber Ring, die Flanke liegt bei J6 = 0 über dem Schalter (90 Grad). So ist immer klar, auf welcher Seite J6 steht
+for d_, h_ in ((0.0, 0.9), (2.0, 1.8), (4.0, 2.6)):
+    _hr = ku(0, 0, WR0 - h_, WR0 + 0.1, 29.2)
+    WEG(_hr, ku(0, 0, 60.0, 70.0, 27.5), kq(0.0, 40.0, -40.0, 40.0, 60.0, 70.0), kp([(0.1, 0.0)] + [pol(45.0, a) for a in (89.9, 90 + d_ + 0.05)], 60.0, 70.0), kp([(0.1, 0.0)] + [pol(45.0, a) for a in (270.1, 270 - d_ - 0.05)], 60.0, 70.0))
+    VER(ko, _hr)
 # Deckel
 kd = ku(0, 0, 65.4, WR0, 27.0)
 for s in (-1, 1):
-    for x0, x1 in ((-11.0, 2.0),) if s > 0 else ((-11.0, -8.0), (-2.2, 2.0)):      # Lücke für das Kabel zu den Kontakten
+    for x0, x1 in ((-6.0, 2.0),) if s > 0 else ((-11.0, -8.0), (-2.2, 2.0)):      # Lücke für das Kabel zu den Kontakten
         VER(kd, kq(x0, x1, min(s * 5.9, s * 9.5), max(s * 5.9, s * 9.5), WR0 - 0.1, 76.0))
-VER(kd, kq(-18.8, -13.2, -4.5, 4.5, WR0 - 0.1, 73.5))   # hält den Riegelschalter
+for x0, x1 in ((-12.2, -10.7), (-7.9, -6.4)):           # zwei Stege halten den Riegelschalter, dazwischen die Anschlüsse
+    VER(kd, kq(x0, x1, -1.0, 11.4, WR0 - 0.1, 69.2))
+WEG(kd, kq(-10.6, -8.0, -0.5, 11.0, 60.0, 68.0))
+for s in (-1, 1):
+    WEG(kd, kq(6.6, 8.6, s * 2.9 - 0.8, s * 2.9 + 0.8, 60.0, 68.0))      # Kabelbinder 2,5: Zugentlastung
 WEG(kd, ku(0, 0, 60.0, 68.0, 5.8), kq(-7.6, -2.6, -29.0, -10.5, 60.0, 68.0))
 for x, y in S_K6:
     WEG(kd, ku(x, y, 60.0, 80.0, 1.7))
@@ -59,9 +67,11 @@ _px = WX - HUB6 / 2
 WEG(ri, kq(_px - 1.1, _px + 1.1, 11.0, 13.6, 73.0, 81.0))
 _kl = math.tan(math.radians(4.0))                       # Keil: hinten dünner zum Loch hin
 WEG(ri, py([(-13.0, UK + 76.3 + 9.8 * _kl), (-HUB6, UK + 76.3 + 9.8 * _kl), (4.3, UK + 76.3), (4.3, UK + 75.0), (-13.0, UK + 75.0)], -5.0, 5.0))
+for s in (-1, 1):                                       # Rampe hinten am linken Ende: drückt den Schalter ab ca. 2 mm vor «zu»
+    WEG(ri, py([(-12.5, UK + 76.2), (-11.0, UK + 76.2), (-12.5, UK + 77.7)], *sorted((s * 5.0, s * 8.0))))
 # Werkzeugplatte
 W0, W1 = WK + 0.4, WK + 7.4
-wp = ku(0, 0, W0, W1, RK6)
+wp = kp(ZWOELF, W0, W1)
 _vt = 3.0 / math.sin(math.radians(45)) - 0.4
 for g in KUG6:
     a_ = math.radians(g)
@@ -78,24 +88,26 @@ for g in (0, 90, 180, 270):
     WEG(wp, ku(*pol(16.0, g), W1 - 5.8, W1 + 1, 2.0))
 W_SK = 76.45                                            # Unterseite Schraubenkopf M4 (Zylinderkopf Ø 7 x 4)
 bolz = _eins(ku(0, 0, W_SK - 4.0, W_SK, 3.5), ku(0, 0, W_SK - 0.1, W1, 2.0))
-# Kamerahalter, gezeichnet bei 0 Grad, dann auf 114 Grad gedreht; Neigung 20 Grad zum Werkzeug hin
+# Kamerahalter, gezeichnet bei 0 Grad, dann auf 105 Grad gedreht; Neigung 20 Grad zum Werkzeug hin
 C2, S2 = math.cos(math.radians(20)), math.sin(math.radians(20))
-kh = py([(38.0, UK + 65.0), (45.5, UK + 65.0), (45.5, UK + 80.0), (38.0, UK + 80.0)], -14.0, 14.0)
-VER(kh, py([(41.2, UK + 65.0), (45.5, UK + 65.0), (45.5, UK + 99.0), (41.2, UK + 97.0)], -14.0, 14.0))
+kh = py([(38.0, UK + 67.3), (45.5, UK + 67.3), (45.5, UK + 80.0), (38.0, UK + 80.0)], -14.0, 14.0)
+VER(kh, py([(41.2, UK + 67.3), (45.5, UK + 67.3), (45.5, UK + 99.0), (41.2, UK + 97.0)], -14.0, 14.0))
 _kp = lambda a, b: (41.2 + a * C2 - b * S2, UK + 97.0 + a * S2 + b * C2)       # a entlang der Platte, b normal dazu
 VER(kh, py([_kp(0.0, 0.0), _kp(31.0, 0.0), _kp(31.0, -4.0), _kp(1.0, -4.0)], -14.0, 14.0))
-WEG(kh, ku(0, 0, 60.0, 95.0, 40.3))
+WEG(kh, kq(30.0, 39.5, -15.0, 15.0, 60.0, 81.0), ku(0, 0, 60.0, 95.0, 41.0))
+VER(kh, kq(39.5, 42.0, -10.0, 10.0, 67.3, 80.0))
 _kz = lambda a, y, r: tbm.createCylinderOrCone(P(_kp(a, -6.0)[0], y, Z0 + _kp(a, -6.0)[1]), r * MM, P(_kp(a, 3.0)[0], y, Z0 + _kp(a, 3.0)[1]), r * MM)
 for a in (14.0, 26.5):
     for y in (-10.5, 10.5):
         WEG(kh, _kz(a, y, 1.1))
 WEG(kh, _kz(17.0, 0.0, 5.0))
 for g in (-8.0, 8.0):
-    WEG(kh, tbm.createCylinderOrCone(P(*pol(36.0, g), Z0 + UK + 71.0), 1.7 * MM, P(*pol(50.0, g), Z0 + UK + 71.0), 1.7 * MM),
-        tbm.createCylinderOrCone(P(*pol(43.6, g), Z0 + UK + 71.0), 3.2 * MM, P(*pol(50.0, g), Z0 + UK + 71.0), 3.2 * MM))
+    WEG(kh, tbm.createCylinderOrCone(P(*pol(36.0, g), Z0 + UK + 72.5), 1.7 * MM, P(*pol(50.0, g), Z0 + UK + 72.5), 1.7 * MM),
+        tbm.createCylinderOrCone(P(*pol(43.6, g), Z0 + UK + 72.5), 3.2 * MM, P(*pol(50.0, g), Z0 + UK + 72.5), 3.2 * MM))
 KH_FLACH = kh
-kh = dreh_u(kh, 114)
-schalter_r = _eins(kq(-19.0, -12.9, -6.4, 6.4, 73.7, 79.5), kq(-13.0, -12.3, -1.0, 1.0, 76.4, 78.4))
+kh = dreh_u(kh, 105)
+schalter_r = kq(-12.2, -6.4, -1.2, 11.6, 69.3, 75.6)
+taster = kq(-10.1, -8.5, 5.4, 7.0, 75.6, 76.25)         # gedrückt; frei steht er ca. 0,7 mm höher (Annahme D2F, messen)
 T6K = {"Kopf_J6": (ko, 180), "Kopfdeckel_J6": (kd, 0), "Riegel_J6": (ri, 180), "Werkzeugplatte": (wp, 0)}
 # ---------------- Prüfungen
 SCHNITT_FEHLER.clear()
@@ -128,6 +140,7 @@ for f in (0.0, HUB6 / 2, HUB6):
         v = _schnitt(pin(f), kb, ("Pin", b))
         if v > 0.3:
             INNEN_K["Pin +%.1f / %s" % (f, b)] = round(v, 1)
+TASTER_K = {f: any(PUNKT(_dx(ri, f), x, y, Z0 + UK + 76.35) is False for x in (-10.0, -9.3, -8.6) for y in (5.5, 6.2, 6.9)) for f in (0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, HUB6)}      # True = Riegel steht über dem Taster
 HALT_K = {}                                             # Werkzeug 2 mm nach vorn ziehen: zu = muss sperren, auf = muss frei sein
 for n, f in (("zu", 0.0), ("auf", HUB6)):
     q = tbm.copy(bolz)
@@ -160,9 +173,10 @@ for n, k in {"Kopf_J6": ko, "Werkzeugplatte": wp}.items():
         if tr:
             SCHWENK_K[n + " %d" % g] = tr
 _fest_h = [(n, k) for n, k in (("Lagerkopf_J6", lk), ("Ritzel", K6["Ritzel_J6"]), ("Motor", K6["Motor_J6"]), ("Riemenschutz", rs), ("Halter_KW11", hs), ("Schalter_J6", K6["Schalter_J6"]), ("Blende", mb))]
-DREH_K = [(n, f) for n, k in (("Kopf_J6", ko), ("Kopfdeckel_J6", kd)) for f, b in _fest_h if _schnitt(ku(0, 0, 65.4 if "deckel" in n else WR0, 80.0, 27.0 if "deckel" in n else RK6), b, (n, f)) > 0.3]
-_nr = ku(0, 0, WR0 - 2.6, WR0, 29.7)                    # Kreisbahn des Nockens: nur die Rolle darf darin liegen
-WEG(_nr, ku(0, 0, 60.0, 70.0, 27.9))
+_kh_ring = kq(-60.0, 60.0, -60.0, 60.0, 67.3, 81.0)      # Kreisbahn des Kamerahalters
+DREH_K = [("Kamerahalter", f) for f, b in _fest_h if _schnitt(_kh_ring, b, f) > 0.3] + [(n, f) for n, k in (("Kopf_J6", ko), ("Kopfdeckel_J6", kd)) for f, b in _fest_h if _schnitt(ku(0, 0, 65.4 if "deckel" in n else WR0, 80.0, 27.0 if "deckel" in n else 40.7), b, (n, f)) > 0.3]
+_nr = ku(0, 0, WR0 - 2.6, WR0, 29.2)                    # Kreisbahn des Nockens: nur die Rolle darf darin liegen
+WEG(_nr, ku(0, 0, 60.0, 70.0, 27.5))
 NOCKEN_K = [f for f, b in _fest_h + [("Rad", r80), ("Kopfdeckel", kd), ("Rolle", K6["Rolle_J6"])] if _schnitt(_nr, b, f) > 0.05]
 KAMERA_K = {}
 for g6 in range(0, 360, 45):                            # freier Schwenk J5 je Stellung J6 mit Kamerahalter
@@ -192,4 +206,4 @@ _o7.component.name = "_STL_Hand_J6_Kopf"
 _z_alt, ZIEL_UF = ZIEL_UF, os.path.join(os.path.dirname(ZIEL_UF.rstrip("/\\")), "Hand_J6")
 stl_ablage(_o7, {**T6K, "Kamerahalter_J6": (KH_FLACH, 90)})
 ZIEL_UF = _z_alt
-ERGEBNIS_K6 = {"innen": INNEN_K, "halt": HALT_K, "kugel": KUGEL_K, "schwenk": SCHWENK_K, "dreh": DREH_K, "nocken": NOCKEN_K, "kamera": KAMERA_K, "loch": LOCH_K, "fehler": list(SCHNITT_FEHLER), "teile": {n: (k.lumps.count, round(k.volume * 1.24)) for n, (k, _r) in T6K.items()}}
+ERGEBNIS_K6 = {"innen": INNEN_K, "halt": HALT_K, "taster": TASTER_K, "kugel": KUGEL_K, "schwenk": SCHWENK_K, "dreh": DREH_K, "nocken": NOCKEN_K, "kamera": KAMERA_K, "loch": LOCH_K, "fehler": list(SCHNITT_FEHLER), "teile": {n: (k.lumps.count, round(k.volume * 1.24)) for n, (k, _r) in T6K.items()}}

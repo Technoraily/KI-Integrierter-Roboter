@@ -55,7 +55,7 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 | 3.1d | M3 × 10, **Senkkopf** | 7 | Gabel J5 R an Rad J4 5, Fuss der Lasche J5 2 | offen |
 | 3.1e | M3 × 6, **Senkkopf** | 1 | Nase J4, schneidet sich ins PLA | offen |
 | 3.1g | Madenschraube M3 × 6 | 1 | Lasche J5, hält die Spannbuchse | offen |
-| 3.1f | M5 × 35, Zylinderkopf | 1 | J5-Achse: Zapfen, Rad und Handzapfen | offen |
+| 3.1f | M5 × 40, Zylinderkopf | 1 | J5-Achse: Zapfen, Rad und Handzapfen | offen |
 | 3.1b | M3 × 12, **Senkkopf** (DIN 7991 / ISO 10642) | 3 | Anschlagbock J4 (Kopf muss bündig sein, darüber dreht der vordere Unterarm) | offen |
 | 3.1c | M2 × 12, Zylinderkopf | 4 | Endschalter J4 2, J5 2, schneidet sich 5,6 mm ins PLA | klären |
 | 3.2 | M3 × 20, Zylinderkopf | 10 | Gelenkscheibe R an Z72 6, Gehäuse J4 zusammen 4 | offen |
