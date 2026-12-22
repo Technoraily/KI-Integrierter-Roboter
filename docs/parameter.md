@@ -9,7 +9,7 @@ Status: **Startwert** = aus dem Konzept, noch nicht geprüft · **gerechnet** = 
 | Name | Wert | Bedeutung | Status |
 |---|---|---|---|
 | `L_oberarm` | 200 mm | Achse J2 → Achse J3 | gerechnet |
-| `L_unterarm` | 255 mm | Achse J3 → Handgelenkmitte (J5) | Entscheid Nutzer 22.12.2026 (vorher 240; sonst schwenkt J5 mit Werkzeugflansch nur ca. 60°). Lastrechnung bei 1 kg mit richtiger Motorlage J5: J2 **1,46** (Ziel 1,5), J3 1,77; Motormomente angenommen |
+| `L_unterarm` | 255 mm | Achse J3 → Handgelenkmitte (J5) | Entscheid Nutzer 22.12.2026 (vorher 240; sonst schwenkt J5 mit Werkzeugflansch nur ca. 60°). Lastrechnung bei 1 kg mit richtiger Motorlage J5: J2 **1,46** (Ziel 1,5; vom Nutzer am 22.12.2026 angenommen, Motorkraft später messen), J3 1,77; Motormomente angenommen |
 | `L_hand` | 60 mm | Handgelenkmitte → Flanschfläche | gerechnet |
 | `H_schulter` | 200 mm | Tischfläche → Achse J2 | Entscheid 26.11.2026 (vorher Startwert 170 mm; Bildvorlage, mehr Platz für Basis, Steckerfeld und Bremse) |
 | `D_flansch_lochkreis` | 31,5 mm | Werkzeugflansch ISO 9409-1, 4× M5 | fix |

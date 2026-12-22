@@ -15,6 +15,8 @@ from .kinematik import ACHSEN, gliedlagen
 
 G = 9.81
 SICHERHEIT_SOLL = 1.5
+# J2 bei 1 kg: 1,46 vom Nutzer am 22.12.2026 angenommen (1 kg wird kaum ausgenutzt); alle anderen bleiben bei 1,5
+SICHERHEIT_AUSNAHME = {"J2": 1.45}
 
 
 def _gliedmassen(nutzlast: float) -> np.ndarray:
@@ -86,7 +88,7 @@ def bericht() -> bool:
         for antrieb, last in zip(p.ANTRIEBE, momente):
             # J1 trägt bei senkrechter Achse keine Schwerkraft
             sicherheit = antrieb.abtriebsmoment / last if last > 1e-6 else math.inf
-            ok = sicherheit >= SICHERHEIT_SOLL
+            ok = sicherheit >= SICHERHEIT_AUSNAHME.get(antrieb.name, SICHERHEIT_SOLL)
             alles_ok &= ok
             print(
                 f"{antrieb.name:<7}{last:>9.2f}{antrieb.abtriebsmoment:>14.2f}"

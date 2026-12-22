@@ -23,7 +23,7 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 
 **Schwenk J5 mit ganzem Wechsler (gerechnet, Unterarm 255 mm, Motor J5 mittig bei 201,5 mm):** in Fusion geprüft (`unterarm_j5_bauraum.py` V2, Platzhalter), frei bis ±110°, bei 112° trifft der Flansch die Gabelplatte. Zeigt die Kamera (dreht mit J6) zur Radseite, ist auf einer Seite schon bei 102° Schluss: in der Steuerung sperren oder Kamera anders setzen.
 
-**Noch nicht belegt:** ob Motor J6, Untersetzung 8:1, Servo, Riegel und Wägezelle zusammen in die 60 mm der Hand passen.
+**Platz in der Hand (gerechnet 22.12.2026, noch nicht in Fusion):** Der Motor J6 (NEMA 14, bis 34 mm lang) passt mitten auf die J5-Achse, frei bis über ±110°. Zwei Riemenstufen mit Zwischenwelle neben dem Motor passen **nicht**: J5 käme auf einer Seite nur bis 70–82°. Offen: anderer Antrieb J6 (Getriebemotor oder Riemen weiter vorn beim Flansch), Servo, Riegel, Wägezelle.
 
 **Vorschlag Riegel (noch nicht gerechnet):** Servo steht fest in der Hand und schiebt einen Stift durch die hohle J6-Welle; der Stift drückt Kugeln hinter einen Ring im Werkzeug, eine Feder hält ohne Strom zu. So dreht kein Servokabel mit. **Konflikt:** Die Federkontakte liegen heute auf r = 9 mm, genau dort, wo der Riegel hin muss. `WF_Master` und `WF_Werkzeug` müssen deshalb überarbeitet werden: **die vorhandenen STL nicht drucken.**
 
