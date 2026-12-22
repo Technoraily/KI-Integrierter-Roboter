@@ -96,4 +96,4 @@ J1 fährt den J1-Anteil des Programms, J2 bis J6 bewegen sich nur im 3D-Bild.
 - **Pause:** Knopf, Schrittwechsel, Fensterwechsel oder Ausfall der Oberfläche. «Weiter» fährt an derselben Stelle der Bahn weiter.
 - **Abbruch mit Meldung:** Abstand zum Zeitplan über 6° (31 mm in 300 mm Abstand) oder Endschalter passt mehr als 3° (16 mm) nicht zum Winkel. Im zweiten Fall ist eine neue Referenzfahrt nötig.
 - **Danach:** auf Wunsch wird die Flanke nachgemessen. Unter 0,2° (1 mm) gilt als «keine Schritte verloren».
-- **Geprüft** am nachgebildeten Arduino: Abstand zum Zeitplan höchstens 0,95°. **Am Gerät noch offen.**
+- **Geprüft** am nachgebildeten Arduino: Abstand zum Zeitplan höchstens 0,95°. Am Gerät bestanden 22.12.2026 (Testprogramm ganzer Arm, 100 % Tempo, 126 s, J1 ±140°, ohne Säule): Abstand zum Zeitplan höchstens 0,83° (4,3 mm in 300 mm Abstand), Endschalter danach −0,011° (0,06 mm). Pause und Not-Halt während eines Programms sind am Gerät noch nicht geprüft.
