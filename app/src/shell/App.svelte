@@ -36,6 +36,9 @@
   import ArmPanel from '../features/einrichten/ArmPanel.svelte'
   import AusfuehrenPanel from '../features/ausfuehren/AusfuehrenPanel.svelte'
   import { zeitplan } from '../core/programm/zeitplan'
+  import Assistent from '../features/einrichten/Assistent.svelte'
+  import ErsteAufgabe from '../features/einstieg/ErsteAufgabe.svelte'
+  import Tastenhilfe from '../features/einstieg/Tastenhilfe.svelte'
   import NotHalt from '../features/einrichten/NotHalt.svelte'
 
   // Arbeitsstellung: J3 und J5 gebeugt, damit keine Handgelenk-Singularität (Planung 10.2a)
@@ -70,6 +73,18 @@
   // Bewegungsmeldungen haben Vorrang vor Projektmeldungen
   const meldung = $derived(arm.meldung ?? jogMeldung ?? projekt.meldung)
   let paletteOffen = $state(false)
+  let tastenOffen = $state(false)
+  let assistent = $state(false)
+  // Erste Aufgabe (M8): beim ersten Start da, nach «Ausblenden» nur noch über die Befehle
+  let aufgabeDa = $state(localStorage.getItem('erste-aufgabe') !== 'weg')
+  function aufgabeZeigen(da: boolean) {
+    aufgabeDa = da
+    localStorage.setItem('erste-aufgabe', da ? 'da' : 'weg')
+  }
+  const beispiel = () => projekt.beispiel(() => {
+    stellung([...ARBEIT])
+    aufgabeZeigen(true)
+  })
   let szene = $state.raw<ArmSzene | null>(null)
   let griffModus = $state<'translate' | 'rotate'>('translate')
   const aufbauen = $derived(schritt === 1)
@@ -157,6 +172,13 @@
     simZeit = t
     projekt.auswahl = schrittId
   }
+
+  const einstieg = $derived({
+    projekt: projekt.projekt,
+    bewegt: winkel.some((w, i) => Math.abs(w - start[i]) > 0.5) && winkel.some((w, i) => Math.abs(w - ARBEIT[i]) > 0.5),
+    simuliert: simulieren && freigegeben,
+    ausgefuehrt: arm.status.lauf?.phase === 'fertig',
+  })
 
   // Programm: Bewegungen, Dauer und Kurzprüfung ab der aktuellen Stellung (Planung 6.4)
   const ablauf = $derived(berechneAblauf(projekt.projekt, winkel))
@@ -273,6 +295,7 @@
   function taste(e: KeyboardEvent, runter: boolean) {
     if (runter && !e.repeat && kuerzel(e)) return
     const ziel = e.target as HTMLElement
+    if (runter && tastenOffen) return // Loslassen muss immer ankommen
     // Simulieren: Leertaste spielt, ← → springen (auch wenn der Zeitschieber den Fokus hat)
     if (simulieren && runter && sim && !ziel.closest('textarea, [contenteditable], input:not([type="range"])')) {
       const sprung = e.shiftKey ? 1 : 0.1
@@ -369,6 +392,10 @@
       ...t.schritte.map((s, i) => ({ id: `schritt-${i + 1}`, titel: `Schritt ${i + 1}: ${s}`, gruppe: 'Ablauf', kuerzel: String(i + 1), ausfuehren: () => (schritt = i) })),
       ...(['iso', 'vorn', 'seite', 'oben'] as Ansicht[]).map(ansichtBefehl),
       { id: 'palette', titel: 'Befehlspalette', gruppe: 'Hilfe', kuerzel: 'Strg+K', ausfuehren: () => (paletteOffen = true) },
+      { id: 'tasten', titel: 'Tasten zeigen', gruppe: 'Hilfe', kuerzel: '?', ausfuehren: () => (tastenOffen = true) },
+      { id: 'erste-aufgabe', titel: 'Erste Aufgabe zeigen', gruppe: 'Hilfe', ausfuehren: () => aufgabeZeigen(true) },
+      { id: 'beispiel', titel: 'Beispiel «Erste Schritte» öffnen', gruppe: 'Hilfe', ausfuehren: beispiel },
+      { id: 'assistent', titel: 'Einrichtungs-Assistent starten', gruppe: 'Hilfe', ausfuehren: () => { schritt = 0; assistent = true } },
       { id: 'werkzeug-gabel', titel: 'Werkzeug montieren: Gabelgreifer', gruppe: 'Werkzeug', ausfuehren: () => projekt.werkzeugSetzen('gabelgreifer'), moeglich: () => !projekt.nurLesen && werkzeugVon(projekt.projekt)?.id !== 'gabelgreifer' },
       { id: 'werkzeug-ab', titel: 'Werkzeug abnehmen (blanker Flansch)', gruppe: 'Werkzeug', ausfuehren: () => projekt.werkzeugSetzen(null), moeglich: () => !projekt.nurLesen && !!werkzeugVon(projekt.projekt) },
       { id: 'ki-an', titel: 'KI-Schnittstelle einschalten', gruppe: 'KI', ausfuehren: () => void ki.schalten(true), moeglich: () => ki.verfuegbar && !ki.status.an },
@@ -407,7 +434,7 @@
     const k = kombination(e)
     if (imFeld && !k.startsWith('Strg+')) return false
     if (k === 'Strg+Z' && imFeld) return false // Rückgängig im Textfeld bleibt beim Feld
-    const b = befehle.liste.find((x) => x.kuerzel === k && (k.startsWith('Strg+') || k === 'P'))
+    const b = befehle.liste.find((x) => x.kuerzel === k && (k.startsWith('Strg+') || k === 'P' || k === '?'))
     if (!b) return false
     e.preventDefault()
     if (b.moeglich?.() !== false) b.ausfuehren()
@@ -426,6 +453,8 @@
 
 <Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
 
+<Tastenhilfe bind:offen={tastenOffen} {schritt} />
+
 <div class="fenster" class:mit-rechts={aufbauen || programmieren || simulieren}>
   <header>
     <span class="titel"><Typenschild betrieb={armBetrieb ?? 'Simulation'} /></span>
@@ -436,6 +465,7 @@
   </header>
 
   <aside>
+    {#if aufgabeDa && !assistent}<ErsteAufgabe stand={einstieg} onoeffnen={beispiel} onzeigen={(i, r) => { schritt = i; if (r) reiter = r }} onweg={() => aufgabeZeigen(false)} />{/if}
     {#if aufbauen}
       <ZellenListe steuerung={projekt} />
     {:else if simulieren}
@@ -446,7 +476,7 @@
     {:else if ausfuehren}
       <AusfuehrenPanel {arm} sim={laeuft ? runSim : sim} plan={laeuft ? plan : startPlan} projekt={projekt.projekt} {freigegeben} bind:anteil onstart={programmStarten} onschritt={(i) => (schritt = i)} />
     {:else}
-      <ArmPanel {arm} />
+      {#if assistent}<Assistent {arm} onweg={() => (assistent = false)} onfertig={() => { assistent = false; schritt = 1 }} />{:else}<ArmPanel {arm} onassistent={() => (assistent = true)} />{/if}
 
     {#if !armAnsicht}
     <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />

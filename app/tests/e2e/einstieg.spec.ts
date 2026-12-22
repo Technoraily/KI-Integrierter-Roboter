@@ -1,0 +1,86 @@
+import { expect, gehe, test } from './fixture'
+
+// Einstieg (M8): geführte erste Aufgabe (den letzten Haken prüft ausfuehren.spec), Tasten, Assistent mit dem simulierten Arduino
+const bild = (n: string) => `${process.env.BILDER ?? 'test-results'}/${n}.png`
+
+test('Erste Aufgabe hakt sich selbst ab, bis das Programm die Simulation besteht', async ({ page }) => {
+  test.setTimeout(150_000)
+  page.setDefaultTimeout(10_000)
+  await page.evaluate(() => localStorage.setItem('erste-aufgabe', 'da'))
+  await gehe(page, '/?q=0,30,60,0,60,0')
+  await page.waitForTimeout(2000)
+  const aufgabe = page.getByRole('region', { name: 'Erste Aufgabe' })
+  const hat = (n: number) => expect(aufgabe.getByText('erledigt')).toHaveCount(n)
+  await page.screenshot({ path: bild('einstieg_start') })
+  await aufgabe.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await hat(0)
+  await aufgabe.getByRole('button', { name: 'Dorthin' }).click()
+  await page.getByRole('button', { name: 'J1 plus' }).hover()
+  await page.mouse.down()
+  await page.waitForTimeout(800)
+  await page.mouse.up()
+  await hat(1)
+  await page.screenshot({ path: bild('einstieg_punkte') })
+
+  // Punkte auf Würfel (280, 0) und Ablage (200, 180) von oben setzen; Rechnung wie in programmieren.spec
+  const c = page.locator('canvas')
+  const mm = 0.27 / 300
+  await page.getByRole('button', { name: 'Oben' }).click()
+  for (const [x, y] of [[280, 0], [200, 180]]) {
+    await aufgabe.getByRole('button', { name: 'Dorthin' }).click()
+    await page.getByRole('button', { name: 'Punkt auf Objekt setzen' }).click()
+    const b = (await c.boundingBox())!
+    await c.click({ position: { x: b.width / 2 + x * mm * b.height, y: b.height / 2 - y * mm * b.height } })
+  }
+  await expect(page.locator('.punkte .name')).toHaveText([/Würfel oben/, /Ablage oben/])
+  await hat(2)
+  await aufgabe.getByRole('button', { name: 'Dorthin' }).click()
+  await page.getByRole('button', { name: 'Pick&Place hinzufügen' }).click()
+  await hat(3)
+  await aufgabe.getByRole('button', { name: 'Dorthin' }).click()
+  await expect(page.locator('.ergebnis .gross')).toContainText('Keine Fehler')
+  await hat(4)
+  await page.screenshot({ path: bild('einstieg_simuliert') })
+})
+
+test('Tasten und Assistent', async ({ page }) => {
+  test.setTimeout(120_000)
+  page.setDefaultTimeout(10_000)
+  await gehe(page, '/?q=0,30,60,0,60,0')
+  await page.waitForTimeout(1500)
+  await page.keyboard.press('?')
+  const tasten = page.getByRole('dialog', { name: 'Tasten' })
+  await expect(tasten).toContainText('Not-Halt')
+  await page.screenshot({ path: bild('einstieg_tasten') })
+  await page.keyboard.press('Escape')
+  await expect(tasten).toBeHidden()
+
+  await page.getByRole('button', { name: 'Mit Assistent' }).click()
+  const a = page.getByRole('region', { name: 'Einrichtungs-Assistent' })
+  const weiter = () => a.getByRole('button', { name: 'Weiter', exact: true }).click()
+  await a.getByRole('button', { name: 'Nur Simulation' }).click()
+  await weiter()
+  await weiter()
+  await a.getByRole('button', { name: 'Verbinden', exact: true }).click()
+  await weiter()
+  await weiter()
+  // falsch herum: Richtung wird umgestellt und nochmals geprüft
+  await a.getByRole('button', { name: '2° drehen' }).click()
+  await page.screenshot({ path: bild('assistent_richtung') })
+  await a.getByRole('button', { name: 'Nein, falsch herum' }).click()
+  await expect(a).toContainText('Richtung umgestellt')
+  await a.getByRole('button', { name: '2° drehen' }).click()
+  await a.getByRole('button', { name: 'Nein, falsch herum' }).click()
+  await a.getByRole('button', { name: '2° drehen' }).click()
+  await a.getByRole('button', { name: 'Ja', exact: true }).click()
+  await a.getByRole('button', { name: 'Stimmt, starten' }).click()
+  await expect(a).toContainText('steht in der Mitte', { timeout: 60_000 })
+  await weiter()
+  await weiter()
+  await a.getByRole('button', { name: 'Prüffahrt starten' }).click()
+  await expect(page.getByTestId('assistent-ergebnis')).toContainText('Keine Schritte verloren', { timeout: 40_000 })
+  await page.screenshot({ path: bild('assistent_prueffahrt') })
+  await weiter()
+  await a.getByRole('button', { name: 'Weiter zu Aufbauen' }).click()
+  await expect(page.getByRole('button', { name: 'Box hinzufügen' })).toBeVisible()
+})

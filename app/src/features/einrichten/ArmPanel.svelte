@@ -1,12 +1,12 @@
 <script lang="ts">
-  // Einrichten (Planung 5.1, 13): Arm verbinden und J1 prüfen. Der ganze Assistent folgt mit M8.
+  // Einrichten (Planung 5.1, 13): Arm verbinden und J1 prüfen. Schritt für Schritt führt Assistent.svelte.
   import HalteTaste from '../../ui/HalteTaste.svelte'
   import Umschalter from '../../ui/Umschalter.svelte'
   import Zahlfeld from '../../ui/Zahlfeld.svelte'
   import { zahlText } from '../../ui/zahl'
   import { SIMULATION, type ArmVerbindung } from './arm.svelte'
 
-  let { arm }: { arm: ArmVerbindung } = $props()
+  let { arm, onassistent }: { arm: ArmVerbindung; onassistent: () => void } = $props()
   const s = $derived(arm.status)
 
   let wahl = $state('')
@@ -68,6 +68,7 @@
     </div>
     <p class="leise">Vorher: Not-Aus griffbereit, Bereich um den Arm frei, 24 V ein. Der Arduino startet beim Verbinden neu.</p>
     <button class="haupt" onclick={() => arm.verbinden(wahl)}>Verbinden</button>
+    <button onclick={onassistent}>Mit Assistent</button>
   {:else}
     <div class="reihe">
       <span class="wo"><strong>{s.port}</strong> · {PHASE[s.phase]}</span>

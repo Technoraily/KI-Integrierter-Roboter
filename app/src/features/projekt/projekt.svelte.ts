@@ -9,6 +9,7 @@ import { ausText, inText } from '../../core/project/datei'
 const NEULADEN = 'roboter-studio.neuladen'
 import { lageAusMatrix, lageIm, neueId, neuerPunktName, stellungVonPunkt, weltLage, zweigFuer, zweigVon, lageAufFlaeche } from '../../core/project/punkte'
 import { leeresProjekt, type ProjektT } from '../../core/project/schema'
+import { beispielProjekt } from '../../core/einstieg/einstieg'
 import {
   lesen, lesenBinaer, ordnerWaehlen, schreiben, schreibenBinaer, sicherungLesen, sicherungLoeschen, sicherungSchreiben, type Ort,
 } from '../../core/project/speicher'
@@ -69,13 +70,23 @@ export class Projektsteuerung {
   }
 
   neu() {
-    this.wennFrei('Neues Projekt anlegen', () => {
-      this.verlauf.ersetze(leeresProjekt('Neues Projekt', profil.id))
+    this.beginne('Neues Projekt anlegen', leeresProjekt('Neues Projekt', profil.id))
+  }
+
+  /** Beispiel «Erste Schritte» (Planung 13a) */
+  beispiel(danach: () => void) {
+    this.beginne('Beispiel öffnen', beispielProjekt(), danach)
+  }
+
+  private beginne(was: string, p: ProjektT, danach?: () => void) {
+    this.wennFrei(was, () => {
+      this.verlauf.ersetze(p)
       this.ort = null
       this.nurLesen = false
       this.dateien.clear()
       this.modellInfo.clear()
       this.auswahl = null
+      danach?.()
     })
   }
 

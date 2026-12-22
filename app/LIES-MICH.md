@@ -36,4 +36,6 @@ Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusät
 - In 3D an den Pfeilen am Flansch ziehen: der Arm folgt.
 - Oberflächentests: `npm run test:e2e` (nutzt Microsoft Edge).
 
+Einstieg: «Erste Aufgabe» am linken Rand (über Strg+K wieder holbar), Taste `?` zeigt alle Tasten, «Mit Assistent» führt durchs Verbinden.
+
 Programme laufen im Schritt «Ausführen»: J1 fährt am Gerät, J2 bis J6 nur im 3D-Bild. Noch **nicht**: andere Achsen als J1.

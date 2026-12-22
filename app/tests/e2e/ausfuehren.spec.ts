@@ -7,6 +7,7 @@ const zahl = (s: string) => Number(s.replace('−', '-').replace(',', '.').repla
 test('Ausführen: Sperren, Start mit Rückfrage, Pause, Weiter, Nachmessen, Schrittwechsel, Not-Halt', async ({ page }) => {
   test.setTimeout(180_000)
   page.setDefaultTimeout(10_000)
+  await page.evaluate(() => localStorage.setItem('erste-aufgabe', 'da'))
   await gehe(page, '/?q=0,30,60,0,60,0')
   await page.waitForTimeout(2000)
   const panel = page.getByRole('region', { name: 'Programm ausführen' })
@@ -71,6 +72,7 @@ test('Ausführen: Sperren, Start mit Rückfrage, Pause, Weiter, Nachmessen, Schr
   await expect(page.getByTestId('lauf-ergebnis')).toContainText('Fertig, keine Schritte verloren', { timeout: 60_000 })
   expect(zahl((await page.getByTestId('lauf-ergebnis').innerText()).match(/höchstens ([\d,]+)°/)![1])).toBeLessThan(3)
   await page.screenshot({ path: bild('ausfuehren_fertig') })
+  await expect(page.getByRole('region', { name: 'Erste Aufgabe' }).getByRole('listitem').filter({ hasText: 'Ausführen, simuliert' })).toContainText('erledigt')
 
   // Schrittwechsel macht Pause, Abbrechen beendet
   await starten()
