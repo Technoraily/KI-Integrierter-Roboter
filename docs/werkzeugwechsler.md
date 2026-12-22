@@ -34,7 +34,7 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 | A2: gleich, Hand 60 mm | ca. 53° | 110° | 2,0 / 1,37 | klein | wie A |
 | B: NEMA 14 mit Planetengetriebe 5:1 in der Achse, Hand ca. 60 mm | 110° | 110° | noch zu rechnen | 1° und mehr laut Händler (Ziel 0,3°) | ca. 35 USD ohne Versand |
 
-**In Fusion geprüft (`cad/skripte/hand_j6_bauraum.py`, Platzhalter):** nach unten frei bis über 110°, nach oben frei bis 66° mit Verkleidung (70° ohne), dort trifft der Motor J6 den Motor J5. Der Wechsler-Master wird Teil des drehenden Kopfs, die Kupplungsfläche liegt 78 mm vor J5. Riegel-Servo, Kontakte und Wägezelle sind noch nicht eingebaut.
+**Verbessert nach der Alternativensuche (22.12.2026):** NEMA 14 mit nur 26 mm Länge (14 Ncm, z. B. 14HS10-0404S, ca. 9 USD) und Hand 75 mm. In Fusion geprüft (`cad/skripte/hand_j6_bauraum.py`): nach unten frei bis über 110°, nach oben frei bis **88°** mit Verkleidung (90° ohne), dort trifft der Motor J6 den Motor J5. Reserve bei 1 kg: J6 1,53, J5 1,51, J2 1,36, alles knapp; Drehmomentkurve des Motors vor dem Kauf ansehen. Volle 110° beidseits gibt es nur mit mehr Spiel (Planetengetriebe), mehr Teilen (Vorgelege) oder neuem Unterarm. Der Wechsler-Master wird Teil des drehenden Kopfs, die Kupplungsfläche liegt 83 mm vor J5. Riegel-Servo, Kontakte und Wägezelle sind noch nicht eingebaut.
 
 Bei A erreicht der Arm dieselben Greiferlagen, indem J4 und J6 um 180° drehen und J5 auf die freie Seite schwenkt. Nachteil: Auf manchen Bahnen muss er dafür umschwenken.
 
