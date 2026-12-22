@@ -86,10 +86,11 @@ def main():
         # 16.12.2026: kleine Änderungen (Nase 0,2 mm) bleiben unter der Volumentoleranz -> auch die Punkte vergleichen
         if gleich:
             # drehungsunabhängig (im Slicer gedrehte Teile): Abstände der Punkte zum Punkt-Schwerpunkt, sortiert
-            def _abst(V):
-                U = np.unique(np.round(V, 3), axis=0)
+            # 22.12.2026: alle Dreiecksecken statt gerundeter Einzelpunkte (Rundung ergab 2104 statt 2105 Punkte = Fehlalarm)
+            def _abst(V, T):
+                U = np.asarray(V)[np.asarray(T)].reshape(-1, 3)
                 return np.sort(np.linalg.norm(U - U.mean(0), axis=1))
-            d0, d1 = _abst(V0), _abst(V1)
+            d0, d1 = _abst(V0, T0), _abst(V1, T1)
             gleich = d0.shape == d1.shape and float(np.abs(d0 - d1).max()) <= 0.05
         if gleich:
             print(f"  {name:34s} aktuell ({len(T1)} Dreiecke, {v1 / 1000:.1f} cm³)")

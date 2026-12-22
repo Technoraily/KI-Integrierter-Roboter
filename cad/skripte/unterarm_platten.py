@@ -15,6 +15,7 @@ def _yq(s, a, b):
     return sorted((s * a, s * b))
 
 
+exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\schalen_magnete.py", encoding="utf-8").read())
 PLATTEN = {}
 for s, n in ((1, "Seitenplatte_R"), (-1, "Seitenplatte_L")):
     w0, w1 = W_TASCHE_UA[0] + 0.3, W_TASCHE_UA[1] - 0.3       # 0,15 bis 0,3 mm Luft zu den Flanken
@@ -44,6 +45,7 @@ for s, n in ((1, "Seitenplatte_R"), (-1, "Seitenplatte_L")):
     for x, z in loecher:
         tbm.booleanOperation(k, zyl_y(x, z, *_yq(s, 20.0, 40.0), 1.6), DIFF)
         tbm.booleanOperation(k, zyl_y(x, z, *_yq(s, Y_PL[1] - 3.5, 40.0), 3.1), DIFF)
+    magnettaschen(n, k)                            # Halt der Schalen (22.12.2026)
     PLATTEN[n] = (k, loecher, s)
 
 # ---- Prüfungen

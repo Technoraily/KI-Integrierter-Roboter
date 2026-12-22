@@ -34,7 +34,7 @@
     {
       "name": "J3",
       "achse": "y",
-      "min": -110,
+      "min": -105,
       "max": 135,
       "untersetzung": 72,
       "firmware": "Z"

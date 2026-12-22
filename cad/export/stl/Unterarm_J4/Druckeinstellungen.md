@@ -23,6 +23,8 @@ Drucker BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», texturiert
 | `Pendel_J4.stl` | 1 | PLA rot | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | flach | muss sich auf dem Zapfen des Bocks leicht drehen |
 | `Anschlagbock_J4.stl` | 1 | PLA schwarz | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | Deckplatte (Senkungen) unten, Zapfen oben | Zapfen entgraten |
 
+**Neu 22.12.2026, Magnettaschen für die Schalen** (Ø 6,2, 4 mm tief): `Seitenplatte_R` und `Seitenplatte_L` je 3, offen nach oben. Schon gedruckte Teile mit Bohrer Ø 6,2 nachbohren, 4 mm tief am vollen Durchmesser (die Spitze darf tiefer), Plätze in `cad/skripte/schalen_magnete.py`. Einkleben: `Schalen_Arm/Druckeinstellungen.md`.
+
 Schrauben: Stückliste `docs/stuecklisten/unterarm.md`, Abschnitt 3.
 
 **Montagefolge J4:** 1. Einsätze setzen, 6806 ins untere Gehäuse, Ritzel einstellen (Zahnmitte 15,7 mm über der Motorfläche), Motor mit 2 Schrauben lose anschrauben. 2. Unterer Exzenter, Stange, Doppelrad, GT2-Riemen auflegen. 3. Zapfen ins 6806, 6808 aufs Rad schieben, Rad mit dem 3M-Riemen auf den Zapfen stecken. 4. Oberes Gehäuse aufsetzen, 4 × M3 × 20. 5. Oberer Exzenter; beide Exzenter gleich weit drehen und so **zuerst den 3M-Riemen spannen** (je Scheibe passt genau eine Schraube), **danach den GT2-Riemen** am Motor. 6. Pendel, Bock, Schalter, zuletzt die Seitenplatten. Nach bestandener Probe Zapfen und Rad mit 2K-Epoxid verkleben.

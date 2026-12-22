@@ -21,6 +21,8 @@ Material (Entscheid Nutzer 10.12.): **Platte_R_Oberarm in PETG** (Motor J3 sitzt
 | `Distanzring_J2.stl` (1,8) | 1 | PLA weiss | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | mit Fett an den Innenring des rechten Lagers kleben |
 | `Distanzring_J3_1.8/2.0/2.2.stl` | je 1 | PLA weiss | 0,20 | 3 | – | 15 % Gyroid | keine | nein | flach | 0,1 | den mit Spiel ≈ 0 nehmen |
 
+**Neu 22.12.2026, Magnettaschen für die Schalen** (Ø 6,2, 4 mm tief): `Platte_R_Oberarm` 4, `Platte_L_Oberarm` 3, offen nach oben. Schon gedruckte Teile mit Bohrer Ø 6,2 nachbohren, 4 mm tief am vollen Durchmesser (die Spitze darf tiefer), Plätze in `cad/skripte/schalen_magnete.py`. Einkleben: `Schalen_Arm/Druckeinstellungen.md`.
+
 **Kopien aus der Säule** (STL und Einstellungen in `cad/export/stl/Saeule_J2/`, je 1 Stück mehr drucken): Lagerschieber_R und _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links und _rechts, Motorkeil (Satz).
 
 Filament ca. **PLA 460 g**, **PETG ca. 130 g** (Platte R 80, Z80 45, Motorkeile).

@@ -72,6 +72,8 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 | 4.2a | Ritzel GT2, 16 Zähne, Bohrung 5, 10 breit | 1 | offen |
 | 4.3 | Mikroschalter KW11 mit Rolle (KW11-3Z) | 2 (J4, J5) | offen |
 
+Die Schalen und alle Magnete dafür (auch die 12 in Seitenplatten, Gabeln und Lasche) stehen in `schalen-arm.md`.
+
 ## Was noch zu bestellen ist
 
 Teile für Fuss und J4 (alles ohne «J5») sind freigegeben. Am besten trotzdem erst zusammen mit J5 und der Hand bestellen.

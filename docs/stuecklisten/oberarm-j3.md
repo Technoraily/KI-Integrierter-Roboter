@@ -5,7 +5,7 @@ Stand 10.12.2026 (Gutachten R1 6/10 eingearbeitet, siehe `docs/reviews/2026-12-1
 **Nicht in dieser Liste:**
 - Säulenplatte L mit Loch Ø 32,5 und 3 Einsätzen für die Kern-Kassette J2, Endschalter J2 und Kabelbinder: in `saeule-j2.md`. J2-Achse ebenfalls dort.
 - Unterarm-Fuss mit den Armlagern J3 (2 × 608), Nockenbahn J3 und Kabeldose J3: kommt mit dem Unterarm.
-- Schale des Oberarms (mit Motor-Buckel) und ihre Magnete: folgt.
+- Schalen des Oberarms und alle Magnete dafür (auch die 7 in den Platten): in `schalen-arm.md`. Der Motor J3 bleibt offen.
 
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen (Bestand). Preise sind Schätzungen, keine geprüften Angebote.
 

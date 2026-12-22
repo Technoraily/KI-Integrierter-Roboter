@@ -300,6 +300,9 @@ _loch("Buchse_R", gr, lambda a, r: (BU5[0] + r * math.cos(a), 28.0, Z0 + BU5[1] 
 _loch("Lager_R", gr, lambda a, r: (r * math.cos(a), 28.0, Z0 + U5 + r * math.sin(a)), 16.1, 3.5)
 # Einsatz der Madenschraube: 2,3 mm bis zur Aussenfläche. Ausnahme zu 3,5 mm: Die Schraube wird nur leicht angezogen (Haltemoment ca. 0,1 Nm nötig)
 _loch("Made", la, lambda a, r: (BU5[0] + 9.8 * _dm[0] - r * math.cos(a) * _dm[1], 72.2 + r * math.sin(a), Z0 + BU5[1] + 9.8 * _dm[1] + r * math.cos(a) * _dm[0]), 2.0, 2.2)
+exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\schalen_magnete.py", encoding="utf-8").read())
+for n in ("Gabel_J5_R", "Gabel_J5_L", "Lasche_J5"):
+    magnettaschen(n, T5[n][0])                     # Halt der Schalen (22.12.2026)
 # ---------------- Ablegen und STL
 for i in range(OA.occurrences.count - 1, -1, -1):
     if OA.occurrences.item(i).component.name == "Unterarm_vorn_J5":

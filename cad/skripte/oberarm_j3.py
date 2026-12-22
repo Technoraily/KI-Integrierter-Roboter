@@ -82,7 +82,7 @@ B_BAND_AUS = 12.0                                 # Breite Austritt: Bündel aus
 # ca. 77 % davon (Band braucht Luft). An den Enden geht das Band in ein loses Bündel über (Tasche im Kern, Austritt).
 T_BAND = 3.6
 R_DOSE_J3, PARK_R_J3 = 40.0, 48.0                 # J3 braucht 245°: grössere Dose; Nut r 43..53, aussen die Nockenbahn
-J3_ANSCHLAG = (-111.0, 136.0)                     # Software -110..+135 (App 2° innen), erste Berührung -113 / +138
+J3_ANSCHLAG = (-106.0, 136.0)                     # Software -105..+135 (22.12.2026, vorher -110: Unterarm-Schale oben zu), frei bis -108 / +138
 W_STIFT_J3 = 248.0                                # Anschlagstift J3 hinten unter J3 (vorn der Endschalter, 270° Kabel)
 LOCH_MOTORKABEL = (-14.0, 272.0)                  # Durchgang Motorkabel J3 in der Platte L (Arm bei J2 = 0, x / z), unter dem Querjoch
 exec(open(os.path.join(_ORDNER, "kw11_kern_j2.py"), encoding="utf-8").read())   # Kern, Schlitz, Endschalter (gemeinsam mit saeule_j2.py)
@@ -455,6 +455,7 @@ def ring8(cx, cz, r_in, n=8):
 _um_w = kreis2(*J2, 42.0, 12, 0.0) + ring8(*ZW, R3G + 1.0 + 1.3 + 2.0 + 3.0) + ring8(*MO, R_BREMSE + 1.5 + 2.0)
 _m_hinten = dreh_versch(-J2_ANSCHLAG[0], J2, J2C)
 SAEULE_HINTEN = [punkt2(_m_hinten, p) for p in einziehen2(_um_w, -3.5)]
+exec(open(r"C:\Claude\KI-Integrierter Roboter\cad\skripte\schalen_magnete.py", encoding="utf-8").read())
 PLATTEN = {}
 for s, s_ in ((1, "R"), (-1, "L")):
     y0, y1 = sorted((s * YP, s * (YP + TP)))
@@ -514,6 +515,7 @@ for s, s_ in ((1, "R"), (-1, "L")):
                 p = (MOC[0] + 15.5 * (su * U_MO3[0] + sn * N_MO3[0]), MOC[1] + 15.5 * (su * U_MO3[1] + sn * N_MO3[1]))
                 tbm.booleanOperation(k, langloch_y(p, U_MO3, 1.7, y0 - 1, y1 + 1, 1.5, -0.5), DIFF)
                 tbm.booleanOperation(k, langloch_y(p, U_MO3, 3.9, y1 - 3.5, y1 + 1, 1.5, -0.5), DIFF)
+    magnettaschen("Platte_" + s_, k)               # Halt der Schalen (22.12.2026)
     PLATTEN[s_] = k
     ablegen(OA, "Platte_" + s_, k, "Anthrazit")
 

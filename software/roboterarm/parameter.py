@@ -15,7 +15,7 @@ L_HAND = 0.072  # Handgelenkmitte -> Flanschfläche; davor 16,4 mm Wechsler bis 
 GELENKBEREICH = (
     (-170.0, 170.0),  # J1
     (-50.0, 90.0),  # J2, Entscheid 06.12.2026 wegen Schulter V6 (vorher ±90)
-    (-110.0, 135.0),  # J3, Entscheid 09.12.2026 (Oberarm J3 gefaltet wie J2; hinten Anschlag an Motor/Riemen)
+    (-105.0, 135.0),  # J3, Entscheid Nutzer 22.12.2026 (vorher -110: Schale am Unterarm oben geschlossen)
     (-180.0, 180.0),  # J4
     (-85.0, 110.0),  # J5, plus = nach unten; oben Anschlag wegen Motor J6 (Entscheid Nutzer 22.12.2026)
     (-175.0, 175.0),  # J6 (Gutachten Hand J6, 22.12.2026)
@@ -89,9 +89,13 @@ MASSEN = (
     Masse("Werkzeugplatte", 6, (0, 0, 0.013), 0.036),
     Masse("Kamera mit Halter", 6, (0, 0, 0.010), 0.018),
     Masse("Greifer", 6, (0, 0, 0.040), 0.15),
-    Masse("Verkleidung + Kabel Oberarm", 2, (0, 0, 0.100), 0.18),
-    Masse("Verkleidung + Kabel Unterarm", 3, (0, 0, 0.114), 0.19),  # 10.12.2026: x 1,26
-    Masse("Verkleidung + Kabel Hand", 5, (0, 0, 0.040), 0.03),
+    # 22.12.2026: Schalen aus dem CAD-Volumen (schalen_arm.py, inkl. Magnete), Kabel geschätzt
+    Masse("Schalen Oberarm", 2, (0, 0, 0.158), 0.166),
+    Masse("Kabel Oberarm", 2, (0, 0, 0.100), 0.060),
+    Masse("Schalen Unterarm", 3, (0, 0, 0.135), 0.105),
+    Masse("Kabel Unterarm", 3, (0, 0, 0.120), 0.050),
+    Masse("Schalen Handgabel", 4, (0, 0, 0.232), 0.095),
+    Masse("Kabel Hand", 5, (0, 0, 0.030), 0.015),
 )
 
 # Schwerpunkt der Nutzlast im Flansch-Koordinatensystem (30 mm seitlich versetzt,

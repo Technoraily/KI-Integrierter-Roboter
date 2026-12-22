@@ -173,7 +173,7 @@ if "Pruef_Klickzone_J2" in PRUEF and _nk2:
 _nk3 = [k for n, k in UA_K if n == "Unterarm_Z72_Kabeldose_Platzhalter"]
 if "Pruef_Klickzone_J3" in PRUEF and _nk3:
     _l = []
-    for psi in [-111] + list(range(-110, -10, 10)) + list(range(-10, 16)) + list(range(20, 131, 10)) + [136]:
+    for psi in [-106] + list(range(-100, -10, 10)) + list(range(-10, 16)) + list(range(20, 131, 10)) + [136]:
         t = adsk.core.Matrix3D.create()
         t.setToRotation(math.radians(psi - W3_IST), adsk.core.Vector3D.create(0, 1, 0), p3)
         kc = tbm.copy(_nk3[0]); tbm.transform(kc, t)

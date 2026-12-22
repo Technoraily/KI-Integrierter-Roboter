@@ -21,6 +21,8 @@ Drucker BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», texturiert
 
 **Druckprüfung:** `Gabel_J5_R`, `Gabel_J5_L`, `Lasche_J5`, `Zapfen_J5`, `Schluessel_J5` OK. `Rad_J5_Z60` und `Doppelrad_J5` melden «Wand» (und beim Rad «Splitter»): Das sind die Zähne, gleich breit wie bei den Rädern der Säule. Schichtweise nachgeprüft: beim Rad beginnt kein Material frei in der Luft. `Nase_J4` und die zwei Buchsen melden «Splitter», weil sie sehr klein sind; auch dort beginnt nichts frei.
 
+**Neu 22.12.2026, Magnettaschen für die Schalen** (Ø 6,2, 4 mm tief): `Gabel_J5_R` 2, `Gabel_J5_L` 3, `Lasche_J5` 1. Sie liegen auf der Bettseite, die Decke ist eine 6-mm-Brücke: Rand entgraten und den Magneten vor dem Kleben probieren. Schon gedruckte Teile mit Bohrer Ø 6,2 nachbohren, 4 mm tief am vollen Durchmesser (die Spitze darf tiefer), Plätze in `cad/skripte/schalen_magnete.py`. Einkleben: `Schalen_Arm/Druckeinstellungen.md`.
+
 **Montagefolge J5:**
 1. Einsätze und Lager setzen. Nase in den Flansch stecken, M3 × 6 Senkkopf.
 2. Gabel R mit 5 Senkschrauben ans Rad J4 schrauben, Kabel durch das Loch ziehen.

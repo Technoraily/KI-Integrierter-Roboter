@@ -4,7 +4,7 @@ Zwei Teile wie der Oberarm-Fuss an J2 (gleiche Funktion fuss()), aber Dose r 40,
   Z72_J3_mit_Kabeldose  (Druck: Fläche y +14 auf dem Bett)
   Gelenkscheibe_J3_R    (Druck: Fläche y +14 auf dem Bett)
 Die Seitenplatten des Unterarms (8 mm, |y| 25..33) liegen bündig versenkt in einer Tasche im freien vorderen Sektor:
-Bogennut endet bei 30°/131°, Nockenbahn bei 59°/166°. Je Seite 4 x M3 in Einsätze Ø 4 x 6,5.
+Bogennut und Nockenbahn enden passend zum Anschlag J3 −106°/+136° (Winkel stehen im Skript). Je Seite 4 x M3 in Einsätze Ø 4 x 6,5.
 """
 W_TASCHE_UA = (60.5, 119.5)               # Rand der Seitenplatte neben den Schrauben >= 3,5 mm
 R_TASCHE_UA = 43.0
@@ -61,7 +61,7 @@ def _schnitt(a, b, wo):
 _aus = ("Riemen_5M_410_J3", "Endschalter_J3_Rolle")   # gewollt: Riemen auf Rad, Rolle auf Nocke
 _f2 = [(b.name, b) for b in OA.bRepBodies if not b.name.startswith("Pruef_") and b.name not in _aus]
 SCHWENK_UF = {}
-for w in (-113.0, -112.0, -111.0, -90.0, -60.0, -30.0, 0.0, 30.0, 60.0, 90.0, 120.0, 135.0, 136.0, 137.0, 138.0):
+for w in (-108.0, -107.0, -106.0, -90.0, -60.0, -30.0, 0.0, 30.0, 60.0, 90.0, 120.0, 135.0, 136.0, 137.0, 138.0):
     m = adsk.core.Matrix3D.create()
     m.setToRotation(math.radians(w), V(0, 1, 0), P(J3C[0], 0, J3C[1]))
     for n, k in (("Z72", uf_z72), ("ScheibeR", uf_r)):

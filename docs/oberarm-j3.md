@@ -24,8 +24,8 @@ Reihenfolge im Fusion-Python:
 | Frage | Entscheid | Folge |
 |---|---|---|
 | Breite am Ellbogen | **Variante A, 156 mm** (Schulter 158) | Platten y ±35…43 wie an der Säule. **Gleiche Teile wie J2**: Doppelrad, Welle Z, Lagerschieber, Z80 mit Bordscheibe, Ritzel 5M Z18, Z72, Riemen GT2 326, 3M 318, 5M 410 × 25. Untersetzung darum **72:1** (vorher 70:1). |
-| J3-Bereich | **−110° … +135°** (+ = Unterarm nach vorn, Richtung Tisch) | Software `GELENKBEREICH` und App `kira6.json` sind angepasst (App mit 2° Reserve). Bild: `j3_bereich_erklaerung.png`. |
-| Motor-Buckel | **Buckel hinten, dafür +135°** | Motor 60 mm hinter der Armachse, ca. 20 mm über die Gelenkscheiben hinaus. Die Schale formt den Buckel mit. |
+| J3-Bereich | **−105° … +135°** (Entscheid 22.12.2026, vorher −110°) (+ = Unterarm nach vorn, Richtung Tisch) | Software `GELENKBEREICH` und App `kira6.json` sind angepasst (App mit 2° Reserve). Bild: `j3_bereich_erklaerung.png`. |
+| Motor-Buckel | **Buckel hinten, dafür +135°** | Motor 60 mm hinter der Armachse, ca. 20 mm über die Gelenkscheiben hinaus. Die Schale lässt den Motor hinten frei (22.12.2026). |
 | Kabel über J3 | **Uhrfeder-Dose links am Ellbogen** | Links ist die Kabelseite, rechts laufen die Riemen. |
 | Kabel über J2 (10.12.) | **Uhrfeder auch an J2**, Kern fest an der Säulenplatte L | Schlitz und Einsätze in der Säulenplatte L |
 | Armlänge (10.12.) | **Unterarm 240** (Reichweite 500) | Oberarm unverändert; J2-Sicherheit 1,6 bei 1 kg |
@@ -77,7 +77,7 @@ Weitere Teile an den Platten:
   - Bogennut r **48** (43…53), aussen davon die Nockenbahn des Endschalters;
   - keine Polster (die legt der Unterarm selbst fest).
 - **Anschlag J3**: M5 × 16 mit Gummiring 5 × 2 in beiden Platten bei r 48 und **248°**, also hinten unter J3 (vorn sitzt der Endschalter, bei 270° läuft das Kabel).
-  - Die Anschläge liegen bei **−111° / +136°** (Software −110…+135).
+  - Die Anschläge liegen bei **−106° / +136°** (Software −105…+135).
 
 ### Endschalter J2 und J3 (09.12. abends, Entwurf)
 
@@ -89,7 +89,7 @@ Bild `oberarm_j3_endschalter_j3.png` und `oberarm_j3_endschalter_j2.png`.
 - Halter: eine **Wand** (3,6 dick) aussen auf der Platte, mit der Platte gedruckt; Schalter mit 2 × M2 × 12 und Mutter.
 - **J3**: Rolle bei 280° r 58 im Oberarm, neben dem Kabelbündel (ca. 4 mm Luft). Rund um das Fenster ist überall Plattenmaterial.
 - **J2**: Rolle bei 235° r 58 an der Säulenplatte L (Teil des Vorschlags unten). Die untere Lasche des Kabelkanals der Wange sass genau dort (x −36 / z 149). **10.12.: Lasche nach z 130 verschoben** (`saeule_j2.py`, Einsatz M3 in der Platte mit), 3 mm über dem Klipsdeckel des Kanals, 8,2 mm unter der Schalterwand, ringsum ≥ 5,9 mm Plattenmaterial. Schalter, Rolle und Wand berühren jetzt nichts mehr von der Säule; Abstand zur Aussenhaut der Wangenschale (Platzhalter) 7,4 mm.
-- Prüfung: beide Schalter sind **frei bis +2°** und **gedrückt ab +3°** über den ganzen Bereich (J2 −52…+92, J3 −111…+136).
+- Prüfung: beide Schalter sind **frei bis +2°** und **gedrückt ab +3°** über den ganzen Bereich (J2 −52…+92, J3 −106…+136).
 
 ## Kabel J2 und J3: Uhrfeder in der linken Gelenkscheibe
 
@@ -194,6 +194,6 @@ Umgesetzt 10.12.: `parameter.py` (L_UNTERARM 0,240, Massen Unterarm × 1,26 → 
 ## Offen (nächste Schritte)
 
 - **Testteil Uhrfeder drucken und testen** (gezeichnet 10.12., `testteil_uhrfeder.py`): Hub, Reibung, passen 37 Litzen durch die Tasche?
-- Schale mit Buckel (fliessend aus der Säule V6, Seite rechts bis y 78,2 wegen Z80 und Achse).
+- Schalen: am 22.12.2026 als Druckteile konstruiert (`schalen_arm.py`, `docs/stuecklisten/schalen-arm.md`), rechts bis y 82. Kein Buckel über dem Motor J3: Der Unterarm klappt bei J3 −105° bis dicht an ihn heran, der Motor bleibt sichtbar.
 - Bauanleitung als Artefakt steht (20.12., `docs/bauanleitung/quellen/oberarm_j3/`, noch nie nachgebaut). STL und Druckeinstellungen erledigt 10.12. (`cad/export/stl/Oberarm_J3/`), Gutachten abgeschlossen 8/10.
 - Bremse J3: Entscheid nach dem Rücklauftest (Platz Ø 40 × 30 hinter dem Motor).
