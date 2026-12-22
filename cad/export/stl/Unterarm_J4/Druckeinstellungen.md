@@ -2,7 +2,7 @@
 
 **Druckbar (Gutachten R2 8/10):** `Z72_J3_mit_Kabeldose` und `Gelenkscheibe_J3_R`. Restrisiko: Das echte Kabelband ist noch nicht getestet, nur Ersatzkabel.
 
-**NOCH NICHT DRUCKEN:** Seitenplatten und alle Teile J4. Gutachten R1 6,5/10, die Mängel sind eingearbeitet, R2 steht aus.
+**Druckbar seit 22.12.2026 (Gutachten R2 8/10):** Seitenplatten und alle Teile J4. Motorschrauben nach den ersten Betriebsstunden nachziehen.
 
 Skripte `cad/skripte/unterarm_fuss_j3.py` (nach `oberarm_j3.py`), `unterarm_j4_bauraum.py`, `unterarm_platten.py`, `unterarm_gehaeuse_j4.py`. Die STL liegen schon in **Drucklage** (Bettseite unten, auf z = 0): im Slicer nicht drehen.
 Geprüft am 22.12.2026: je 1 Körper, alle Löcher frei, `druckpruefung.py` OK, Schwenk in 15 Lagen von −113° bis +138° ohne Berührung mit dem Oberarm (ausser den Gummiringen hinter dem Anschlag, gewollt).

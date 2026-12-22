@@ -5,7 +5,7 @@ Antrieb 18,75:1 = GT2 16:80 (Riemen 180) + 3M 16:60 (Riemen 207), Raeder rechts 
 Hand mit GANZEM Werkzeugwechsler (docs/werkzeugwechsler.md): Flansch O 70 ab 45 mm, Wechsler bis 76,4 mm vor J5.
 V1 (Motor aussen bei x 46, u 240) verworfen: Hand traf den Motor bei 68 Grad.
 """
-M5, ZW5, U5 = (-4.0, 201.5), (25.21, 222.68), 255.0
+M5, ZW5, U5 = (0.0, 202.3), (27.99, 225.06), 255.0     # wie unterarm_vorn_j5.py (Motor mittig, 22.12.2026)
 Y5_GT, Y5_3M = (39.0, 49.0), (53.0, 68.0)              # 2,3 mm weiter aussen als V1: Flansch O 70 laeuft daran vorbei
 R_HAND, Y_HAND = 28.0, 22.0
 

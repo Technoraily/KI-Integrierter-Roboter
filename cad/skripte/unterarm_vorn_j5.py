@@ -3,19 +3,20 @@
 Dreht mit J4. x vorn, y rechts, u entlang des Unterarms, J5-Achse quer bei u 255. Antrieb 18,75:1 (GT2 16:80, 3M 16:60).
 Teile (Drucklage):
   Gabel_J5_R      Flansch zum Rad J4 (u 174..180), zwei Säulen neben dem Motor, Platte R |y| 25..33 (Aussenseite unten)
-  Gabel_J5_L      Platte L (Aussenseite unten), Lager 6806 mit Kabeldurchgang, Anschlagkanten für +-110°, Schalter KW11
+  Gabel_J5_L      Platte L (Aussenseite unten), Lager 6806 mit Kabeldurchgang, Anschlagkanten für +-111,5°, Schalter KW11
   Rad_J5_Z60      Zahnkranz 3M + Nabe r 13 mit Sechskant für den Handzapfen (Aussenseite unten)
   Doppelrad_J5    GT2 Z80 + 3M Z16, innen wie das Doppelrad der Säule (2 x 688, Gleitbuchse 0810)
-  Lasche_J5       hält Zwischenwelle und J5-Achse aussen zusammen (Lager 6804): der 3M-Riemen zieht mit ca. 180 N am Wellenende
+  Lasche_J5       hält Zwischenwelle und J5-Achse aussen zusammen (6804) und steht mit einem Fuss auf der Gabel R (2 x M3 x 10 Senkkopf)
   Zapfen_J5       trägt die Lasche, geklemmt mit M5 x 35 (Bund unten)
-  Buchse_J5 (2x)  exzentrisch 0,6 mm, Sechskant im Sitz: spannt den 3M-Riemen in 6 Stellungen (Nase Ø 10 läuft am Innenring)
-  Nase_J4         Anschlagnase für das Pendel, steckt im Flansch, M2-Schraube von vorn
-Kaufteile J5: 6804 (2), 6806 (1), 688 (2), SF1-0810, Stange Ø 8 x 49, NEMA 17 34 mm, Ritzel GT2 16, Riemen GT2 180/10 und 3M 207/15.
+  Buchse_J5_innen / _aussen  exzentrisch 0,6 mm mit D-Loch: die D-Welle dreht beide gemeinsam, 3M-Riemen stufenlos von aussen
+                  spannen (Schluessel_J5), Madenschraube M3 x 6 in der Lasche hält die Stellung. Innere Buchse auf die Welle kleben.
+  Nase_J4         Anschlagnase für das Pendel, steckt im Flansch, M3 x 6 Senkkopf von vorn
+Kaufteile J5: 6804 (2), 6806 (1), 688 (2), SF1-0810, D-Welle Ø 8 x 54, Anlaufscheibe 8 x 14 x 0,5, Passscheibe 20 x 28 x 0,3, NEMA 17 34 mm, Ritzel GT2 16, Riemen GT2 180/10 und 3M 207/15.
 Achsial: Die Hand sitzt zwischen den Lagern R und L; deren Aussenringe liegen aussen an einem Bund 1,6 mm (y +-31,4), also beidseitig gehalten.
 """
-M5, ZW5, U5 = (-4.0, 202.3), (25.57, 222.97), 255.0
+M5, ZW5, U5 = (0.0, 202.3), (27.99, 225.06), 255.0        # Motor mittig: gerade von links einschiebbar
 Y5_GT, Y5_3M = (38.0, 48.0), (50.5, 65.5)
-YL5 = (66.5, 74.5)                                     # Lasche
+YL5 = (66.5, 76.5)                                     # Lasche
 e53 = einheit((0.0, U5), ZW5)                          # J5 -> Zwischenwelle
 eM = einheit(ZW5, M5)
 E_BU, R_BU = 0.6, 6.0
@@ -45,10 +46,6 @@ def lang_q(c, d, hub, r, y0, y1):
     return k
 
 
-def sechskant(c, sw, y0, y1, w0):
-    return py([(c[0] + sw / math.sqrt(3) * math.cos(w0 + i * math.pi / 3), c[1] + sw / math.sqrt(3) * math.sin(w0 + i * math.pi / 3)) for i in range(6)], y0, y1)
-
-
 def rad_q(c, y0, y1, zz, teil, pld, tiefe, rg):
     ra = zz * teil / math.pi / 2 - pld
     k, rc = zq(*c, y0, y1, ra), ra - tiefe + rg
@@ -58,37 +55,68 @@ def rad_q(c, y0, y1, zz, teil, pld, tiefe, rg):
     return k, ra
 
 
-W_BU = math.atan2(e53[1], e53[0])                      # Sechskant liegt mit einer Ecke auf der Spannrichtung
-SK_L, SK_X = 15.0, 16.0                                # Schlüsselweiten: Buchse, Handzapfen
+nBU = (-e53[1], e53[0])                                # Mittelstellung des Exzenters: quer zur Spannrichtung
+BU5 = (ZW5[0] - E_BU * nBU[0], ZW5[1] - E_BU * nBU[1])  # Mitte der Buchsenlöcher
+SK_X, SK_W = 16.0, 3.0                                 # Handzapfen: Schlüsselweite am Lager, Kegel 3° je Seite (spielfrei)
+A_END = 111.5                                          # Anschlag; nutzbar +-110°, Schalter klickt ca. 1,5° vorher
+
+
+def sechskegel(sw, y0, y1):                            # Sechskant um J5, wird von y0 nach y1 schmaler
+    k = zq(0, U5, y0, y1, sw * 0.7)
+    t = math.tan(math.radians(SK_W))
+    for i in range(6):
+        w = math.radians(30 + 60 * i)
+        n = V(math.cos(w) * math.cos(math.atan(t)), math.sin(math.atan(t)), math.sin(w) * math.cos(math.atan(t)))
+        c = P(math.cos(w) * sw / 2 + n.x * 20, y0 + n.y * 20, Z0 + U5 + math.sin(w) * sw / 2 + n.z * 20)
+        q = V(-math.sin(w), 0, math.cos(w))
+        WEG(k, tbm.createBox(adsk.core.OrientedBoundingBox3D.create(c, n, q, 40 * MM, 80 * MM, 120 * MM)))
+    return k
+
+
+def d_loch(c, y0, y1, r):                              # D-Welle 8 mit 0,5 Abflachung, Fläche zeigt zu J5 (unbelastete Seite)
+    k = zq(*c, y0, y1, r)
+    f, m = r - 0.5, (c[0] - e53[0] * (r + 4.5), c[1] - e53[1] * (r + 4.5))
+    WEG(k, py([(m[0] + a * 5 * e53[0] + b * 9 * nBU[0], m[1] + a * 5 * e53[1] + b * 9 * nBU[1]) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], y0 - 1, y1 + 1))
+    return k
+
+
 # ---------------- Gabel R mit Flansch
 gr = zyl_u(0, 0, 174.0, 177.0, 24.8)
 WEG(gr, pyz([(19.6, 173.9), (25.0, 177.02), (26.0, 177.02), (26.0, 173.9)], -26.0, 26.0))   # unten 60° statt freier Kante
 VER(gr, zyl_u(0, 0, 176.9, 180.0, 24.8), qu(-34.0, 34.0, -25.0, 33.0, 177.0, 180.0))      # ausserhalb r 25 nichts unter u 177 (Gutachten J4 R1 Nr. 9)
-VER(gr, qu(18.6, 34.0, -25.0, 33.0, 179.0, 196.6), qu(-34.0, -26.6, -25.0, 33.0, 179.0, 196.6))
-VER(gr, pu([(-27.0, -9.5), (-27.0, -25.0), (-15.0, -25.0)], 179.0, 196.6))                            # Konsole 52° für die Einsätze links
-VER(gr, huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 217.0)] + [(-34.0, 200.0), (-30.0, 226.0)] + kr(ZW5, 8.6, 24) + kr((0.0, U5), 20.0, 32), 25.0, 33.0))
-VER(gr, py([(26.0, ZW5[1] + 13.0), (36.0, ZW5[1] + 5.0), (36.0, ZW5[1] - 6.0), (26.0, ZW5[1] - 16.0)], 30.9, 33.0))                    # Fleisch um den Sechskant, nur aussen (innen schwenkt der Flansch vorbei)
-WEG(gr, pu([(4.0, 6.0), (-4.0, 8.0), (-8.0, 4.0), (-10.0, -5.0), (-10.0, -12.0), (-3.0, -19.0), (4.0, -12.0)], 173.0, 181.0), zyl_u(0, 0, 173.0, 175.5, 8.0))
+VER(gr, qu(22.4, 34.0, -25.0, 33.0, 179.0, 196.6), qu(-34.0, -22.4, -25.0, 33.0, 179.0, 196.6))
+VER(gr, huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 200.0), (31.0, 207.0), (-34.0, 200.0), (-30.0, 226.0)] + kr(BU5, 9.7, 48) + kr((0.0, U5), 20.0, 32), 25.0, 33.0))
+for g in range(100, 113):                               # Freigang innen für den schwenkenden Werkzeugflansch (Ø 70 ab 45 mm vor J5)
+    _m = adsk.core.Matrix3D.create()
+    _m.setToRotation(math.radians(g), V(0, 1, 0), P(0, 0, Z0 + U5))
+    _f = zyl_u(0, 0, U5 + 44.7, U5 + 60.0, 35.3)
+    tbm.transform(_f, _m)
+    WEG(gr, _f)
+WEG(gr, pu([(3.6, 6.0), (-4.0, 8.0), (-7.5, 4.0), (-8.3, -5.0), (-9.2, -10.0), (-9.2, -14.3), (-3.2, -20.3), (3.6, -13.5)], 173.0, 181.0), zyl_u(0, 0, 173.0, 175.5, 8.0))
 FL_S = [RAD_S[i] for i in (0, 1, 2, 3, 5)]             # 10, 70, 130, 190, 310°
 for p in FL_S:
     WEG(gr, zyl_u(*p, 173.0, 181.0, 1.7), tbm.createCylinderOrCone(P(*p, Z0 + 178.2), 1.7 * MM, P(*p, Z0 + 180.1), 3.3 * MM))
 _nk = lambda r0, r1, b, u0, u1: pu([_nq(r0, -b), _nq(r1, -b), _nq(r1, b), _nq(r0, b)], u0, u1)
-WEG(gr, _nk(17.6, 26.0, 4.1, 173.0, 177.1), zyl_u(*_nq(21.0, 0), 176.0, 181.0, 1.2), zyl_u(*_nq(21.0, 0), 178.3, 181.0, 2.1))
+WEG(gr, _nk(17.6, 26.0, 4.1, 173.0, 178.1), zyl_u(*_nq(21.0, 0), 176.0, 181.0, 1.7),
+    tbm.createCylinderOrCone(P(*_nq(21.0, 0), Z0 + 178.2), 1.7 * MM, P(*_nq(21.0, 0), Z0 + 180.1), 3.3 * MM))
 WEG(gr, lang_q(M5, eM, 1.5, 11.3, 24.0, 34.0))
 MS5 = [(M5[0] + a * 15.5, M5[1] + b * 15.5) for a in (-1, 1) for b in (-1, 1)]
-MS5 = [p for p in MS5 if math.dist(p, ZW5) > 14.0]     # die Schraube neben der Zwischenwelle entfällt (Buchse im Weg)
+MS5 = [p for p in MS5 if math.dist(p, ZW5) > 30.0]     # die Schraube hinter dem Doppelrad entfällt: sie wäre zum Spannen nicht erreichbar
 for p in MS5:
     WEG(gr, lang_q(p, eM, 1.5, 1.7, 24.0, 34.0), lang_q(p, eM, 1.5, 3.2, 29.5, 34.0))
-WEG(gr, zq(*ZW5, 24.0, 34.0, R_BU + 0.05), sechskant(ZW5, SK_L + 0.2, 31.5, 34.0, W_BU))
+WEG(gr, zq(*BU5, 24.0, 34.0, R_BU + 0.05))
+LF5 = [(28.4, 183.4), (28.4, 191.4)]                   # Fuss der Lasche
+for x, u in LF5:
+    WEG(gr, zq(x, u, 26.5, 34.0, 2.0))
 WEG(gr, zq(0, U5, 24.0, Y_LG, 16.1), zq(0, U5, 24.0, 34.0, 14.0))
-SL5 = [(28.0, 182.5), (28.0, 191.0), (-27.5, 182.5), (-27.5, 191.0)]
+SL5 = [(28.2, 182.5), (28.2, 191.0), (-28.2, 182.5), (-28.2, 191.0)]
 for x, u in SL5:
     WEG(gr, zq(x, u, -26.0, -18.5, 2.0))
-# ---------------- Gabel L: Lager 6806, Anschlagkanten bei +-110°
+# ---------------- Gabel L: Lager 6806, Anschlagkanten bei +-111,5°
 R_STIFT, D_STIFT = 29.0, 5.0                           # Stift an der Hand (M5-Schraube), schlägt an die Kante
-_w = math.radians(110.0)
+_w = math.radians(A_END)
 _kante = lambda s, r: (s * (r * math.sin(_w) - D_STIFT / 2 * -math.cos(_w)), U5 + r * math.cos(_w) - D_STIFT / 2 * math.sin(_w))
-gl = huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 228.0), (-34.0, 228.0), _kante(1, 33.0), _kante(-1, 33.0), _kante(1, 26.0), _kante(-1, 26.0)], -33.0, -25.0)
+gl = huelle_y([(-34.0, 177.0), (34.0, 177.0), (34.0, 202.0), (-34.0, 202.0), (30.8, 208.0), (-30.8, 208.0), (30.8, 228.0), (-30.8, 228.0), _kante(1, 32.0), _kante(-1, 32.0), _kante(1, 26.0), _kante(-1, 26.0)], -33.0, -25.0)
 VER(gl, zq(0, U5, -33.0, -25.0, 24.8))
 WEG(gl, zq(0, U5, -Y_LG, -24.0, 21.1), zq(0, U5, -34.0, -24.0, 18.5))
 for x, u in SL5:
@@ -101,11 +129,12 @@ SW5 = dict(x=(X_ROL5 + 0.6 - 19.9, X_ROL5 + 0.6), u=(U_KANTE5 - 9.5, U_KANTE5), 
 SW5_L = [(SW5["x"][1] - d, U_KANTE5 - 3.1) for d in (5.1, 14.6)]
 for x, u in SW5_L:
     WEG(gl, zq(x, u, -34.0, -26.6, 0.85))
+WEG(gl, qu(18.0, 21.0, -34.0, -24.0, 196.0, 197.6), qu(18.0, 21.0, -34.0, -24.0, 202.0, 203.6))      # Kabelbinder Schalterkabel
 # ---------------- Räder, Lasche, Kleinteile
 r60, _r60 = rad_q((0.0, U5), *Y5_3M, 60, 3.0, 0.381, 1.17, 0.95)
 # kein Bord: innen führt der Bord am Doppelrad, aussen die Lasche
 VER(r60, zq(0, U5, 33.2, Y5_3M[0], 13.0), zq(0, U5, Y_LG, 33.3, 12.0))
-WEG(r60, sechskant((0.0, U5), SK_X + 0.2, 31.0, 45.5, 0.0), zq(0, U5, 45.0, 54.0, 2.7), zq(0, U5, 55.5, 67.0, 7.05))
+WEG(r60, sechskegel(SK_X, Y_LG - 0.4, 45.8), zq(0, U5, 45.0, 54.0, 2.7), zq(0, U5, 55.5, 67.0, 7.05))
 WEG(r60, tbm.createCylinderOrCone(P(0, 53.9, Z0 + U5), 2.7 * MM, P(0, 55.51, Z0 + U5), 7.05 * MM))
 # V-Rille 45° in der Bettseite: der Aussenring des Laschenlagers (r 13,5..16) läuft frei, ohne Decke im Druck
 _rn = tbm.createCylinderOrCone(P(0, 65.6, Z0 + U5), 17.6 * MM, P(0, 62.9, Z0 + U5), 14.9 * MM)
@@ -118,32 +147,38 @@ VER(d80, zq(*ZW5, Y0D, Y5_GT[0] + 0.01, _r80 + 1.5), z16, zq(*ZW5, Y5_GT[1] - 0.
 WEG(d80, zq(*ZW5, Y0D - 1, Y0D + 10.0, 8.1), zq(*ZW5, Y0D + 9.99, Y0D + 10.5, 6.6),
     tbm.createCylinderOrCone(P(ZW5[0], Y0D + 10.49, Z0 + ZW5[1]), 6.6 * MM, P(ZW5[0], Y0D + 12.9, Z0 + ZW5[1]), 4.2 * MM),
     zq(*ZW5, Y0D, 67.0, 4.2), zq(*ZW5, Y5_3M[1] - 10.0, 67.0, 5.05))
-la = huelle_y(kr((0.0, U5), 20.0, 32) + kr(ZW5, 10.5, 24), *YL5)
-WEG(la, zq(0, U5, 65.0, 72.5, 16.1), zq(0, U5, 65.0, 76.0, 14.0), zq(*ZW5, 65.0, 76.0, R_BU + 0.05), sechskant(ZW5, SK_L + 0.2, 73.0, 76.0, W_BU))
+R_LR = 12.6
+la = huelle_y(kr((0.0, U5), 20.0, 32) + kr(BU5, R_LR, 32), *YL5)
+VER(la, huelle_y(kr(BU5, R_LR, 32) + [(22.8, 178.5), (34.0, 178.5), (34.0, 196.2), (22.8, 196.2)], *YL5))
+VER(la, qu(22.8, 34.0, 33.0, YL5[0] + 1.0, 178.5, 196.2))
+WEG(la, zq(0, U5, 65.0, 72.5, 16.1), zq(0, U5, 65.0, 78.0, 14.0), zq(*BU5, 65.0, 78.0, R_BU + 0.05), zq(*BU5, 65.0, 68.0, 8.3))
+for x, u in LF5:
+    WEG(la, zq(x, u, 32.0, 78.0, 1.7), zq(x, u, 38.0, 78.0, 3.1), tbm.createCylinderOrCone(P(x, 36.6, Z0 + u), 1.7 * MM, P(x, 38.01, Z0 + u), 3.1 * MM))
+W_MS = math.radians(-20.0)                             # Madenschraube von aussen, frei zugänglich
+_dm = (math.cos(W_MS), math.sin(W_MS))
+WEG(la, tbm.createCylinderOrCone(P(BU5[0] + 5.0 * _dm[0], 72.2, Z0 + BU5[1] + 5.0 * _dm[1]), 2.0 * MM, P(BU5[0] + 14.0 * _dm[0], 72.2, Z0 + BU5[1] + 14.0 * _dm[1]), 2.0 * MM))
 za = zq(0, U5, 65.6, 72.6, 9.98)
 VER(za, zq(0, U5, 72.5, 76.0, 12.0), zq(0, U5, 56.0, 65.7, 7.0))
 WEG(za, zq(0, U5, 55.0, 77.0, 2.7), zq(0, U5, 72.0, 77.0, 4.8))
 
 
-def buchse(y1):                                        # y1 = Aussenfläche; Bohrung um E_BU von J5 weg versetzt
-    c = (ZW5[0] + E_BU * e53[0], ZW5[1] + E_BU * e53[1])
-    k = zq(*ZW5, y1 - 7.8, y1 - 1.4, R_BU)
-    sk = sechskant(ZW5, SK_L, y1 - 1.5, y1 + 1.3, W_BU)
-    tbm.booleanOperation(sk, zq(*ZW5, y1 - 2.0, y1 + 1.4, 8.0), INTER)      # Ecken gerundet
-    VER(k, sk,
-        tbm.createCylinderOrCone(P(c[0], y1 + 1.2, Z0 + c[1]), 6.9 * MM, P(c[0], y1 + 3.2, Z0 + c[1]), 5.0 * MM))   # 45° zur Nase, Nase liegt auf dem Bett
-    WEG(k, zq(*c, y1 - 9.0, y1 + 4.0, 4.05))
-    return k
-
-
-bu1, bu2 = buchse(33.0), buchse(YL5[1])
-na = _nk(17.7, 24.6, 4.0, 174.0, 177.0)
+bu1 = zq(*BU5, 25.2, 33.1, R_BU)                         # innen: Bund liegt aussen auf der Gabel, Nase Ø 10 am Innenring des 688
+VER(bu1, tbm.createCylinderOrCone(P(BU5[0], 33.0, Z0 + BU5[1]), 8.0 * MM, P(BU5[0], 34.2, Z0 + BU5[1]), 8.0 * MM),
+    tbm.createCylinderOrCone(P(ZW5[0], 34.1, Z0 + ZW5[1]), 7.0 * MM, P(ZW5[0], 36.1, Z0 + ZW5[1]), 5.0 * MM))
+WEG(bu1, d_loch(ZW5, 24.0, 37.0, 4.05))
+bu2 = zq(*BU5, 66.2, 67.9, 8.0)                          # aussen: Bund in der Lasche, davor die Anlaufscheibe
+VER(bu2, zq(*BU5, 67.8, 76.3, R_BU))
+WEG(bu2, d_loch(ZW5, 65.0, 78.0, 4.05))
+sl = zq(*ZW5, 77.0, 89.0, 8.0)                           # Schlüssel zum Spannen
+VER(sl, qu(ZW5[0] - 20.0, ZW5[0] + 20.0, 81.0, 89.0, ZW5[1] - 4.0, ZW5[1] + 4.0))
+WEG(sl, d_loch(ZW5, 76.0, 81.0, 4.15))
+na = _nk(17.7, 24.6, 4.0, 174.0, 178.0)
 VER(na, nase)
 VER(na, _nk(20.5, 24.6, 3.8, 173.1, 174.5))            # breiter Fuss über dem Pendel (Gutachten J4 R1 Nr. 1)
 WEG(na, _nk(24.6, 27.0, 6.0, 168.0, 178.0))            # aussen eben: Druckfläche
-WEG(na, zyl_u(*_nq(21.0, 0), 172.0, 178.0, 0.85))     # M2 x 6 von vorn, der Stahl steckt im Nasenfuss
+WEG(na, zyl_u(*_nq(21.0, 0), 173.9, 179.0, 1.25))     # M3 x 6 Senkkopf von vorn, schneidet sich ins PLA, endet über dem Nasenfuss
 T5 = {"Gabel_J5_R": (gr, -90), "Gabel_J5_L": (gl, 90), "Rad_J5_Z60": (r60, -90), "Doppelrad_J5": (d80, 90), "Lasche_J5": (la, -90),
-      "Zapfen_J5": (za, -90), "Buchse_J5": (bu1, -90), "Buchse_J5_aussen_Kontrolle": (bu2, -90), "Nase_J4": (na, 0)}
+      "Zapfen_J5": (za, -90), "Buchse_J5_innen": (bu1, -90), "Buchse_J5_aussen": (bu2, 90), "Schluessel_J5": (sl, -90), "Nase_J4": (na, 0)}
 # Nase liegend drucken (Aussenfläche r 24,6 unten): die Biegung läuft dann in den Schichten
 _nm = adsk.core.Matrix3D.create()
 _nm.setToRotation(math.radians(90), V(-math.sin(_nw), math.cos(_nw), 0), P(0, 0, 0))
@@ -165,13 +200,15 @@ def riemen5(a, ra, b, rb, y0, y1, t):
 
 K5 = {"Motor_J5": qu(M5[0] - 21.15, M5[0] + 21.15, -9.0, 25.0, M5[1] - 21.15, M5[1] + 21.15), "Motorbund_J5": zq(*M5, 25.0, 27.0, 11.0),
       "Ritzel_J5": zq(*M5, 34.0, 50.0, 5.9), "Lager_6804_R": ring_q((0, U5), Y_LG - 7.0, Y_LG, 16.0, 10.0), "Lager_6804_Lasche": ring_q((0, U5), 65.5, 72.5, 16.0, 10.0),
-      "Lager_6806_L": ring_q((0, U5), -Y_LG, 7.0 - Y_LG, 21.0, 15.0), "Stange_J5": zq(*ZW5, 25.3, 74.3, 4.0),
+      "Lager_6806_L": ring_q((0, U5), -Y_LG, 7.0 - Y_LG, 21.0, 15.0), "Stange_J5": d_loch(ZW5, 26.0, 80.0, 4.0), "Anlaufscheibe_J5": ring_q(ZW5, 65.6, 66.1, 7.0, 4.1),
       "Riemen_J5_GT2": riemen5(M5, 4.84, ZW5, 25.21, *Y5_GT, 1.4), "Riemen_J5_3M": riemen5(ZW5, 7.26, (0.0, U5), 28.27, *Y5_3M, 2.2),
       "Schalter_KW11_J5": qu(*SW5["x"], *SW5["y"], *SW5["u"]), "Rolle_J5": zq(X_ROL5, U_KANTE5 + 10.0 - 2.35, -38.4, -34.0, 2.35)}
 # Hand als Kontrollkörper (Zapfen R mit Sechskant, Zapfen L hohl für die Kabel, Anschlagstift M5), dreht mit J5
 hz_r = zq(0, U5, 24.2, Y_LG, 9.98)
 WEG(hz_r, zq(0, U5, 20.0, 60.0, 2.7))
-VER(hz_r, sechskant((0.0, U5), SK_X, Y_LG - 0.1, 45.0, 0.0))
+WEG(hz_r, zq(0, U5, Y_LG - 0.3, 33.0, 12.0))         # 0,3 Luft: der Kegel zieht fest, nicht der Bund
+VER(hz_r, sechskegel(SK_X - 0.04, Y_LG - 0.4, 45.0))
+WEG(hz_r, zq(0, U5, 20.0, 60.0, 2.7))
 hz_l = zq(0, U5, -34.0, -24.2, 14.98)
 WEG(hz_l, zq(0, U5, -40.0, -20.0, 9.0))
 H5 = {"Handzapfen_R": hz_r, "Handzapfen_L": hz_l, "Anschlagstift": zq(0, U5 + R_STIFT, -39.0, -24.6, D_STIFT / 2),
@@ -179,8 +216,8 @@ H5 = {"Handzapfen_R": hz_r, "Handzapfen_L": hz_l, "Anschlagstift": zq(0, U5 + R_
 
 # ---------------- Prüfungen
 SCHNITT_FEHLER.clear()
-_paar5 = lambda a, b: any("Riemen" in x for x in (a, b)) and any(x.startswith(("Rad_", "Doppelrad", "Ritzel")) for x in (a, b)) or {a, b} in (
-    {"Schalter_KW11_J5", "Rolle_J5"}, {"Buchse_J5", "Stange_J5"}, {"Buchse_J5_aussen_Kontrolle", "Stange_J5"}, {"Doppelrad_J5", "Stange_J5"})
+_paar5 = lambda a, b: any("Riemen" in x for x in (a, b)) and any(x.startswith(("Rad_", "Doppelrad", "Ritzel")) for x in (a, b)) or {a, b} == {
+    "Schalter_KW11_J5", "Rolle_J5"} or {a, b} == {"Doppelrad_J5", "Stange_J5"} or "Schluessel_J5" in (a, b)
 alle5 = [(n, k) for n, (k, _r) in T5.items()] + list(K5.items())
 INNEN_V = {}
 for i, (a, ka) in enumerate(alle5):
@@ -194,24 +231,44 @@ NULL_V = {n + " / " + f: round(v, 1) for n, k in H5.items() for f, g in alle5 if
 SCHWENK_V = {}
 for n, k in {**{n: H5[n] for n in ("Anschlagstift", "Handkoerper", "Flansch_Wechsler")}, **KAMERA5}.items():
     for vz in (1, -1):
-        for w in (*range(0, 100, 10), 100, 104, 106, 108, 109, 109.6, 110.4, 111, 112, 114, 116):
+        for w in (*range(0, 100, 10), 100, 104, 106, 108, 110, 110.5, 111, 111.3, 111.8, 112.5, 114, 116):
             m = adsk.core.Matrix3D.create()
             m.setToRotation(math.radians(vz * w), V(0, 1, 0), P(0, 0, Z0 + U5))
             q = tbm.copy(k)
             tbm.transform(q, m)
             for f, g in alle5:
-                if q.boundingBox.intersects(g.boundingBox) and _schnitt(q, g, (n, f)) > 0.3:
+                if f != "Schluessel_J5" and q.boundingBox.intersects(g.boundingBox) and _schnitt(q, g, (n, f)) > 0.3:
                     SCHWENK_V.setdefault((n, f, vz), w)
 # J4-Drehung gegen das feste Gehäuse samt Bock, Schalter, Exzenter
 DREH_V = {}
 _fest4 = [(n, G4[n][0]) for n in ("Gehaeuse_J4_oben", "Gehaeuse_J4_unten", "Exzenter_J4_oben_Kontrolle", "Anschlagbock_J4")] + [
     (n, KAUF[n]) for n in ("Endschalter_KW11", "Kopf_M2_0", "Kopf_M2_1", "Rolle_KW11", "Lager_6808_B")] + [("Exzenterkoepfe", _festB["exz_kopf"])]
-for n in ("Gabel_J5_R", "Gabel_J5_L", "Nase_J4", "Doppelrad_J5"):
+for n in ("Gabel_J5_R", "Gabel_J5_L", "Nase_J4", "Doppelrad_J5", "Lasche_J5"):
     for w in range(0, 360, 10):
         q = dreh_u(T5[n][0], w)
         for f, g in _fest4:
             if q.boundingBox.intersects(g.boundingBox) and _schnitt(q, g, (n, f)) > 0.3:
                 DREH_V.setdefault(n + " / " + f, []).append(w)
+# Montage: Motor gerade von links (y-) einschieben, solange Gabel L fehlt; Werkzeugzugang zu jeder Schraube im fertigen Zustand
+EINBAU_V, ZUGANG_V = {}, {}
+_mo = zq(*M5, 26.9, 49.0, 2.5)
+VER(_mo, tbm.copy(K5["Motorbund_J5"]), tbm.copy(K5["Motor_J5"]))
+for dy in range(0, 80, 2):
+    m = adsk.core.Matrix3D.create()
+    m.translation = V(0, -dy * MM, 0)
+    q = tbm.copy(_mo)
+    tbm.transform(q, m)
+    if _schnitt(q, gr, "Einbau") > 0.3:
+        EINBAU_V[dy] = round(_schnitt(q, gr, "Einbau"), 1)
+_wz = {"Motor%d" % i: zq(*p, 29.6, 110.0, 2.9) for i, p in enumerate(MS5)}
+_wz.update({"Lasche%d" % i: zq(*p, 38.1, 110.0, 2.9) for i, p in enumerate(LF5)})
+_wz.update({"GabelL%d" % i: zq(*p, -110.0, -29.6, 2.9) for i, p in enumerate(SL5)})
+_wz["M5"] = zq(0, U5, 72.1, 110.0, 4.4)
+_wz["Made"] = tbm.createCylinderOrCone(P(BU5[0] + 7.0 * _dm[0], 72.2, Z0 + BU5[1] + 7.0 * _dm[1]), 1.4 * MM, P(BU5[0] + 70.0 * _dm[0], 72.2, Z0 + BU5[1] + 70.0 * _dm[1]), 1.4 * MM)
+for n, k in _wz.items():
+    for f, g in alle5:
+        if f != "Schluessel_J5" and k.boundingBox.intersects(g.boundingBox) and _schnitt(k, g, (n, f)) > 0.3:
+            ZUGANG_V.setdefault(n, []).append(f)
 # Verbindung zum Rad J4 und Nase gegen Pendel
 RAD_V = {n: round(_schnitt(T5[n][0], rad, n), 1) for n in ("Gabel_J5_R", "Nase_J4")}
 LOCH_V = {}
@@ -228,14 +285,14 @@ def _loch(name, k, pt, r0, soll, quer=None):                      # pt(a, r) -> 
 
 for i, (x, u) in enumerate(SL5):
     _loch("Einsatz_L%d" % i, gr, lambda a, r, x=x, u=u: (x + r * math.cos(a), -22.0, Z0 + u + r * math.sin(a)), 2.0, 3.5)
-    _loch("Platte_L%d" % i, gl, lambda a, r, x=x, u=u: (x + r * math.cos(a), -31.0, Z0 + u + r * math.sin(a)), 3.2, 2.0)
+    _loch("Platte_L%d" % i, gl, lambda a, r, x=x, u=u: (x + r * math.cos(a), -27.0, Z0 + u + r * math.sin(a)), 1.7, 3.5)
 for i, p in enumerate(FL_S):
-    _loch("Flansch%d" % i, gr, lambda a, r, p=p: (p[0] + r * math.cos(a), p[1] + r * math.sin(a), Z0 + 176.5), 1.7, 1.5)
+    _loch("Flansch%d" % i, gr, lambda a, r, p=p: (p[0] + r * math.cos(a), p[1] + r * math.sin(a), Z0 + 176.5), 1.7, 3.5)
 for i, p in enumerate(MS5):
-    _loch("Motor%d" % i, gr, lambda a, r, p=p: (p[0] + r * math.cos(a), 27.5, Z0 + p[1] + r * math.sin(a)), 1.7, 1.5, math.atan2(eM[1], eM[0]) + math.pi / 2)
+    _loch("Motor%d" % i, gr, lambda a, r, p=p: (p[0] + r * math.cos(a), 27.5, Z0 + p[1] + r * math.sin(a)), 1.7, 3.5, math.atan2(eM[1], eM[0]) + math.pi / 2)
 for i, p in enumerate(SW5_L):
-    _loch("KW11_%d" % i, gl, lambda a, r, p=p: (p[0] + r * math.cos(a), -30.0, Z0 + p[1] + r * math.sin(a)), 0.85, 2.0)
-_loch("Buchse_R", gr, lambda a, r: (ZW5[0] + r * math.cos(a), 28.0, Z0 + ZW5[1] + r * math.sin(a)), R_BU + 0.05, 2.5)
+    _loch("KW11_%d" % i, gl, lambda a, r, p=p: (p[0] + r * math.cos(a), -30.0, Z0 + p[1] + r * math.sin(a)), 0.85, 3.5)
+_loch("Buchse_R", gr, lambda a, r: (BU5[0] + r * math.cos(a), 28.0, Z0 + BU5[1] + r * math.sin(a)), R_BU + 0.05, 1.5)      # nur zum Werkzeugflansch hin dünner, sonst 3,6
 _loch("Lager_R", gr, lambda a, r: (r * math.cos(a), 28.0, Z0 + U5 + r * math.sin(a)), 16.1, 3.5)
 # ---------------- Ablegen und STL
 for i in range(OA.occurrences.count - 1, -1, -1):
@@ -256,5 +313,5 @@ _z_alt, ZIEL_UF = ZIEL_UF, os.path.join(os.path.dirname(ZIEL_UF.rstrip("/\\")), 
 os.makedirs(ZIEL_UF, exist_ok=True)
 stl_ablage(_o5, {**T5, "Nase_J4": (NASE_LIEGEND, 0)})
 ZIEL_UF = _z_alt
-ERGEBNIS_V5 = {"innen": INNEN_V, "hand_null": NULL_V, "schwenk": {" / ".join(map(str, k)): w for k, w in SCHWENK_V.items()}, "dreh_J4": DREH_V, "rad": RAD_V,
+ERGEBNIS_V5 = {"innen": INNEN_V, "hand_null": NULL_V, "schwenk": {" / ".join(map(str, k)): w for k, w in SCHWENK_V.items()}, "dreh_J4": DREH_V, "rad": RAD_V, "einbau": EINBAU_V, "zugang": ZUGANG_V,
                "loecher": LOCH_V, "fehler": list(SCHNITT_FEHLER), "teile": {n: (k.lumps.count, round(k.volume * 1.24)) for n, (k, _r) in T5.items()}}

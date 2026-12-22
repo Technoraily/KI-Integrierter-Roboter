@@ -24,4 +24,4 @@ Danach: keine Kollision im Getriebe, Anschlag 184° in beide Richtungen, Druckpr
 
 ## Runde 2
 
-Ausstehend.
+**8/10, druckbar.** Mängel aus R1 behoben oder begründet. Restpunkte: Seitenplatten vorn nicht formschlüssig (nach der Montage Spiel am Flansch messen), Motorschrauben nach den ersten Stunden nachziehen. Die Nase J4 gehört zum vorderen Unterarm (jetzt 1 mm tiefer und mit M3 statt M2).
