@@ -166,7 +166,7 @@ fn absturz_der_app_laesst_nur_den_vorrat_auslaufen() {
     };
     let ab = abgezogen.clone();
     let mut kern = Kern::neu(probe, rx, true, "Test".into(), Box::new(|_| {}), Box::new(|_| {}));
-    kern.leitung.plan.push((60_000, Befehl::FahreZu { winkel: 160.0, tempo: 6.0 }));
+    kern.leitung.plan.push((60_000, Befehl::FahreZu { winkel: GRENZE_REF, tempo: 6.0 }));
     kern.leitung.eingriffe.push((70_000, Box::new(move |_| *ab.borrow_mut() = true)));
     let m = kern.laufe().unwrap();
     assert!(m.was.contains("Verbindung verloren"));
@@ -206,10 +206,10 @@ fn referenz_aus_allen_lagen() {
 }
 
 #[test]
-fn nach_der_referenz_nie_ueber_160_grad() {
+fn nach_der_referenz_nie_ueber_die_grenze() {
     for w in [500.0, -500.0] {
         let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel: w, tempo: 99.0 })]).los();
-        nah(l.sim.nabe(), 160.0 * w.signum(), 0.1);
+        nah(l.sim.nabe(), GRENZE_REF * w.signum(), 0.1);
         nah(l.sim.v_max, 12.0, 0.1);
         assert!(!l.sim.am_anschlag);
     }
@@ -248,11 +248,11 @@ fn not_halt_steht_sofort_und_verlangt_quittieren_und_referenz() {
 
     let mut plan = plan;
     plan.push((57_000, Befehl::Quittieren));
-    plan.push((59_000, Befehl::FahreUm { grad: 5.0, tempo: 3.0 }));
+    plan.push((59_000, Befehl::FahreUm { grad: -5.0, tempo: 3.0 }));
     let m = aufbau(0.0, 65_000, plan).los();
     assert_eq!(m.status.phase, "bereit");
     assert!(!m.status.referenziert);
-    nah(m.sim.nabe() - l.sim.nabe(), 5.0, 0.05);
+    nah(m.sim.nabe() - l.sim.nabe(), -5.0, 0.05);
 }
 
 #[test]
@@ -302,10 +302,10 @@ fn pruefung_findet_verlorene_schritte() {
 
 #[test]
 fn umkehren_dreht_richtung_und_verwirft_referenz() {
-    let l = aufbau(0.0, 70_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Umkehren), (52_000, Befehl::FahreUm { grad: 5.0, tempo: 3.0 })]).los();
+    let l = aufbau(0.0, 70_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Umkehren), (52_000, Befehl::FahreUm { grad: -5.0, tempo: 3.0 })]).los();
     assert!(!l.status.referenziert && l.status.umgekehrt);
     assert_eq!(l.status.halbmond, -1);
-    nah(l.sim.nabe(), -5.0, 0.1);
+    nah(l.sim.nabe(), 5.0, 0.1);
 }
 
 #[test]
@@ -318,4 +318,64 @@ fn halt_zu_jedem_zeitpunkt_verliert_keine_antwort() {
         assert!(l.verlauf.iter().all(|s| s.phase != "nothalt"), "Halt bei {t} ms");
         nah(l.status.winkel.unwrap(), l.sim.nabe(), 0.002);
     }
+}
+
+/// Ohne Referenz, Seite des Halbmonds aber im Arduino gespeichert: nie zum nahen Anschlag hin.
+#[test]
+fn ohne_referenz_nie_in_den_anschlag() {
+    for halbmond in [1.0, -1.0] {
+        for umgekehrt in [false, true] {
+            for start in [168.0, -168.0] {
+                for grad in [10.0, -10.0] {
+                    // immer wieder «Hier ist 0°»: so liess sich der kleine Bereich bis zum Anschlag verschieben
+                    let mut plan = vec![];
+                    for i in 0..4 {
+                        plan.push((1000 + i * 6000, Befehl::HierNull));
+                        plan.push((1500 + i * 6000, Befehl::FahreUm { grad, tempo: 3.0 }));
+                    }
+                    let mut a = aufbau(start, 26_000, plan);
+                    a.sim.halbmond = halbmond;
+                    a.sim.schalter_setzen();
+                    let r = if umgekehrt { -1.0 } else { 1.0 };
+                    a.sim.n0 = codiere((halbmond * r) as i8, umgekehrt, 'X');
+                    let l = a.los();
+                    let was = format!("Start {start}, {grad}°, Halbmond {halbmond}, umgekehrt {umgekehrt}: Nabe {}", l.sim.nabe());
+                    assert!(!l.sim.am_anschlag, "{was}");
+                    if grad * r * start > 0.0 {
+                        nah(l.sim.nabe(), start, 0.01);
+                        assert!(l.status.meldung.unwrap().was.contains("Anschlag"), "{was}");
+                    } else {
+                        assert!(l.sim.nabe().abs() < 130.0, "Zur Mitte muss es gehen. {was}");
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn ohne_referenz_haelt_an_der_flanke() {
+    let mut a = aufbau(4.0, 9000, vec![(1000, Befehl::FahreUm { grad: 10.0, tempo: 3.0 })]);
+    a.sim.n0 = codiere(1, false, 'X');
+    let l = a.los();
+    assert!(l.sim.nabe() >= 8.5 && l.sim.nabe() < 9.5, "{}", l.sim.nabe());
+}
+
+/// Passt der Schalter nicht zum Winkel, stimmt die Stellung nicht mehr: anhalten statt weiterfahren.
+/// Nicht erkennbar bleibt ein Versatz, solange J1 auf derselben Seite der Flanke weiterfährt.
+#[test]
+fn widerspruch_zum_schalter_haelt_an() {
+    for (versatz, winkel) in [(40.0, 130.0), (40.0, -130.0), (-40.0, 130.0)] {
+        let mut a = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel, tempo: 6.0 })]);
+        a.eingriffe.push((49_000, Box::new(move |s| s.versatz += versatz)));
+        let l = a.los();
+        assert!(!l.sim.am_anschlag && l.sim.nabe().abs() < 60.0, "{versatz} {winkel}: {}", l.sim.nabe());
+        assert!(!l.status.referenziert);
+        assert!(l.status.meldung.unwrap().was.contains("passt nicht"));
+    }
+    // Draht fällt während der Fahrt ab
+    let mut a = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel: -130.0, tempo: 6.0 })]);
+    a.eingriffe.push((55_000, Box::new(|s| s.draht_ab = true)));
+    let l = a.los();
+    assert!(!l.status.referenziert && l.sim.nabe() > -40.0, "{}", l.sim.nabe());
 }

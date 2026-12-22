@@ -5,11 +5,12 @@
 - Grenzen, Referenzfahrt und Überwachung laufen im Rust-Kern (`app/src-tauri/src/arm/kern.rs`), nicht im Fenster. Fahrten gehen in kurzen Stücken hinaus: Nach einem Absturz oder abgezogenem Kabel läuft bei 6 °/s höchstens ca. 2,8° nach (ca. 15 mm in 300 mm Abstand zur Achse).
 - «Halten» stoppt nach 150 ms ohne Lebenszeichen. Fensterwechsel und Schrittwechsel halten J1 an.
 - Es werden nur abweichende GRBL-Einstellungen geschrieben.
-- Referenz grob 6 °/s, fein 0,5 °/s. Danach ±160° mit höchstens 12 °/s.
+- Referenz grob 6 °/s, fein 0,5 °/s. Danach **vorläufig ±140°** mit höchstens 12 °/s (vorher ±160°), bis der Abstand zum Anschlag auf beiden Seiten gemessen ist.
+- **Anschlagschutz (22.12.2026):** Ursache der Anschlagfahrten: Ohne Referenz galten ±10° ab der jeweiligen Stelle, auch direkt neben dem Anschlag, und jedes Verbinden oder Quittieren begann von vorn. Jetzt fährt J1 ohne Referenz nur **zur Mitte hin** und höchstens bis der Endschalter wechselt (die Seite steht in `$N0`). Nach der Referenz vergleicht die App laufend Schalter und Winkel; passen sie mehr als 3° neben der Flanke nicht zusammen, hält J1 an und verlangt eine neue Referenz. Grenzen des Schutzes: allererste Referenzfahrt (`$N0` leer), defekter Endschalter bei der Referenzfahrt, verlorene Schritte ohne Seitenwechsel.
 - **Schrittprüfung:** fährt hin und her und misst die Flanke neu. Ab 0,2° Abweichung gelten Schritte als verloren (vier Vollschritte wären 0,36°, ca. 1,9 mm in 300 mm Abstand).
 - **Not-Halt** (Knopf, Esc, Leertaste) ist ein Soft-Reset; danach quittieren und neu referenzieren. Er ersetzt den Pilz nicht.
 - Protokoll jeder Sitzung: `%LOCALAPPDATA%\io.github.technoraily.roboterstudio\logs\arm_*.log`.
-- Geprüft nur gegen den simulierten Arduino, **noch nicht am echten Gerät**.
+- Am Gerät (22.12.2026): Verbinden und Referenzfahrt zweimal gelungen. Schrittprüfung, Drehrichtung und Anschlagschutz am Gerät **noch offen**.
 
 Testseite: `software/j1_steuerung.html` (Doppelklick, öffnet im Browser; **Edge oder Chrome**, Firefox kann kein Web Serial). Kein Server nötig. Die Seite spricht direkt über USB mit GRBL 1.1. Vor dem Start andere Programme am COM-Port schliessen (Arduino-IDE, `j2_test.py`).
 

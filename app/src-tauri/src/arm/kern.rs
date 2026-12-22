@@ -26,8 +26,11 @@ const EINSTELLUNGEN: [(u32, f64); 9] = [
 ];
 /// Flanke des Halbmonds neben der Mitte (gerechnet, docs/basis-j1.md; noch nicht gemessen)
 const FLANKE: f64 = 8.5;
-/// Der feste Anschlag greift ab 171°
-pub const GRENZE_REF: f64 = 160.0;
+/// Der feste Anschlag greift ab 171° (gerechnet). Vorläufig 140° statt 160°, bis der Abstand zum Anschlag
+/// auf beiden Seiten am Gerät gemessen ist.
+pub const GRENZE_REF: f64 = 140.0;
+/// So weit neben der Flanke muss der Schalter zum Winkel passen (Schaltspiel ca. 1° und Reserve)
+const PASST: f64 = 3.0;
 pub const GRENZE_ROH: f64 = 10.0;
 pub const TEMPO_REF: f64 = 12.0;
 pub const TEMPO_ROH: f64 = 3.0;
@@ -182,6 +185,8 @@ pub struct Kern<L: Leitung> {
     faehrt: bool,
     lebt: u64,
     gehalten: u64,
+    /// prüfen, ob der Schalter zum Winkel passt (nicht während der Referenzfahrt)
+    wache: bool,
     /// Fahrbefehle, die ausserhalb eines Ablaufs eintreffen
     auftrag: Option<Befehl>,
 }
@@ -199,7 +204,7 @@ impl<L: Leitung> Kern<L> {
         Kern {
             leitung, befehle, melde, protokoll, status, puffer: vec![], einstellungen: BTreeMap::new(),
             mpos: 0.0, zustand: String::new(), status_nr: 0, status_zeit: 0, gefragt: 0, offen: 0,
-            fehlercode: None, ruhig: true, null: 0.0, faehrt: false, lebt: 0, gehalten: 0, auftrag: None,
+            fehlercode: None, ruhig: true, null: 0.0, faehrt: false, lebt: 0, gehalten: 0, wache: false, auftrag: None,
         }
     }
 
@@ -270,6 +275,16 @@ impl<L: Leitung> Kern<L> {
 
     fn fuehre_aus(&mut self, b: Befehl) -> Erg<()> {
         self.status.meldung = None;
+        self.wache = false;
+        let lage = |k: &Self| format!("{:.2}° ({}, Schalter {})", k.mpos - k.null,
+            if k.status.referenziert { "referenziert" } else { "ohne Referenz" }, if k.status.schalter { "gedrückt" } else { "frei" });
+        (self.protokoll)(&format!("{b:?} ab {}", lage(self)));
+        let e = self.fuehre_aus_ohne_protokoll(b);
+        (self.protokoll)(&format!("bei {}{}", lage(self), if e.is_err() { ", abgebrochen" } else { "" }));
+        e
+    }
+
+    fn fuehre_aus_ohne_protokoll(&mut self, b: Befehl) -> Erg<()> {
         self.faehrt = true;
         // Der Befehl selbst zählt als Lebenszeichen
         self.lebt = self.leitung.jetzt();
@@ -495,6 +510,11 @@ impl<L: Leitung> Kern<L> {
     // ---------- Fahren ----------
 
     fn fahre_begrenzt(&mut self, ziel: f64, tempo: f64, halten: bool) -> Erg<()> {
+        let h = self.status.halbmond as f64;
+        if !self.status.referenziert && h != 0.0 && ziel.is_finite() {
+            return self.zur_mitte(ziel, tempo, halten);
+        }
+        self.wache = self.status.referenziert;
         let g = self.grenze();
         let z = ziel.clamp(self.null - g, self.null + g);
         if !z.is_finite() || !tempo.is_finite() {
@@ -508,6 +528,32 @@ impl<L: Leitung> Kern<L> {
             self.sage(meldung("warnung", format!("J1 steht an der Grenze {}°.", zahl(self.mpos - self.null, 1)), tun));
         }
         Ok(())
+    }
+
+    /// Ohne Referenz zeigt nur der Schalter, auf welcher Seite der Mitte J1 steht. Darum geht es nur zur
+    /// Mitte hin und höchstens bis zur Flanke: So ist kein Anschlag erreichbar, egal wo J1 gestartet ist.
+    fn zur_mitte(&mut self, ziel: f64, tempo: f64, halten: bool) -> Erg<()> {
+        let an = self.status.schalter;
+        let r = self.status.halbmond as f64 * if an { -1.0 } else { 1.0 };
+        let z = ziel.clamp(self.null - GRENZE_ROH, self.null + GRENZE_ROH);
+        if (ziel - self.mpos) * r <= 0.0 {
+            self.sage(meldung("warnung", "In dieser Richtung liegt der Anschlag. Ohne Referenz fährt J1 nur zur Mitte.",
+                format!("Nach {} fahren oder die Referenzfahrt machen.", if r > 0.0 { "Plus" } else { "Minus" })));
+            return Ok(());
+        }
+        if (z - self.mpos) * r > 0.0 && self.strecke(z, tempo.clamp(0.1, TEMPO_ROH), Some(!an), halten)?.is_some() {
+            self.sage(meldung("hinweis", "J1 ist nahe der Mitte, der Endschalter hat gewechselt.", "Jetzt die Referenzfahrt machen."));
+        } else if halten || (z - ziel).abs() > 1e-6 {
+            self.sage(meldung("warnung", format!("J1 steht an der Grenze {}°.", zahl(self.mpos - self.null, 1)),
+                "Für den ganzen Bereich zuerst die Referenzfahrt machen."));
+        }
+        Ok(())
+    }
+
+    /// Passt der Schalter zum Winkel? Nahe der Flanke ist beides möglich.
+    fn schalter_passt(&self) -> bool {
+        let w = (self.mpos - self.null) * self.status.halbmond as f64;
+        (w - FLANKE).abs() < PASST || self.status.schalter == (w > FLANKE)
     }
 
     /// Fährt in kurzen Stücken nach `ziel` (MPos). Mit `bis` endet die Fahrt, sobald der Schalter diesen
@@ -526,6 +572,13 @@ impl<L: Leitung> Kern<L> {
             }
             if let Some(f) = self.fehlercode.take() {
                 return Err(fehler(format!("Der Arduino lehnt die Fahrt ab ({f})."), "Trennen und neu verbinden."));
+            }
+            if self.wache && !self.schalter_passt() {
+                self.wache = false;
+                self.halte_an()?;
+                self.stellung_unbekannt();
+                return Err(fehler("Der Endschalter passt nicht zum Winkel. J1 wurde angehalten, die Stellung ist unbekannt.",
+                    "Endschalter und Draht prüfen, dann neu referenzieren."));
             }
             if bis.is_some_and(|an| self.status_nr > beginn && self.status.schalter == an) {
                 let p = self.mpos;
@@ -652,9 +705,11 @@ impl<L: Leitung> Kern<L> {
         for runde in 1..=runden {
             self.status.pruefung = Some(Pruefstand { runde, runden, abweichung: None });
             self.taetig("pruefung");
+            self.wache = true;
             self.strecke(self.null + g, tempo, None, false)?;
             self.strecke(self.null - g, tempo, None, false)?;
         }
+        self.wache = false;
         let soll = self.null + self.status.halbmond as f64 * FLANKE;
         let z = self.flanke()?;
         let abw = z - soll;

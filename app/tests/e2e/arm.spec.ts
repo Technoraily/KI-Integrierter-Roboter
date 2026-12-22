@@ -60,8 +60,16 @@ test('J1 verbinden, halten, referenzieren, prüfen, Not-Halt', async ({ page }) 
   await page.getByRole('button', { name: 'Quittieren' }).click()
   await expect(page.getByText(/nicht referenziert/)).toBeVisible()
 
+  // Ohne Referenz nur zur Mitte: J1 steht auf der Plus-Seite
+  await page.getByLabel('Ziel in °').fill('5')
+  await page.getByLabel('Ziel in °').press('Enter')
+  await page.getByRole('button', { name: 'Hinfahren' }).click()
+  await expect(page.getByRole('status').getByText('In dieser Richtung liegt der Anschlag')).toBeVisible()
+  expect(await lies()).toBe(0)
+  await page.screenshot({ path: bild('arm_schutz') })
+
   // Schritt wechseln hält den Arm an
-  await page.getByLabel('Ziel in °').fill('10')
+  await page.getByLabel('Ziel in °').fill('-10')
   await page.getByLabel('Ziel in °').press('Enter')
   await page.getByRole('button', { name: 'Hinfahren' }).click()
   await page.waitForTimeout(700)
@@ -69,7 +77,8 @@ test('J1 verbinden, halten, referenzieren, prüfen, Not-Halt', async ({ page }) 
   await page.waitForTimeout(700)
   await page.getByRole('navigation', { name: 'Ablauf' }).getByRole('button', { name: /Einrichten/ }).click()
   await expect(page.getByText('steht', { exact: true })).toBeVisible()
-  expect(await lies()).toBeLessThan(6)
+  expect(await lies()).toBeLessThan(0)
+  expect(await lies()).toBeGreaterThan(-6)
 
   await page.getByRole('button', { name: 'Trennen' }).click()
   await expect(page.getByRole('button', { name: 'Verbinden', exact: true })).toBeVisible()

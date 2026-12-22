@@ -82,7 +82,7 @@
       <rect x={-s.grenze} y="7" width={2 * s.grenze} height="4" class="erlaubt" />
       <rect x={s.winkel - 1.5} y="1" width="3" height="16" class="zeiger" />
     </svg>
-    <p class="leise">Erlaubt: ±{s.grenze}°{s.referenziert ? ' (fester Anschlag erst bei ca. ±173°)' : '. Ganzer Bereich nach der Referenzfahrt.'}</p>
+    <p class="leise">Erlaubt: ±{s.grenze}°{s.referenziert ? ' (fester Anschlag gerechnet bei ca. ±173°)' : s.halbmond === 0 ? ' ab der Stellung beim Verbinden. Die Anschläge sind noch unbekannt: Nabe von Hand in die Mitte stellen.' : `, nur nach ${(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}, bis der Endschalter wechselt. Alles Weitere nach der Referenzfahrt.`}</p>
     <p class="schalter"><span class="lampe" class:an={s.schalter}></span>Endschalter {s.schalter ? 'gedrückt' : 'frei'}</p>
 
     <div class="optionen">
@@ -132,7 +132,7 @@
     <h2>Schrittprüfung</h2>
     <p class="leise">Fährt hin und her und misst danach die Flanke nochmals. So zeigt sich, ob der Motor Schritte verliert.</p>
     <div class="reihe">
-      <Zahlfeld wert={grad} einheit="°" beschriftung="±" min={1} onwert={(v) => (grad = Math.min(160, v))} />
+      <Zahlfeld wert={grad} einheit="°" beschriftung="±" min={1} onwert={(v) => (grad = Math.min(s.grenze, v))} />
       <Zahlfeld wert={runden} einheit="mal" beschriftung="Runden" min={1} stellen={0} onwert={(v) => (runden = Math.min(100, Math.round(v)))} />
       <button disabled={!frei || !s.referenziert} onclick={() => arm.befehl({ art: 'pruefung', grad, runden, tempo })}>Starten</button>
     </div>
