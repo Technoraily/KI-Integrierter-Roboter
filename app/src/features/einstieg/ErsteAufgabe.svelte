@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   // Geführte erste Aufgabe (Planung 13a): Liste am Rand, hakt sich selbst ab, ausblendbar, über «Befehle» wieder holbar.
   import { AUFGABEN, type Stand } from '../../core/einstieg/einstieg'
 
@@ -20,9 +21,8 @@
 </script>
 
 <section aria-label="Erste Aufgabe">
-  <div class="kopf"><h2>Erste Aufgabe</h2><button onclick={onweg}>Ausblenden</button></div>
+  <div class="kopf"><h2>Erste Aufgabe</h2><button class="ikon" onclick={onweg} title="Ausblenden" aria-label="Ausblenden"><Symbol name="schliessen" /></button></div>
   {#if !beispielOffen && fertig.length === 0}
-    <p>Der Arm legt einen Würfel auf eine Ablage, nur in der Simulation.</p>
     <button class="haupt" onclick={onoeffnen}>Beispiel öffnen</button>
   {:else}
     <ol>
@@ -33,13 +33,13 @@
             <span class="was">{a.titel}</span>{#if fertig.includes(a.id)}<span class="nur-vorlesen"> erledigt</span>{/if}
             {#if a === jetzt}
               <p>{a.wie}</p>
-              <button onclick={() => onzeigen(a.schritt, a.reiter)}>Dorthin</button>
+              <button onclick={() => onzeigen(a.schritt, a.reiter)} class="ikon" title="Dorthin" aria-label="Dorthin"><Symbol name="linear" /></button>
             {/if}
           </div>
         </li>
       {/each}
     </ol>
-    {#if !jetzt}<p><strong>Geschafft.</strong> Als Nächstes eigene Teile unter «Aufbauen» hinstellen.</p>{/if}
+    {#if !jetzt}<p><strong>✓ Geschafft</strong></p>{/if}
   {/if}
 </section>
 

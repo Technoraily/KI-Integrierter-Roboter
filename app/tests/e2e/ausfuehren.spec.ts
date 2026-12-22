@@ -42,7 +42,7 @@ test('Ausführen: Sperren, Start mit Rückfrage, Pause, Weiter, Nachmessen, Schr
   await page.keyboard.press('5')
   await expect(panel).toContainText('noch nicht referenziert')
   await page.keyboard.press('1')
-  await page.getByRole('button', { name: 'Referenzfahrt' }).click()
+  await page.getByRole('button', { name: 'Referenzfahrt', exact: true }).click()
   await page.getByRole('button', { name: 'Stimmt, starten' }).click()
   await expect(page.getByRole('status').getByText('J1 ist referenziert')).toBeVisible({ timeout: 60_000 })
 

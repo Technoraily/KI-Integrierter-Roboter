@@ -466,7 +466,6 @@
     <Schrittleiste bind:aktiv={schritt} {merk} />
     <Projektkopf steuerung={projekt} onpalette={() => (paletteOffen = true)} />
     <KiAnzeige {ki} />
-    <span class="modus">{armBetrieb ?? t.modusSim}</span>
   </header>
 
   <aside>
@@ -493,7 +492,6 @@
       <button onclick={() => stellung([0, 0, 0, 0, 0, 0])}>{t.nullstellung}</button>
       <button onclick={() => stellung([...ARBEIT])}>{t.arbeitsstellung}</button>
     </section>
-    <p class="hinweis leise">{t.griff} {t.vorschauHinweis2}</p>
     {/if}
     {/if}
   </aside>
@@ -519,10 +517,9 @@
   <footer>
     <span class="wahl">
       <Umschalter name="Detailstufe" werte={['einfach', 'erweitert'] as Stufe[]} wert={einstellungen.stufe} onwahl={(s) => einstellungen.setzeStufe(s)} beschriftung={(s) => (s === 'einfach' ? 'Einfach' : 'Erweitert')} />
-      <Umschalter name="Darstellung" werte={['system', 'hell', 'dunkel'] as Darstellung[]} wert={einstellungen.darstellung} onwahl={(d) => einstellungen.setzeDarstellung(d)} beschriftung={(d) => ({ system: 'wie Windows', hell: 'Hell', dunkel: 'Dunkel' })[d]} />
-      <span class="leise">{t.app} · {profil.name}</span>
+      <Umschalter name="Darstellung" werte={['system', 'hell', 'dunkel'] as Darstellung[]} wert={einstellungen.darstellung} onwahl={(d) => einstellungen.setzeDarstellung(d)} beschriftung={(d) => ({ system: 'wie Windows', hell: 'Hell', dunkel: 'Dunkel' })[d]} symbol={(d) => ({ system: 'bildschirm', hell: 'sonne', dunkel: 'mond' })[d]} />
     </span>
-    <span class="leise">{grafik}</span>
+    <span class="leise" title={grafik}>{t.app}</span>
   </footer>
 </div>
 
@@ -556,15 +553,6 @@
     gap: 8px;
     align-self: center;
   }
-  .modus {
-    align-self: center;
-    font: 500 13px var(--schrift-schmal);
-    color: var(--text-leise);
-    border: 1px solid var(--text-leise);
-    border-radius: var(--r-feld);
-    padding: 2px 8px;
-    white-space: nowrap;
-  }
   aside {
     grid-area: seite;
     background: var(--flaeche-1);
@@ -588,12 +576,6 @@
     cursor: pointer;
   }
   .stellungen button:hover { border-color: var(--text); }
-  .hinweis {
-    margin: 0;
-    padding: 12px;
-    font-size: 11px;
-    max-width: 44ch;
-  }
   main {
     grid-area: ansicht;
     position: relative;

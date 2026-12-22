@@ -1,17 +1,21 @@
 <script lang="ts" generics="T">
+  import Symbol from './Symbol.svelte'
   // Segment-Umschalter: eine Auswahl aus wenigen Möglichkeiten.
-  let { werte, wert, onwahl, beschriftung, name }: {
+  let { werte, wert, onwahl, beschriftung, name, symbol }: {
     werte: T[]
     wert: T
     onwahl: (w: T) => void
     beschriftung: (w: T) => string
     name: string
+    /** Symbol statt Text; die Beschriftung bleibt als Tooltip */
+    symbol?: (w: T) => string
   } = $props()
 </script>
 
 <div class="umschalter" role="radiogroup" aria-label={name}>
   {#each werte as w}
-    <button role="radio" aria-checked={w === wert} class:an={w === wert} onclick={() => onwahl(w)}>{beschriftung(w)}</button>
+    <button role="radio" aria-checked={w === wert} class:an={w === wert} onclick={() => onwahl(w)}
+      title={symbol ? beschriftung(w) : undefined} aria-label={symbol ? beschriftung(w) : undefined}>{#if symbol}<Symbol name={symbol(w)} />{:else}{beschriftung(w)}{/if}</button>
   {/each}
 </div>
 

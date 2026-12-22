@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   // Kürzel-Übersicht (Taste «?», Planung 13a): was im aktuellen Schritt gilt, dazu alle Befehle mit Kürzel.
   import { t } from '../../i18n/de-CH'
   import { befehle } from '../palette/befehle.svelte'
@@ -23,7 +24,7 @@
 </script>
 
 <dialog bind:this={dialog} onclose={() => (offen = false)} aria-labelledby="tasten-titel">
-  <div class="kopf"><h2 id="tasten-titel">Tasten</h2><button onclick={() => (offen = false)}>Schliessen</button></div>
+  <div class="kopf"><h2 id="tasten-titel">Tasten</h2><button class="ikon" onclick={() => (offen = false)} title="Schliessen" aria-label="Schliessen"><Symbol name="schliessen" /></button></div>
   <h3>Im Schritt «{t.schritte[schritt]}»</h3>
   <dl>{#each HIER[schritt] as [k, was]}<dt><kbd>{k}</kbd></dt><dd>{was}</dd>{/each}</dl>
   <h3>Überall</h3>

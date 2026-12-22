@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   // Rechte Seite im Schritt «Programmieren»: Eigenschaften des gewählten Schritts oder Punkts (Planung 5.3).
   import type { Projektsteuerung } from '../projekt/projekt.svelte'
   import type { Ablauf } from '../../core/programm/ablauf'
@@ -51,7 +52,7 @@
 {/snippet}
 
 {#snippet verborgen(text: string)}
-  <p class="leise klein">{text}, änderbar unter «Erweitert» (unten links).</p>
+  <p class="leise klein">{text}</p>
 {/snippet}
 
 {#snippet tempoWahl(wert: Tempo | undefined, setze: (t: Tempo) => void)}
@@ -77,10 +78,9 @@
       {#if mehr}
       <span class="leise beschr">Fahrart</span>
       <div class="gruppe" role="group" aria-label="Fahrart">
-        <button class:aktiv={s.art === 'ptp'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'ptp'))}>Gelenk</button>
-        <button class:aktiv={s.art === 'linear'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'linear'))}>Gerade</button>
+        <button class:aktiv={s.art === 'ptp'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'ptp'))} title="Gelenkfahrt: schnell, der Flansch fährt einen Bogen"><Symbol name="gelenkfahrt" /> Gelenk</button>
+        <button class:aktiv={s.art === 'linear'} disabled={nur} onclick={() => aendern('Fahrart', (x) => void ((x as Mit<'fahren'>).art = 'linear'))} title="Der Flansch fährt auf einer Geraden"><Symbol name="linear" /> Gerade</button>
       </div>
-      <p class="leise klein">{s.art === 'ptp' ? 'Gelenkfahrt: schnellster Weg für die Gelenke, der Flansch fährt dabei einen Bogen (gestrichelt).' : 'Gerade: der Flansch fährt auf einer Geraden, z. B. zum Absenken.'}</p>
       {:else}{@render verborgen(s.art === 'ptp' ? 'Fahrart Gelenk' : 'Fahrart Gerade')}{/if}
       {@render tempoWahl(s.tempo, (t) => aendern('Tempo', (x) => void ((x as Mit<'fahren'>).tempo = t)))}
     {:else if schritt.typ === 'pickplace'}
@@ -91,7 +91,6 @@
       <Zahlfeld beschriftung="Anfahrhöhe" wert={s.anfahrhoehe_mm} min={0} onwert={(v) => aendern('Anfahrhöhe', (x) => void ((x as Mit<'pickplace'>).anfahrhoehe_mm = v))} />
       <Zahlfeld beschriftung="Hub (Gabel)" wert={s.hub_mm ?? 0} min={0} onwert={(v) => aendern('Hub', (x) => void ((x as Mit<'pickplace'>).hub_mm = v))} />
       {:else}{@render verborgen(`Anfahrhöhe ${s.anfahrhoehe_mm} mm${s.hub_mm ? `, Hub ${s.hub_mm} mm` : ''}`)}{/if}
-      <p class="leise klein">Wie bei Industrierobotern: Der Arm fährt um die Anfahrhöhe vor den Punkt (entgegen der Greiferachse, beim Greifen von oben also darüber), fährt gerade ein, greift, zieht gerade zurück, macht dasselbe an der Ablage und lässt los.</p>
       {@render tempoWahl(s.tempo, (t) => aendern('Tempo', (x) => void ((x as Mit<'pickplace'>).tempo = t)))}
     {:else if schritt.typ === 'greifer'}
       {@const s = schritt}
@@ -99,7 +98,6 @@
         <button class:aktiv={s.aktion === 'schliessen'} disabled={nur} onclick={() => aendern('Greifer', (x) => void ((x as Mit<'greifer'>).aktion = 'schliessen'))}>schliessen</button>
         <button class:aktiv={s.aktion === 'oeffnen'} disabled={nur} onclick={() => aendern('Greifer', (x) => void ((x as Mit<'greifer'>).aktion = 'oeffnen'))}>öffnen</button>
       </div>
-      <p class="leise klein">In der Simulation wird ein Objekt unter dem Greifer beim Schliessen angehängt und beim Öffnen abgelegt (M6).</p>
     {:else if schritt.typ === 'werkzeug'}
       {@const s = schritt}
       <div class="gruppe" role="group" aria-label="Werkzeug">
@@ -116,14 +114,12 @@
       {#if mehr}
       <Zahlfeld beschriftung="Ausheben" wert={s.anfahrt_mm ?? 90} min={0} onwert={(v) => aendern('Ausheben', (x) => void ((x as Mit<'werkzeug'>).anfahrt_mm = v))} />
       {:else}{@render verborgen(`Ausheben ${s.anfahrt_mm ?? 90} mm`)}{/if}
-      <p class="leise klein">Werkzeugwechsel wie im Industrieroboter: über dem Platz anfahren, gerade andocken, verriegeln und gerade heraus heben (beim Ablegen umgekehrt). Der Platz ist die Flanschlage im angedockten Zustand.</p>
     {:else if schritt.typ === 'warten'}
       {@const s = schritt}
       <Zahlfeld beschriftung="Dauer" einheit="s" wert={s.s} min={0} onwert={(v) => aendern('Wartezeit', (x) => void ((x as Mit<'warten'>).s = v))} />
     {:else if schritt.typ === 'wiederholen'}
       {@const s = schritt}
       <Zahlfeld beschriftung="Anzahl" einheit="×" stellen={0} wert={s.anzahl} min={1} onwert={(v) => aendern('Anzahl', (x) => void ((x as Mit<'wiederholen'>).anzahl = Math.max(1, Math.round(v))))} />
-      <p class="leise klein">Die Schritte im Block laufen {s.anzahl}-mal. Neue Schritte kommen in den Block, solange er gewählt ist.</p>
     {/if}
 
     {#each ablauf.probleme.get(schritt.id) ?? [] as text}
@@ -133,11 +129,11 @@
     {#if !nur}
       <div class="aktionen">
         <div class="gruppe">
-          <button onclick={() => steuerung.schrittVerschieben(schritt.id, -1)} title="Nach oben (Alt+↑)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.hoch} /></svg> Hoch</button>
-          <button onclick={() => steuerung.schrittVerschieben(schritt.id, 1)} title="Nach unten (Alt+↓)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.runter} /></svg> Runter</button>
+          <button onclick={() => steuerung.schrittVerschieben(schritt.id, -1)} title="Nach oben (Alt+↑)" aria-label="Hoch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.hoch} /></svg></button>
+          <button onclick={() => steuerung.schrittVerschieben(schritt.id, 1)} title="Nach unten (Alt+↓)" aria-label="Runter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.runter} /></svg></button>
         </div>
-        <button class="knopf" onclick={() => steuerung.schrittVerdoppeln(schritt.id)} title="Strg+D"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.duplizieren} /></svg> Verdoppeln</button>
-        <button class="knopf" onclick={() => steuerung.schrittLoeschen(schritt.id)} title="Entf, rückgängig mit Strg+Z"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg> Löschen</button>
+        <button class="knopf ikon" onclick={() => steuerung.schrittVerdoppeln(schritt.id)} title="Verdoppeln (Strg+D)" aria-label="Verdoppeln"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.duplizieren} /></svg></button>
+        <button class="knopf ikon" onclick={() => steuerung.schrittLoeschen(schritt.id)} title="Löschen (Entf)" aria-label="Löschen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg></button>
       </div>
     {/if}
   {:else if punkt}
@@ -168,20 +164,20 @@
       {@const w = weltLage(p, punkt)}
       {#if w}<p class="leise klein">In der Welt: x {Math.round(w.xyz[0])} · y {Math.round(w.xyz[1])} · z {Math.round(w.xyz[2])} mm</p>{/if}
     {/if}
-    <p class="leise klein"><Begriff begriff="armhaltung" wort="Armhaltung" />: Schulter {punkt.zweig.schulter}, Ellbogen {punkt.zweig.ellbogen}, Hand {punkt.zweig.hand}. So fährt der Arm den Punkt immer gleich an.</p>
+    <p class="leise klein"><Begriff begriff="armhaltung" wort="Armhaltung" />: Schulter {punkt.zweig.schulter}, Ellbogen {punkt.zweig.ellbogen}, Hand {punkt.zweig.hand}</p>
     {/if}
     {#if erreichbar && 'grund' in erreichbar}
       <p class="problem"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.warnung} /></svg>{erreichbar.grund}</p>
     {/if}
     {#if !nur}
       <div class="aktionen">
-        <button class="knopf haupt" onclick={() => anfahren(punkt.id)} disabled={!!erreichbar && 'grund' in erreichbar}>Anfahren</button>
-        <button class="knopf" onclick={() => steuerung.punktErsetzen(punkt.id, q)} title="Lage und Armhaltung von jetzt übernehmen">Auf aktuelle Lage setzen</button>
-        <button class="knopf" onclick={() => steuerung.punktLoeschen(punkt.id)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg> Löschen</button>
+        <button class="knopf haupt" onclick={() => anfahren(punkt.id)} disabled={!!erreichbar && 'grund' in erreichbar}><Symbol name="abspielen" /> Anfahren</button>
+        <button class="knopf ikon" onclick={() => steuerung.punktErsetzen(punkt.id, q)} title="Auf aktuelle Lage setzen" aria-label="Auf aktuelle Lage setzen"><Symbol name="punktsetzen" /></button>
+        <button class="knopf ikon" onclick={() => steuerung.punktLoeschen(punkt.id)} title="Löschen" aria-label="Löschen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg></button>
       </div>
     {/if}
   {:else}
-    <p class="leise leer">Einen Schritt oder Punkt anklicken, um ihn hier einzustellen.</p>
+    <p class="leise leer">Nichts gewählt</p>
   {/if}
 </aside>
 
@@ -241,7 +237,8 @@
     font-size: 13px;
   }
   .problem svg { flex: none; color: var(--warnung-text); }
-  .aktionen { display: grid; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linie); }
+  .aktionen .gruppe, .aktionen .haupt { flex: 1; }
+  .aktionen { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linie); }
   .knopf {
     display: flex;
     align-items: center;

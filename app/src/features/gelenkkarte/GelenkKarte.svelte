@@ -124,7 +124,6 @@
       </g>
     {/each}
   </svg>
-  <figcaption>Seitenansicht in der Armebene · Masse in mm (Flansch über Tisch, Abstand J1)</figcaption>
 </figure>
 
 <style>
@@ -138,11 +137,6 @@
     width: 100%;
     height: auto;
     overflow: visible;
-  }
-  figcaption {
-    margin-top: 2px;
-    font-size: 10px;
-    color: var(--text-leise);
   }
   .kontur { stroke: var(--text); stroke-width: 3; }
   .schraffurlinie { stroke: var(--text-leise); stroke-width: 2; }

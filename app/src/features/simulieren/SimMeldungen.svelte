@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   import Begriff from '../../ui/Begriff.svelte'
   // Linke Seite im Schritt «Simulieren» (Planung 5.4): Ergebnis der Prüfung und Meldungsliste.
   // Ein Klick springt zum Zeitpunkt und wählt den Schritt.
@@ -36,21 +37,19 @@
 
 <div class="sim">
   <section class="ergebnis" class:ok={sim && !leer && sim.fehler === 0} class:rot={sim && sim.fehler > 0}>
-    <h2>Prüfung</h2>
+    <h2>Prüfung <Begriff titel="Geprüft wird" text="Gelenkgrenzen, Reichweite, Armhaltung, Gelenktempo, Singularitäten, Schutzzonen und Kollision. Die Kollision ist nur grob gerechnet." /></h2>
     {#if leer}
-      <p>Noch kein Programm. Schritte entstehen unter «Programmieren».</p>
+      <p>Kein Programm</p>
     {:else if !sim}
       <p>Rechnet …</p>
     {:else if sim.fehler === 0}
-      <p class="gross">Keine Fehler{sim.warnungen ? ` · ${sim.warnungen} Warnung${sim.warnungen > 1 ? 'en' : ''}` : ''}</p>
-      <p>Das Programm ist für «Ausführen» freigegeben. Jede Änderung hebt die Freigabe auf.</p>
+      <p class="gross"><Symbol name="haken" /> Keine Fehler{sim.warnungen ? ` · ${sim.warnungen} Warnung${sim.warnungen > 1 ? 'en' : ''}` : ''}</p>
     {:else}
       <p class="gross">{sim.fehler} Fehler{sim.warnungen ? ` · ${sim.warnungen} Warnung${sim.warnungen > 1 ? 'en' : ''}` : ''}</p>
-      <p>«Ausführen» bleibt gesperrt, bis keine Fehler mehr da sind.</p>
     {/if}
     <p class="start">
-      Start: Stellung {start.map((w) => zahlText(w, 0)).join(' · ')}°
-      <button onclick={onstart} title="Die aktuelle Stellung des Arms als Start übernehmen">Neu übernehmen</button>
+      Start {start.map((w) => zahlText(w, 0)).join(' · ')}°
+      <button onclick={onstart} class="ikon" title="Aktuelle Stellung als Start übernehmen" aria-label="Aktuelle Stellung als Start übernehmen"><Symbol name="neuladen" /></button>
     </p>
   </section>
 
@@ -71,8 +70,7 @@
         </li>
       {/each}
     </ol>
-  {:else if sim && !leer}
-    <p class="leer">Keine Meldungen. Geprüft wurden Gelenkgrenzen, Reichweite, Zweigwechsel, Gelenktempo, <Begriff begriff="singularitaet" wort="Singularitäten" />, Kollision (grob) und Schutzzonen.</p>
+    {#if sim.meldungen.some((m) => /ingularität/.test(m.was + m.tun))}<p class="leer"><Begriff begriff="singularitaet" wort="Singularität" /></p>{/if}
   {/if}
 </div>
 

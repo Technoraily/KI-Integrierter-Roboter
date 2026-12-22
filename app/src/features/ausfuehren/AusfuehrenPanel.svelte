@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   // Ausführen (Planung 5.5, M7): das geprüfte Programm abfahren. Heute ist nur J1 gebaut: J1 fährt am Gerät,
   // J2 bis J6 und der Greifer laufen zur gleichen Zeit im 3D-Bild mit.
   import Umschalter from '../../ui/Umschalter.svelte'
@@ -43,29 +44,28 @@
   {#if aktiv && lauf}
     <p class="phase" data-testid="lauf-phase">{PHASE[lauf.phase]}</p>
     <progress max={lauf.dauer} value={lauf.zeit} aria-label="Fortschritt"></progress>
-    <p class="leise">{zahlText(lauf.zeit)} von {zahlText(lauf.dauer)} s · Abstand zum Zeitplan höchstens {zahlText(lauf.folge_max, 2)}°</p>
+    <p class="leise">{zahlText(lauf.zeit)} / {zahlText(lauf.dauer)} s</p>
     <div class="reihe">
       {#if lauf.phase === 'pause'}
-        <button class="haupt" onclick={() => arm.befehl({ art: 'weiter' })}>Weiter</button>
+        <button class="haupt" onclick={() => arm.befehl({ art: 'weiter' })}><Symbol name="abspielen" /> Weiter</button>
         <button onclick={() => arm.befehl({ art: 'abbruch' })}>Abbrechen</button>
       {:else}
-        <button class="haupt breit" onclick={() => arm.halt()}>{lauf.phase === 'laeuft' ? 'Pause' : 'Anhalten'}</button>
+        <button class="haupt breit" onclick={() => arm.halt()} title="Auch ein Fenster- oder Schrittwechsel hält an"><Symbol name="pause" /> {lauf.phase === 'laeuft' ? 'Pause' : 'Anhalten'}</button>
       {/if}
     </div>
-    <p class="leise">Fensterwechsel und Schrittwechsel halten {wer} ebenfalls an.</p>
   {:else}
     {#if !arm.verbunden}
-      <p>Kein Arm verbunden. Auch «Simulation (ohne Arduino)» geht.</p>
+      <p>Kein Arm verbunden</p>
       <button class="haupt" onclick={() => onschritt(0)}>Zu Einrichten</button>
     {:else if !s.referenziert}
-      <p>{wer} ist noch nicht referenziert.</p>
+      <p>{wer} ist noch nicht referenziert</p>
       <button class="haupt" onclick={() => onschritt(0)}>Zur Referenzfahrt</button>
     {:else if !freigegeben || !plan}
-      <p>Gesperrt: Es braucht ein Programm, das die Simulation ohne Fehler besteht.</p>
+      <p><Symbol name="schloss" /> Zuerst muss die Simulation fehlerfrei sein</p>
       <button class="haupt" onclick={() => onschritt(sim?.proben.length ? 3 : 2)}>{sim?.proben.length ? 'Zu Simulieren' : 'Zu Programmieren'}</button>
     {:else if frage}
       <div class="frage">
-        <p><strong>{wer} fährt jetzt von selbst</strong> zwischen {zahlText(plan.min, 0)}° und {zahlText(plan.max, 0)}°, rund {zahlText(plan.dauer, 0)} s lang.</p>
+        <p><strong>{wer} fährt jetzt von selbst</strong> zwischen {zahlText(plan.min, 0)}° und {zahlText(plan.max, 0)}°, {zahlText(plan.dauer, 0)} s lang.</p>
         <p>Bereich und Kabel frei? Not-Aus-Pilz in Reichweite?</p>
         <div class="reihe">
           <button class="haupt" onclick={() => { frage = false; onstart(messen) }}>Ja, starten</button>
@@ -73,14 +73,14 @@
         </div>
       </div>
     {:else}
-      <p>{s.simulation ? 'J1 fährt am nachgebildeten Arduino' : 'J1 fährt am Gerät'}. J2 bis J6 sind noch nicht gebaut und bewegen sich nur im 3D-Bild.</p>
+      <p>{s.simulation ? 'J1 simuliert' : 'J1 am Gerät'}, J2 bis J6 nur im 3D-Bild</p>
       <div class="optionen">
         <span class="leise">Tempo</span>
         <Umschalter name="Programmtempo" werte={[0.25, 0.5, 1]} wert={anteil} onwahl={(x) => (anteil = x)} beschriftung={(x) => `${x * 100} %`} />
       </div>
-      <p class="leise">Dauer {zahlText(plan.dauer, 0)} s, J1 höchstens 12 °/s{plan.dehnung > 1.05 ? ` (${zahlText(plan.dehnung)}-mal langsamer als in der Simulation)` : ''}.</p>
-      <label><input type="checkbox" bind:checked={messen} /> Danach J1 am Endschalter nachmessen</label>
-      <button class="haupt breit" disabled={!bereit} onclick={() => (frage = true)}>Start</button>
+      <p class="leise" title="Dauer. J1 fährt höchstens 12 °/s"><Symbol name="warten" /> {zahlText(plan.dauer, 0)} s</p>
+      <label><input type="checkbox" bind:checked={messen} /> Danach nachmessen</label>
+      <button class="haupt breit" disabled={!bereit} onclick={() => (frage = true)}><Symbol name="abspielen" /> Start</button>
     {/if}
   {/if}
 </section>
@@ -93,8 +93,8 @@
         <strong>Abgebrochen</strong> nach {zahlText(lauf.zeit)} s.
       {:else}
         <strong>{lauf.abweichung === null ? 'Programm fertig' : Math.abs(lauf.abweichung) < 0.2 ? 'Fertig, keine Schritte verloren' : 'Fertig, aber Schritte verloren'}</strong>
-        <p>Abstand zum Zeitplan: höchstens {zahlText(lauf.folge_max, 2)}° ({mm(lauf.folge_max)} mm in 300 mm Abstand)</p>
-        {#if lauf.abweichung !== null}<p>Endschalter danach: {zahlText(lauf.abweichung, 2)}° ({mm(lauf.abweichung)} mm)</p>{/if}
+        <p>Unterwegs höchstens {zahlText(lauf.folge_max, 2)}° daneben ({mm(lauf.folge_max)} mm, 300 mm neben der Achse)</p>
+        {#if lauf.abweichung !== null}<p>Am Schluss {zahlText(lauf.abweichung, 2)}° daneben ({mm(lauf.abweichung)} mm)</p>{/if}
       {/if}
     </div>
   </section>
@@ -102,7 +102,7 @@
 
 <section>
   <h2>Ablauf</h2>
-  {#if !schritte.length}<p class="leise">Noch keine Schritte.</p>{/if}
+  {#if !schritte.length}<p class="leise">Keine Schritte</p>{/if}
   <ol>
     {#each sim?.abschnitte ?? [] as a (a.schritt)}
       {@const x = schritte.find((y) => y.id === a.schritt)}

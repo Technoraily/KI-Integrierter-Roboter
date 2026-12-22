@@ -571,6 +571,7 @@ Alle Bausteine sind mit der Tastatur bedienbar und haben einen sichtbaren Fokusr
 ### 8.5 Sprache in der Oberfläche
 
 - Kurze, genaue Wörter: «Punkt speichern», nicht «Position erfolgreich hinzufügen».
+- **Symbol vor Text** (Wunsch Nutzer 22.12.2026): Eindeutige Aktionen (löschen, verdoppeln, drehen, abspielen, neu suchen) nur als Symbol, Name als Tooltip und `aria-label`. Keine Erklärsätze in den Panels; was erklärt werden muss, steht hinter ⓘ. Ausnahme: Sicherheitstexte beim echten Arm, kurz.
 - Keine Ausrufezeichen, kein «Ups», kein Werbeton.
 - Fachbegriffe beim ersten Auftreten mit Tooltip-Erklärung (TCP, Singularität, Überschleifen).
 - Sprachen: v0.1 nur Deutsch (Schweiz), aber alle Texte von Anfang an in Sprachdateien. Englisch kommt direkt nach v0.1, weitere über weitere Sprachdateien.

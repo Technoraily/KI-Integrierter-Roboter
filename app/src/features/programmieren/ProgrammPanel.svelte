@@ -81,7 +81,7 @@
               {#if s.typ === 'wiederholen'}
                 <ol class="block">
                   {@render zeilen(s.schritte, tiefe + 1, `${nr}.`)}
-                  {#if !s.schritte.length}<li class="leise leerblock" style:padding-left="{30 + (tiefe + 1) * 18}px">Block leer: Block wählen und unten einen Schritt hinzufügen.</li>{/if}
+                  {#if !s.schritte.length}<li class="leise leerblock" style:padding-left="{30 + (tiefe + 1) * 18}px">leer</li>{/if}
                 </ol>
               {/if}
             </li>
@@ -90,7 +90,7 @@
         {@render zeilen(prog, 0, '')}
       </ol>
       {#if !prog.length}
-        <p class="leise leer">Noch keine Schritte. Zuerst unter «Punkte» Orte speichern, dann hier z. B. «Pick&Place» hinzufügen.</p>
+        <p class="leise leer">Keine Schritte</p>
       {/if}
 
       <div class="neu" role="toolbar" aria-label="Schritt hinzufügen">
@@ -101,16 +101,16 @@
         {/each}
       </div>
       <p class="summe">
-        <span>Dauer gesamt, geschätzt</span><strong class="zahl">{sekunden(ablauf.gesamt)}</strong>
+        <span title="Dauer, geschätzt"><svg viewBox="0 0 20 20" role="img" aria-label="Dauer, geschätzt"><path d={SYMBOL.warten} /></svg></span><strong class="zahl">{sekunden(ablauf.gesamt)}</strong>
       </p>
-      {#if anzahlProbleme}<p class="warnung-text klein">{anzahlProbleme} {anzahlProbleme === 1 ? 'Problem' : 'Probleme'}: Schritte mit ⚠ anklicken.</p>{/if}
+      {#if anzahlProbleme}<p class="warnung-text klein">⚠ {anzahlProbleme} {anzahlProbleme === 1 ? 'Problem' : 'Probleme'}</p>{/if}
     </section>
   {:else}
     <div class="punkte-kopf">
       <button class="flaeche" class:aktiv={punktSetzen} onclick={() => (punktSetzen = !punktSetzen)} aria-pressed={punktSetzen} disabled={steuerung.nurLesen}
-        title="Danach in 3D auf ein Objekt klicken: Der Punkt sitzt auf der Fläche, das Werkzeug zeigt senkrecht hinein, und er wandert mit dem Objekt.">
+        aria-label="Punkt auf Objekt setzen" title="Punkt auf Objekt setzen: danach in 3D auf ein Objekt klicken">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.punktsetzen} /></svg>
-        {punktSetzen ? 'Jetzt in 3D auf ein Objekt klicken …' : 'Punkt auf Objekt setzen'}
+        {punktSetzen ? 'Objekt anklicken …' : 'Auf Objekt'}
       </button>
     </div>
     <PunktePanel {steuerung} {q} {anfahren} />

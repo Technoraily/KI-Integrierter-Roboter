@@ -8,8 +8,10 @@
 </script>
 
 <script lang="ts">
-  let { begriff, wort }: { begriff: keyof typeof BEGRIFFE; wort: string } = $props()
-  const b = $derived(BEGRIFFE[begriff])
+  import Symbol from './Symbol.svelte'
+  /** Mit `begriff` ein Fachwort mit Bild, sonst ein ⓘ mit eigenem Titel und Text */
+  let { begriff, wort, titel = '', text = '' }: { begriff?: keyof typeof BEGRIFFE; wort?: string; titel?: string; text?: string } = $props()
+  const b = $derived(begriff ? BEGRIFFE[begriff] : { titel, text })
   const id = $props.id()
   let knopf = $state<HTMLButtonElement>()
   let feld = $state<HTMLSpanElement>()
@@ -22,9 +24,9 @@
   }
 </script>
 
-<button bind:this={knopf} popovertarget={id} title="Was heisst das?">{wort}</button><span bind:this={feld} {id} popover ontoggle={lage}>
+<button bind:this={knopf} popovertarget={id} class:info={!wort} title={wort ? 'Was heisst das?' : b.titel} aria-label={wort ? undefined : `Info: ${b.titel}`}>{#if wort}{wort}{:else}<Symbol name="info" />{/if}</button><span bind:this={feld} {id} popover ontoggle={lage}>
   <strong>{b.titel}</strong>
-  <svg viewBox="0 0 200 80" aria-hidden="true">
+  {#if begriff}<svg class="bild" viewBox="0 0 200 80" aria-hidden="true">
     {#if begriff === 'tcp'}
       <path d="M20 40 H90 M90 22 V58 M90 28 H98 V52 H90 M98 32 H140 V36 M98 48 H140 V44" /><circle cx="140" cy="40" r="4" class="punkt" /><path d="M150 40 H190 M140 14 V30" class="fein" />
     {:else if begriff === 'singularitaet'}
@@ -33,7 +35,7 @@
     {:else}
       <path d="M30 60 L85 12 L160 44" /><path d="M30 60 L105 74 L160 44" stroke-dasharray="5 4" /><circle cx="30" cy="60" r="5" class="gelenk" /><circle cx="85" cy="12" r="5" class="gelenk" /><circle cx="105" cy="74" r="5" class="gelenk" /><circle cx="160" cy="44" r="4" class="punkt" />
     {/if}
-  </svg>
+  </svg>{:else}<br />{/if}
   {b.text}
 </span>
 
@@ -41,7 +43,9 @@
   button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   span[popover] { position: fixed; inset: auto; width: 260px; margin: 0; padding: 12px; border: var(--rand-stark); border-radius: 4px; background: var(--flaeche-2); color: var(--text); font: 400 13px/1.4 var(--schrift); text-transform: none; letter-spacing: 0; }
   strong { font: 600 15px/1.2 var(--schrift-schmal); }
-  svg { display: block; width: 100%; margin: 8px 0; }
+  .info { text-decoration: none; color: var(--text-leise); cursor: pointer; }
+  .info:hover { color: var(--text); }
+  .bild { display: block; width: 100%; margin: 8px 0; }
   path, circle { fill: none; stroke: var(--text); stroke-width: 2; }
   .fein { stroke-width: 1; }
   .punkt { fill: var(--fehler); stroke: none; }

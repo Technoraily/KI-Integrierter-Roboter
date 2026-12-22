@@ -33,7 +33,7 @@ test('J1 verbinden, halten, referenzieren, prüfen, Not-Halt', async ({ page }) 
   expect(await lies()).toBe(a)
 
   // Referenzfahrt mit Rückfrage
-  await page.getByRole('button', { name: 'Referenzfahrt' }).click()
+  await page.getByRole('button', { name: 'Referenzfahrt', exact: true }).click()
   await page.screenshot({ path: bild('arm_referenz_frage') })
   await page.getByRole('button', { name: 'Stimmt, starten' }).click()
   await expect(page.getByRole('status').getByText('J1 ist referenziert')).toBeVisible({ timeout: 60_000 })

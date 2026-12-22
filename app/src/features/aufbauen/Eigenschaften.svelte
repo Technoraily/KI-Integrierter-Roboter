@@ -59,7 +59,7 @@
         onkeydown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
     </label>
 
-    <h3>Lage <span class="leise">Mitte der Grundfläche</span></h3>
+    <h3 title="Mitte der Grundfläche">Lage</h3>
     <div class="reihe drei">
       {#each [0, 1, 2] as i}
         <Zahlfeld beschriftung={ACHSE[i]} wert={objekt.lage.xyz[i]} onwert={(v) => lage(i, v)} />
@@ -88,7 +88,6 @@
         <Zahlfeld beschriftung="L" wert={objekt.groesse[0]} min={50} onwert={(v) => groesse(0, v)} />
         <Zahlfeld beschriftung="B" wert={objekt.groesse[1]} min={50} onwert={(v) => groesse(1, v)} />
       </div>
-      <p class="leise klein">Die Tischoberfläche liegt auf z = 0, dem Fuss des Arms.</p>
     {:else if objekt.typ === 'modell'}
       <div class="einheiten" role="group" aria-label="Einheit der Datei">
         {#each [[1, 'mm'], [10, 'cm'], [1000, 'm']] as [s, e]}
@@ -98,7 +97,7 @@
       {#if info}
         <p class="leise klein">Grösste Ausdehnung {zahlText(info.ausdehnung * (objekt.skala ?? 1))} mm · {zahlText(info.dreiecke, 0)} Dreiecke</p>
       {:else}
-        <p class="warnung-text klein">Die Datei {objekt.datei} fehlt. Gestrichelt ist ein Platzhalter.</p>
+        <p class="warnung-text klein">⚠ {objekt.datei} fehlt</p>
       {/if}
     {/if}
 
@@ -106,11 +105,10 @@
       <label class="haken">
         <input type="checkbox" checked={objekt.kollision !== false} disabled={nur}
           onchange={(e) => steuerung.objektAendern(objekt.id, 'Kollision ein/aus', (o) => void (o.kollision = e.currentTarget.checked))} />
-        zählt für Kollision
+        Kollision prüfen
       </label>
     {/if}
 
-    <h3>Farbe</h3>
     <div class="farben" role="radiogroup" aria-label="Farbe">
       {#each FARBEN as f}
         {@const aktiv = (objekt.farbe ?? STANDARDFARBE[objekt.typ]) === f.wert}
@@ -124,11 +122,10 @@
       <span class="typ leise">Schutzzone</span>
     </div>
     <div class="einheiten" role="group" aria-label="Art der Zone">
-      <button class:aktiv={zone.art === 'verboten'} disabled={nur} onclick={() => steuerung.zoneAendern(zone.id, 'Art der Zone', (z) => void (z.art = 'verboten'))}>verboten</button>
-      <button class:aktiv={zone.art === 'langsam'} disabled={nur} onclick={() => steuerung.zoneAendern(zone.id, 'Art der Zone', (z) => void (z.art = 'langsam'))}>nur langsam</button>
+      <button class:aktiv={zone.art === 'verboten'} disabled={nur} onclick={() => steuerung.zoneAendern(zone.id, 'Art der Zone', (z) => void (z.art = 'verboten'))} title="Ragt der Arm hinein, meldet die Simulation einen Fehler">verboten</button>
+      <button class:aktiv={zone.art === 'langsam'} disabled={nur} onclick={() => steuerung.zoneAendern(zone.id, 'Art der Zone', (z) => void (z.art = 'langsam'))} title="Hier fährt der Arm höchstens im Einlern-Tempo">nur langsam</button>
     </div>
-    <p class="leise klein">{zone.art === 'verboten' ? 'Ragt ein Teil des Arms hinein, meldet die Simulation einen Fehler.' : 'Dort gilt auch im Automatikbetrieb das Einlern-Tempo.'}</p>
-    <h3>Lage <span class="leise">Mitte der Grundfläche</span></h3>
+    <h3 title="Mitte der Grundfläche">Lage</h3>
     <div class="reihe drei">
       {#each [0, 1, 2] as i}
         <Zahlfeld beschriftung={ACHSE[i]} wert={zm.xyz[i]} onwert={(v) => lage(i, v)} />
@@ -141,29 +138,29 @@
       <Zahlfeld beschriftung="H" wert={zm.groesse[2]} min={1} onwert={(v) => groesse(2, v)} />
     </div>
   {:else}
-    <p class="leise leer">Nichts gewählt. Ein Objekt in der Liste oder in der 3D-Ansicht anklicken.</p>
+    <p class="leise leer">Nichts gewählt</p>
   {/if}
 
   {#if (objekt || zone) && !nur}
     <div class="aktionen">
       {#if objekt?.typ !== 'tisch'}
         <div class="einheiten" role="group" aria-label="Griff">
-          <button class:aktiv={modus === 'translate'} onclick={() => onmodus('translate')} title="Verschieben (V)">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.verschieben} /></svg> Verschieben
+          <button class:aktiv={modus === 'translate'} onclick={() => onmodus('translate')} title="Verschieben (V)" aria-label="Verschieben">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.verschieben} /></svg>
           </button>
-          <button class:aktiv={modus === 'rotate'} onclick={() => onmodus('rotate')} title="Drehen um z (D)" disabled={!!zone}>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.drehen} /></svg> Drehen
+          <button class:aktiv={modus === 'rotate'} onclick={() => onmodus('rotate')} title="Drehen (D)" aria-label="Drehen" disabled={!!zone}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.drehen} /></svg>
           </button>
         </div>
-        <button class="knopf" onclick={() => (objekt ? steuerung.objektAendern(objekt.id, 'Auf Tisch legen', (o) => void (o.lage.xyz[2] = 0)) : zone && zm && lage(2, 0))}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.tischlegen} /></svg> Auf Tisch legen
+        <button class="knopf ikon" title="Auf Tisch legen" aria-label="Auf Tisch legen" onclick={() => (objekt ? steuerung.objektAendern(objekt.id, 'Auf Tisch legen', (o) => void (o.lage.xyz[2] = 0)) : zone && zm && lage(2, 0))}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.tischlegen} /></svg>
         </button>
       {/if}
-      <button class="knopf" onclick={() => steuerung.duplizieren(steuerung.auswahl!)}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.duplizieren} /></svg> Duplizieren
+      <button class="knopf ikon" title="Duplizieren (Strg+D)" aria-label="Duplizieren" onclick={() => steuerung.duplizieren(steuerung.auswahl!)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.duplizieren} /></svg>
       </button>
-      <button class="knopf" onclick={() => steuerung.entfernen(steuerung.auswahl!)} title="Löschen (Entf), rückgängig mit Strg+Z">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg> Löschen
+      <button class="knopf ikon" onclick={() => steuerung.entfernen(steuerung.auswahl!)} title="Löschen (Entf)" aria-label="Löschen">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg>
       </button>
     </div>
   {/if}
@@ -182,7 +179,6 @@
   .kopf { display: flex; align-items: center; gap: 6px; }
   .typ { font: 500 13px var(--schrift-schmal); text-transform: uppercase; letter-spacing: 0.04em; }
   h3 { margin: 8px 0 0; font: 600 14px var(--schrift-schmal); }
-  h3 .leise { font-weight: 400; font-size: 12px; }
   .namefeld { display: grid; gap: 2px; font-size: 12px; }
   .namefeld input {
     height: 28px;
@@ -228,7 +224,8 @@
   .einheiten button + button { border-left: 1px solid var(--linie); }
   .einheiten button.aktiv { background: var(--aktiv); color: var(--auf-aktiv); }
   .einheiten button:disabled { opacity: 0.4; cursor: default; }
-  .aktionen { display: grid; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linie); }
+  .aktionen .einheiten { flex: 1; }
+  .aktionen { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linie); }
   .knopf {
     display: flex;
     align-items: center;

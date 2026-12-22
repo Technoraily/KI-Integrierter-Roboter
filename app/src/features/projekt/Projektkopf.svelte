@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
   // Projektname (Doppelklick zum Umbenennen), Speicherstand, Rückgängig/Wiederholen, Befehlspalette.
   import type { Projektsteuerung } from './projekt.svelte'
 
@@ -33,7 +34,7 @@
       title={steuerung.verlauf.naechstesVor ? `Wiederholen: ${steuerung.verlauf.naechstesVor} (Strg+Umschalt+Z)` : 'Wiederholen (Strg+Umschalt+Z)'} aria-label="Wiederholen">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 L17 8 L13 12" /><path d="M17 8 H8 A5 5 0 0 0 8 18 H12" /></svg>
     </button>
-    <button class="palette" onclick={onpalette} title="Alle Befehle suchen (Strg+K)">Befehle <kbd>Strg+K</kbd></button>
+    <button class="palette" onclick={onpalette} title="Alle Befehle suchen (Strg+K)" aria-label="Befehle"><Symbol name="suchen" /><kbd>Strg+K</kbd></button>
   </div>
 </div>
 

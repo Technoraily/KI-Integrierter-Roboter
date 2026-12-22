@@ -22,13 +22,12 @@
           <button onclick={() => ki.schalten(!ki.status.an)}>{ki.status.an ? 'Ausschalten und trennen' : 'Einschalten'}</button>
         </p>
         <p class="leise">
-          KI-Programme wie Claude Code bauen hier Zellen und Programme in der Simulation. Den echten Arm können sie nie bewegen;
-          jede Änderung steht als «KI: …» im Rückgängig-Verlauf.
+          Nur Simulation: Die KI kann den echten Arm nie bewegen.
         </p>
         {#if ki.fehler}<p class="fehler">{ki.fehler}</p>{/if}
         {#if ki.status.an}
           <p>Adresse <code>http://127.0.0.1:{ki.status.port}/mcp</code>{#if ki.status.port_gewechselt} · <span class="fehler">Port gewechselt: Clients mit fester Adresse finden die App nicht.</span>{/if}</p>
-          <p class="leise">Claude Code verbinden (einmalig, im Terminal):</p>
+          <p class="leise">Claude Code verbinden (Terminal):</p>
           <code class="vorlage">claude mcp add --scope user roboter-studio -- "&lt;Pfad&gt;\roboter-studio.exe" --mcp-stdio</code>
           <p><button onclick={() => ki.neuerSchluessel()}>Neuer Schlüssel</button> <span class="leise">beendet alle Verbindungen</span></p>
           <h3>Letzte Aufrufe</h3>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Symbol from '../ui/Symbol.svelte'
   // Feste Schrittleiste wie in Bambu Studio (Planung Kap. 5). Tasten 1 bis 5 wechseln.
   import { t } from '../i18n/de-CH'
 
@@ -27,7 +28,7 @@
       onclick={() => (aktiv = i)}
     >
       <span class="ballon">{i + 1}</span>{name}
-      {#if merk[i]}<span class="merk {merk[i]!.art}">{merk[i]!.text}</span>{/if}
+      {#if merk[i]}<span class="merk {merk[i]!.art}">{#if merk[i]!.art === 'gesperrt'}<Symbol name="schloss" /><span class="nur-vorlesen">{merk[i]!.text}</span>{:else}{merk[i]!.text}{/if}</span>{/if}
     </button>
   {/each}
 </nav>
@@ -56,7 +57,7 @@
   .merk.fehler { background: var(--fehler); color: #fff; }
   .merk.warnung { background: var(--warnung); color: #1c1c1e; }
   .merk.ok { border: 1px solid currentColor; line-height: 16px; }
-  .merk.gesperrt { border: 1px dashed currentColor; line-height: 16px; font-weight: 500; }
+  .merk.gesperrt { padding: 0; }
   button.aktiv {
     background: var(--aktiv);
     color: var(--auf-aktiv);

@@ -22,7 +22,6 @@
 <div class="eigenschaften werte">
   <section>
     <h2>Bei {zahlText(probe?.t ?? 0)} s</h2>
-    <p class="leise">von {zahlText(sim?.dauer ?? 0)} s</p>
     {#if schritt && bewegung}
       <p class="schritt">{schrittText(schritt, projekt)}</p>
       <p class="leise">{bewegung.text}</p>

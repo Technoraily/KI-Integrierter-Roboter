@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Symbol from '../../ui/Symbol.svelte'
+  import Begriff from '../../ui/Begriff.svelte'
   // Einrichten (Planung 5.1, 13): Arm verbinden und J1 prüfen. Schritt für Schritt führt Assistent.svelte.
   import HalteTaste from '../../ui/HalteTaste.svelte'
   import Umschalter from '../../ui/Umschalter.svelte'
@@ -57,16 +59,16 @@
 <section>
   <h2>Arm verbinden</h2>
   {#if !arm.verfuegbar}
-    <p class="leise">Der Arm lässt sich nur im App-Fenster verbinden (fenster-starten.cmd), nicht im Browser.</p>
+    <p class="leise">Nur im App-Fenster (fenster-starten.cmd)</p>
   {:else if s.phase === 'getrennt'}
     <div class="reihe">
       <select bind:value={wahl} aria-label="Anschluss">
         {#each arm.anschluesse as a}<option value={a.port}>{a.titel}{a.arduino ? ' · Arduino?' : ''}</option>{/each}
         <option value={SIMULATION}>Simulation (ohne Arduino)</option>
       </select>
-      <button onclick={() => arm.suche()}>Neu suchen</button>
+      <button class="ikon" onclick={() => arm.suche()} title="Neu suchen" aria-label="Neu suchen"><Symbol name="neuladen" /></button>
     </div>
-    <p class="leise">Vorher: Not-Aus griffbereit, Bereich um den Arm frei, 24 V ein. Der Arduino startet beim Verbinden neu.</p>
+    {#if wahl !== SIMULATION}<p class="banner"><Symbol name="warnung" /> Not-Aus bereit?</p>{/if}
     <button class="haupt" onclick={() => arm.verbinden(wahl)}>Verbinden</button>
     <button onclick={onassistent}>Mit Assistent</button>
   {:else}
@@ -87,7 +89,7 @@
       <span class="leise">{s.taetigkeit ? TUT[s.taetigkeit] : 'steht'}{s.pruefung && s.pruefung.abweichung === null ? ` ${s.pruefung.runde}/${s.pruefung.runden}` : ''}</span>
     </div>
     <div class="stellung"><span class="winkel" data-testid="j1-winkel">{w1(s.winkel)}°</span>
-      <span class="leise">{s.referenziert ? '0° = Mitte' : 'nicht referenziert: 0° = Stellung beim Verbinden'}</span></div>
+      <span class="leise">{s.referenziert ? '' : 'nicht referenziert'}</span></div>
     <svg class="balken" viewBox="-175 0 350 18" preserveAspectRatio="none" aria-hidden="true">
       <rect x="-173" y="7" width="346" height="4" class="ganz" />
       <rect x={-Math.min(173, s.grenze)} y="7" width={2 * Math.min(173, s.grenze)} height="4" class="erlaubt" />
@@ -97,8 +99,8 @@
       <span class="leise">Anschlagschutz</span>
       <Umschalter name="Anschlagschutz" werte={[true, false]} wert={schutz} onwahl={schutzWahl} beschriftung={(x) => (x ? 'an' : 'aus')} />
     </div>
-    {#if !s.schutz}<p class="leise">Schutz aus: J1 fährt bis in den Anschlag (bei ca. ±173°), wenn du nicht loslässt. Davor höchstens 3 °/s wählen.</p>
-    {:else}<p class="leise">Erlaubt: ±{s.grenze}°{s.referenziert ? ', das ist 5° vor dem Anschlag. Davor wird J1 langsamer.' : s.halbmond === 0 ? ' ab der Stellung beim Verbinden. Die Anschläge sind noch unbekannt: Nabe von Hand in die Mitte stellen.' : `, nur nach ${(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}, bis der Endschalter wechselt. Alles Weitere nach der Referenzfahrt.`}</p>{/if}
+    {#if !s.schutz}<p class="leise">⚠ Schutz aus: J1 fährt bis in den Anschlag (ca. ±173°). Davor höchstens 3 °/s.</p>
+    {:else}<p class="leise">Erlaubt ±{s.grenze}°{s.referenziert ? '' : s.halbmond === 0 ? ' ab hier. Anschläge unbekannt: Nabe von Hand in die Mitte stellen.' : `, nur nach ${(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}`}</p>{/if}
     <p class="schalter"><span class="lampe" class:an={s.schalter}></span>Endschalter {s.schalter ? 'gedrückt' : 'frei'}</p>
 
     <div class="optionen">
@@ -111,7 +113,7 @@
     </div>
     <div class="fahren" class:zu={!bereit}>
       <HalteTaste richtung={-1} titel="Arm J1 minus" ondruck={() => druck(-1)} onlos={los} />
-      <span class="leise">{schritt === null ? `gedrückt halten · ${weg(tempo)} mm/s` : `${String(schritt).replace('.', ',')}° = ${weg(schritt)} mm`}<br />in 300 mm Abstand zur Achse</span>
+      <span class="leise">{schritt === null ? `gedrückt halten · ${weg(tempo)} mm/s` : `${String(schritt).replace('.', ',')}° = ${weg(schritt)} mm`}<br />300 mm neben der Achse</span>
       <HalteTaste richtung={1} titel="Arm J1 plus" ondruck={() => druck(1)} onlos={los} />
     </div>
     <div class="reihe">
@@ -119,34 +121,32 @@
       <button disabled={!frei} onclick={() => arm.befehl({ art: 'fahre_zu', winkel: ziel, tempo })}>Hinfahren</button>
       <button disabled={!frei} onclick={() => arm.befehl({ art: 'fahre_zu', winkel: 0, tempo })}>Auf 0°</button>
     </div>
-    {#if arm.faehrt}<button class="breit" onclick={() => arm.halt()}>Sanft anhalten</button>{/if}
+    {#if arm.faehrt}<button class="breit" onclick={() => arm.halt()}><Symbol name="pause" /> Anhalten</button>{/if}
   </section>
 
   <section>
-    <h2>Referenzfahrt</h2>
+    <h2>Referenzfahrt <Begriff titel="Referenzfahrt" text="J1 sucht den Endschalter und fährt in die Mitte. Danach kennt die App die Stellung genau." /></h2>
     {#if refFrage}
       <div class="frage">
-        <p>Der Endschalter meldet <strong>{s.schalter ? 'gedrückt' : 'frei'}</strong>. Schau auf die Rolle: Stimmt das?</p>
+        <p>Endschalter <strong>{s.schalter ? 'gedrückt' : 'frei'}</strong>: Stimmt das mit der Rolle überein?</p>
         {#if s.halbmond === 0}
-          <p>Erste Referenzfahrt: Die Nabe muss ungefähr in der <strong>Mitte</strong> stehen (±30°). J1 sucht mit 6 °/s bis 40° nach beiden Seiten.</p>
+          <p>Nabe ungefähr in der <strong>Mitte</strong> (±30°)? J1 sucht mit 6 °/s bis 40° nach beiden Seiten.</p>
         {:else}
-          <p>J1 dreht mit 6 °/s nach <strong>{(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}</strong>, höchstens bis zur Mitte des Bereichs. Kabel frei?</p>
+          <p>J1 dreht mit 6 °/s nach <strong>{(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}</strong>. Kabel frei?</p>
         {/if}
-        <p class="leise">Meldet der Schalter falsch, fährt J1 in den Anschlag. Dann nicht starten.</p>
+        <p class="leise">⚠ Stimmt es nicht, fährt J1 in den Anschlag: nicht starten.</p>
         <div class="reihe">
           <button class="haupt" onclick={() => { refFrage = false; arm.befehl({ art: 'referenz' }) }}>Stimmt, starten</button>
           <button onclick={() => (refFrage = false)}>Abbrechen</button>
         </div>
       </div>
     {:else}
-      <p class="leise">Sucht die Flanke des Halbmonds und fährt in die Mitte.</p>
       <button class:haupt={!s.referenziert} disabled={!frei} onclick={() => (refFrage = true)}>{s.referenziert ? 'Neu referenzieren' : 'Referenzfahrt'}</button>
     {/if}
   </section>
 
   <section>
-    <h2>Schrittprüfung</h2>
-    <p class="leise">Fährt hin und her und misst danach die Flanke nochmals. So zeigt sich, ob der Motor Schritte verliert.</p>
+    <h2>Schrittprüfung <Begriff titel="Schrittprüfung" text="J1 fährt hin und her und misst danach am Endschalter nach. So zeigt sich, ob der Motor Schritte verliert." /></h2>
     <div class="reihe">
       <Zahlfeld wert={grad} einheit="°" beschriftung="±" min={1} onwert={(v) => (grad = Math.min(168, v))} />
       <Zahlfeld wert={runden} einheit="mal" beschriftung="Runden" min={1} stellen={0} onwert={(v) => (runden = Math.min(100, Math.round(v)))} />
@@ -157,15 +157,15 @@
       <!-- Verlorene Schritte kommen in Vierergruppen: 4 × 1,8° / 20 = 0,36°. Darunter ist es Messstreuung. -->
       <p class="ergebnis" class:schlecht={Math.abs(a) >= 0.2} data-testid="pruefung">
         <strong>{Math.abs(a) < 0.2 ? 'Keine Schritte verloren' : 'Schritte verloren'}</strong>
-        Abweichung {zahlText(a, 2)}° = {weg(a)} mm in 300 mm Abstand
+        Abweichung {zahlText(a, 2)}° = {weg(a)} mm, 300 mm neben der Achse
       </p>
     {/if}
   </section>
 
   <section>
     <details>
-      <summary>Drehrichtung, Endschalter-Stift, Protokoll</summary>
-      <p>Bei Plus muss sich J1 von oben gesehen gegen den Uhrzeigersinn drehen, wie im Bild rechts.</p>
+      <summary>Technik</summary>
+      <p>Plus = von oben gesehen gegen den Uhrzeigersinn</p>
       <button disabled={!frei} onclick={() => arm.befehl({ art: 'umkehren' })}>Drehrichtung umkehren</button>
       <span class="leise">jetzt {s.umgekehrt ? 'umgekehrt' : 'normal'}</span>
       <p class="reihe">Signaldraht am Shield
@@ -181,6 +181,7 @@
   section { padding: 12px; border-bottom: 1px solid var(--linie); }
   h2 { margin: 0 0 6px; font: 600 16px/1.2 var(--schrift-schmal); }
   p { margin: 0 0 8px; font-size: 13px; }
+  .banner { padding: 5px 8px; border-radius: var(--r-feld); background: var(--warnung); color: #1c1c1e; font: 600 13px var(--schrift-schmal); }
   .reihe { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .reihe h2, .reihe .wo { flex: 1; margin: 0; }
   .reihe :global(.feld) { flex: 1; min-width: 0; }

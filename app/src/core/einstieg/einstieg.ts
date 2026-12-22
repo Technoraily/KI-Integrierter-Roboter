@@ -43,15 +43,15 @@ export interface Aufgabe {
 const objekteMitPunkt = (p: ProjektT) => new Set(p.punkte.flatMap((x) => (x.bezug && p.zelle.objekte.some((o) => o.id === x.bezug) ? [x.bezug] : [])))
 
 export const AUFGABEN: Aufgabe[] = [
-  { id: 'bewegen', titel: 'Arm bewegen', wie: 'Bei «Bewegen» eine Pfeiltaste gedrückt halten. Loslassen hält an.', schritt: 2, erledigt: (s) => s.bewegt },
+  { id: 'bewegen', titel: 'Arm bewegen', wie: 'Bei «Bewegen» ◀ oder ▶ gedrückt halten.', schritt: 2, erledigt: (s) => s.bewegt },
   {
     id: 'punkte', titel: 'Zwei Punkte setzen', schritt: 2, reiter: 'punkte',
-    wie: '«Punkt auf Objekt setzen» wählen und oben auf den roten Würfel klicken. Dann dasselbe auf der grauen Ablage.',
+    wie: '«Auf Objekt» wählen, roten Würfel anklicken. Dann dasselbe mit der grauen Ablage.',
     erledigt: (s) => objekteMitPunkt(s.projekt).size >= 2,
   },
   {
     id: 'pickplace', titel: 'Pick&Place anlegen', schritt: 2, reiter: 'schritte',
-    wie: 'Unten «Pick&Place» hinzufügen. Aufnahme ist der Würfel, Ablage die graue Platte.',
+    wie: '«Pick&Place» hinzufügen.',
     erledigt: (s) => {
       const da = new Set(s.projekt.punkte.map((x) => x.id))
       return alleSchritte(s.projekt.aufgaben[0]?.schritte ?? []).some(
@@ -59,10 +59,10 @@ export const AUFGABEN: Aufgabe[] = [
       )
     },
   },
-  { id: 'simulieren', titel: 'Simulieren', wie: 'Schritt 4 öffnen und mit der Leertaste abspielen. Es muss «Keine Fehler» stehen.', schritt: 3, erledigt: (s) => s.simuliert },
+  { id: 'simulieren', titel: 'Simulieren', wie: 'Mit der Leertaste abspielen.', schritt: 3, erledigt: (s) => s.simuliert },
   {
     id: 'ausfuehren', titel: 'Ausführen, simuliert', schritt: 0,
-    wie: 'In Schritt 1 mit «Simulation (ohne Arduino)» verbinden und referenzieren, Schritt 4 kurz öffnen, dann in Schritt 5 starten.',
+    wie: '«Simulation (ohne Arduino)» verbinden, Referenzfahrt, dann Schritt 5 starten.',
     erledigt: (s) => s.ausgefuehrt,
   },
 ]

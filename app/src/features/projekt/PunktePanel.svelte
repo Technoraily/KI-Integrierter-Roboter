@@ -19,13 +19,13 @@
 <section class="punkte">
   <div class="kopf">
     <h2>Punkte</h2>
-    <button class="haupt" onclick={() => steuerung.punktSpeichern(q)} disabled={steuerung.nurLesen} title="Aktuelle Flanschlage als Punkt speichern (P)">
+    <button class="haupt" onclick={() => steuerung.punktSpeichern(q)} disabled={steuerung.nurLesen} title="Punkt hier speichern (P)" aria-label="Punkt hier speichern">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5" /><path d="M10 1.5 V6 M10 14 V18.5 M1.5 10 H6 M14 10 H18.5" /></svg>
-      Punkt hier speichern
+      Hier
     </button>
   </div>
   {#if steuerung.projekt.punkte.length === 0}
-    <p class="leise leer">Noch keine Punkte. Arm hinfahren und «Punkt hier speichern» drücken. Der Punkt merkt sich Lage und Armhaltung (Lösungszweig).</p>
+    <p class="leise leer">Keine Punkte</p>
   {:else}
     <ul>
       {#each steuerung.projekt.punkte as p (p.id)}
@@ -50,7 +50,7 @@
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" /><path d="M10 2 V6 M10 14 V18 M2 10 H6 M14 10 H18" /><circle class="voll" cx="10" cy="10" r="1.5" /></svg>
           </button>
           <button class="klein" onclick={() => steuerung.punktLoeschen(p.id)} disabled={steuerung.nurLesen} title="Löschen (rückgängig mit Strg+Z)" aria-label="{p.name} löschen">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 L15 15 M15 5 L5 15" /></svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d={SYMBOL.loeschen} /></svg>
           </button>
         </li>
       {/each}

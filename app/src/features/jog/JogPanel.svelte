@@ -132,7 +132,6 @@
         <span></span>
       </div>
     {/each}
-    <p class="leise klein">{t.jog.tastatur}</p>
   {/if}
 
   <label class="tempo">
@@ -212,10 +211,6 @@
     font-size: 12px;
   }
   .tempo input { accent-color: var(--text); }
-  .klein {
-    margin: 6px 0 0;
-    font-size: 12px;
-  }
   .lage {
     margin: 12px 0 0;
     padding-top: 10px;

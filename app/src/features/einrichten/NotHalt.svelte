@@ -6,7 +6,8 @@
 
 <div class="leiste">
   <button onpointerdown={() => arm.notHalt()} onclick={() => arm.notHalt()}>NOT-HALT</button>
-  <span>Während der Fahrt auch Esc oder Leertaste. Bei Gefahr den Not-Aus-Pilz drücken: Nur er trennt den Strom.</span>
+  <span><kbd>Esc</kbd> <kbd>Leertaste</kbd></span>
+  {#if !arm.status.simulation}<span title="Nur der Not-Aus-Pilz trennt den Strom">⚠ Bei Gefahr: Not-Aus-Pilz</span>{/if}
 </div>
 
 <style>

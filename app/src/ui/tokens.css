@@ -51,6 +51,10 @@ html, body, #app {
   height: 100%;
 }
 
+/* Schaltfläche nur mit Symbol: Name steht in title und aria-label */
+button.ikon.ikon { display: inline-grid; place-items: center; flex: none; width: 32px; padding: 0; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 body {
   background: var(--grund);
   color: var(--text);
