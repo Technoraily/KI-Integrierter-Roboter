@@ -100,6 +100,8 @@ Python-Paket: Vorwärts-/Rückwärtskinematik (analytisch), Arbeitsraum- und Mom
 
 ### 3.7 Schiene J0 (ergänzt 11.10.2026, Bau als Stufe C)
 
+**Stand 22.12.2026:** konstruiert, massgebend ist [schiene-j0.md](schiene-j0.md): Holzbrett statt Aluprofile, MGN12 1200 mm, NEMA 23 mit HTD-3M 15 mm für 1 m/s. Die folgenden Punkte sind der frühere Plan.
+
 Der ganze Roboter steht auf einem Schlitten, der ihn auf einer Schiene verfährt. Übersicht: `docs/bilder/uebersicht.png`.
 
 - **Verfahrweg ca. 1000 mm**, Schiene rund 1250 mm lang.

@@ -88,6 +88,8 @@ WEG(wp, ku(*pol(33.0, 90), W0 - 1, W0 + 3.0, 1.75))
 WEG(wp, ku(0, 0, W0 - 1, W1 + 1, 2.1), kp([(4.15 * math.cos(math.radians(60 * i)), 4.15 * math.sin(math.radians(60 * i))) for i in range(6)], W1 - 3.4, W1 + 1))
 for g in (0, 90, 180, 270):
     WEG(wp, ku(*pol(16.0, g), W1 - 5.8, W1 + 1, 2.0))
+for s in (-1, 1):                                       # Nut fuer die Werkzeugablage (schiene_j0.py): haelt das Werkzeug beim Abheben unten
+    WEG(wp, py([(s * 38.2, UK + W0 + 1.8), (s * 42.7, UK + W0 + 1.8), (s * 42.7, UK + W0 + 8.3), (s * 38.2, UK + W0 + 3.8)], -25.0, 25.0))
 W_SK = 76.45                                            # Unterseite Schraubenkopf M4 (Zylinderkopf Ø 7 x 4)
 bolz = _eins(ku(0, 0, W_SK - 4.0, W_SK, 3.5), ku(0, 0, W_SK - 0.1, W1, 2.0))
 # Kamerahalter, gezeichnet bei 0 Grad, dann auf 105 Grad gedreht; Neigung 20 Grad zum Werkzeug hin

@@ -122,15 +122,16 @@ Prüfstand und Rest zusammen: rund 215 CHF. Board und Treiber können früh best
 
 ## Ausbaustufe C – Schiene J0, 1000 mm Verfahrweg (Grobschätzung)
 
-| Teil | Menge | ca. CHF |
-|---|---|---|
-| Linearführung MGN12 mit Wagen MGN12H, 1250 mm (oder gestossen) | 2 + 4 Wagen | 50 |
-| Aluprofil 2040, 1250 mm | 2 | 30 |
-| NEMA 17, 40 mm | 1 | 10 |
-| GT2-Riemen offen 10 mm, 3 m, mit Ritzel und Umlenkrolle | 1 Satz | 8 |
-| Schleppkette 10 × 15 mm, 1 m | 1 | 6 |
-| Endschalter, Winkel, Nutensteine, Schrauben | – | 10 |
-| **Summe Stufe C** | | **~115** |
+Vollständige Liste: [stuecklisten/schiene-j0.md](stuecklisten/schiene-j0.md) (22.12.2026, Preise geschätzt).
+
+| Teil | ca. CHF |
+|---|---|
+| 2 × MGN12 1200 mm mit 4 Wagen MGN12H | 35 |
+| Holz | 25 |
+| NEMA 23, Treiber, Netzteil 36–48 V | 73 |
+| Riemen HTD-3M 15 mm, Zahnrad, Lager, Puffer | 24 |
+| Schleppkette, Wägezelle mit HX711 | 15 |
+| **Summe Stufe C** | **~170** (mit NEMA 17: ~110) |
 
 Die Schiene läuft als siebte Achse auf dem Octopus; der Treiber dafür ist in Stufe A enthalten. Lange Führungen und Profile sind auf AliExpress teuer im Versand; das wird vor Stufe C geklärt.
 
@@ -143,8 +144,8 @@ Die Schiene läuft als siebte Achse auf dem Octopus; der Treiber dafür ist in S
 | Stufe B | 65 |
 | Reserve 15 % | 40 |
 | **Arm** | **~320** |
-| Stufe C, Schiene | 115 |
-| **Arm mit Schiene** | **~435** |
+| Stufe C, Schiene | 170 |
+| **Arm mit Schiene** | **~490** |
 
 ## Filament
 

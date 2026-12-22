@@ -24,7 +24,7 @@ Zähnezahlen als Ritzel : Rad. GT2 = 2-mm-Teilung, 10 mm breit; 3M/5M = HTD mit 
 
 | Gelenk | Bereich | Untersetzung | Motor | Stufe 1 | Stufe 2 | Stufe 3 | Status |
 |---|---|---|---|---|---|---|---|
-| J0 Schiene | 1000 mm | – | NEMA 17, 40 mm (neu) | GT2, Ritzel 20, offen | – | – | Startwert |
+| J0 Schiene | 1000 mm (±500) | 72 mm je Umdrehung | NEMA 23, ca. 76 mm, 1,9 Nm (neu); NEMA 17 mit Adapter möglich | HTD-3M 15 mm, Ritzel 24, offen | – | – | Auslegung 22.12.2026 auf 1 m/s und 2 m/s² ([schiene-j0.md](schiene-j0.md)), gerechnet, nicht gemessen |
 | J1 | ±170° | 20 | 17CS04A-170E (vorhanden) | GT2 20 : 80 | 3M 16 : 80 | – | Startwert |
 | J2 | −50…+90° (Entscheid 06.12.2026 wegen Schulter V6, vorher ±90°) | 72 | NEMA 17, 60 mm (neu) | GT2 20 : 72 | 3M 16 : 80 | 5M 18 : 72, **25 mm breit** | Entscheid 26.11.2026 (Optik, kleinere Endscheibe Ø 115 statt 143); 3,6 × 5 × 4 = 72; Prüfstand lief mit 3M 16 : 64 / 5M 18 : 90 |
 | J3 | −105…+135° (Entscheid 22.12.2026, vorher −110°: Schale am Unterarm oben geschlossen; mechanischer Anschlag −106/+136°; + = Unterarm nach vorn) | 72 | 17CS04A-170E (vorhanden) | GT2 20 : 72 (Riemen 326) | 3M 16 : 80 (318) | 5M 18 : 72, **25 mm breit** (410) | Entscheid 09.12.2026: gleiche Teile wie J2 (Oberarm Variante A, `docs/oberarm-j3.md`); 3,6 × 5 × 4 = 72; vorher 70:1 mit 5M 15 : 60 |
