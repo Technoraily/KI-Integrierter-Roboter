@@ -30,7 +30,7 @@ Zähnezahlen als Ritzel : Rad. GT2 = 2-mm-Teilung, 10 mm breit; 3M/5M = HTD mit 
 | J3 | −110…+135° (Entscheid 09.12.2026, Software mit 2° Reserve; + = Unterarm nach vorn; vorher ±135°) | 72 | 17CS04A-170E (vorhanden) | GT2 20 : 72 (Riemen 326) | 3M 16 : 80 (318) | 5M 18 : 72, **25 mm breit** (410) | Entscheid 09.12.2026: gleiche Teile wie J2 (Oberarm Variante A, `docs/oberarm-j3.md`); 3,6 × 5 × 4 = 72; vorher 70:1 mit 5M 15 : 60 |
 | J4 | ±180° | 14,4 | 17CS04A-170E (vorhanden) | GT2 20 : 72 (Riemen 200) | 3M 16 : 64 (Riemen 219) | – | Entscheid 22.12.2026, Motor schräg hinten links |
 | J5 | −85° (oben) bis +110° (unten) | 18,75 | NEMA 17, 34 mm (neu) | GT2 16 : 80 (Riemen 180) | 3M 16 : 60 (Riemen 207) | – | Bauraum mit ganzem Werkzeugwechsler geprüft 22.12.2026 (Unterarm 255, Motor mittig bei 201,5 mm), frei bis ±110°; Sicherheit 1,71 bei 1 kg (Motormoment angenommen); Verfügbarkeit Riemen 180 ungeprüft |
-| J6 | ±180° | 5 | NEMA 14, 26 mm, 14 Ncm (neu) | GT2 16 : 80 (Riemen 180) | – | – | Hand J6, 22.12.2026; Reserve bei 1 kg 1,53 gerechnet, Drehmomentkurve vor dem Kauf ansehen |
+| J6 | ±175° | 5 | NEMA 14, 26 mm, 14 Ncm (neu) | GT2 16 : 80 (Riemen 180) | – | – | Hand J6, 22.12.2026; Reserve bei 1 kg 1,53 gerechnet, Drehmomentkurve vor dem Kauf ansehen |
 
 Oberarm J3 (Bauraum 09.12.2026, Rahmen a entlang Arm ab J2, d quer, + = vorn): Welle Z3 bei a 120,1 / d −14,1 (10° aus der Armachse nach hinten, 81,1 mm vor J3), Motor J3 bei a 100,7 / d −59,7 (GT2 326 straff, Achsabstand 115,8 mm). Platten y ±35…43 wie die Säule. Massgebend: `cad/skripte/oberarm_j3_bauraum.py`.
 

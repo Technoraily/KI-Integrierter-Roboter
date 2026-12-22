@@ -18,7 +18,7 @@ GELENKBEREICH = (
     (-110.0, 135.0),  # J3, Entscheid 09.12.2026 (Oberarm J3 gefaltet wie J2; hinten Anschlag an Motor/Riemen)
     (-180.0, 180.0),  # J4
     (-85.0, 110.0),  # J5, plus = nach unten; oben Anschlag wegen Motor J6 (Entscheid Nutzer 22.12.2026)
-    (-180.0, 180.0),  # J6
+    (-175.0, 175.0),  # J6 (Gutachten Hand J6, 22.12.2026)
 )
 
 
