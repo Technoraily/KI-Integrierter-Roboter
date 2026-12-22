@@ -68,6 +68,16 @@ test('J1 verbinden, halten, referenzieren, prüfen, Not-Halt', async ({ page }) 
   expect(await lies()).toBe(0)
   await page.screenshot({ path: bild('arm_schutz') })
 
+  // Anschlagschutz aus: dieselbe Fahrt geht jetzt
+  const schutz = page.getByRole('radiogroup', { name: 'Anschlagschutz' })
+  await schutz.getByRole('radio', { name: 'aus' }).click()
+  await expect(page.getByText('Schutz aus: J1 fährt bis in den Anschlag')).toBeVisible()
+  await page.getByRole('button', { name: 'Hinfahren' }).click()
+  await expect(winkel).toHaveText('5,0°', { timeout: 10_000 })
+  await page.screenshot({ path: bild('arm_schutz_aus') })
+  await schutz.getByRole('radio', { name: 'an', exact: true }).click()
+  await expect(page.getByText('Schutz aus: J1 fährt bis in den Anschlag')).toBeHidden()
+
   // Schritt wechseln hält den Arm an
   await page.getByLabel('Ziel in °').fill('-10')
   await page.getByLabel('Ziel in °').press('Enter')
@@ -77,7 +87,7 @@ test('J1 verbinden, halten, referenzieren, prüfen, Not-Halt', async ({ page }) 
   await page.waitForTimeout(700)
   await page.getByRole('navigation', { name: 'Ablauf' }).getByRole('button', { name: /Einrichten/ }).click()
   await expect(page.getByText('steht', { exact: true })).toBeVisible()
-  expect(await lies()).toBeLessThan(0)
+  expect(await lies()).toBeLessThan(5)
   expect(await lies()).toBeGreaterThan(-6)
 
   await page.getByRole('button', { name: 'Trennen' }).click()

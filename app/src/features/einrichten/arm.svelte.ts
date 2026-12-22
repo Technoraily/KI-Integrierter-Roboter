@@ -14,6 +14,8 @@ export interface ArmStatus {
   taetigkeit: 'halten' | 'fahren' | 'referenz' | 'pruefung' | null
   winkel: number | null
   referenziert: boolean
+  /** Anschlagschutz an: Grenzen und Halt bei Widerspruch zum Endschalter */
+  schutz: boolean
   grenze: number
   tempo_max: number
   schalter: boolean
@@ -30,7 +32,7 @@ export interface Anschluss {
 }
 
 const GETRENNT: ArmStatus = {
-  phase: 'getrennt', simulation: false, port: '', taetigkeit: null, winkel: null, referenziert: false, grenze: 10,
+  phase: 'getrennt', simulation: false, port: '', taetigkeit: null, winkel: null, referenziert: false, schutz: true, grenze: 10,
   tempo_max: 3, schalter: false, stift: 'X', umgekehrt: false, halbmond: 0, meldung: null, pruefung: null,
 }
 export const SIMULATION = 'simulation'

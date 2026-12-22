@@ -80,6 +80,8 @@ pub enum Befehl {
     Umkehren,
     HierNull,
     Stift { stift: char },
+    /// Anschlagschutz ein- oder ausschalten (aus = der Nutzer fährt auf eigene Verantwortung)
+    Schutz { an: bool },
     Trennen,
 }
 
@@ -108,6 +110,7 @@ pub struct ArmStatus {
     pub taetigkeit: Option<&'static str>,
     pub winkel: Option<f64>,
     pub referenziert: bool,
+    pub schutz: bool,
     pub grenze: f64,
     pub tempo_max: f64,
     pub schalter: bool,
@@ -123,7 +126,7 @@ impl ArmStatus {
     pub fn getrennt() -> Self {
         ArmStatus {
             phase: "getrennt", simulation: false, port: String::new(), taetigkeit: None, winkel: None,
-            referenziert: false, grenze: GRENZE_ROH, tempo_max: TEMPO_ROH, schalter: false, stift: 'X',
+            referenziert: false, schutz: true, grenze: GRENZE_ROH, tempo_max: TEMPO_ROH, schalter: false, stift: 'X',
             umgekehrt: false, halbmond: 0, meldung: None, pruefung: None,
         }
     }
@@ -341,6 +344,11 @@ impl<L: Leitung> Kern<L> {
                 self.stellung_unbekannt();
                 self.merke()
             }
+            Befehl::Schutz { an } => {
+                self.status.schutz = an;
+                self.status.grenze = self.grenze();
+                Ok(())
+            }
             _ => Ok(()),
         }
     }
@@ -351,7 +359,13 @@ impl<L: Leitung> Kern<L> {
     }
 
     fn grenze(&self) -> f64 {
-        if self.status.referenziert { GRENZE_REF } else { GRENZE_ROH }
+        match (self.status.schutz, self.status.referenziert) {
+            (true, true) => GRENZE_REF,
+            (true, false) => GRENZE_ROH,
+            // hinter dem mechanischen Anschlag: Er allein begrenzt den Weg
+            (false, true) => 180.0,
+            (false, false) => 360.0,
+        }
     }
 
     /// Mitte = jetzige Stellung, kleiner Bereich, bis zur nächsten Referenzfahrt.
@@ -529,7 +543,7 @@ impl<L: Leitung> Kern<L> {
 
     fn fahre_begrenzt(&mut self, ziel: f64, tempo: f64, halten: bool) -> Erg<()> {
         let h = self.status.halbmond as f64;
-        if !self.status.referenziert && h != 0.0 && ziel.is_finite() {
+        if self.status.schutz && !self.status.referenziert && h != 0.0 && ziel.is_finite() {
             return self.zur_mitte(ziel, tempo, halten);
         }
         self.wache = self.status.referenziert;
@@ -593,7 +607,7 @@ impl<L: Leitung> Kern<L> {
         }
         let null = self.mpos - h * if an { FLANKE } else { FLANKE_FREI };
         let diff = self.null - null;
-        if diff.abs() < KORREKTUR_AB || (null - self.null_ref).abs() > KORREKTUR_MAX {
+        if diff.abs() < KORREKTUR_AB || (self.status.schutz && (null - self.null_ref).abs() > KORREKTUR_MAX) {
             return;
         }
         self.null = null;
@@ -615,7 +629,7 @@ impl<L: Leitung> Kern<L> {
             self.pumpe()?;
             if self.wache {
                 // nach einer Korrektur gelten die Grenzen ab der neuen Mitte
-                ziel = ziel.clamp(self.null - GRENZE_REF, self.null + GRENZE_REF);
+                ziel = ziel.clamp(self.null - self.grenze(), self.null + self.grenze());
             }
             if self.zustand == "Alarm" {
                 return Err(Stopp::NotHalt);
@@ -623,7 +637,7 @@ impl<L: Leitung> Kern<L> {
             if let Some(f) = self.fehlercode.take() {
                 return Err(fehler(format!("Der Arduino lehnt die Fahrt ab ({f})."), "Trennen und neu verbinden."));
             }
-            if self.wache && !self.schalter_passt(ziel - self.mpos) {
+            if self.wache && self.status.schutz && !self.schalter_passt(ziel - self.mpos) {
                 self.wache = false;
                 self.halte_an()?;
                 self.stellung_unbekannt();

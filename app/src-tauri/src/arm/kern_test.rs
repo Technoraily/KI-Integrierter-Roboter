@@ -411,3 +411,34 @@ fn rolle_von_hand_verschiebt_die_stellung_nicht() {
     nah(l.status.winkel.unwrap(), 2.0, 0.02);
     nah(l.sim.nabe(), 2.0, 0.06);
 }
+
+#[test]
+fn ohne_anschlagschutz_faehrt_der_nutzer_so_weit_er_will() {
+    // mit Referenz über 140° hinaus, die Schrittprüfung bleibt trotzdem begrenzt
+    for w in [165.0, -165.0] {
+        let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
+            (51_000, Befehl::FahreZu { winkel: w, tempo: 12.0 })]).los();
+        nah(l.sim.nabe(), w, 0.1);
+        assert!(l.status.referenziert && !l.status.schutz);
+    }
+    let l = aufbau(0.0, 100_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
+        (51_000, Befehl::Pruefung { grad: 180.0, runden: 1, tempo: 12.0 })]).los();
+    assert!(!l.sim.am_anschlag);
+    // ohne Referenz in beide Richtungen
+    for grad in [30.0, -30.0] {
+        let mut a = aufbau(-60.0, 30_000, vec![(1000, Befehl::Schutz { an: false }), (2000, Befehl::FahreUm { grad, tempo: 3.0 })]);
+        a.sim.n0 = codiere(1, false, 'X');
+        nah(a.los().sim.nabe(), -60.0 + grad, 0.1);
+    }
+    // Schalter widerspricht: kein Halt, an der Flanke wird die Stellung korrigiert
+    let mut a = aufbau(0.0, 110_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
+        (51_000, Befehl::FahreZu { winkel: 60.0, tempo: 12.0 }), (70_000, Befehl::FahreZu { winkel: -40.0, tempo: 12.0 })]);
+    a.eingriffe.push((65_000, Box::new(|s| s.versatz -= 25.0)));
+    let l = a.los();
+    assert!(l.status.referenziert);
+    nah(l.sim.nabe(), -40.0, 1.0);
+    // wieder eingeschaltet gilt die Grenze sofort
+    let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
+        (50_500, Befehl::Schutz { an: true }), (51_000, Befehl::FahreZu { winkel: 170.0, tempo: 12.0 })]).los();
+    nah(l.sim.nabe(), GRENZE_REF, 0.1);
+}
