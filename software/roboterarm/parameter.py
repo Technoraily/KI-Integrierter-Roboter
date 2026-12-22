@@ -47,7 +47,7 @@ ANTRIEBE = (
     Antrieb("J1", 20, 0.28, 0.85),
     Antrieb("J2", 72, 0.45, 0.65),  # drei Riemenstufen 3,6 x 4 x 5
     Antrieb("J3", 72, 0.28, 0.65),  # 09.12.2026: 72:1 mit den Teilen von J2 (3,6 x 5 x 4), vorher 70:1
-    Antrieb("J4", 20, 0.28, 0.85),
+    Antrieb("J4", 14.4, 0.28, 0.85),  # 22.12.2026: 3,6 x 4 (GT2 20:72, 3M 16:64), vorher 20
     Antrieb("J5", 18.75, 0.18, 0.85),  # 5 x 3,75
     Antrieb("J6", 8, 0.08, 0.90),
 )
@@ -72,7 +72,7 @@ MASSEN = (
     Masse("Doppelrad J3 + Riemen", 2, (0, 0, 0.200), 0.08),
     Masse("Ellbogen Scheibe + Lager", 2, (0, 0, 0.200), 0.20),
     Masse("Unterarm Struktur", 3, (0, 0, 0.101), 0.25),  # 10.12.2026: Unterarm 240 statt 190, Masse und Lage x 1,26
-    Masse("Motor J4 + Stufe", 3, (0, 0, 0.030), 0.38),
+    Masse("Motor J4 + Stufe", 3, (0, 0, 0.115), 0.38),  # 22.12.2026: Motor bei 80..120, Stufe bei 120..169 mm (vorher 30 mm)
     Masse("Motor J5", 4, (0, 0, 0.060), 0.22),
     Masse("Stufe J5", 4, (0, 0, 0.150), 0.08),
     Masse("Handgelenk Gehäuse", 5, (0, 0, 0.000), 0.12),

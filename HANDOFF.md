@@ -9,7 +9,9 @@
 - **Rückenschale J2:** zurückgestellt, Entwurf v2 nicht drucken. Passt nur, wenn Wangen und Rücken gemeinsam neu entstehen (Motorecke ragt über die Wangenlinie).
 - Wellen-Zeichnungen fertig (`docs/zeichnungen/`), Wellen noch nicht gekürzt. AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
 - Bauanleitungen (privat): J2 https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY, Oberarm https://claude.ai/artifact/EiDfMxCzk39rWihHccMMhD, Uhrfeder https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm
+- **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Druckprüfung OK, Gutachten R1 7/10, R2 läuft. Nicht drucken vor 8/10. J4 nur Bauraum (`unterarm_j4_bauraum.py`). Auftrag: `docs/arbeitsauftrag-unterarm.md`.
 ## Entscheidungen
+- 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,54-fach: Unterarm leicht halten.
 - 22.12.: CLAUDE.md und Gedächtnis gestrafft, Regeln stehen nur noch in CLAUDE.md.
 - 20.12.: Alle Druckteile 3 Wände / 15 % Gyroid, auch tragende (ungetestet). Pult 250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten, Taster Referenz/Speichern/Pause/Start.
 - 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel verdrehen sich lose (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
@@ -21,10 +23,12 @@
 - Nach Lieferung: Knopf MF-B01, Ritzel messen, OLED-Lochmass, C14 mit Sicherung?, Aderendhülsen 0,5 mm², JST-XH-Belegung prüfen.
 - `druckpruefung.py` findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
+- M3 × 10: Nutzer hat nur 5, Unterarm braucht bis jetzt 17 (später kaufen).
 ## Nächster Schritt
+- Claude: Gutachten R2 auswerten, dann Gehäuse J4 (2 × 6806, Riemenspanner, Anschlag, Schalter), danach Hand J5/J6.
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.
 ## Dateien
-cad/skripte/: pult.py, pult_3mf.py, saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py. cad/export/stl/: Saeule_J2/, Oberarm_J3/, Pult/.
+Unterarm-Reihenfolge in Fusion: oberarm_j3, unterarm_j4_bauraum, unterarm_fuss_j3, unterarm_platten. cad/skripte/: pult.py, pult_3mf.py, saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py. cad/export/stl/: Saeule_J2/, Oberarm_J3/, Pult/.
 Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.
