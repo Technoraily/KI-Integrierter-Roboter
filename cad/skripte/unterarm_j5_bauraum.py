@@ -1,4 +1,6 @@
-"""Vorderer Unterarm mit J5 - BAURAUM (22.12.2026, Platzhalter). Nach unterarm_gehaeuse_j4.py im selben Namensraum.
+"""NICHT VERWENDEN: Handprüfung ohne Werkzeugflansch; mit Ø 70 bei 60 mm schwenkt J5 nur bis 68° (gerechnet 22.12.2026).
+
+Vorderer Unterarm mit J5 - BAURAUM (22.12.2026, Platzhalter). Nach unterarm_gehaeuse_j4.py im selben Namensraum.
 
 Dreht mit J4 (Achse u). J5-Achse quer (y) bei u 240. Antrieb 16,88:1 = GT2 16:72 (Riemen 250) + 3M 16:60 (Riemen 207),
 Doppelrad der Säule zum dritten Mal. Räder rechts (+y) neben der Gabelplatte R: GT2 innen, 3M aussen. Platte R (|y| 25..33) trägt Motor, Zwischenwelle, J5-Lager.

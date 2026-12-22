@@ -24,7 +24,7 @@
 - `druckpruefung.py` findet auf 0 auslaufende Keile nicht. Säulenplatten R/L fallen durch (spitze Ecken, Ring 0,95 mm in R): vor einem Neudruck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
-- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Anschlag/Schalter J4, vorderer Unterarm mit J5 (Bauraum fertig: `unterarm_j5_bauraum.py`, 16,88:1, GT2 250 + 3M 207, Motor Mitte, Räder rechts, Umkreis 74,7 mm; Schraubkreis r 13,9 am Rad J4, ab u 174), Hand J6, Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
+- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Anschlag/Schalter J4, vorderer Unterarm mit J5 (Bauraum `unterarm_j5_bauraum.py` **untauglich**: Hand kommt mit Flansch Ø 70 nur bis 68° statt 110°; Unterarm verlängern ist Nutzerentscheid; Schraubkreis r 13,9 am Rad J4, ab u 174), Hand J6, Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.

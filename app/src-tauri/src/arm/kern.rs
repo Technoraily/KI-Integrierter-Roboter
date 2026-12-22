@@ -705,6 +705,8 @@ impl<L: Leitung> Kern<L> {
 
     fn pumpe(&mut self) -> Erg<()> {
         let daten = self.leitung.lies().map_err(|e| Stopp::Leitung(e.to_string()))?;
+        // sofort ablegen: Bricht ein Befehl unten ab, darf keine Antwort («ok») verloren gehen
+        self.puffer.extend_from_slice(&daten);
         // Zuerst alle Befehle ansehen: Not-Halt hat Vorrang vor allem anderen
         let mut stopp = None;
         loop {
@@ -731,7 +733,6 @@ impl<L: Leitung> Kern<L> {
             return Err(s);
         }
 
-        self.puffer.extend_from_slice(&daten);
         while let Some(i) = self.puffer.iter().position(|b| *b == b'\n') {
             let z: Vec<u8> = self.puffer.drain(..=i).collect();
             self.zeile(String::from_utf8_lossy(&z).trim())?;
