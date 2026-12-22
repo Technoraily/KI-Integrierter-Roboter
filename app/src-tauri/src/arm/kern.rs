@@ -296,7 +296,8 @@ impl<L: Leitung> Kern<L> {
                     Err(x) => x,
                 },
                 Stopp::Trennen => {
-                    let _ = self.bremse();
+                    let ok = self.bremse().is_ok();
+                    (self.protokoll)(if ok { "Getrennt, J1 steht" } else { "Getrennt, ohne Bestätigung vom Arduino" });
                     return None;
                 }
                 Stopp::Leitung(e) => {

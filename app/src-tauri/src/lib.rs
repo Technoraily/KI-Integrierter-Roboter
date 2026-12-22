@@ -37,6 +37,20 @@ pub fn run() {
       }
       Ok(())
     })
-    .run(tauri::generate_context!())
-    .expect("error while building tauri application");
+    .on_window_event(|fenster, ereignis| {
+      if let tauri::WindowEvent::CloseRequested { .. } = ereignis {
+        arm::fenster_zu(tauri::Manager::app_handle(fenster));
+      }
+    })
+    .build(tauri::generate_context!())
+    .expect("error while building tauri application")
+    .run(|app, ereignis| {
+      if let tauri::RunEvent::ExitRequested { .. } = ereignis {
+        arm::warte_auf_ende(app);
+        // Nur für tools/schliessen-test.mjs: absichtlich hängen, damit der Notausstieg geprüft ist
+        if cfg!(debug_assertions) && std::env::var_os("RS_TEST_HAENGT").is_some() {
+          std::thread::sleep(std::time::Duration::from_secs(60));
+        }
+      }
+    });
 }

@@ -61,8 +61,8 @@ export const AUFGABEN: Aufgabe[] = [
   },
   { id: 'simulieren', titel: 'Simulieren', wie: 'Mit der Leertaste abspielen.', schritt: 3, erledigt: (s) => s.simuliert },
   {
-    id: 'ausfuehren', titel: 'Ausführen, simuliert', schritt: 0,
-    wie: '«Simulation (ohne Arduino)» verbinden, Referenzfahrt, dann Schritt 5 starten.',
+    id: 'ausfuehren', titel: 'Ausführen', schritt: 4,
+    wie: 'Arm oder Simulation verbinden, dann «Start».',
     erledigt: (s) => s.ausgefuehrt,
   },
 ]

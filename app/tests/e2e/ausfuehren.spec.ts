@@ -72,7 +72,7 @@ test('Ausführen: Sperren, Start mit Rückfrage, Pause, Weiter, Nachmessen, Schr
   await expect(page.getByTestId('lauf-ergebnis')).toContainText('Fertig, keine Schritte verloren', { timeout: 60_000 })
   expect(zahl((await page.getByTestId('lauf-ergebnis').innerText()).match(/höchstens ([\d,]+)°/)![1])).toBeLessThan(3)
   await page.screenshot({ path: bild('ausfuehren_fertig') })
-  await expect(page.getByRole('region', { name: 'Erste Aufgabe' }).getByRole('listitem').filter({ hasText: 'Ausführen, simuliert' })).toContainText('erledigt')
+  await expect(page.getByRole('region', { name: 'Erste Aufgabe' }).getByRole('listitem').filter({ hasText: 'Ausführen' })).toContainText('erledigt')
 
   // Schrittwechsel macht Pause, Abbrechen beendet
   await starten()

@@ -9,5 +9,6 @@ export default defineConfig({
   // Tauri erwartet genau diesen Port; den Rust-Bauordner nicht beobachten
   server: { port: 5173, strictPort: true, watch: { ignored: ['**/src-tauri/**'] } },
   // Vitest: nur Rechen- und Logiktests; die Oberflächentests in tests/e2e laufen mit Playwright
-  test: { include: ['tests/*.test.ts'] },
+  // Zeitgrenze: Die Regal-Simulation braucht allein 2 s, neben den Oberflächentests deutlich mehr
+  test: { include: ['tests/*.test.ts'], testTimeout: 20_000 },
 })

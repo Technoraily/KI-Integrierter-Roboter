@@ -176,6 +176,33 @@ pub fn arm_verbinden(app: AppHandle, arm: State<Arm>, port: String) -> Result<()
     Ok(())
 }
 
+/// Das Fenster wird geschlossen: J1 bremsen und den Anschluss freigeben. Bleibt danach etwas hängen
+/// (am 22.12.2026 mit echtem Arduino passiert, COM-Port blieb belegt), beendet Windows den Prozess nach 5 s.
+pub fn fenster_zu(app: &AppHandle) {
+    if let Some(s) = app.state::<Arm>().sender.lock().unwrap().as_ref() {
+        let _ = s.send(Befehl::Trennen);
+    }
+    std::thread::spawn(|| {
+        std::thread::sleep(Duration::from_secs(5));
+        let mut c = std::process::Command::new("taskkill");
+        #[cfg(windows)]
+        std::os::windows::process::CommandExt::creation_flags(&mut c, 0x0800_0000); // ohne Konsolenfenster
+        let _ = c.args(["/F", "/PID", &std::process::id().to_string()]).status();
+    });
+}
+
+/// Vor dem Beenden warten, bis der Faden des Arms fertig ist (höchstens 3 s)
+pub fn warte_auf_ende(app: &AppHandle) {
+    let start = Instant::now();
+    while start.elapsed() < Duration::from_secs(3) {
+        // try_lock: hält der Faden das Schloss gerade, einfach nochmals schauen
+        if app.state::<Arm>().sender.try_lock().is_ok_and(|s| s.is_none()) {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
 fn starte(app: &AppHandle, laufe: impl FnOnce() -> Option<Meldung> + Send + 'static) {
     let app = app.clone();
     std::thread::spawn(move || {
