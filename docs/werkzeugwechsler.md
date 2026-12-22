@@ -26,13 +26,15 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 
 **Platz in der Hand (gerechnet 22.12.2026, noch nicht in Fusion):** Der Motor J6 (NEMA 14, bis 34 mm lang) passt mitten auf die J5-Achse, frei bis über ±110°. Zwei Riemenstufen mit Zwischenwelle neben dem Motor passen **nicht**: J5 käme auf einer Seite nur bis 70–82°. Offen: anderer Antrieb J6 (Getriebemotor oder Riemen weiter vorn beim Flansch), Servo, Riegel, Wägezelle.
 
-**Antrieb J6, Vergleich 22.12.2026 (gerechnet im Schnitt, noch nicht in Fusion; Entscheid des Nutzers offen):**
+**Antrieb J6, Vergleich 22.12.2026 (gerechnet im Schnitt, **Entscheid Nutzer: Variante A, Motor oben**, dazu sucht ein zweiter Agent nach einer Lösung mit vollem Schwenk auf beiden Seiten):**
 
 | Variante | J5 zur Motorseite | J5 Gegenseite | Sicherheit J6 / J2 bei 1 kg | Spiel | Kosten |
 |---|---|---|---|---|---|
 | A: ein Riemen GT2 16:80 (Räder und Riemen 180 wie J5), NEMA 14 mit 18 Ncm neben der Achse, Hand 70 mm | ca. 68° | 110° | 2,0 / 1,36 | klein | nur der geplante NEMA 14 |
 | A2: gleich, Hand 60 mm | ca. 53° | 110° | 2,0 / 1,37 | klein | wie A |
 | B: NEMA 14 mit Planetengetriebe 5:1 in der Achse, Hand ca. 60 mm | 110° | 110° | noch zu rechnen | 1° und mehr laut Händler (Ziel 0,3°) | ca. 35 USD ohne Versand |
+
+**In Fusion geprüft (`cad/skripte/hand_j6_bauraum.py`, Platzhalter):** nach unten frei bis über 110°, nach oben frei bis 66° mit Verkleidung (70° ohne), dort trifft der Motor J6 den Motor J5. Der Wechsler-Master wird Teil des drehenden Kopfs, die Kupplungsfläche liegt 78 mm vor J5. Riegel-Servo, Kontakte und Wägezelle sind noch nicht eingebaut.
 
 Bei A erreicht der Arm dieselben Greiferlagen, indem J4 und J6 um 180° drehen und J5 auf die freie Seite schwenkt. Nachteil: Auf manchen Bahnen muss er dafür umschwenken.
 
