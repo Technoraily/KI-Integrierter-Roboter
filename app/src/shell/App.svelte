@@ -32,6 +32,9 @@
   import SimWerte from '../features/simulieren/SimWerte.svelte'
   import SimZeitleiste from '../features/simulieren/SimZeitleiste.svelte'
   import { untrack } from 'svelte'
+  import { ArmVerbindung } from '../features/einrichten/arm.svelte'
+  import ArmPanel from '../features/einrichten/ArmPanel.svelte'
+  import NotHalt from '../features/einrichten/NotHalt.svelte'
 
   // Wo jeder Schritt gebaut wird (Planung 16.1)
   const meilenstein = ['M8', 'M4', 'M5', 'M6', 'M7']
@@ -48,16 +51,24 @@
   let winkel = $state([...start])
   let jogMeldung = $state<Meldung | null>(null)
   const projekt = new Projektsteuerung()
+  // Echter Arm (Achstest J1): eigene Stellung, getrennt vom simulierten Arm der übrigen Schritte
+  const arm = new ArmVerbindung()
+  const armAnsicht = $derived(schritt === 0 && arm.verbunden)
+  const armBetrieb = $derived(!arm.verbunden ? null : arm.status.simulation ? 'J1 simuliert' : 'J1 verbunden')
+  // Schritt verlassen: der Arm fährt nie unbeobachtet weiter
+  $effect(() => {
+    if (schritt !== 0) untrack(() => arm.halt())
+  })
   // KI-Schnittstelle (Planung 12.5): wirkt nur auf Projekt und simulierten Arm
   const ki = new KiSchnittstelle(projekt, {
     q: () => [...winkel],
     setzen: (q) => stellung(q),
     beschaeftigt: () => jog.aktiv(),
-    nurLesen: () => schritt === 4,
+    nurLesen: () => schritt === 4 || (arm.verbunden && !arm.status.simulation),
     masse: (d) => projekt.modellInfo.get(d)?.masse,
   })
   // Bewegungsmeldungen haben Vorrang vor Projektmeldungen
-  const meldung = $derived(jogMeldung ?? projekt.meldung)
+  const meldung = $derived(arm.meldung ?? jogMeldung ?? projekt.meldung)
   let paletteOffen = $state(false)
   let szene = $state.raw<ArmSzene | null>(null)
   let griffModus = $state<'translate' | 'rotate'>('translate')
@@ -153,7 +164,7 @@
   // Zelle in 3D nachführen (M4); im Schritt «Aufbauen» mit Auswahl und Griffen
   $effect(() => {
     szene?.setzeZelle(projekt.projekt.zelle, projekt.dateien, projekt.auswahl, aufbauen && !projekt.nurLesen)
-    szene?.setzeArmGriff(!simulieren)
+    szene?.setzeArmGriff(!simulieren && !armAnsicht)
   })
   // Werkzeug: in der Simulation laut Probe (am Flansch oder im Ständer), sonst Zustand beim Programmstart
   $effect(() => {
@@ -228,6 +239,13 @@
   const TASTEN: Record<string, [number, 1 | -1]> = {
     ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], PageUp: [2, 1], PageDown: [2, -1],
   }
+  /** Fährt der echte Arm, halten Esc und Leertaste ihn an, vor allen anderen Kürzeln (Planung 7.1). */
+  function notHaltTaste(e: KeyboardEvent) {
+    if (!arm.faehrt || e.repeat || (e.key !== 'Escape' && e.key !== ' ')) return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    arm.notHalt()
+  }
   function taste(e: KeyboardEvent, runter: boolean) {
     if (runter && !e.repeat && kuerzel(e)) return
     const ziel = e.target as HTMLElement
@@ -291,7 +309,7 @@
       if (e.key === 'd' || e.key === 'D') return void (griffModus = 'rotate')
     }
     const b = TASTEN[e.key]
-    if (!b || jog.modus !== 'kartesisch' || simulieren) return
+    if (!b || jog.modus !== 'kartesisch' || simulieren || armAnsicht) return
     e.preventDefault()
     if (e.repeat) return
     if (runter) {
@@ -334,6 +352,8 @@
       { id: 'ki-schluessel', titel: 'KI-Schnittstelle: neuer Schlüssel', gruppe: 'KI', ausfuehren: () => void ki.neuerSchluessel(), moeglich: () => ki.status.an },
     ])
     let kiWeg = () => {}
+    let armWeg = () => {}
+    void arm.starten().then((w) => (armWeg = w))
     void ki.starten().then((w) => (kiWeg = w))
     void projekt.starteAutospeichern()
     // Beim Schliessen ungesicherte Änderungen noch in die Wiederherstellung schreiben
@@ -345,6 +365,7 @@
     return () => {
       ab()
       kiWeg()
+      armWeg()
       projekt.stoppeAutospeichern()
       window.removeEventListener('beforeunload', weg)
     }
@@ -371,22 +392,23 @@
 
   // Fenster verliert den Fokus: sofort halten (Planung 7.3)
   function fokusWeg() {
+    arm.halt()
     jog.halt(true)
     anstossen()
   }
 </script>
 
-<svelte:window onkeydown={(e) => taste(e, true)} onkeyup={(e) => taste(e, false)} onblur={fokusWeg} />
+<svelte:window onkeydowncapture={notHaltTaste} onkeydown={(e) => taste(e, true)} onkeyup={(e) => taste(e, false)} onblur={fokusWeg} />
 
 <Befehlspalette bind:offen={paletteOffen} armFaehrt={() => jog.aktiv()} anhalten={() => { jog.halt(true); anstossen() }} />
 
 <div class="fenster" class:mit-rechts={aufbauen || programmieren || simulieren}>
   <header>
-    <span class="titel"><Typenschild betrieb="Simulation" /></span>
+    <span class="titel"><Typenschild betrieb={armBetrieb ?? 'Simulation'} /></span>
     <Schrittleiste bind:aktiv={schritt} {merk} />
     <Projektkopf steuerung={projekt} onpalette={() => (paletteOffen = true)} />
     <KiAnzeige {ki} />
-    <span class="modus">{t.modusSim}</span>
+    <span class="modus">{armBetrieb ?? t.modusSim}</span>
   </header>
 
   <aside>
@@ -398,11 +420,16 @@
       <ProgrammPanel steuerung={projekt} {ablauf} q={winkel} {anfahren} bind:reiter bind:punktSetzen />
       <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
     {:else}
+    {#if schritt === 0}
+      <ArmPanel {arm} />
+    {:else}
     <section>
       <h2>{t.schritte[schritt]}</h2>
       <p class="leise">{t.kommtIn(meilenstein[schritt])}</p>
     </section>
+    {/if}
 
+    {#if !armAnsicht}
     <GelenkKarte q={winkel} {hervor} onhervor={(i) => (hervor = i)} />
     <JogPanel {jog} q={winkel} onstellung={stellung} onaenderung={anstossen} {hervor} onhervor={(i) => (hervor = i)} />
 
@@ -414,13 +441,15 @@
     </section>
     <p class="hinweis leise">{t.griff} {t.vorschauHinweis2}</p>
     {/if}
+    {/if}
   </aside>
 
   <main ondragover={(e) => { if (aufbauen) e.preventDefault() }} ondrop={modellDrop}>
     {#if aufbauen}<Werkzeugleiste steuerung={projekt} />{/if}
-    <Viewport winkel={probe ? probe.q : winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
+    <Viewport winkel={probe ? probe.q : armAnsicht ? [arm.status.winkel ?? 0, ...winkel.slice(1)] : winkel} punkte={punktLagen.map((x) => x.m)} gewaehlt={punktLagen.findIndex((x) => x.id === projekt.auswahl)} onGrafik={(g) => (grafik = g)} onGriff={griff} onBereit={szeneBereit} />
     {#if simulieren}<SimZeitleiste {sim} bind:zeit={simZeit} bind:spielt={simSpielt} gewaehlt={projekt.auswahl} onschritt={(id, von) => springen(von, id)} />{/if}
-    <Meldungsleiste {meldung} onschliessen={() => { jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
+    {#if arm.verbunden}<NotHalt {arm} />{/if}
+    <Meldungsleiste {meldung} onschliessen={() => { arm.meldungWeg(); jog.meldung = null; jogMeldung = null; projekt.meldung = null }} />
   </main>
 
   {#if simulieren}
@@ -516,7 +545,8 @@
     grid-area: ansicht;
     position: relative;
     display: grid;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: 1fr;
+    grid-auto-rows: auto;
     min-width: 0;
     min-height: 0;
   }

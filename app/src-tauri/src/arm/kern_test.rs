@@ -307,3 +307,15 @@ fn umkehren_dreht_richtung_und_verwirft_referenz() {
     assert_eq!(l.status.halbmond, -1);
     nah(l.sim.nabe(), -5.0, 0.1);
 }
+
+#[test]
+fn halt_zu_jedem_zeitpunkt_verliert_keine_antwort() {
+    for t in (2000..2200).step_by(5) {
+        let mut a = aufbau(0.0, 5000, vec![(1000, Befehl::Halten { richtung: 1.0, tempo: 3.0 }), (t, Befehl::Halt)]);
+        a.haelt_bis = t;
+        let l = a.los();
+        assert_eq!((l.status.phase, l.status.taetigkeit), ("bereit", None), "Halt bei {t} ms");
+        assert!(l.verlauf.iter().all(|s| s.phase != "nothalt"), "Halt bei {t} ms");
+        nah(l.status.winkel.unwrap(), l.sim.nabe(), 0.002);
+    }
+}

@@ -48,7 +48,7 @@ ANTRIEBE = (
     Antrieb("J2", 72, 0.45, 0.65),  # drei Riemenstufen 3,6 x 4 x 5
     Antrieb("J3", 72, 0.28, 0.65),  # 09.12.2026: 72:1 mit den Teilen von J2 (3,6 x 5 x 4), vorher 70:1
     Antrieb("J4", 14.4, 0.28, 0.85),  # 22.12.2026: 3,6 x 4 (GT2 20:72, 3M 16:64), vorher 20
-    Antrieb("J5", 18.75, 0.18, 0.85),  # 5 x 3,75
+    Antrieb("J5", 16.875, 0.18, 0.85),  # 22.12.2026: 4,5 x 3,75 (GT2 16:72, 3M 16:60), vorher 18,75
     Antrieb("J6", 8, 0.08, 0.90),
 )
 
