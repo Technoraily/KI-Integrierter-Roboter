@@ -74,14 +74,15 @@ WEG(gu, quader_u(-30.0, 11.9, -22.4, 22.4, 128.0, U_T + 1))                     
 WEG(gu, pu(umriss_unten(2.4), 128.0, U_T + 1))
 for s in (-1, 1):
     VER(gu, quader_u(12.0, 37.0, *sorted((s * 16.2, s * 24.8)), 120.0, U_T))
-    x0 = X_HINTEN[1] - 0.3 if s > 0 else X_HINTEN[-1] - 0.3
+    x0 = X_HINTEN[1] - 0.1 if s > 0 else X_HINTEN[-1] - 0.1
     WEG(gu, quader_u(x0, 60.0, *sorted((s * 24.8, s * 70.0)), 119.0, U_T + 1))            # Platz der Seitenplatten
 WEG(gu, quader_u(-24.0, 11.9, 22.0, 33.0, 128.0, U_T + 1))                               # Randstück am Rad GT2 (sonst Splitter)
 for i, p in enumerate(PFOSTEN):
     VER(gu, zyl_u(*p, 120.0, U_T, 5.6 if i < 2 else 8.0))
 WEG(gu, zyl_u(0, 0, 119.0, 130.0, 18.5), zyl_u(0, 0, 121.6, 130.0, 21.1))              # Schulter 1,6
 WEG(gu, zyl_u(*D4, 119.0, 130.0, R_EX + 0.1), lang_u(M4, uw4, 2.5, 11.3, 119.0, 130.0))
-MS4 = [(M4[0] + a * 15.5, M4[1] + b * 15.5) for a, b in ((-1, -1), (-1, 1), (1, -1))]     # 4. Schraube läge im Lager A
+MS4 = [(M4[0] + a * 15.5, M4[1] + b * 15.5) for a, b in ((-1, -1), (1, -1))]     # 2 Schrauben (Gutachten R1 Nr. 3):
+# die 4. läge im Lager A, die 3. unter dem GT2-Riemen und wäre zum Spannen nicht erreichbar. Kippzug 70 N x 16 mm / 36 mm = 31 N, reicht
 for p in MS4:
     WEG(gu, lang_u(p, uw4, 2.5, 1.7, 119.0, 130.0), lang_u(p, uw4, 2.5, 3.2, 124.0, 130.0))
 for p in EX_P:
@@ -164,12 +165,12 @@ WEG(pendel, zyl_u(*BOCK_S[0], 169.0, 173.0, 3.65))
 _cb, _sb = math.cos(math.radians(BETA)), math.sin(math.radians(BETA))
 def backe(v):
     f = lambda a: lok(RP_P - a * _cb - B_P * _sb * -1.0, v * (a * _sb + B_P * _cb))      # Flanke des Pendels bei vollem Ausschlag
-    return pu([f(7.99), f(21.17), lok(30.2, v * 17.0), lok(43.0, v * 17.0)], 169.0, 173.0)
+    return pu([f(7.99), f(25.29), lok(26.2, v * 17.0), lok(43.0, v * 17.0)], 169.0, 173.0)
 
 
 # einfaches T aus rechten Winkeln, im Slicer gerade ausgerichtet (zwei Fassungen mit schrägen Ecken gaben Splitter)
 _eck = lambda r0, r1, tt: pu([lok(r0, -tt), lok(r1, -tt), lok(r1, tt), lok(r0, tt)], 172.9, 175.2)
-bock = _eck(30.2, 43.0, 17.0)
+bock = _eck(26.2, 43.0, 17.0)                         # innen bis r 26,2 (Gutachten R1 Nr. 1): stützt das Pendel nahe an der Nase
 VER(bock, _eck(42.0, RP_P, 7.0), zyl_u(*BOCK_S[0], 172.9, 175.2, 7.0))
 VER(bock, backe(1.0), backe(-1.0), zyl_u(*BOCK_S[0], 169.0, 173.0, 3.5))
 for p in BOCK_S:
@@ -190,13 +191,16 @@ for p in EX_P:
     WEG(go, zyl_u(*p, 163.0, 170.0, 2.0))
 # ---------------- Rad Z64, Zapfen, Exzenter
 rad, _ra64 = zahnrad_u((0, 0), 143.1, 160.0, 64, 3.0, 0.381, 1.17, 0.95)
-VER(rad, zyl_u(0, 0, 143.1, 144.5, _ra64 + 1.5), zyl_u(0, 0, 159.9, 160.4, 22.5), zyl_u(0, 0, 160.3, 174.0, 20.0))
+VER(rad, zyl_u(0, 0, 143.1, 144.5, _ra64 + 1.5), zyl_u(0, 0, 159.9, 160.4, 21.3), zyl_u(0, 0, 160.3, 173.21, 19.96),      # R1 Nr. 4 und 10: Untermass, Bund nur am Innenring
+    tbm.createCylinderOrCone(P(0, 0, Z0 + 173.2), 19.96 * MM, P(0, 0, Z0 + 174.0), 19.16 * MM))
 _kg = tbm.createCylinderOrCone(P(0, 0, Z0 + 156.99), 15.05 * MM, P(0, 0, Z0 + 169.2), 8.0 * MM)   # 60°-Dach statt Stufe
 WEG(rad, zyl_u(0, 0, 142.0, 157.0, 15.05), _kg, zyl_u(0, 0, 150.0, 175.0, 8.0))
-RAD_S = [(13.9 * math.cos(math.radians(60 * i + 30)), 13.9 * math.sin(math.radians(60 * i + 30))) for i in range(6)]
+# 10° + 60°: Platz für die Nase bei 40° und den Kabelkanal im vorderen Flansch (bei 250° bleibt der Einsatz leer)
+RAD_S = [(13.9 * math.cos(math.radians(60 * i + 10)), 13.9 * math.sin(math.radians(60 * i + 10))) for i in range(6)]
 for p in RAD_S:
     WEG(rad, zyl_u(*p, 167.5, 175.0, 2.0))
-zapfen = zyl_u(0, 0, 121.6, 156.8, 14.98)
+zapfen = zyl_u(0, 0, 122.39, 156.8, 14.98)
+VER(zapfen, tbm.createCylinderOrCone(P(0, 0, Z0 + 121.6), 14.18 * MM, P(0, 0, Z0 + 122.4), 14.98 * MM))
 # ein durchgehender Absatz r 15,8 zwischen Lager A und Rad (zwei schmale Bunde fielen bei der Druckprüfung durch);
 # der GT2-Riemen läuft bei u 130,7..140,7 daran vorbei, auch in der lockersten Stellung
 VER(zapfen, zyl_u(0, 0, 128.6, 143.0, 15.8))
@@ -208,7 +212,8 @@ def exzenter(u_f, s):                                 # u_f = Aussenfläche der 
     k = zyl_u(*D4, *q(0.0, 3.0), R_EXF)
     VER(k, zyl_u(*D4, *q(-8.0, 0.0), R_EX))
     c = (D4[0] + E_EX * ud4[0], D4[1] + E_EX * ud4[1])
-    VER(k, zyl_u(*c, *q(-8.8, -8.0), 5.6))            # Anlauf nur am Innenring
+    _z = lambda a: P(*c, Z0 + u_f + s * a)
+    VER(k, tbm.createCylinderOrCone(_z(-8.0), 6.2 * MM, _z(-8.8), 5.0 * MM))           # Anlauf nur am Innenring
     WEG(k, zyl_u(*c, *q(-10.0, 1.5), 4.05))
     for i in range(8):
         w = EX_W[0] + math.pi / 4 * i

@@ -1,7 +1,7 @@
 """Unterarm J4 - BAURAUM (22.12.2026, Platzhalter, keine Druckteile). Nach oberarm_j3.py im selben Namensraum ausführen.
 
-Rahmen: Unterarm bei J3 = 0 senkrecht: x = d (+ vorn), y quer (+ rechts), u = z - J3 (entlang des Unterarms, J5 bei 240).
-J4-Antrieb 14,4:1: Motor 17CS04A -> GT2 20:72 (Doppelrad wie J2/J3) -> 3M 16:64 auf dem Hohlrohr J4 (2 x 6806).
+Rahmen: Unterarm bei J3 = 0 senkrecht: x = d (+ vorn), y quer (+ rechts), u = z - J3 (entlang des Unterarms, J5 bei 255, dieser Bauraum entstand noch mit 240).
+J4-Antrieb 14,4:1: Motor 17CS04A -> GT2 20:72 (Doppelrad wie J2/J3) -> 3M 16:64 auf dem Hohlrohr J4 (gebaut: 6806 + 6808).
 Reihenfolge entlang u: Seitenplatten 43..128 | Motor 80..120 | Wand A 120..128 | Räder 129..160 | Wand B 161..169 | Drehteil.
 """
 U_WAND_A, U_WAND_B = (120.0, 128.0), (161.0, 169.0)

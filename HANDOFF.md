@@ -9,7 +9,8 @@
 - **Rückenschale J2:** zurückgestellt, Entwurf v2 nicht drucken. Passt nur, wenn Wangen und Rücken gemeinsam neu entstehen (Motorecke ragt über die Wangenlinie).
 - Wellen-Zeichnungen fertig (`docs/zeichnungen/`), Wellen noch nicht gekürzt. AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
 - Bauanleitungen (privat): J2 https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY, Oberarm https://claude.ai/artifact/EiDfMxCzk39rWihHccMMhD, Uhrfeder https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm
-- **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Gutachten R2 8/10. **Fuss (Z72 J3 + Gelenkscheibe J3 R) druckbereit, Platten warten aufs Gehäuse J4.** Stückliste `unterarm.md`. Getriebe J4 (`unterarm_gehaeuse_j4.py`): 2 Gehäuse, Rad Z64, Zapfen, 2 Exzenter sowie Pendelanschlag ±184° mit KW11 (Klick +180,75°) konstruiert, kollisionsfrei, druckgeprüft; **Gutachten R1 läuft/ausstehend, noch nicht drucken**. Nase `NASE_J4` gehört an den vorderen Flansch. Auftrag: `docs/arbeitsauftrag-unterarm.md`.
+- **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Gutachten R2 8/10. **Fuss (Z72 J3 + Gelenkscheibe J3 R) druckbereit, Platten warten aufs Gehäuse J4.** Stückliste `unterarm.md`. Getriebe J4 (`unterarm_gehaeuse_j4.py`): 2 Gehäuse, Rad Z64, Zapfen, 2 Exzenter sowie Pendelanschlag ±184° mit KW11 (Klick +180,75°) konstruiert, kollisionsfrei, druckgeprüft; **Gutachten R1 6,5/10, Mängel eingearbeitet, R2 läuft, noch nicht drucken** (`docs/reviews/2026-12-22-unterarm-getriebe-j4.md`). Auftrag: `docs/arbeitsauftrag-unterarm.md`.
+- **Vorderer Unterarm J5 (22.12.):** `unterarm_vorn_j5.py`, 9 STL in `Unterarm_J5/`: Gabel R/L, Rad Z60, Doppelrad, Lasche, Zapfen, 2 Buchsen, Nase J4. Kollisionsfrei, Anschlag ±110°, **Gutachten R1 läuft, noch nicht drucken**. Schnittstelle Hand: Sechskant SW 16 (y 31,4..45) mit M5 × 35, links Lager 6806, Anschlagstift M5 bei r 29.
 - **App, Achstest J1 (22.12.):** Schritt «Einrichten» verbindet den Arduino (GRBL), fährt, referenziert, prüft Schrittverlust, Not-Halt (`app/src-tauri/src/arm/`, `docs/grbl-j1.md`). Nur gegen simulierten Arduino getestet, **am Gerät noch offen**.
 ## Entscheidungen
 - 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,46-fach (Ziel 1,5): Unterarm leicht halten.
@@ -18,6 +19,7 @@
 - 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel verdrehen sich lose (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
 - 19.12.: J2-Achse 128, J3-Achse 133. 16.12.: Octopus Pro F446 erst kaufen, wenn mehr Achsen laufen; Pult-Kabel 2-adrig rot/schwarz.
 ## Offen
+- **J2 bei 1 kg mit echten Massen nur noch ca. 1,35–1,40-fach** (Unterarm ca. 350 g schwerer als geschätzt; 1,45 bis ca. 0,9 kg). Nutzer hat 1,46 angenommen: Entscheid einholen, dann `parameter.py`, Fixtures der App nachführen. Handmasse ist noch geschätzt.
 - 4 Fuss-Löcher der gedruckten Platten R/L bohren (`docs/zeichnungen/Bohrplan_Fuss_J2.pdf`), Halt der Einsätze testen.
 - Nach dem ersten Lasttest Einsätze und Lagerspiel prüfen (wegen 3 Wände / 15 %).
 - Wellen J3: Blatt RA-J2-002 braucht 2 Stück. Greifer-Knopf am Pult: Frage offen.
@@ -26,10 +28,10 @@
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
 - Nutzer: J1 mit `app/fenster-starten.cmd` am echten Gerät testen (Ablauf `docs/grbl-j1.md`), Abweichung der Schrittprüfung melden. Danach M7 (Programme ausführen).
-- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Gutachten J4 abarbeiten, vorderer Unterarm mit J5 (Bauraum `unterarm_j5_bauraum.py` V2 geprüft: Unterarm **255 mm** (Entscheid Nutzer 22.12.), Motor mittig, 18,75:1, frei ±110° mit ganzem Wechsler, als echte Teile bauen; J2 1,46 statt 1,5 vom Nutzer angenommen (Ausnahme in `lastrechnung.py`); Schraubkreis r 13,9 am Rad J4, ab u 174), Hand J6 zuerst (Antrieb offen, zwei Riemenstufen passen nicht; Pflichtenheft mit Servo-Riegel, Waage, Kamera: `docs/werkzeugwechsler.md`), Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
+- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Gutachten J4 R2 und J5 R1 abarbeiten, dann Hand J6 (Antrieb offen, zwei Riemenstufen passen nicht; Pflichtenheft mit Servo-Riegel, Waage, Kamera: `docs/werkzeugwechsler.md`), Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.
 ## Dateien
-Unterarm-Reihenfolge in Fusion: oberarm_j3, unterarm_j4_bauraum, unterarm_fuss_j3, unterarm_platten, unterarm_gehaeuse_j4. cad/skripte/: pult.py, pult_3mf.py, saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py. cad/export/stl/: Saeule_J2/, Oberarm_J3/, Pult/.
+Unterarm-Reihenfolge in Fusion: oberarm_j3, unterarm_j4_bauraum, unterarm_fuss_j3, unterarm_platten, unterarm_gehaeuse_j4, unterarm_j5_bauraum, unterarm_vorn_j5. cad/skripte/: pult.py, pult_3mf.py, saeule_j2.py, saeule_j2_ruecken_fuss.py, saeule_j2_ruecken_v2.py, oberarm_j3.py, druckpruefung.py. cad/export/stl/: Saeule_J2/, Oberarm_J3/, Pult/.
 Fusion: basis_j1, arm_gestaltung_v4, saeule_j2 (+ schalen, ruecken_fuss) in EINEM execute_code (timeout 600); Namensraum per `builtins._j2ns` behalten.
