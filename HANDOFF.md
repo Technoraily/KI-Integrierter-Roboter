@@ -27,7 +27,7 @@
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
 - Nutzer: J1 mit `app/fenster-starten.cmd` am echten Gerät testen (Ablauf `docs/grbl-j1.md`), Abweichung der Schrittprüfung melden. Danach M7 (Programme ausführen).
-- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Hand J6 mit Werkzeugwechsler (Antrieb offen, zwei Riemenstufen passen nicht; Pflichtenheft mit Servo-Riegel, Waage, Kamera: `docs/werkzeugwechsler.md`), Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 und J5 über +98 bei Kamera auf der Radseite sperren; KW11 J5 nur beim Referenzieren auswerten (Arm trifft Säulenfuss).
+- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Hand J6 mit Werkzeugwechsler (darf etwas grösser werden; Antrieb J6: Variante A oder B in `docs/werkzeugwechsler.md`, Entscheid Nutzer offen) (Antrieb offen, zwei Riemenstufen passen nicht; Pflichtenheft mit Servo-Riegel, Waage, Kamera: `docs/werkzeugwechsler.md`), Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 und J5 über +98 bei Kamera auf der Radseite sperren; KW11 J5 nur beim Referenzieren auswerten (Arm trifft Säulenfuss).
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.

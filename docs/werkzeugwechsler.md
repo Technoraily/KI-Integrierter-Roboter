@@ -17,6 +17,7 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 | Waage für die Nutzlast fest im Arm, nicht im Greifer | 12.12.2026 | Wägezelle zwischen J6-Abtrieb und Wechsler einplanen (Bauart offen) |
 | Kamera mit eigenem Kabel, nicht über den Wechsler | 26.11.2026 | Befestigung und Kabelweg an der Hand |
 | Flansch: Lochkreis 31,5 mm, 4 × M5 | `parameter.md` | Schnittstelle bleibt |
+| Hand und Platz für den Greifer dürfen etwas grösser werden, solange die Form zum Arm passt | 22.12.2026 | Spielraum für Antrieb J6, Riegel und Waage |
 | Werkzeugablage am Schienenende, Greiferständer | 26.11./06.12.2026 | bei der Schiene J0 vorsehen |
 
 **Erhalten bleiben muss:** Der Gabelgreifer (`cad/skripte/gabelgreifer.py`) passt auf `WF_Werkzeug` (4 × M3 auf r = 16 mm); die App rechnet mit 16,4 mm Wechslerhöhe.
@@ -24,6 +25,16 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 **Schwenk J5 mit ganzem Wechsler (gerechnet, Unterarm 255 mm, Motor J5 mittig bei 201,5 mm):** in Fusion geprüft (`unterarm_j5_bauraum.py` V2, Platzhalter), frei bis ±110°, bei 112° trifft der Flansch die Gabelplatte. Zeigt die Kamera (dreht mit J6) zur Radseite, ist auf einer Seite schon bei 102° Schluss: in der Steuerung sperren oder Kamera anders setzen.
 
 **Platz in der Hand (gerechnet 22.12.2026, noch nicht in Fusion):** Der Motor J6 (NEMA 14, bis 34 mm lang) passt mitten auf die J5-Achse, frei bis über ±110°. Zwei Riemenstufen mit Zwischenwelle neben dem Motor passen **nicht**: J5 käme auf einer Seite nur bis 70–82°. Offen: anderer Antrieb J6 (Getriebemotor oder Riemen weiter vorn beim Flansch), Servo, Riegel, Wägezelle.
+
+**Antrieb J6, Vergleich 22.12.2026 (gerechnet im Schnitt, noch nicht in Fusion; Entscheid des Nutzers offen):**
+
+| Variante | J5 zur Motorseite | J5 Gegenseite | Sicherheit J6 / J2 bei 1 kg | Spiel | Kosten |
+|---|---|---|---|---|---|
+| A: ein Riemen GT2 16:80 (Räder und Riemen 180 wie J5), NEMA 14 mit 18 Ncm neben der Achse, Hand 70 mm | ca. 68° | 110° | 2,0 / 1,36 | klein | nur der geplante NEMA 14 |
+| A2: gleich, Hand 60 mm | ca. 53° | 110° | 2,0 / 1,37 | klein | wie A |
+| B: NEMA 14 mit Planetengetriebe 5:1 in der Achse, Hand ca. 60 mm | 110° | 110° | noch zu rechnen | 1° und mehr laut Händler (Ziel 0,3°) | ca. 35 USD ohne Versand |
+
+Bei A erreicht der Arm dieselben Greiferlagen, indem J4 und J6 um 180° drehen und J5 auf die freie Seite schwenkt. Nachteil: Auf manchen Bahnen muss er dafür umschwenken.
 
 **Vorschlag Riegel (noch nicht gerechnet):** Servo steht fest in der Hand und schiebt einen Stift durch die hohle J6-Welle; der Stift drückt Kugeln hinter einen Ring im Werkzeug, eine Feder hält ohne Strom zu. So dreht kein Servokabel mit. **Konflikt:** Die Federkontakte liegen heute auf r = 9 mm, genau dort, wo der Riegel hin muss. `WF_Master` und `WF_Werkzeug` müssen deshalb überarbeitet werden: **die vorhandenen STL nicht drucken.**
 
