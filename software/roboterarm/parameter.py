@@ -8,7 +8,7 @@ from dataclasses import dataclass
 # Geometrie
 H_SCHULTER = 0.200  # Tischfläche -> Achse J2 (Entscheid 26.11.2026, vorher 0,170)
 L_OBERARM = 0.200  # Achse J2 -> Achse J3
-L_UNTERARM = 0.240  # Achse J3 -> Handgelenkmitte (Entscheid Nutzer 10.12.2026, vorher 0,190)
+L_UNTERARM = 0.255  # Achse J3 -> Handgelenkmitte (Entscheid Nutzer 22.12.2026, vorher 0,240)
 L_HAND = 0.060  # Handgelenkmitte -> Flanschfläche
 
 # Gelenkbereiche (min, max) in Grad; Nullstellung = Arm senkrecht nach oben
@@ -48,7 +48,7 @@ ANTRIEBE = (
     Antrieb("J2", 72, 0.45, 0.65),  # drei Riemenstufen 3,6 x 4 x 5
     Antrieb("J3", 72, 0.28, 0.65),  # 09.12.2026: 72:1 mit den Teilen von J2 (3,6 x 5 x 4), vorher 70:1
     Antrieb("J4", 14.4, 0.28, 0.85),  # 22.12.2026: 3,6 x 4 (GT2 20:72, 3M 16:64), vorher 20
-    Antrieb("J5", 16.875, 0.18, 0.85),  # 22.12.2026: 4,5 x 3,75 (GT2 16:72, 3M 16:60), vorher 18,75
+    Antrieb("J5", 18.75, 0.18, 0.85),  # 22.12.2026: 5 x 3,75 (GT2 16:80, 3M 16:60)
     Antrieb("J6", 8, 0.08, 0.90),
 )
 
@@ -71,12 +71,13 @@ MASSEN = (
     Masse("Welle Z3, Z80, Z18, Lager", 2, (-0.014, 0, 0.120), 0.12),
     Masse("Doppelrad J3 + Riemen", 2, (0, 0, 0.200), 0.08),
     Masse("Ellbogen Scheibe + Lager", 2, (0, 0, 0.200), 0.20),
-    Masse("Unterarm Struktur", 3, (0, 0, 0.101), 0.25),  # 10.12.2026: Unterarm 240 statt 190, Masse und Lage x 1,26
+    Masse("Unterarm Struktur", 3, (0, 0, 0.107), 0.265),  # 22.12.2026: Unterarm 255 statt 240, Masse und Lage x 1,06
     Masse("Motor J4 + Stufe", 3, (0, 0, 0.115), 0.38),  # 22.12.2026: Motor bei 80..120, Stufe bei 120..169 mm (vorher 30 mm)
-    Masse("Motor J5", 4, (0, 0, 0.060), 0.22),
-    Masse("Stufe J5", 4, (0, 0, 0.150), 0.08),
+    Masse("Motor J5", 4, (0, 0, 0.2015), 0.22),  # 22.12.2026: sitzt vorn vor J4 (vorher faelschlich 60 mm)
+    Masse("Stufe J5", 4, (0, 0, 0.222), 0.08),
     Masse("Handgelenk Gehäuse", 5, (0, 0, 0.000), 0.12),
     Masse("Motor J6 + Stufe", 5, (0, 0, 0.020), 0.18),
+    Masse("Riegel-Servo", 5, (0, 0, 0.020), 0.014),  # Werkzeugwechsler, Entscheid 26.11.2026
     Masse("Reserve Wechsler + Kamera", 6, (0, 0, 0.000), 0.15),
     Masse("Greifer", 6, (0, 0, 0.040), 0.15),
     Masse("Verkleidung + Kabel Oberarm", 2, (0, 0, 0.100), 0.18),

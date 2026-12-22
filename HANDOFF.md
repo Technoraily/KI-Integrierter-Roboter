@@ -12,7 +12,7 @@
 - **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Gutachten R2 8/10. **Fuss (Z72 J3 + Gelenkscheibe J3 R) druckbereit, Platten warten aufs Gehäuse J4.** Stückliste `unterarm.md`. Getriebe J4 (`unterarm_gehaeuse_j4.py`): 2 Gehäuse, Rad Z64, Zapfen, 2 Exzenter konstruiert, kollisionsfrei, druckgeprüft; Gutachten, Anschlag und Schalter fehlen. Auftrag: `docs/arbeitsauftrag-unterarm.md`.
 - **App, Achstest J1 (22.12.):** Schritt «Einrichten» verbindet den Arduino (GRBL), fährt, referenziert, prüft Schrittverlust, Not-Halt (`app/src-tauri/src/arm/`, `docs/grbl-j1.md`). Nur gegen simulierten Arduino getestet, **am Gerät noch offen**.
 ## Entscheidungen
-- 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,54-fach: Unterarm leicht halten.
+- 22.12.: J4 = 14,4:1 (GT2 20:72 Riemen 200, 3M 16:64 Riemen 219), Motor hinten links (TH4 195°). Doppelrad der Säule nochmals verwenden. J2 bei 1 kg nur noch 1,46-fach (Ziel 1,5): Unterarm leicht halten.
 - 22.12.: CLAUDE.md und Gedächtnis gestrafft, Regeln stehen nur noch in CLAUDE.md.
 - 20.12.: Alle Druckteile 3 Wände / 15 % Gyroid, auch tragende (ungetestet). Pult 250 × 160 mm, Schrift erhaben, Farbfelder als eigene Platten, Taster Referenz/Speichern/Pause/Start.
 - 20.12.: J1 ohne Schleifring und ohne Uhrfeder, Kabel verdrehen sich lose (ältere «Schleifring»-Stellen überholt). Uhrfeder nur J2/J3.
@@ -26,7 +26,7 @@
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2, J1-Flanke.
 ## Nächster Schritt
 - Nutzer: J1 mit `app/fenster-starten.cmd` am echten Gerät testen (Ablauf `docs/grbl-j1.md`), Abweichung der Schrittprüfung melden. Danach M7 (Programme ausführen).
-- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Anschlag/Schalter J4, vorderer Unterarm mit J5 (Bauraum `unterarm_j5_bauraum.py` **untauglich**: Hand kommt mit Flansch Ø 70 nur bis 68° statt 110°; Unterarm verlängern ist Nutzerentscheid; Schraubkreis r 13,9 am Rad J4, ab u 174), Hand J6, Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
+- Claude (Auftrag Nutzer: ganzen Arm und danach Schiene J0 ohne Zwischenstopp konstruieren): Anschlag/Schalter J4, vorderer Unterarm mit J5 (Bauraum `unterarm_j5_bauraum.py` V2 geprüft: Unterarm **255 mm** (Entscheid Nutzer 22.12.), Motor mittig, 18,75:1, frei ±110° mit ganzem Wechsler, als echte Teile bauen; Python-Test «Sicherheit» schlägt bewusst fehl, J2 1,46 statt 1,5; Schraubkreis r 13,9 am Rad J4, ab u 174), Hand J6 (Pflichtenheft mit Servo-Riegel, Waage, Kamera: `docs/werkzeugwechsler.md`), Schalen, Schiene. Steuerung muss J2 +92 mit J3 ab 128 sperren (Arm trifft Säulenfuss).
 - Z72 J2 + Gelenkscheibe R drucken (Platte 1): Projekt neu öffnen, vorher Abgleich prüfen, Schlitzkanten entgraten.
 - Pult: Platte 1 (Lochprobe) und 2 (Lesetest) drucken, passende Spalten melden → Lochmasse in `pult.py`. Gelbes PLA kaufen, AMS lite?
 - Später: ESP32-/Platinenhalter nach Messen. Roboter-Studio: nur Debug-.exe (braucht `npm run tauri dev`), Release-Bau angeboten.

@@ -6,6 +6,27 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 
 **Entscheid 26.11.2026 (Nutzer):** mechanische Verriegelung mit Servo-Riegel (Magnete nur zum Zentrieren und Vorspannen) und Werkzeugerkennung über einen Codierwiderstand auf zwei Kontakten; Servo-Strom erst nach Erkennung und geschlossenem Riegel. Kein Kabel über die Trennstelle. Anforderungen in `docs/design-vorgabe.md`, Abschnitt Werkzeugwechsler.
 
+## Pflichtenheft für die Hand (22.12.2026, alle Vorgaben des Nutzers gesammelt)
+
+| Vorgabe | Quelle | Folge für die Hand |
+|---|---|---|
+| Werkzeug automatisch wechseln, kein Kabel wird mitgerissen | 25./26.11.2026 | Leitungen enden fest auf der Roboterseite |
+| Mechanische Verriegelung mit kleinem Servo auf der Roboterseite, Endlage gemeldet | 26.11.2026 | Platz für Servo, Riegel und Schalter in der Hand |
+| Magnete nur zum Zentrieren (Ø 6 × 3 vorhanden, am 25.11.2026 ca. 120 Stück) | 25./26.11.2026 | bleiben auf r = 27 mm |
+| Werkzeugerkennung über Codierwiderstand; 5 V erst bei gültigem Werkzeug **und** geschlossenem Riegel | 26.11.2026 | 6 Federkontakte: 5 V, Masse, Signal, ID, 2 Reserve |
+| Waage für die Nutzlast fest im Arm, nicht im Greifer | 12.12.2026 | Wägezelle zwischen J6-Abtrieb und Wechsler einplanen (Bauart offen) |
+| Kamera mit eigenem Kabel, nicht über den Wechsler | 26.11.2026 | Befestigung und Kabelweg an der Hand |
+| Flansch: Lochkreis 31,5 mm, 4 × M5 | `parameter.md` | Schnittstelle bleibt |
+| Werkzeugablage am Schienenende, Greiferständer | 26.11./06.12.2026 | bei der Schiene J0 vorsehen |
+
+**Erhalten bleiben muss:** Der Gabelgreifer (`cad/skripte/gabelgreifer.py`) passt auf `WF_Werkzeug` (4 × M3 auf r = 16 mm); die App rechnet mit 16,4 mm Wechslerhöhe.
+
+**Schwenk J5 mit ganzem Wechsler (gerechnet, Unterarm 255 mm, Motor J5 mittig bei 201,5 mm):** in Fusion geprüft (`unterarm_j5_bauraum.py` V2, Platzhalter), frei bis ±110°, bei 112° trifft der Flansch die Gabelplatte. Zeigt die Kamera (dreht mit J6) zur Radseite, ist auf einer Seite schon bei 102° Schluss: in der Steuerung sperren oder Kamera anders setzen.
+
+**Noch nicht belegt:** ob Motor J6, Untersetzung 8:1, Servo, Riegel und Wägezelle zusammen in die 60 mm der Hand passen.
+
+**Vorschlag Riegel (noch nicht gerechnet):** Servo steht fest in der Hand und schiebt einen Stift durch die hohle J6-Welle; der Stift drückt Kugeln hinter einen Ring im Werkzeug, eine Feder hält ohne Strom zu. So dreht kein Servokabel mit. **Konflikt:** Die Federkontakte liegen heute auf r = 9 mm, genau dort, wo der Riegel hin muss. `WF_Master` und `WF_Werkzeug` müssen deshalb überarbeitet werden: **die vorhandenen STL nicht drucken.**
+
 ## Aufbau
 
 | Teil | Beschreibung |
