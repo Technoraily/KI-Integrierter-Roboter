@@ -7,7 +7,7 @@ Teile (Drucklage):
   Rad_J5_Z60      Zahnkranz 3M + Nabe r 13 mit Sechskant für den Handzapfen (Aussenseite unten)
   Doppelrad_J5    GT2 Z80 + 3M Z16, innen wie das Doppelrad der Säule (2 x 688, Gleitbuchse 0810)
   Lasche_J5       hält Zwischenwelle und J5-Achse aussen zusammen (6804) und steht mit einem Fuss auf der Gabel R (2 x M3 x 10 Senkkopf)
-  Zapfen_J5       trägt die Lasche, geklemmt mit M5 x 35 (Bund unten)
+  Zapfen_J5       trägt die Lasche, geklemmt mit M5 x 40 (Bund unten)
   Buchse_J5_innen / _aussen  exzentrisch 0,6 mm mit D-Loch: die D-Welle dreht beide gemeinsam, 3M-Riemen stufenlos von aussen
                   spannen (Schluessel_J5), Madenschraube M3 x 6 in der Lasche hält die Stellung. Innere Buchse auf die Welle kleben.
   Nase_J4         Anschlagnase für das Pendel, steckt im Flansch, M3 x 6 Senkkopf von vorn

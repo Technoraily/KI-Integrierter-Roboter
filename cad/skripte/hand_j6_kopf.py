@@ -35,7 +35,9 @@ for g in MAG6:
 for g in KON6:
     WEG(ko, ku(*pol(34.5, g), WR0 - 1, WK + 1, 0.9))
 WEG(ko, kp([(-9.0, -11.0), (-4.0, -11.0), (-4.0, -7.0), (-9.0, -7.0)], WR0 - 1, 72.0))
-WEG(ko, kp([pol(29.5, 243), pol(29.5, 297)] + [pol(36.8, 243 + 6 * i) for i in range(10)], WR0 - 1, 72.0), kq(-7.6, -2.6, -32.0, -7.0, WR0 - 1, 71.0))   # Kabelraum Kontakte
+_kr = kp([pol(29.5, 243), pol(29.5, 297)] + [pol(36.8, 243 + 6 * i) for i in range(10)], WR0 - 1, 72.0)
+WEG(_kr, ku(0, 0, 60.0, 75.0, 29.9))                    # innen als Bogen: der Halbring darunter bleibt auf vollem Material
+WEG(ko, _kr, kq(-7.6, -2.6, -32.0, -7.0, WR0 - 1, 71.0))   # Kabelraum Kontakte
 WEG(ko, ku(*pol(33.0, 90), WK - 4.5, WK + 1, 1.55))                                 # Codierstift 3 x 6
 for x, y in S_K6:
     WEG(ko, ku(x, y, WR0 - 1, 90.0, 1.7), ku(x, y, 71.0, 90.0, 3.1), kk(69.6, 1.7, 71.01, 3.1, x, y))
@@ -53,7 +55,7 @@ for s in (-1, 1):
         VER(kd, kq(x0, x1, min(s * 5.9, s * 9.5), max(s * 5.9, s * 9.5), WR0 - 0.1, 76.0))
 for x0, x1 in ((-12.2, -10.7), (-7.9, -6.4)):           # zwei Stege halten den Riegelschalter, dazwischen die Anschlüsse
     VER(kd, kq(x0, x1, -1.0, 11.4, WR0 - 0.1, 69.2))
-WEG(kd, kq(-10.6, -8.0, -0.5, 11.0, 60.0, 68.0))
+WEG(kd, kq(-10.6, -8.0, -0.5, 11.0, 60.0, 68.0), kq(-9.0, -4.0, 0.0, 3.0, 60.0, 68.0))
 for s in (-1, 1):
     WEG(kd, kq(6.6, 8.6, s * 2.9 - 0.8, s * 2.9 + 0.8, 60.0, 68.0))      # Kabelbinder 2,5: Zugentlastung
 WEG(kd, ku(0, 0, 60.0, 68.0, 5.8), kq(-7.6, -2.6, -29.0, -10.5, 60.0, 68.0))
@@ -94,7 +96,7 @@ kh = py([(38.0, UK + 67.3), (45.5, UK + 67.3), (45.5, UK + 80.0), (38.0, UK + 80
 VER(kh, py([(41.2, UK + 67.3), (45.5, UK + 67.3), (45.5, UK + 99.0), (41.2, UK + 97.0)], -14.0, 14.0))
 _kp = lambda a, b: (41.2 + a * C2 - b * S2, UK + 97.0 + a * S2 + b * C2)       # a entlang der Platte, b normal dazu
 VER(kh, py([_kp(0.0, 0.0), _kp(31.0, 0.0), _kp(31.0, -4.0), _kp(1.0, -4.0)], -14.0, 14.0))
-WEG(kh, kq(30.0, 39.5, -15.0, 15.0, 60.0, 81.0), ku(0, 0, 60.0, 95.0, 41.0))
+WEG(kh, kq(30.0, 39.5, -15.0, 15.0, 60.0, 81.0))        # neben der Werkzeugplatte 1,9 mm Luft zum Andocken
 VER(kh, kq(39.5, 42.0, -10.0, 10.0, 67.3, 80.0))
 _kz = lambda a, y, r: tbm.createCylinderOrCone(P(_kp(a, -6.0)[0], y, Z0 + _kp(a, -6.0)[1]), r * MM, P(_kp(a, 3.0)[0], y, Z0 + _kp(a, 3.0)[1]), r * MM)
 for a in (14.0, 26.5):

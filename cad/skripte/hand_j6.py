@@ -21,7 +21,7 @@ VER(hk, zq(0, U5, Y_H - 0.1, Y_H + 0.9, 11.8))          # Bund: stützt nur den 
 WEG(hk, hu(0, 0, 12.5, W_T + 1, 14.8), hp([(-10.47, 10.47), (10.47, 10.47), (4.2, 16.74), (-4.2, 16.74)], 12.5, W_T + 1), kon(4.0, 7.0, 12.51, 14.8), hu(0, 0, -3.0, 6.0, 7.0), hu(0, 0, W_T - 1.1, W_T + 1, 16.1))
 WEG(hk, zq(0, U5, -Y_H - 1, 9.0, 7.5), zq(0, U5, 37.4, 60.0, 2.7))
 _mu = py([(8.2 / math.sqrt(3) * math.cos(math.radians(60 * i)), U5 + 8.2 / math.sqrt(3) * math.sin(math.radians(60 * i))) for i in range(6)], 5.0, 37.0)
-WEG(hk, _mu)                                            # Mutter trägt plan; 0,4 mm Haut (Brücke 8 mm) nach dem Druck durchstechen
+WEG(hk, _mu, tbm.createCylinderOrCone(P(0, 8.99, Z0 + U5), 7.5 * MM, P(0, 13.0, Z0 + U5), 3.5 * MM))                                            # Mutter trägt plan; 0,4 mm Haut (Brücke 8 mm) nach dem Druck durchstechen
 S_ZL = [(10.9 * math.cos(math.radians(a)), 10.9 * math.sin(math.radians(a))) for a in (45, 135, 225, 315)]
 for x, w in S_ZL:
     WEG(hk, zq(x, U5 + w, -Y_H - 1, -Y_HL + 6.5, 2.0))
@@ -34,6 +34,7 @@ VER(zl, zq(0, U5, -24.2, -Y_HL, 16.8))
 WEG(zl, zq(0, U5, -35.0, -20.0, 7.5))
 for x, w in S_ZL:
     WEG(zl, zq(x, U5 + w, -35.0, -20.0, 1.7), tbm.createCylinderOrCone(P(x, -34.1, Z0 + U5 + w), 3.1 * MM, P(x, -32.7, Z0 + U5 + w), 1.7 * MM))
+WEG(zl, hq(-1.4, 1.4, -35.0, -28.0, 10.3, 12.1), hq(-1.4, 1.4, -30.2, -28.0, 5.0, 12.1))      # Kabelbinder 2,5: zweite Zugentlastung
 # Lagerkopf
 W_P = (W_MF, 53.0)
 lk = hq(XO, XU, -Y_H, Y_H, W_T, W_P[1])

@@ -1,6 +1,6 @@
 # Stückliste: Hand J6 mit Werkzeugwechsler
 
-Stand 22.12.2026, passend zu `cad/skripte/hand_j6.py` und `hand_j6_kopf.py`. Stückzahlen gegen die Listen im Skript gezählt (`S_HK` 4, `S_ZL` 4, `S_K6` 5, `S_M6` 2, `S_BL` 2, `S_KH` 2, `KUG6` 3, `MAG6` 3, `KON6` 6). **Entwurf, Gutachten offen: noch nichts drucken oder bestellen.**
+Stand 22.12.2026, passend zu `cad/skripte/hand_j6.py` und `hand_j6_kopf.py`. Stückzahlen gegen die Listen im Skript gezählt (`S_HK` 4, `S_ZL` 4, `S_K6` 5, `S_M6` 2, `S_BL` 2, `S_KH` 2, `KUG6` 3, `MAG6` 3, `KON6` 6). **Gutachten R3: nur Testteile druckbar (8/10), siehe `docs/reviews/2026-12-22-hand-j6.md`.** Zuerst Servo (2.5), Riegelschalter (2.7) und Ritzel (2.3) beschaffen und messen.
 
 **Status:** *offen* = noch zu beschaffen · *klären* = bitte nachsehen · *da* = vorhanden.
 
@@ -35,7 +35,7 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», 3 Wände, 4/4, 15 % Gyroid,
 |---|---|---|---|---|
 | 3.1 | M3 × 10, Zylinderkopf | 7 | Kopf an Rad 5, Kamerahalter 2 | offen |
 | 3.2 | M3 × 12, Zylinderkopf | 4 | Lagerkopf an Handkörper | offen |
-| 3.3 | M3 × 6, Zylinderkopf, mit Scheibe | 2 | Motor J6 | offen |
+| 3.3 | M3 × 6, Zylinderkopf, mit **kleiner** Scheibe Ø 6 (DIN 433) | 2 | Motor J6 | offen |
 | 3.3a | M3 × 8, **Senkkopf** | 2 | Schalterhalter | offen |
 | 3.3b | M2 × 8 | 1 | Mitnehmerstift am Servohebel, Kopf absägen | klären |
 | 3.3c | Kabelbinder 2,5 × 100 | 2 | Zugentlastung | klären |

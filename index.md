@@ -25,8 +25,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 - **Unterarm-Fuss** am Ellbogen (Zahnrad mit Kabeldose, Gelenkscheibe) und **zwei Seitenplatten** sind konstruiert, Gutachten nach 2 Runden 8/10. Beides kann gedruckt werden.
 - **Antrieb J4** (Unterarm-Drehung) festgelegt: vorhandener NEMA-17-Motor schräg hinten links, Untersetzung 14,4:1. Gehäuse, Räder, Riemenspanner und Anschlag bei ±184° sind konstruiert, Gutachten nach 2 Runden 8/10, druckbar.
-- **Vorderer Unterarm mit J5** (Handgelenk, ±110°, Untersetzung 18,75:1): konstruiert, Gutachten nach 2 Runden 8/10 ([Druckeinstellungen](cad/export/stl/Unterarm_J5/Druckeinstellungen.md)). Gedruckt wird er erst, wenn die Hand konstruiert ist, weil beide zusammenpassen müssen.
-- **Nutzlast bleibt 1 kg.** Mit den echten Massen des Unterarms hat die Schulter J2 dabei rechnerisch 1,38-fache Sicherheit, der Ellbogen J3 1,67-fache.
+- **Vorderer Unterarm mit J5** (Handgelenk, ±110°, Untersetzung 18,75:1): konstruiert, Gutachten nach 2 Runden 8/10 ([Druckeinstellungen](cad/export/stl/Unterarm_J5/Druckeinstellungen.md)). Nach oben begrenzt die neue Hand den Schwenk auf 85°.
+- **Hand mit J6 und Werkzeugwechsler** konstruiert ([Druckeinstellungen](cad/export/stl/Hand_J6/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/hand.md)): Ein Servo verriegelt das Werkzeug mechanisch. Gutachten nach 3 Runden 8/10 für die Testteile; der ganze Satz wartet auf Zugversuch und Masse der Kaufteile.
+- **Nutzlast bleibt 1 kg.** Mit den echten Massen des Unterarms hat die Schulter J2 dabei rechnerisch 1,40-fache Sicherheit, der Ellbogen J3 1,67-fache.
+
+![Hand mit Motor J6, Werkzeugteller und Kamerahalter](cad/renders/hand_j6.png)
 
 ![Vorderer Unterarm mit dem Antrieb J5](cad/renders/unterarm_vorn_j5_rechts.png)
 
@@ -194,7 +197,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 2 | Zubehör J2 (Referenzschalter im Querträger mit Probe, Motorkabelklemme) | Entwurf, Gutachten 8/10 (Runde 3) – Schalter kaufen, Probe drucken und messen |
 | 2b | Machbarkeitstest Steuerung (7 Achsen) | offen |
 | 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar; Kabel an J1 lose, kein Schleifring), Rücken und Fuss neu und druckbar (15.12., Gutachten 8/10); Oberarm J3: Gerüst mit Kabel-Uhrfeder und Endschaltern fertig, Gutachten 8/10, STL + Stückliste + Druckeinstellungen (10.12.); zuerst Testteil Uhrfeder; Schale und Bauanleitung folgen |
-| 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Entwurf, Gutachten 8/10 (Runde 3) – Magnetprobe zuerst; Hand selbst offen |
+| 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Hand J6 mit Servo-Riegel konstruiert, Testteile 8/10 – Kaufteile messen, Zugversuch, dann der ganze Satz |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Rest offen |
 | 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Entwurf, Gutachten 7/10 (Runde 3) – Bau erst in Stufe C |
 
