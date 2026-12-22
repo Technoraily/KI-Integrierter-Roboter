@@ -2,6 +2,8 @@
 
 **Gutachten R3 (22.12.2026): nur Testteile druckbar (8/10):** `Kopf_J6`, `Kopfdeckel_J6`, `Riegel_J6`, `Werkzeugplatte` (erst Servo und Riegelschalter messen) und das Sechskantpaar `Handkoerper` / `Rad_J5_Z60`. **Der Rest wartet** auf den Zugversuch und die Masse der Kaufteile.
 
+**Änderung nach dem Gutachten (22.12.2026):** `Werkzeugplatte` hat neu zwei seitliche Nuten für die Werkzeugablage der Schiene J0. Diese Nuten sind noch nicht begutachtet, `Werkzeugplatte` darum bis zum Gutachten der Schiene **nicht drucken**. Ältere Dateien nicht mehr verwenden.
+
 Skripte `cad/skripte/hand_j6.py` und `hand_j6_kopf.py`. Die STL liegen in **Drucklage** (Bettseite unten): im Slicer nicht drehen.
 
 Drucker BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», texturiertes PEI, **Stützen aus**.
