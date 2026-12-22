@@ -32,3 +32,10 @@ Nur bei echten Entscheiden: sichtbare Form, Kauf, Abweichung von Armlänge, Gele
 - im Bericht steht, was ungeprüft ist.
 
 Gedruckt oder bestellt wird erst nach dieser Freigabe. Bestellen macht immer der Nutzer.
+
+## Nachtrag 22.12.2026 (Nutzer)
+
+- **Den ganzen Arm durchkonstruieren**, danach die **7. Achse (Schiene J0)**, bis der Arm komplett ist. Der Nutzer druckt vorerst nicht und kauft fehlende Teile später.
+- Nicht nach Bestand fragen und nach Teilschritten nicht auf ein «weiter» warten. Fehlendes kommt als *offen* in die Stückliste.
+- J4-Entscheide sind freigegeben («mach das, was du am besten findest»). Gefragt wird nur noch bei Abweichungen von Nutzlast, Reichweite, Gelenkbereich oder der freigegebenen Gestaltung.
+- Reihenfolge: Gehäuse J4 → Unterarm vorn mit J5 → Hand J6 mit Flansch → Schalen Oberarm und Unterarm → Schiene J0 → Gesamtprüfung.

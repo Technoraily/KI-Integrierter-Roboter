@@ -1,0 +1,828 @@
+//! Fahrkern für den Achstest J1 (GRBL 1.1 auf Arduino Uno, docs/grbl-j1.md, Planung 7.3 und 12).
+//!
+//! Läuft in einem eigenen Faden und hängt nicht an der Oberfläche:
+//! - Jede Fahrt geht in kurzen Stücken hinaus. Fällt die App oder das USB-Kabel aus, läuft nur der
+//!   kleine Vorrat aus (bei 6 °/s höchstens etwa 2,7°, an J1 in 300 mm Abstand etwa 14 mm).
+//! - Halten zum Fahren braucht alle 150 ms ein Lebenszeichen, alle übrigen Fahrten jede Sekunde.
+//! - Die Grenzen rechnet dieser Kern; GRBL selbst begrenzt hier nichts ($20 = 0).
+//!
+//! `pumpe` ist die einzige Stelle, die liest, Befehle annimmt und überwacht. Alle Abläufe (Fahrt,
+//! Referenz, Prüfung) sind gewöhnliche Funktionen, die über `pumpe` warten und mit `?` abbrechen.
+
+use std::collections::BTreeMap;
+use std::io;
+use std::sync::mpsc::{Receiver, TryRecvError};
+
+use serde::{Deserialize, Serialize};
+
+// Werte aus docs/grbl-j1.md und software/j1_einfach.html (am Gerät erprobt), J1 steckt im Steckplatz Z
+const ACHSE: char = 'Z';
+const ACHSE_INDEX: usize = 2;
+const ACHSE_MASKE: i64 = 4;
+pub const BESCHLEUNIGUNG: f64 = 20.0;
+const EINSTELLUNGEN: [(u32, f64); 9] = [
+    (102, 177.78), (112, 1200.0), (122, BESCHLEUNIGUNG), (132, 340.0),
+    (1, 255.0), (10, 1.0), (20, 0.0), (21, 0.0), (22, 0.0),
+];
+/// Flanke des Halbmonds neben der Mitte (gerechnet, docs/basis-j1.md; noch nicht gemessen)
+const FLANKE: f64 = 8.5;
+/// Der feste Anschlag greift ab 171°
+pub const GRENZE_REF: f64 = 160.0;
+pub const GRENZE_ROH: f64 = 10.0;
+pub const TEMPO_REF: f64 = 12.0;
+pub const TEMPO_ROH: f64 = 3.0;
+
+const V_GROB: f64 = 6.0;
+const V_MITTEL: f64 = 1.0;
+const V_FEIN: f64 = 0.5;
+/// So weit vor der Flanke beginnt das genaue Anfahren
+const VOR: f64 = 2.5;
+/// Suchweg, solange die Seite des Halbmonds unbekannt ist (Start nahe der Mitte)
+const SUCHE_NAH: f64 = 40.0;
+
+const STATUS_MS: u64 = 40;
+const HALTEN_MS: u64 = 150;
+const LEBT_MS: u64 = 1000;
+const STUMM_MS: u64 = 1500;
+const ANTWORT_MS: u64 = 4000;
+
+/// Verbindung zum Arduino. `lies` wartet höchstens einige Millisekunden.
+pub trait Leitung {
+    fn schreibe(&mut self, daten: &[u8]) -> io::Result<()>;
+    fn lies(&mut self) -> io::Result<Vec<u8>>;
+    fn jetzt(&self) -> u64;
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(tag = "art", rename_all = "snake_case")]
+pub enum Befehl {
+    /// Oberfläche lebt; `halten` = eine Fahrtaste ist gerade gedrückt
+    Lebt { halten: bool },
+    Halten { richtung: f64, tempo: f64 },
+    FahreUm { grad: f64, tempo: f64 },
+    FahreZu { winkel: f64, tempo: f64 },
+    Halt,
+    NotHalt,
+    Quittieren,
+    Referenz,
+    Pruefung { grad: f64, runden: u32, tempo: f64 },
+    Umkehren,
+    HierNull,
+    Stift { stift: char },
+    Trennen,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Meldung {
+    pub art: &'static str,
+    pub was: String,
+    pub tun: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Pruefstand {
+    pub runde: u32,
+    pub runden: u32,
+    /// Abweichung der Flanke nach der Prüfung in Grad
+    pub abweichung: Option<f64>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ArmStatus {
+    /// getrennt, verbindet, bereit, stumm oder nothalt
+    pub phase: &'static str,
+    pub simulation: bool,
+    pub port: String,
+    /// halten, fahren, referenz, pruefung oder null
+    pub taetigkeit: Option<&'static str>,
+    pub winkel: Option<f64>,
+    pub referenziert: bool,
+    pub grenze: f64,
+    pub tempo_max: f64,
+    pub schalter: bool,
+    pub stift: char,
+    pub umgekehrt: bool,
+    /// Seite des Halbmonds in Fahrtrichtung: +1, −1 oder 0 = noch unbekannt
+    pub halbmond: i8,
+    pub meldung: Option<Meldung>,
+    pub pruefung: Option<Pruefstand>,
+}
+
+impl ArmStatus {
+    pub fn getrennt() -> Self {
+        ArmStatus {
+            phase: "getrennt", simulation: false, port: String::new(), taetigkeit: None, winkel: None,
+            referenziert: false, grenze: GRENZE_ROH, tempo_max: TEMPO_ROH, schalter: false, stift: 'X',
+            umgekehrt: false, halbmond: 0, meldung: None, pruefung: None,
+        }
+    }
+}
+
+/// Warum ein Ablauf endet.
+#[derive(Debug)]
+enum Stopp {
+    /// sanft bremsen, die Stellung bleibt gültig
+    Halt(Option<Meldung>),
+    NotHalt,
+    Neustart,
+    Stumm,
+    Trennen,
+    Leitung(String),
+}
+
+type Erg<T> = Result<T, Stopp>;
+
+fn meldung(art: &'static str, was: impl Into<String>, tun: impl Into<String>) -> Meldung {
+    Meldung { art, was: was.into(), tun: tun.into() }
+}
+fn fehler(was: impl Into<String>, tun: impl Into<String>) -> Stopp {
+    Stopp::Halt(Some(meldung("fehler", was, tun)))
+}
+fn zahl(w: f64, stellen: usize) -> String {
+    format!("{w:.stellen$}").replace('.', ",").replace('-', "−")
+}
+
+/// Inhalt des Startblocks $N0 (gleich wie in software/j1_einfach.html): ein harmloses Warten,
+/// dessen Millisekunden Halbmond-Seite, Drehrichtung und Schalter-Stift tragen.
+fn codiere(halbmond: i8, umgekehrt: bool, stift: char) -> String {
+    let h = match halbmond { 0 => 0, 1 => 1, _ => 2 };
+    let s = match stift { 'X' => 0, 'Y' => 1, _ => 2 };
+    format!("G4P{:.3}", (1 + h + 3 * umgekehrt as i32 + 6 * s) as f64 / 1000.0)
+}
+fn decodiere(s: &str) -> Option<(i8, bool, char)> {
+    let c = (s.strip_prefix("G4P")?.parse::<f64>().ok()? * 1000.0).round() as i64 - 1;
+    if !(0..=17).contains(&c) {
+        return None;
+    }
+    Some(([0, 1, -1][(c % 3) as usize], (c / 3) % 2 == 1, ['X', 'Y', 'Z'][(c / 6) as usize]))
+}
+
+pub struct Kern<L: Leitung> {
+    pub leitung: L,
+    befehle: Receiver<Befehl>,
+    melde: Box<dyn Fn(&ArmStatus) + Send>,
+    protokoll: Box<dyn Fn(&str) + Send>,
+    pub status: ArmStatus,
+    puffer: Vec<u8>,
+    einstellungen: BTreeMap<u32, f64>,
+    // aus GRBL
+    mpos: f64,
+    zustand: String,
+    status_nr: u64,
+    status_zeit: u64,
+    gefragt: u64,
+    /// gesendete Zeilen ohne Antwort
+    offen: u32,
+    fehlercode: Option<String>,
+    /// während GRBL ins EEPROM schreibt, können Zeichen verloren gehen: dann keine Statusfrage
+    ruhig: bool,
+    /// MPos der Mitte
+    null: f64,
+    // Lebenszeichen
+    faehrt: bool,
+    lebt: u64,
+    gehalten: u64,
+    /// Fahrbefehle, die ausserhalb eines Ablaufs eintreffen
+    auftrag: Option<Befehl>,
+}
+
+impl<L: Leitung> Kern<L> {
+    pub fn neu(
+        leitung: L,
+        befehle: Receiver<Befehl>,
+        simulation: bool,
+        port: String,
+        melde: Box<dyn Fn(&ArmStatus) + Send>,
+        protokoll: Box<dyn Fn(&str) + Send>,
+    ) -> Self {
+        let status = ArmStatus { phase: "verbindet", simulation, port, ..ArmStatus::getrennt() };
+        Kern {
+            leitung, befehle, melde, protokoll, status, puffer: vec![], einstellungen: BTreeMap::new(),
+            mpos: 0.0, zustand: String::new(), status_nr: 0, status_zeit: 0, gefragt: 0, offen: 0,
+            fehlercode: None, ruhig: true, null: 0.0, faehrt: false, lebt: 0, gehalten: 0, auftrag: None,
+        }
+    }
+
+    // ---------- Hauptablauf ----------
+
+    /// Läuft bis zum Trennen oder bis die Leitung ausfällt. Gibt die letzte Meldung zurück.
+    pub fn laufe(&mut self) -> Option<Meldung> {
+        let mut grund = Stopp::Neustart;
+        let mut erster = true;
+        loop {
+            grund = match grund {
+                Stopp::Neustart => {
+                    let e = if erster { self.warte_auf_grbl().and_then(|_| self.einrichten()) } else { self.einrichten() };
+                    let war_erster = std::mem::replace(&mut erster, false);
+                    match e {
+                        Ok(()) => {
+                            if !war_erster {
+                                self.sage(meldung("warnung", "Der Arduino wurde neu gestartet. Die Stellung ist unbekannt.", "Neu referenzieren."));
+                            }
+                            self.betrieb()
+                        }
+                        // beim Einrichten ist jeder Fehler endgültig: nicht mit halben Einstellungen fahren
+                        Err(Stopp::Halt(m)) => return m,
+                        Err(Stopp::Stumm) => {
+                            return Some(meldung("fehler", "Am gewählten Anschluss antwortet kein GRBL 1.1.",
+                                "Not-Aus entriegeln, Anschluss prüfen und nochmals verbinden."));
+                        }
+                        Err(x) => x,
+                    }
+                }
+                Stopp::NotHalt => self.not_halt(),
+                Stopp::Stumm => self.stumm(),
+                Stopp::Halt(m) => match self.bremse() {
+                    Ok(()) => {
+                        if let Some(m) = m { self.sage(m) }
+                        self.betrieb()
+                    }
+                    Err(x) => x,
+                },
+                Stopp::Trennen => {
+                    let _ = self.bremse();
+                    return None;
+                }
+                Stopp::Leitung(e) => {
+                    (self.protokoll)(&format!("Leitung: {e}"));
+                    return Some(meldung("fehler", "Verbindung verloren. Die Stellung ist unbekannt.",
+                        "USB-Kabel prüfen, neu verbinden und referenzieren."));
+                }
+            };
+        }
+    }
+
+    fn betrieb(&mut self) -> Stopp {
+        self.status.phase = "bereit";
+        loop {
+            self.faehrt = false;
+            self.status.taetigkeit = None;
+            self.status.pruefung = self.status.pruefung.take().filter(|p| p.abweichung.is_some());
+            self.zeige();
+            let b = loop {
+                if let Some(b) = self.auftrag.take() { break b }
+                if let Err(e) = self.pumpe() { return e }
+                if self.zustand == "Alarm" { return Stopp::NotHalt }
+            };
+            if let Err(e) = self.fuehre_aus(b) { return e }
+        }
+    }
+
+    fn fuehre_aus(&mut self, b: Befehl) -> Erg<()> {
+        self.status.meldung = None;
+        self.faehrt = true;
+        // Der Befehl selbst zählt als Lebenszeichen
+        self.lebt = self.leitung.jetzt();
+        self.gehalten = self.lebt;
+        match b {
+            Befehl::Halten { richtung, tempo } => {
+                self.taetig("halten");
+                let ende = self.null + richtung.signum() * self.grenze();
+                self.fahre_begrenzt(ende, tempo, true)
+            }
+            Befehl::FahreUm { grad, tempo } => {
+                self.taetig("fahren");
+                self.fahre_begrenzt(self.mpos + grad, tempo, false)
+            }
+            Befehl::FahreZu { winkel, tempo } => {
+                self.taetig("fahren");
+                self.fahre_begrenzt(self.null + winkel, tempo, false)
+            }
+            Befehl::Referenz => self.referenz(),
+            Befehl::Pruefung { grad, runden, tempo } => self.pruefung(grad, runden, tempo),
+            Befehl::Umkehren => {
+                self.status.umgekehrt = !self.status.umgekehrt;
+                self.status.halbmond = -self.status.halbmond;
+                self.schreibe_richtung()?;
+                self.merke()?;
+                self.stellung_unbekannt();
+                self.sage(meldung("hinweis", "Drehrichtung umgekehrt.", "Mit 1° nochmals prüfen, dann neu referenzieren."));
+                Ok(())
+            }
+            Befehl::HierNull => {
+                self.stellung_unbekannt();
+                Ok(())
+            }
+            Befehl::Stift { stift } if "XYZ".contains(stift) => {
+                self.status.stift = stift;
+                self.stellung_unbekannt();
+                self.merke()
+            }
+            _ => Ok(()),
+        }
+    }
+
+    fn taetig(&mut self, t: &'static str) {
+        self.status.taetigkeit = Some(t);
+        self.zeige();
+    }
+
+    fn grenze(&self) -> f64 {
+        if self.status.referenziert { GRENZE_REF } else { GRENZE_ROH }
+    }
+
+    /// Mitte = jetzige Stellung, kleiner Bereich, bis zur nächsten Referenzfahrt.
+    fn stellung_unbekannt(&mut self) {
+        self.null = self.mpos;
+        self.setze_referenz(false);
+    }
+
+    fn setze_referenz(&mut self, r: bool) {
+        self.status.referenziert = r;
+        self.status.grenze = self.grenze();
+        self.status.tempo_max = if r { TEMPO_REF } else { TEMPO_ROH };
+        self.status.winkel = Some(self.mpos - self.null);
+    }
+
+    // ---------- Verbinden ----------
+
+    fn warte_auf_grbl(&mut self) -> Erg<()> {
+        let start = self.leitung.jetzt();
+        let mut geweckt = false;
+        loop {
+            match self.pumpe() {
+                Err(Stopp::Neustart) => return Ok(()),
+                Err(e) => return Err(e),
+                Ok(()) => {}
+            }
+            let t = self.leitung.jetzt() - start;
+            if t > 3000 && !geweckt {
+                geweckt = true;
+                self.roh(&[0x18])?;
+            }
+            if t > 6000 {
+                return Err(Stopp::Stumm);
+            }
+        }
+    }
+
+    /// Liest alle Einstellungen und schreibt nur, was abweicht (schont das EEPROM).
+    fn einrichten(&mut self) -> Erg<()> {
+        self.status.phase = "verbindet";
+        self.faehrt = false;
+        self.zeige();
+        self.einstellungen.clear();
+        self.sende("$N")?;
+        self.sende("$$")?;
+        for (k, soll) in EINSTELLUNGEN {
+            let Some(ist) = self.einstellungen.get(&k).copied() else {
+                return Err(fehler(format!("Der Arduino kennt die Einstellung ${k} nicht."), "Ist GRBL 1.1 aufgespielt?"));
+            };
+            if (ist - soll).abs() > 0.001 {
+                self.sende(&format!("${k}={soll}"))?;
+            }
+        }
+        self.schreibe_richtung()?;
+        // Öffner: GRBL 1.1 kennt bei $5 nur ja oder nein
+        if self.einstellungen.get(&5).copied().unwrap_or(0.0) == 0.0 {
+            self.sende("$5=1")?;
+        }
+        self.ruhig = false;
+        self.status_zeit = self.leitung.jetzt();
+        self.warte_status(2)?;
+        self.stellung_unbekannt();
+        Ok(())
+    }
+
+    fn schreibe_richtung(&mut self) -> Erg<()> {
+        let ist = self.einstellungen.get(&3).copied().unwrap_or(0.0) as i64;
+        let soll = if self.status.umgekehrt { ist | ACHSE_MASKE } else { ist & !ACHSE_MASKE };
+        if ist != soll {
+            self.sende(&format!("$3={soll}"))?;
+            self.einstellungen.insert(3, soll as f64);
+        }
+        Ok(())
+    }
+
+    fn merke(&mut self) -> Erg<()> {
+        let c = codiere(self.status.halbmond, self.status.umgekehrt, self.status.stift);
+        self.sende(&format!("$N0={c}"))
+    }
+
+    // ---------- Halten, Not-Halt, Ausfälle ----------
+
+    /// Sanft bremsen und warten, bis GRBL steht. Die Stellung bleibt gültig.
+    fn bremse(&mut self) -> Erg<()> {
+        self.faehrt = false;
+        self.roh(&[0x85])?;
+        if self.ruhig {
+            return Ok(()); // nach einem Not-Halt oder beim Verbinden fährt nichts
+        }
+        let start = self.leitung.jetzt();
+        let mut nr = self.status_nr;
+        let mut gesehen = nr;
+        loop {
+            match self.pumpe() {
+                Ok(()) | Err(Stopp::Halt(_)) => {}
+                Err(e) => return Err(e),
+            }
+            if self.leitung.jetzt() - start > 5000 {
+                return Err(Stopp::NotHalt);
+            }
+            if self.status_nr == gesehen {
+                continue;
+            }
+            gesehen = self.status_nr;
+            if self.zustand == "Jog" || self.offen > 0 {
+                // Ein Fahrstück im Empfangspuffer könnte nach dem Halt noch anlaufen: nochmals halten
+                self.roh(&[0x85])?;
+                nr = self.status_nr;
+            } else if self.status_nr >= nr + 3 {
+                self.fehlercode = None;
+                self.auftrag = None;
+                return Ok(());
+            }
+        }
+    }
+
+    /// Sofort stehen (Soft-Reset). Dabei können Schritte verloren gehen: Stellung unbekannt.
+    fn not_halt(&mut self) -> Stopp {
+        self.faehrt = false;
+        if let Err(e) = self.roh(&[0x18]) {
+            return e;
+        }
+        self.offen = 0;
+        self.auftrag = None;
+        self.status.phase = "nothalt";
+        self.status.taetigkeit = None;
+        self.status.pruefung = None;
+        self.stellung_unbekannt();
+        self.status.winkel = None;
+        self.sage(meldung("fehler", "Not-Halt: J1 steht, die Stellung ist unbekannt.",
+            "Bereich prüfen, dann «Quittieren» und neu referenzieren. Bei Gefahr immer den Not-Aus-Pilz drücken."));
+        loop {
+            match self.pumpe() {
+                // der Soft-Reset meldet sich selbst mit der Startzeile
+                Ok(()) | Err(Stopp::Halt(_)) | Err(Stopp::Neustart) | Err(Stopp::NotHalt) => {}
+                Err(e) => return e,
+            }
+            if matches!(self.auftrag.take(), Some(Befehl::Quittieren)) {
+                self.status.meldung = None;
+                return match self.sende("$X").and_then(|_| self.einrichten()) {
+                    Ok(()) => self.betrieb(),
+                    Err(e) => e,
+                };
+            }
+        }
+    }
+
+    /// Keine Antwort: meist ist der Not-Aus gedrückt (Block 2 hält den Arduino im Reset).
+    fn stumm(&mut self) -> Stopp {
+        self.faehrt = false;
+        self.offen = 0;
+        self.ruhig = false;
+        self.status.phase = "stumm";
+        self.status.taetigkeit = None;
+        self.status.pruefung = None;
+        self.stellung_unbekannt();
+        self.status.winkel = None;
+        self.sage(meldung("fehler", "Der Arduino antwortet nicht. Die Stellung ist unbekannt.",
+            "Not-Aus entriegeln und das USB-Kabel prüfen. Die App verbindet sich danach selbst."));
+        // Antwortet er wieder ohne Neustart, könnte noch etwas laufen: darum zuerst zurücksetzen
+        let nr = self.status_nr;
+        loop {
+            self.auftrag = None;
+            match self.pumpe() {
+                Ok(()) | Err(Stopp::Halt(_)) | Err(Stopp::Stumm) | Err(Stopp::NotHalt) => {}
+                Err(e) => return e,
+            }
+            if self.status_nr > nr {
+                return Stopp::NotHalt;
+            }
+        }
+    }
+
+    // ---------- Fahren ----------
+
+    fn fahre_begrenzt(&mut self, ziel: f64, tempo: f64, halten: bool) -> Erg<()> {
+        let g = self.grenze();
+        let z = ziel.clamp(self.null - g, self.null + g);
+        if !z.is_finite() || !tempo.is_finite() {
+            return Ok(());
+        }
+        let tempo = tempo.clamp(0.1, self.status.tempo_max);
+        self.strecke(z, tempo, None, halten)?;
+        if halten || (z - ziel).abs() > 1e-6 {
+            let tun = if self.status.referenziert { "In die andere Richtung fahren." }
+                else { "Für den ganzen Bereich zuerst die Referenzfahrt machen." };
+            self.sage(meldung("warnung", format!("J1 steht an der Grenze {}°.", zahl(self.mpos - self.null, 1)), tun));
+        }
+        Ok(())
+    }
+
+    /// Fährt in kurzen Stücken nach `ziel` (MPos). Mit `bis` endet die Fahrt, sobald der Schalter diesen
+    /// Zustand meldet; dann kommt die Stellung dieser Meldung zurück.
+    fn strecke(&mut self, ziel: f64, tempo: f64, bis: Option<bool>, halten: bool) -> Erg<Option<f64>> {
+        let stueck = (tempo * 0.05).max(0.02);
+        let vorrat = tempo * 0.25 + tempo * tempo / (2.0 * BESCHLEUNIGUNG);
+        let mut gesendet = self.mpos;
+        let beginn = self.status_nr;
+        let mut nr = beginn;
+        self.fehlercode = None;
+        loop {
+            self.pumpe()?;
+            if self.zustand == "Alarm" {
+                return Err(Stopp::NotHalt);
+            }
+            if let Some(f) = self.fehlercode.take() {
+                return Err(fehler(format!("Der Arduino lehnt die Fahrt ab ({f})."), "Trennen und neu verbinden."));
+            }
+            if bis.is_some_and(|an| self.status_nr > beginn && self.status.schalter == an) {
+                let p = self.mpos;
+                self.halte_an()?;
+                return Ok(Some(p));
+            }
+            if halten && self.leitung.jetzt() - self.gehalten > HALTEN_MS {
+                return Err(Stopp::Halt(None));
+            }
+            if self.offen > 0 {
+                continue;
+            }
+            let rest = ziel - gesendet;
+            if rest.abs() > 1e-9 {
+                if (gesendet - self.mpos).abs() < vorrat {
+                    gesendet = if rest.abs() < 1.5 * stueck { ziel } else { gesendet + rest.signum() * stueck };
+                    self.roh(format!("$J=G90G21{ACHSE}{gesendet:.3}F{:.1}\n", tempo * 60.0).as_bytes())?;
+                    self.offen += 1;
+                    nr = self.status_nr;
+                }
+            } else if self.zustand == "Idle" && self.status_nr >= nr + 3 {
+                if (self.mpos - ziel).abs() > 0.05 {
+                    return Err(fehler("J1 hat das Ziel nicht erreicht.", "Trennen und neu verbinden."));
+                }
+                return Ok(None);
+            }
+        }
+    }
+
+    /// Bremsen mitten in einem Ablauf: ein Halt des Nutzers während des Bremsens beendet den Ablauf trotzdem.
+    fn halte_an(&mut self) -> Erg<()> {
+        self.roh(&[0x85])?;
+        let mut nr = self.status_nr;
+        let mut gesehen = nr;
+        loop {
+            self.pumpe()?;
+            if self.status_nr == gesehen {
+                continue;
+            }
+            gesehen = self.status_nr;
+            if self.zustand == "Jog" || self.offen > 0 {
+                self.roh(&[0x85])?;
+                nr = self.status_nr;
+            } else if self.status_nr >= nr + 3 {
+                return Ok(());
+            }
+        }
+    }
+
+    fn suche(&mut self, richtung: f64, weg: f64, tempo: f64, an: bool) -> Erg<Option<f64>> {
+        self.strecke(self.mpos + richtung * weg, tempo, Some(an), false)
+    }
+
+    // ---------- Referenz und Prüfung ----------
+
+    /// Findet die Flanke des Halbmonds und gibt ihre MPos zurück. Angefahren wird sie immer von der
+    /// freien Seite, damit das Schaltspiel nicht zählt.
+    fn flanke(&mut self) -> Erg<f64> {
+        let nicht_frei = || fehler("Der Endschalter wird nicht frei.", "Lampe, Draht und Stift des Endschalters prüfen.");
+        let nicht_aus = || fehler("Der Endschalter löst nicht aus.", "Lampe, Draht und Stift des Endschalters prüfen.");
+        let bekannt = self.status.halbmond as f64;
+        let an = self.status.schalter;
+        let start = self.mpos;
+        // Suchrichtung: vom Halbmond weg, wenn er drückt, sonst auf ihn zu
+        let zu = if an { -1.0 } else { 1.0 };
+        let (rf, p) = if bekannt != 0.0 {
+            let weg = if an { 170.0 } else { 185.0 };
+            match self.suche(zu * bekannt, weg, V_GROB, !an)? {
+                Some(p) => (bekannt, p),
+                None => return Err(if an { nicht_frei() } else { nicht_aus() }),
+            }
+        } else {
+            let mut fund = None;
+            for d in [1.0, -1.0] {
+                if let Some(p) = self.suche(d, SUCHE_NAH, V_GROB, !an)? {
+                    fund = Some((zu * d, p));
+                    break;
+                }
+                self.strecke(start, V_GROB, None, false)?;
+            }
+            match fund {
+                Some(f) => f,
+                None => return Err(if an { nicht_frei() } else { nicht_aus() }),
+            }
+        };
+        self.strecke(p - rf * VOR, V_GROB, None, false)?;
+        if self.status.schalter {
+            let q = self.suche(-rf, SUCHE_NAH, V_MITTEL, false)?.ok_or_else(nicht_frei)?;
+            self.strecke(q - rf * VOR, V_GROB, None, false)?;
+        }
+        let z = self.suche(rf, 10.0, V_FEIN, true)?.ok_or_else(nicht_aus)?;
+        if self.status.halbmond != rf as i8 {
+            self.status.halbmond = rf as i8;
+            self.merke()?;
+        }
+        Ok(z)
+    }
+
+    fn in_die_mitte(&mut self, flanke: f64) -> Erg<()> {
+        self.null = flanke - self.status.halbmond as f64 * FLANKE;
+        self.setze_referenz(true);
+        self.strecke(self.null, V_GROB, None, false)?;
+        Ok(())
+    }
+
+    fn referenz(&mut self) -> Erg<()> {
+        self.status.pruefung = None;
+        self.taetig("referenz");
+        let z = self.flanke()?;
+        self.in_die_mitte(z)?;
+        self.sage(meldung("hinweis", "J1 ist referenziert und steht in der Mitte.", format!("Frei bis ±{GRENZE_REF}°.")));
+        Ok(())
+    }
+
+    /// Schrittverlust-Prüfung: hin und her fahren, dann die Flanke nochmals messen.
+    fn pruefung(&mut self, grad: f64, runden: u32, tempo: f64) -> Erg<()> {
+        if !self.status.referenziert {
+            self.sage(meldung("warnung", "Die Prüfung braucht eine Referenz.", "Zuerst die Referenzfahrt machen."));
+            return Ok(());
+        }
+        let g = grad.abs().clamp(1.0, GRENZE_REF);
+        let runden = runden.clamp(1, 100);
+        let tempo = tempo.clamp(0.1, TEMPO_REF);
+        for runde in 1..=runden {
+            self.status.pruefung = Some(Pruefstand { runde, runden, abweichung: None });
+            self.taetig("pruefung");
+            self.strecke(self.null + g, tempo, None, false)?;
+            self.strecke(self.null - g, tempo, None, false)?;
+        }
+        let soll = self.null + self.status.halbmond as f64 * FLANKE;
+        let z = self.flanke()?;
+        let abw = z - soll;
+        self.in_die_mitte(z)?;
+        self.status.pruefung = Some(Pruefstand { runde: runden, runden, abweichung: Some(abw) });
+        (self.protokoll)(&format!("Prüfung ±{g}° × {runden} mit {tempo} °/s: Abweichung {abw:.3}°"));
+        Ok(())
+    }
+
+    // ---------- Leitung ----------
+
+    fn roh(&mut self, daten: &[u8]) -> Erg<()> {
+        self.leitung.schreibe(daten).map_err(|e| Stopp::Leitung(e.to_string()))
+    }
+
+    /// Einstellzeile senden und auf «ok» warten.
+    fn sende(&mut self, zeile: &str) -> Erg<()> {
+        (self.protokoll)(&format!("> {zeile}"));
+        let vorher = std::mem::replace(&mut self.ruhig, true);
+        self.fehlercode = None;
+        self.offen += 1;
+        let bis = self.leitung.jetzt() + ANTWORT_MS;
+        let e = self.roh(format!("{zeile}\n").as_bytes()).and_then(|_| {
+            while self.offen > 0 {
+                self.pumpe()?;
+                if self.leitung.jetzt() > bis {
+                    return Err(Stopp::Stumm);
+                }
+            }
+            Ok(())
+        });
+        self.ruhig = vorher;
+        self.status_zeit = self.leitung.jetzt();
+        e?;
+        match self.fehlercode.take() {
+            Some(f) => Err(fehler(format!("Der Arduino lehnt «{zeile}» ab ({f})."), "Trennen und neu verbinden.")),
+            None => Ok(()),
+        }
+    }
+
+    fn warte_status(&mut self, n: u64) -> Erg<()> {
+        let ziel = self.status_nr + n;
+        while self.status_nr < ziel {
+            self.pumpe()?;
+        }
+        Ok(())
+    }
+
+    fn pumpe(&mut self) -> Erg<()> {
+        let daten = self.leitung.lies().map_err(|e| Stopp::Leitung(e.to_string()))?;
+        // Zuerst alle Befehle ansehen: Not-Halt hat Vorrang vor allem anderen
+        let mut stopp = None;
+        loop {
+            match self.befehle.try_recv() {
+                Ok(Befehl::Lebt { halten }) => {
+                    self.lebt = self.leitung.jetzt();
+                    if halten { self.gehalten = self.lebt }
+                }
+                Ok(Befehl::NotHalt) => stopp = Some(Stopp::NotHalt),
+                Ok(Befehl::Trennen) | Err(TryRecvError::Disconnected) => {
+                    stopp = Some(Stopp::Trennen);
+                    break;
+                }
+                Ok(Befehl::Halt) => {
+                    self.auftrag = None;
+                    if self.faehrt { stopp.get_or_insert(Stopp::Halt(None)); }
+                }
+                // Während einer Fahrt gelten nur Halt und Not-Halt, nichts wird aufgespart
+                Ok(b) => if !self.faehrt { self.auftrag = Some(b) },
+                Err(TryRecvError::Empty) => break,
+            }
+        }
+        if let Some(s) = stopp {
+            return Err(s);
+        }
+
+        self.puffer.extend_from_slice(&daten);
+        while let Some(i) = self.puffer.iter().position(|b| *b == b'\n') {
+            let z: Vec<u8> = self.puffer.drain(..=i).collect();
+            self.zeile(String::from_utf8_lossy(&z).trim())?;
+        }
+
+        let jetzt = self.leitung.jetzt();
+        if !self.ruhig {
+            if jetzt - self.gefragt >= STATUS_MS {
+                self.gefragt = jetzt;
+                self.roh(b"?")?;
+            }
+            if jetzt - self.status_zeit > STUMM_MS {
+                self.status_zeit = jetzt;
+                return Err(Stopp::Stumm);
+            }
+        }
+        if self.faehrt && !self.ruhig && jetzt - self.lebt > LEBT_MS {
+            return Err(Stopp::Halt(Some(meldung("warnung", "Die Oberfläche hat nicht mehr geantwortet, J1 wurde angehalten.", "Fahrt neu starten."))));
+        }
+        Ok(())
+    }
+
+    fn zeile(&mut self, z: &str) -> Erg<()> {
+        if z.is_empty() {
+            return Ok(());
+        }
+        if let Some(s) = z.strip_prefix('<') {
+            self.lies_status(s.trim_end_matches('>'));
+            return Ok(());
+        }
+        if z == "ok" {
+            self.offen = self.offen.saturating_sub(1);
+            return Ok(());
+        }
+        (self.protokoll)(z);
+        if z.starts_with("error") {
+            self.offen = self.offen.saturating_sub(1);
+            self.fehlercode = Some(z.into());
+        } else if z.starts_with("Grbl 1.1") {
+            self.offen = 0;
+            self.puffer.clear();
+            self.ruhig = true;
+            return Err(Stopp::Neustart);
+        } else if let Some(n) = z.strip_prefix("$N0=") {
+            if let Some((h, u, s)) = decodiere(n) {
+                (self.status.halbmond, self.status.umgekehrt, self.status.stift) = (h, u, s);
+            }
+        } else if let Some((k, v)) = z.strip_prefix('$').and_then(|r| r.split_once('=')) {
+            if let (Ok(k), Ok(v)) = (k.parse(), v.split(' ').next().unwrap_or("").parse()) {
+                self.einstellungen.insert(k, v);
+            }
+        }
+        Ok(())
+    }
+
+    fn lies_status(&mut self, s: &str) {
+        let mut teile = s.split('|');
+        let zustand = teile.next().unwrap_or("").split(':').next().unwrap_or("").to_string();
+        let mut pos = None;
+        let mut pins = "";
+        for t in teile {
+            if let Some(p) = t.strip_prefix("MPos:") {
+                pos = p.split(',').nth(ACHSE_INDEX).and_then(|x| x.parse::<f64>().ok());
+            } else if let Some(p) = t.strip_prefix("Pn:") {
+                pins = p;
+            }
+        }
+        // Verstümmelte Zeile verwerfen statt mit alter Stellung zu rechnen
+        let Some(pos) = pos.filter(|p| p.is_finite()) else { return };
+        self.zustand = zustand;
+        self.mpos = pos;
+        self.status.schalter = pins.contains(self.status.stift);
+        self.status_nr += 1;
+        self.status_zeit = self.leitung.jetzt();
+        if self.status.phase == "bereit" {
+            self.status.winkel = Some(pos - self.null);
+            self.zeige();
+        }
+    }
+
+    fn sage(&mut self, m: Meldung) {
+        (self.protokoll)(&format!("{}: {} {}", m.art, m.was, m.tun));
+        self.status.meldung = Some(m);
+        self.zeige();
+    }
+
+    fn zeige(&self) {
+        (self.melde)(&self.status);
+    }
+}
+
+#[cfg(test)]
+#[path = "kern_test.rs"]
+mod tests;

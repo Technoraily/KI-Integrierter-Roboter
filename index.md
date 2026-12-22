@@ -20,7 +20,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 **Unterarm: Die ersten zwei Teile sind druckbereit** ([Druckeinstellungen](cad/export/stl/Unterarm_J4/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/unterarm.md)).
 
 - **Unterarm-Fuss** am Ellbogen (Zahnrad mit Kabeldose, Gelenkscheibe) und **zwei Seitenplatten** sind konstruiert, Gutachten nach 2 Runden 8/10. Der Fuss kann gedruckt werden, die Platten warten auf das Gehäuse J4.
-- **Antrieb J4** (Unterarm-Drehung) festgelegt: vorhandener NEMA-17-Motor schräg hinten links, Untersetzung 14,4:1. Das Gehäuse ist noch ein Platzhalter.
+- **Antrieb J4** (Unterarm-Drehung) festgelegt: vorhandener NEMA-17-Motor schräg hinten links, Untersetzung 14,4:1. Gehäuse, Räder und Riemenspanner sind konstruiert, Gutachten steht aus.
+
+![Getriebe J4 mit abgenommenem Deckel](cad/renders/unterarm_getriebe_j4_offen.png)
+
 - Lastrechnung mit der neuen Motorlage bei 1 kg: Schulter J2 1,54-fach, Ellbogen J3 1,95-fach (Ziel 1,5).
 
 ![Unterarm-Fuss mit Seitenplatten und Platzhalter für den Antrieb J4](cad/renders/unterarm_platten_links.png)

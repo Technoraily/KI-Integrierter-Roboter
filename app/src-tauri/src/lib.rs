@@ -1,3 +1,4 @@
+pub mod arm;
 pub mod mcp;
 
 /// Brücke für KI-Programme (Planung 12.5.5): `roboter-studio --mcp-stdio`, ohne Fenster.
@@ -17,11 +18,16 @@ pub fn run() {
       mcp::mcp_neuer_schluessel,
       mcp::mcp_status,
       mcp::mcp_bereit,
-      mcp::mcp_antwort
+      mcp::mcp_antwort,
+      arm::arm_ports,
+      arm::arm_verbinden,
+      arm::arm_befehl,
+      arm::arm_status
     ])
     .setup(|app| {
       use tauri::Manager;
       app.manage(mcp::McpKern::neu(app.handle().clone()));
+      app.manage(arm::Arm::default());
       if cfg!(debug_assertions) {
         app.handle().plugin(
           tauri_plugin_log::Builder::default()

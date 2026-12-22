@@ -1,0 +1,309 @@
+//! Der Fahrkern gegen den nachgebildeten Arduino, in virtueller Zeit.
+
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::mpsc::{channel, Sender};
+
+use super::super::simgrbl::SimGrbl;
+use super::*;
+
+type Eingriff = Box<dyn FnMut(&mut SimGrbl)>;
+
+struct Probe {
+    sim: Rc<RefCell<SimGrbl>>,
+    zeit: u64,
+    tx: Option<Sender<Befehl>>,
+    plan: Vec<(u64, Befehl)>,
+    eingriffe: Vec<(u64, Eingriff)>,
+    /// Oberfläche lebt bis zu diesem Zeitpunkt; Fahrtaste gedrückt bis …
+    lebt_bis: u64,
+    haelt_bis: u64,
+    ende: u64,
+    abgezogen: Rc<RefCell<bool>>,
+}
+
+impl Leitung for Probe {
+    fn schreibe(&mut self, d: &[u8]) -> io::Result<()> {
+        if *self.abgezogen.borrow() { return Err(io::ErrorKind::BrokenPipe.into()) }
+        self.sim.borrow_mut().empfange(d);
+        Ok(())
+    }
+    fn lies(&mut self) -> io::Result<Vec<u8>> {
+        if *self.abgezogen.borrow() { return Err(io::ErrorKind::BrokenPipe.into()) }
+        for _ in 0..5 {
+            self.zeit += 1;
+            self.sim.borrow_mut().schritt(0.001);
+        }
+        let t = self.zeit;
+        for (wann, f) in &mut self.eingriffe {
+            if *wann <= t { f(&mut self.sim.borrow_mut()); *wann = u64::MAX }
+        }
+        if let Some(tx) = &self.tx {
+            while self.plan.first().is_some_and(|p| p.0 <= t) {
+                tx.send(self.plan.remove(0).1).unwrap();
+            }
+            if t % 50 == 0 && t < self.lebt_bis {
+                tx.send(Befehl::Lebt { halten: t < self.haelt_bis }).unwrap();
+            }
+        }
+        if t >= self.ende { self.tx = None }
+        Ok(self.sim.borrow_mut().hole())
+    }
+    fn jetzt(&self) -> u64 { self.zeit }
+}
+
+struct Lauf {
+    sim: SimGrbl,
+    status: ArmStatus,
+    verlauf: Vec<ArmStatus>,
+    ergebnis: Option<Meldung>,
+}
+
+struct Aufbau {
+    sim: SimGrbl,
+    plan: Vec<(u64, Befehl)>,
+    eingriffe: Vec<(u64, Eingriff)>,
+    lebt_bis: u64,
+    haelt_bis: u64,
+    ende: u64,
+}
+
+fn aufbau(start: f64, ende: u64, plan: Vec<(u64, Befehl)>) -> Aufbau {
+    Aufbau { sim: SimGrbl::neu(start), plan, eingriffe: vec![], lebt_bis: u64::MAX, haelt_bis: 0, ende }
+}
+
+impl Aufbau {
+    fn los(self) -> Lauf {
+        let (tx, rx) = channel();
+        let sim = Rc::new(RefCell::new(self.sim));
+        let probe = Probe {
+            sim: sim.clone(), zeit: 0, tx: Some(tx), plan: self.plan, eingriffe: self.eingriffe,
+            lebt_bis: self.lebt_bis, haelt_bis: self.haelt_bis, ende: self.ende, abgezogen: Rc::default(),
+        };
+        let verlauf = std::sync::Arc::new(std::sync::Mutex::new(Vec::<ArmStatus>::new()));
+        let v = verlauf.clone();
+        let mut kern = Kern::neu(probe, rx, true, "Test".into(), Box::new(move |s| v.lock().unwrap().push(s.clone())), Box::new(|_| {}));
+        let ergebnis = kern.laufe();
+        let status = kern.status.clone();
+        drop(kern);
+        let verlauf = std::mem::take(&mut *verlauf.lock().unwrap());
+        Lauf { sim: Rc::try_unwrap(sim).ok().unwrap().into_inner(), status, verlauf, ergebnis }
+    }
+}
+
+fn nah(a: f64, b: f64, tol: f64) {
+    assert!((a - b).abs() <= tol, "{a} statt {b} (± {tol})");
+}
+
+#[test]
+fn startblock_wie_testseite() {
+    assert_eq!(codiere(0, false, 'X'), "G4P0.001");
+    assert_eq!(codiere(-1, true, 'Z'), "G4P0.018");
+    for h in [-1, 0, 1] { for u in [false, true] { for s in ['X', 'Y', 'Z'] {
+        assert_eq!(decodiere(&codiere(h, u, s)), Some((h, u, s)));
+    } } }
+    assert_eq!(decodiere("G4P0.500"), None);
+    assert_eq!(decodiere(""), None);
+}
+
+#[test]
+fn verbinden_schreibt_nur_abweichungen() {
+    let l = aufbau(0.0, 1500, vec![]).los();
+    assert_eq!(l.status.phase, "bereit");
+    assert_eq!(l.sim.einstellungen[&102], 177.78);
+    assert_eq!(l.sim.einstellungen[&122], 20.0);
+    let erstes = l.sim.geschrieben;
+    assert!(erstes > 0);
+    let mut a = aufbau(0.0, 1500, vec![]);
+    a.sim.einstellungen = l.sim.einstellungen.clone();
+    assert_eq!(a.los().sim.geschrieben, 0);
+}
+
+#[test]
+fn ohne_referenz_hoechstens_10_grad_und_langsam() {
+    let l = aufbau(0.0, 9000, vec![(1000, Befehl::FahreUm { grad: 90.0, tempo: 12.0 })]).los();
+    nah(l.sim.nabe(), 10.0, 0.01);
+    nah(l.sim.v_max, 3.0, 0.05);
+    assert!(l.status.meldung.unwrap().was.contains("Grenze"));
+}
+
+#[test]
+fn halten_faehrt_und_loslassen_bremst() {
+    let mut a = aufbau(0.0, 4000, vec![(1000, Befehl::Halten { richtung: 1.0, tempo: 3.0 }), (2000, Befehl::Halt)]);
+    a.haelt_bis = 2000;
+    let l = a.los();
+    // 1 s mit 3 °/s, dazu höchstens der Bremsweg
+    assert!(l.sim.nabe() > 2.4 && l.sim.nabe() < 3.4, "{}", l.sim.nabe());
+    assert_eq!(l.status.taetigkeit, None);
+}
+
+#[test]
+fn halten_ohne_lebenszeichen_haelt_nach_150_ms() {
+    let mut a = aufbau(0.0, 5000, vec![(1000, Befehl::Halten { richtung: 1.0, tempo: 3.0 })]);
+    a.haelt_bis = 1500; // Taste klemmt nicht: ab hier fehlt das Lebenszeichen, ein Halt kommt nie an
+    let l = a.los();
+    assert!(l.sim.nabe() < 3.0 * 0.75 + 0.3, "{}", l.sim.nabe());
+}
+
+#[test]
+fn eingefrorene_oberflaeche_haelt_auch_andere_fahrten() {
+    let mut a = aufbau(0.0, 9000, vec![(1000, Befehl::FahreUm { grad: 10.0, tempo: 1.0 })]);
+    a.lebt_bis = 2000;
+    let l = a.los();
+    assert!(l.sim.nabe() < 2.4, "{}", l.sim.nabe());
+    assert!(l.status.meldung.unwrap().was.contains("Oberfläche"));
+}
+
+#[test]
+fn absturz_der_app_laesst_nur_den_vorrat_auslaufen() {
+    // Der Faden endet mitten in der Fahrt ohne Halt: danach fährt GRBL allein weiter
+    let (tx, rx) = channel();
+    let sim = Rc::new(RefCell::new(SimGrbl::neu(0.0)));
+    let abgezogen = Rc::new(RefCell::new(false));
+    let probe = Probe {
+        sim: sim.clone(), zeit: 0, tx: Some(tx), plan: vec![(1000, Befehl::Referenz)], eingriffe: vec![],
+        lebt_bis: u64::MAX, haelt_bis: 0, ende: u64::MAX, abgezogen: abgezogen.clone(),
+    };
+    let ab = abgezogen.clone();
+    let mut kern = Kern::neu(probe, rx, true, "Test".into(), Box::new(|_| {}), Box::new(|_| {}));
+    kern.leitung.plan.push((60_000, Befehl::FahreZu { winkel: 160.0, tempo: 6.0 }));
+    kern.leitung.eingriffe.push((70_000, Box::new(move |_| *ab.borrow_mut() = true)));
+    let m = kern.laufe().unwrap();
+    assert!(m.was.contains("Verbindung verloren"));
+    let vorher = sim.borrow().nabe();
+    assert!(vorher > 40.0, "{vorher}");
+    for _ in 0..20_000 { sim.borrow_mut().schritt(0.001) }
+    let nachlauf = sim.borrow().nabe() - vorher;
+    assert!(nachlauf > 0.0 && nachlauf < 2.8, "{nachlauf}");
+}
+
+fn referenz_ab(start: f64, halbmond: f64, umgekehrt: bool, bekannt: bool) -> Lauf {
+    let mut a = aufbau(start, 90_000, vec![(1000, Befehl::Referenz)]);
+    a.sim.halbmond = halbmond;
+    a.sim.schalter_setzen();
+    if bekannt {
+        let rf = halbmond * if umgekehrt { -1.0 } else { 1.0 };
+        a.sim.n0 = codiere(rf as i8, umgekehrt, 'X');
+    }
+    a.los()
+}
+
+#[test]
+fn referenz_aus_allen_lagen() {
+    for halbmond in [1.0, -1.0] {
+        for (start, bekannt) in [(0.0, false), (-30.0, false), (25.0, false), (8.0, false), (8.6, false),
+            (0.0, true), (170.0, true), (-170.0, true), (90.0, true), (-100.0, true)] {
+            for umgekehrt in [false, true] {
+                if umgekehrt && !bekannt { continue }
+                let l = referenz_ab(start, halbmond, umgekehrt, bekannt);
+                let was = format!("Start {start}, Halbmond {halbmond}, umgekehrt {umgekehrt}: {:?}", l.status.meldung);
+                assert!(l.status.referenziert, "{was}");
+                assert!(l.sim.nabe().abs() < 0.06, "{was} Nabe {}", l.sim.nabe());
+                assert!(!l.sim.am_anschlag, "{was}");
+            }
+        }
+    }
+}
+
+#[test]
+fn nach_der_referenz_nie_ueber_160_grad() {
+    for w in [500.0, -500.0] {
+        let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel: w, tempo: 99.0 })]).los();
+        nah(l.sim.nabe(), 160.0 * w.signum(), 0.1);
+        nah(l.sim.v_max, 12.0, 0.1);
+        assert!(!l.sim.am_anschlag);
+    }
+}
+
+#[test]
+fn defekter_schalter_bricht_die_suche_nahe_der_mitte_ab() {
+    let mut a = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz)]);
+    a.sim.draht_ab = true;
+    let l = a.los();
+    assert!(!l.status.referenziert);
+    assert!(l.status.meldung.unwrap().was.contains("nicht frei"));
+    assert!(!l.sim.am_anschlag);
+}
+
+#[test]
+fn halt_in_der_referenzfahrt_behaelt_nichts_halbes() {
+    let l = aufbau(-30.0, 9000, vec![(1000, Befehl::Referenz), (3000, Befehl::Halt)]).los();
+    assert!(!l.status.referenziert);
+    assert_eq!((l.status.phase, l.status.taetigkeit), ("bereit", None));
+    assert!(l.sim.nabe() < 0.0);
+}
+
+#[test]
+fn not_halt_steht_sofort_und_verlangt_quittieren_und_referenz() {
+    let plan = vec![
+        (1000, Befehl::Referenz),
+        (50_000, Befehl::FahreZu { winkel: 100.0, tempo: 6.0 }),
+        (55_000, Befehl::NotHalt),
+        (56_000, Befehl::FahreUm { grad: 5.0, tempo: 3.0 }),
+    ];
+    let l = aufbau(0.0, 60_000, plan.clone()).los();
+    assert_eq!(l.status.phase, "nothalt");
+    assert!(!l.status.referenziert && l.status.winkel.is_none());
+    assert!(l.sim.nabe() > 25.0 && l.sim.nabe() < 30.2, "{}", l.sim.nabe());
+
+    let mut plan = plan;
+    plan.push((57_000, Befehl::Quittieren));
+    plan.push((59_000, Befehl::FahreUm { grad: 5.0, tempo: 3.0 }));
+    let m = aufbau(0.0, 65_000, plan).los();
+    assert_eq!(m.status.phase, "bereit");
+    assert!(!m.status.referenziert);
+    nah(m.sim.nabe() - l.sim.nabe(), 5.0, 0.05);
+}
+
+#[test]
+fn neustart_des_arduino_verwirft_die_stellung() {
+    // Not-Aus Block 2 setzt den Arduino zurück
+    let mut a = aufbau(0.0, 60_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel: 100.0, tempo: 6.0 })]);
+    a.eingriffe.push((53_000, Box::new(|s| s.neustart())));
+    let l = a.los();
+    assert_eq!(l.status.phase, "bereit");
+    assert!(!l.status.referenziert);
+    assert!(l.status.meldung.unwrap().was.contains("neu gestartet"));
+    assert!(l.sim.nabe() < 20.0);
+}
+
+#[test]
+fn stummer_arduino_und_erholung() {
+    let mut a = aufbau(0.0, 20_000, vec![(1000, Befehl::FahreUm { grad: 5.0, tempo: 1.0 })]);
+    a.eingriffe.push((2000, Box::new(|s| s.stumm = true)));
+    a.eingriffe.push((10_000, Box::new(|s| { s.stumm = false; s.neustart() })));
+    let l = a.los();
+    assert!(l.verlauf.iter().any(|s| s.phase == "stumm" && s.winkel.is_none()));
+    assert_eq!(l.status.phase, "bereit");
+    assert!(!l.status.referenziert);
+}
+
+#[test]
+fn kein_grbl_am_anschluss() {
+    let mut a = aufbau(0.0, 20_000, vec![]);
+    a.sim.stumm = true;
+    let l = a.los();
+    assert!(l.ergebnis.unwrap().was.contains("antwortet kein GRBL"));
+}
+
+#[test]
+fn pruefung_findet_verlorene_schritte() {
+    let plan = || vec![(1000, Befehl::Referenz), (50_000, Befehl::Pruefung { grad: 20.0, runden: 2, tempo: 12.0 })];
+    let gut = aufbau(0.0, 120_000, plan()).los();
+    nah(gut.status.pruefung.unwrap().abweichung.unwrap(), 0.0, 0.05);
+
+    let mut a = aufbau(0.0, 120_000, plan());
+    // vier Vollschritte am Motor = 4 × 1,8° / 20 = 0,36° an J1
+    a.eingriffe.push((56_000, Box::new(|s| s.versatz -= 0.36)));
+    let schlecht = a.los();
+    nah(schlecht.status.pruefung.unwrap().abweichung.unwrap(), 0.36, 0.05);
+    assert!(schlecht.sim.nabe().abs() < 0.06, "Mitte ist danach korrigiert");
+}
+
+#[test]
+fn umkehren_dreht_richtung_und_verwirft_referenz() {
+    let l = aufbau(0.0, 70_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Umkehren), (52_000, Befehl::FahreUm { grad: 5.0, tempo: 3.0 })]).los();
+    assert!(!l.status.referenziert && l.status.umgekehrt);
+    assert_eq!(l.status.halbmond, -1);
+    nah(l.sim.nabe(), -5.0, 0.1);
+}

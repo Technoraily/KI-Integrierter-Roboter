@@ -6,8 +6,8 @@ Links: Kabelkerbe 12 breit, darüber ein Steg 6 dick (Durchgang 10 x 10 mm, 10-m
 """
 Y_PL = (25.0, 33.0)
 X_VORN = 36.0
-X_HINTEN = {1: -17.0, -1: M4[0] + 21.15 + 2.2}           # links neben Motor J4 vorbei
-OBEN = {1: [(17, 126), (30, 126), (17, 136.5), (30, 136.5), (-10, 136.5)], -1: [(17, 126), (30, 126), (17, 136.5), (30, 136.5)]}
+X_HINTEN = {1: -12.0, -1: M4[0] + 21.15 + 2.2}           # links neben Motor J4 vorbei
+OBEN = {q: [(19, 126), (30, 126), (19, 136.5), (30, 136.5)] for q in (1, -1)}      # x 19: 3,5 mm Wand zum Lager J4
 U_KERBE, U_STEG = 60.0, 77.0             # Gutachten R2 B1: Steg 17 hoch, 6 dick
 
 

@@ -1,6 +1,6 @@
 # Stückliste: Unterarm (im Aufbau)
 
-Stand 22.12.2026, passend zu `cad/skripte/unterarm_fuss_j3.py`, `unterarm_platten.py` und `unterarm_j4_bauraum.py`. Stückzahlen gegen die Listen im Skript gezählt (`W_SCHR_UA` 4 je Seite, `OBEN` rechts 5 / links 4, 6 Löcher bei r 25). **Unvollständig:** Gehäuse J4, Achse des Doppelrads, Riemenspanner, Anschlag und Schalter J4 sowie die Hand J5/J6 fehlen noch.
+Stand 22.12.2026, passend zu `cad/skripte/unterarm_fuss_j3.py`, `unterarm_platten.py` und `unterarm_j4_bauraum.py`. Stückzahlen gegen die Listen im Skript gezählt (`W_SCHR_UA` und `OBEN` je 4 pro Seite, `PFOSTEN` 4, `EX_P` 3 je Gehäuse, `RAD_S` 6, `MS4` 3, 6 Löcher bei r 25). **Unvollständig:** Anschlag und Schalter J4, vorderer Unterarm sowie die Hand J5/J6 fehlen noch.
 
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen.
 
@@ -16,12 +16,19 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 | 1.4 | Seitenplatte_L | 1 | PLA weiss | warten auf Gehäuse J4 | Innenseite unten | Schlitzkanten entgraten |
 | 1.5 | Doppelrad_GT2Z72_3MZ16 (Kopie aus `Saeule_J2/`) | 1 | PLA weiss | warten auf Gehäuse J4 | GT2-Seite unten | wie Säule |
 
+| 1.6 | Gehaeuse_J4_unten / _oben | je 1 | PLA weiss | warten auf Gutachten | siehe Druckeinstellungen | 11 / 7 M3-Einsätze |
+| 1.7 | Rad_J4_Z64, Zapfen_J4 | je 1 | PLA schwarz | warten auf Gutachten | siehe Druckeinstellungen | Rad 6 M3-Einsätze |
+| 1.8 | Exzenter_J4 | 2 | PLA schwarz | warten auf Gutachten | Scheibe unten | – |
+
 ## 2 Lager, Riemen
 
 | Pos. | Teil | Menge | Verwendung | Status |
 |---|---|---|---|---|
 | 2.1 | Rillenkugellager 608ZZ (8 × 22 × 7) | 2 | Armlager J3 | klären |
-| 2.2 | Rillenkugellager 6806 (30 × 42 × 7) | 2 | Hohlrohr J4 | offen, erst nach dem Gehäuse J4 bestellen |
+| 2.2 | Rillenkugellager 6806 (30 × 42 × 7) | 1 | J4 unten (Zapfen) | offen, erst nach dem Gehäuse J4 bestellen |
+| 2.2a | Rillenkugellager 6808 (40 × 52 × 7) | 1 | J4 oben (Rad) | offen, erst nach dem Gehäuse J4 bestellen |
+| 2.2b | Silberstahl Ø 8, ca. 49 mm | 1 | Achse Doppelrad J4 in den Exzentern, Länge vor dem Sägen prüfen | offen |
+| 2.2c | 688ZZ (2), Gleitbuchse SF-1 0810 (1), Anlaufscheibe 8 × 14 × 0,5 (1) | 1 Satz | Doppelrad J4 wie Säule | offen |
 | 2.3 | Zahnriemen GT2 geschlossen 200 mm, 10 breit | 1 | J4 Stufe 1 | offen, erst nach dem Gehäuse J4 bestellen |
 | 2.4 | Zahnriemen HTD-3M 219 mm (73 Zähne), 15 breit | 1 | J4 Stufe 2 | offen, erst nach dem Gehäuse J4 bestellen |
 
@@ -29,9 +36,10 @@ BambuLab A1, Düse 0,4, «0.20mm Standard @BBL A1», Schicht 0,20, 3 Wände, 4/4
 
 | Pos. | Teil | Menge | Verwendung | Status |
 |---|---|---|---|---|
-| 3.1 | M3 × 10, Zylinderkopf | 17 | Platten unten 8, oben 9 | 5 da (Nutzer 22.12.), offen 12 |
-| 3.2 | M3 × 20, Zylinderkopf | 6 | Gelenkscheibe R an Z72 | klären |
-| 3.3 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 23 | Z72 10, Gelenkscheibe 4, Gehäuse J4 9 | klären |
+| 3.1 | M3 × 10, Zylinderkopf | 16 | Platten unten 8, oben 8 | 5 da (Nutzer 22.12.), offen 11 |
+| 3.1a | M3 × 8, Zylinderkopf | 9 | Exzenter 6 (3 je Scheibe), Motor J4 3 | offen |
+| 3.2 | M3 × 20, Zylinderkopf | 10 | Gelenkscheibe R an Z72 6, Gehäuse J4 zusammen 4 | offen |
+| 3.3 | M3-Einschmelzgewinde 5 mm (Loch Ø 4,0) | 38 | Z72 10, Gelenkscheibe 4, Gehäuse J4 unten 11 und oben 7, Rad J4 6 | offen |
 | 3.4 | Kabelbinder 2,5 × 100 | 1 | Seitenplatte L, Kopf innen | klären |
 
 ## 4 Antrieb
