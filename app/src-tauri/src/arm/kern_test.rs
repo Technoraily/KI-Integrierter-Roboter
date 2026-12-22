@@ -110,7 +110,7 @@ fn startblock_wie_testseite() {
 fn verbinden_schreibt_nur_abweichungen() {
     let l = aufbau(0.0, 1500, vec![]).los();
     assert_eq!(l.status.phase, "bereit");
-    assert_eq!(l.sim.einstellungen[&102], 177.78);
+    assert_eq!(l.sim.einstellungen[&102], SCHRITTE_PRO_GRAD);
     assert_eq!(l.sim.einstellungen[&122], 20.0);
     let erstes = l.sim.geschrieben;
     assert!(erstes > 0);
@@ -378,4 +378,36 @@ fn widerspruch_zum_schalter_haelt_an() {
     a.eingriffe.push((55_000, Box::new(|s| s.draht_ab = true)));
     let l = a.los();
     assert!(!l.status.referenziert && l.sim.nabe() > -40.0, "{}", l.sim.nabe());
+}
+
+/// Nach verlorenen Schritten korrigiert sich die Stellung an der Flanke, die Fahrt läuft weiter.
+#[test]
+fn verlorene_schritte_werden_an_der_flanke_korrigiert() {
+    for halbmond in [1.0, -1.0] {
+        for versatz in [10.0, -10.0, 5.0, -5.0, 0.0] {
+            for (hin, zurueck) in [(60.0, -40.0), (-60.0, 40.0)] {
+                let mut a = aufbau(0.0, 110_000, vec![(1000, Befehl::Referenz),
+                    (50_000, Befehl::FahreZu { winkel: hin, tempo: 12.0 }), (70_000, Befehl::FahreZu { winkel: zurueck, tempo: 12.0 })]);
+                a.sim.halbmond = halbmond;
+                a.sim.schalter_setzen();
+                a.eingriffe.push((65_000, Box::new(move |s| s.versatz += versatz)));
+                let l = a.los();
+                let was = format!("Halbmond {halbmond}, Versatz {versatz}, nach {zurueck}: Nabe {} {:?}", l.sim.nabe(), l.status.meldung);
+                assert!(l.status.referenziert, "{was}");
+                assert!((l.sim.nabe() - zurueck).abs() < 1.0, "{was}");
+                assert_eq!(l.status.meldung.is_some(), versatz != 0.0, "{was}");
+            }
+        }
+    }
+}
+
+/// Im Stand von Hand gedrückt: Die Stellung bleibt, wie sie ist.
+#[test]
+fn rolle_von_hand_verschiebt_die_stellung_nicht() {
+    let mut a = aufbau(0.0, 60_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel: 2.0, tempo: 6.0 })]);
+    a.eingriffe.push((54_000, Box::new(|s| s.draht_ab = true)));
+    a.eingriffe.push((56_000, Box::new(|s| s.draht_ab = false)));
+    let l = a.los();
+    nah(l.status.winkel.unwrap(), 2.0, 0.02);
+    nah(l.sim.nabe(), 2.0, 0.06);
 }

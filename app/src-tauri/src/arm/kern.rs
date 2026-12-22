@@ -20,8 +20,11 @@ const ACHSE: char = 'Z';
 const ACHSE_INDEX: usize = 2;
 const ACHSE_MASKE: i64 = 4;
 pub const BESCHLEUNIGUNG: f64 = 20.0;
+/// Schritte pro Grad: 200 Vollschritte × 8 Mikroschritte × 20 / 360. Mit 1/16 drehte J1 am Gerät doppelt so weit
+/// (Anschläge bei angezeigten +91° und −90° statt ±173°). Steht der Treiber doch auf 1/16, fährt J1 nur halb so weit.
+pub const SCHRITTE_PRO_GRAD: f64 = 88.889;
 const EINSTELLUNGEN: [(u32, f64); 9] = [
-    (102, 177.78), (112, 1200.0), (122, BESCHLEUNIGUNG), (132, 340.0),
+    (102, SCHRITTE_PRO_GRAD), (112, 1200.0), (122, BESCHLEUNIGUNG), (132, 340.0),
     (1, 255.0), (10, 1.0), (20, 0.0), (21, 0.0), (22, 0.0),
 ];
 /// Flanke des Halbmonds neben der Mitte (gerechnet, docs/basis-j1.md; noch nicht gemessen)
@@ -29,8 +32,13 @@ const FLANKE: f64 = 8.5;
 /// Der feste Anschlag greift ab 171° (gerechnet). Vorläufig 140° statt 160°, bis der Abstand zum Anschlag
 /// auf beiden Seiten am Gerät gemessen ist.
 pub const GRENZE_REF: f64 = 140.0;
-/// So weit neben der Flanke muss der Schalter zum Winkel passen (Schaltspiel ca. 1° und Reserve)
-const PASST: f64 = 3.0;
+/// Ab dieser Abweichung wird die Stellung beim Überfahren der Flanke korrigiert (darunter: Schaltspiel, Messtakt)
+const KORREKTUR_AB: f64 = 3.0;
+/// Mehr darf die Stellung gegenüber der letzten Referenzfahrt nicht abweichen. Mit der Grenze 140° bleiben
+/// damit auch bei einem falschen Schaltersignal höchstens 155°, der Anschlag greift ab 171°.
+const KORREKTUR_MAX: f64 = 15.0;
+/// Hier wird der Schalter beim Zurückfahren wieder frei (gerechnet)
+const FLANKE_FREI: f64 = 7.6;
 pub const GRENZE_ROH: f64 = 10.0;
 pub const TEMPO_REF: f64 = 12.0;
 pub const TEMPO_ROH: f64 = 3.0;
@@ -181,6 +189,8 @@ pub struct Kern<L: Leitung> {
     ruhig: bool,
     /// MPos der Mitte
     null: f64,
+    /// Mitte bei der letzten Referenzfahrt
+    null_ref: f64,
     // Lebenszeichen
     faehrt: bool,
     lebt: u64,
@@ -204,7 +214,7 @@ impl<L: Leitung> Kern<L> {
         Kern {
             leitung, befehle, melde, protokoll, status, puffer: vec![], einstellungen: BTreeMap::new(),
             mpos: 0.0, zustand: String::new(), status_nr: 0, status_zeit: 0, gefragt: 0, offen: 0,
-            fehlercode: None, ruhig: true, null: 0.0, faehrt: false, lebt: 0, gehalten: 0, wache: false, auftrag: None,
+            fehlercode: None, ruhig: true, null: 0.0, null_ref: 0.0, faehrt: false, lebt: 0, gehalten: 0, wache: false, auftrag: None,
         }
     }
 
@@ -301,7 +311,15 @@ impl<L: Leitung> Kern<L> {
             }
             Befehl::FahreZu { winkel, tempo } => {
                 self.taetig("fahren");
-                self.fahre_begrenzt(self.null + winkel, tempo, false)
+                let null = self.null;
+                self.fahre_begrenzt(null + winkel, tempo, false)?;
+                if self.status.referenziert && self.null != null {
+                    // unterwegs an der Flanke korrigiert: den Rest zum richtigen Winkel fahren
+                    let m = self.status.meldung.clone();
+                    self.fahre_begrenzt(self.null + winkel, tempo, false)?;
+                    if self.status.meldung.is_none() { self.status.meldung = m }
+                }
+                Ok(())
             }
             Befehl::Referenz => self.referenz(),
             Befehl::Pruefung { grad, runden, tempo } => self.pruefung(grad, runden, tempo),
@@ -550,10 +568,37 @@ impl<L: Leitung> Kern<L> {
         Ok(())
     }
 
-    /// Passt der Schalter zum Winkel? Nahe der Flanke ist beides möglich.
-    fn schalter_passt(&self) -> bool {
-        let w = (self.mpos - self.null) * self.status.halbmond as f64;
-        (w - FLANKE).abs() < PASST || self.status.schalter == (w > FLANKE)
+    /// Passt der Schalter zum Winkel? Kleinere Abweichungen behebt `korrigiere` an der Flanke, darum darf
+    /// J1 dann noch auf die Flanke zu fahren, aber nicht von ihr weg (`rest` = Weg bis zum Ziel).
+    fn schalter_passt(&self, rest: f64) -> bool {
+        let h = self.status.halbmond as f64;
+        let an = self.status.schalter;
+        let falsch = |null: f64, spiel: f64| {
+            let w = (self.mpos - null) * h - FLANKE;
+            w.abs() > spiel && an != (w > 0.0)
+        };
+        let weg_von_der_flanke = rest * h * if an { 1.0 } else { -1.0 } > 0.0;
+        let misst = self.status.taetigkeit == Some("pruefung");
+        !falsch(self.null_ref, KORREKTUR_MAX) && (misst || !weg_von_der_flanke || !falsch(self.null, KORREKTUR_AB))
+    }
+
+    /// Der Schalter hat während der Fahrt gewechselt: J1 steht jetzt sicher an der Flanke. Weicht der
+    /// gerechnete Winkel ab (z. B. nach verlorenen Schritten), gilt der Schalter, die Fahrt läuft weiter.
+    fn korrigiere(&mut self, bewegt: f64) {
+        let h = self.status.halbmond as f64;
+        let an = self.status.schalter;
+        // Gedrückt wird er nur auf den Halbmond zu, frei nur davon weg; alles andere ist ein Wackelkontakt
+        if bewegt * h * if an { 1.0 } else { -1.0 } <= 0.0 {
+            return;
+        }
+        let null = self.mpos - h * if an { FLANKE } else { FLANKE_FREI };
+        let diff = self.null - null;
+        if diff.abs() < KORREKTUR_AB || (null - self.null_ref).abs() > KORREKTUR_MAX {
+            return;
+        }
+        self.null = null;
+        self.sage(meldung("hinweis", format!("Stellung am Endschalter um {}° korrigiert.", zahl(diff, 1)),
+            "J1 hatte Schritte verloren, zum Beispiel am Anschlag. Du kannst weiterfahren."));
     }
 
     /// Fährt in kurzen Stücken nach `ziel` (MPos). Mit `bis` endet die Fahrt, sobald der Schalter diesen
@@ -564,16 +609,21 @@ impl<L: Leitung> Kern<L> {
         let mut gesendet = self.mpos;
         let beginn = self.status_nr;
         let mut nr = beginn;
+        let mut ziel = ziel;
         self.fehlercode = None;
         loop {
             self.pumpe()?;
+            if self.wache {
+                // nach einer Korrektur gelten die Grenzen ab der neuen Mitte
+                ziel = ziel.clamp(self.null - GRENZE_REF, self.null + GRENZE_REF);
+            }
             if self.zustand == "Alarm" {
                 return Err(Stopp::NotHalt);
             }
             if let Some(f) = self.fehlercode.take() {
                 return Err(fehler(format!("Der Arduino lehnt die Fahrt ab ({f})."), "Trennen und neu verbinden."));
             }
-            if self.wache && !self.schalter_passt() {
+            if self.wache && !self.schalter_passt(ziel - self.mpos) {
                 self.wache = false;
                 self.halte_an()?;
                 self.stellung_unbekannt();
@@ -679,6 +729,7 @@ impl<L: Leitung> Kern<L> {
 
     fn in_die_mitte(&mut self, flanke: f64) -> Erg<()> {
         self.null = flanke - self.status.halbmond as f64 * FLANKE;
+        self.null_ref = self.null;
         self.setze_referenz(true);
         self.strecke(self.null, V_GROB, None, false)?;
         Ok(())
@@ -705,7 +756,7 @@ impl<L: Leitung> Kern<L> {
         for runde in 1..=runden {
             self.status.pruefung = Some(Pruefstand { runde, runden, abweichung: None });
             self.taetig("pruefung");
-            self.wache = true;
+            self.wache = true; // ohne Korrektur: Hier sollen verlorene Schritte sichtbar bleiben
             self.strecke(self.null + g, tempo, None, false)?;
             self.strecke(self.null - g, tempo, None, false)?;
         }
@@ -858,8 +909,13 @@ impl<L: Leitung> Kern<L> {
         // Verstümmelte Zeile verwerfen statt mit alter Stellung zu rechnen
         let Some(pos) = pos.filter(|p| p.is_finite()) else { return };
         self.zustand = zustand;
+        let bewegt = pos - self.mpos;
         self.mpos = pos;
-        self.status.schalter = pins.contains(self.status.stift);
+        let vorher = std::mem::replace(&mut self.status.schalter, pins.contains(self.status.stift));
+        // nur in Fahrt: Im Stand kann jemand die Rolle von Hand drücken
+        if self.wache && self.status.referenziert && self.status.taetigkeit != Some("pruefung") && self.status.schalter != vorher {
+            self.korrigiere(bewegt);
+        }
         self.status_nr += 1;
         self.status_zeit = self.leitung.jetzt();
         if self.status.phase == "bereit" {

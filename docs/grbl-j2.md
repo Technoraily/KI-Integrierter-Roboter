@@ -91,7 +91,7 @@ Erforderliches Motormoment bei 11,8 Nm am Abtrieb: 11,8 / 72 / 0,65 = 0,25 Nm (W
 
 ## Ungeprüft / offen
 
-- Mikroschritt 1/16 bei der gelieferten TMC2209-Variante (MS1/MS2-Tabelle des Datenblatts); sonst ändert sich `$100`.
+- Mikroschritt 1/16 bei der gelieferten TMC2209-Variante (MS1/MS2-Tabelle des Datenblatts); sonst ändert sich `$100`. **An J1 (Steckplatz Z) zeigte sich 1/8 statt 1/16** (`docs/grbl-j1.md`): vor dem nächsten J2-Test den Weg nachmessen.
 - Aufdruck des Messwiderstands und damit der Vref-Faktor.
 - Wirkungsgrad 0,65 und Haltemoment unter Last: ergeben sich erst aus den Messungen.
 - Richtung des Treibersteckers beim Aufstecken auf das Shield: Beschriftung auf dem Modul gegen das Shield prüfen, ein falsch herum aufgestecktes Modul ist defekt.

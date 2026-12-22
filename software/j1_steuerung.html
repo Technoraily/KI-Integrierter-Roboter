@@ -147,7 +147,7 @@
       <button id="bPreset">J1-Voreinstellung schreiben</button>
       <button id="bLesen">Einstellungen lesen ($$)</button>
     </div>
-    <p class="muted" style="margin:0">Voreinstellung (für die gewählte Achse, Z: $102 usw.): $100 = 177,78 Schritte/° (200 × 16 × 20 / 360, 1/16-Mikroschritt), $110 = 1200 °/min, $120 = 20 °/s², $1 = 255 (Motor bleibt bestromt), $21 = 0 (Hard Limits aus), $22 = 0, $5 je nach Öffner. Vref 1,41 V = 1,0 A ist am Treiber einzustellen.</p>
+    <p class="muted" style="margin:0">Voreinstellung (für die gewählte Achse, Z: $102 usw.): $100 = 88,889 Schritte/° (200 × 8 × 20 / 360, 1/8-Mikroschritt), $110 = 1200 °/min, $120 = 20 °/s², $1 = 255 (Motor bleibt bestromt), $21 = 0 (Hard Limits aus), $22 = 0, $5 je nach Öffner. Vref 1,41 V = 1,0 A ist am Treiber einzustellen.</p>
   </div>
 
   <div class="card">
@@ -164,7 +164,7 @@
 /* J1-Testseite. GRBL 1.1 (Arduino Uno + CNC-Shield) über Web Serial, ohne Server.
    NOT-AUS in der Software = Feed-Hold + Soft-Reset. Das ist KEIN echter Not-Aus: der Treiber kann bestromt bleiben.
    Echter Not-Aus bleibt das Trennen der 24 V. */
-const UEBERSETZUNG = 20, SCHRITTE_PRO_GRAD = 177.78, MAX_TEMPO = 20, GRENZE_VOLL = 170, MARGE = 2.0;
+const UEBERSETZUNG = 20, SCHRITTE_PRO_GRAD = 88.889, MAX_TEMPO = 20, GRENZE_VOLL = 170, MARGE = 2.0;
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder();
 let transport = null;               // { write(bytes), close() }

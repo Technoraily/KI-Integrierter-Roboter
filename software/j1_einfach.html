@@ -96,7 +96,7 @@
 "use strict";
 /* Einfache J1-Testseite. GRBL 1.1 über Web Serial. Software-Not-Aus ist KEIN echter Not-Aus: bei Gefahr 24 V trennen. */
 const $ = id => document.getElementById(id);
-const GRENZE_ROH = 10, TEMPO_ROH = 3, SCHRITTE_PRO_GRAD = 177.78;
+const GRENZE_ROH = 10, TEMPO_ROH = 3, SCHRITTE_PRO_GRAD = 88.889;
 /* Nach der Referenzfahrt: 0 = Mitte des Bereichs (aus der Flanke gerechnet). Anschlag mechanisch ±173,1° (greift ab 171°, docs/basis-j1.md).
    Die Flanke liegt bei 8,5° neben der Mitte (nur gerechnet, nicht gemessen). Software-Grenze deshalb ±160°: mind. 11° Abstand zum Anschlag. */
 const FLANKE_GRAD = 8.5, GRENZE_REF = 160, TEMPO_REF = 6;

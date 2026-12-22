@@ -6,11 +6,12 @@
 - «Halten» stoppt nach 150 ms ohne Lebenszeichen. Fensterwechsel und Schrittwechsel halten J1 an.
 - Es werden nur abweichende GRBL-Einstellungen geschrieben.
 - Referenz grob 6 °/s, fein 0,5 °/s. Danach **vorläufig ±140°** mit höchstens 12 °/s (vorher ±160°), bis der Abstand zum Anschlag auf beiden Seiten gemessen ist.
-- **Anschlagschutz (22.12.2026):** Ursache der Anschlagfahrten: Ohne Referenz galten ±10° ab der jeweiligen Stelle, auch direkt neben dem Anschlag, und jedes Verbinden oder Quittieren begann von vorn. Jetzt fährt J1 ohne Referenz nur **zur Mitte hin** und höchstens bis der Endschalter wechselt (die Seite steht in `$N0`). Nach der Referenz vergleicht die App laufend Schalter und Winkel; passen sie mehr als 3° neben der Flanke nicht zusammen, hält J1 an und verlangt eine neue Referenz. Grenzen des Schutzes: allererste Referenzfahrt (`$N0` leer), defekter Endschalter bei der Referenzfahrt, verlorene Schritte ohne Seitenwechsel.
+- **Anschlagschutz (22.12.2026):** Ursache der Anschlagfahrten: Ohne Referenz galten ±10° ab der jeweiligen Stelle, auch direkt neben dem Anschlag, und jedes Verbinden oder Quittieren begann von vorn. Jetzt fährt J1 ohne Referenz nur **zur Mitte hin** und höchstens bis der Endschalter wechselt (die Seite steht in `$N0`). Nach der Referenz vergleicht die App laufend Schalter und Winkel; weicht der Winkel beim Überfahren der Flanke um 3° bis 15° ab (verlorene Schritte), **korrigiert sie die Stellung und fährt weiter**. Erst bei über 15° Widerspruch hält J1 an und verlangt eine neue Referenz. Die Schrittprüfung korrigiert nicht, damit verlorene Schritte sichtbar bleiben. Grenzen des Schutzes: allererste Referenzfahrt (`$N0` leer), defekter Endschalter bei der Referenzfahrt, verlorene Schritte ohne Seitenwechsel.
 - **Schrittprüfung:** fährt hin und her und misst die Flanke neu. Ab 0,2° Abweichung gelten Schritte als verloren (vier Vollschritte wären 0,36°, ca. 1,9 mm in 300 mm Abstand).
 - **Not-Halt** (Knopf, Esc, Leertaste) ist ein Soft-Reset; danach quittieren und neu referenzieren. Er ersetzt den Pilz nicht.
 - Protokoll jeder Sitzung: `%LOCALAPPDATA%\io.github.technoraily.roboterstudio\logs\arm_*.log`.
-- Am Gerät (22.12.2026): Verbinden und Referenzfahrt zweimal gelungen. Schrittprüfung, Drehrichtung und Anschlagschutz am Gerät **noch offen**.
+- Am Gerät (22.12.2026): Verbinden und Referenzfahrt zweimal gelungen. Ohne Referenz lehnt J1 die Fahrt zum Anschlag ab.
+- **Falscher Massstab gefunden (22.12.2026):** Mit 177,78 Schritten/° schlug J1 bei angezeigten ca. +91° und −90° an (zusammen ca. 181° statt 346°), drehte also rund doppelt so weit wie angezeigt. Erklärung: Der TMC2209 läuft auf 1/8, das ist sein Wert, wenn MS1 und MS2 keinen Kontakt haben. Darum jetzt 88,889. Falls der Treiber doch auf 1/16 steht, fährt J1 nur halb so weit (sichere Seite). **Noch offen:** Kontrolle am Gerät (90° in der App = echte Vierteldrehung), Jumper Z ansehen, Schrittprüfung, Drehrichtung. Alle früheren J1-Tempi waren in Wirklichkeit doppelt so hoch.
 
 Testseite: `software/j1_steuerung.html` (Doppelklick, öffnet im Browser; **Edge oder Chrome**, Firefox kann kein Web Serial). Kein Server nötig. Die Seite spricht direkt über USB mit GRBL 1.1. Vor dem Start andere Programme am COM-Port schliessen (Arduino-IDE, `j2_test.py`).
 
@@ -21,8 +22,8 @@ Die Werte sind gerechnet und in der **Simulation** der Seite geprüft (Knopf «S
 | Grösse | Wert |
 |---|---|
 | Untersetzung J1 | 20:1 (GT2 20:80 = 4, 3M 16:80 = 5) |
-| Mikroschritt | 1/16 (alle drei Jumper, TMC2209 wie beim J2-Test) |
-| Schritte pro Grad Abtrieb ($100) | 200 × 16 × 20 / 360 = **177,78** |
+| Mikroschritt | **1/8** (22.12.2026 aus der Anschlagfahrt geschlossen, vorher 1/16 angenommen; siehe unten) |
+| Schritte pro Grad Abtrieb ($100) | 200 × 8 × 20 / 360 = **88,889** (bei 1/16 wären es 177,78) |
 | Strom | 1,0 A, Vref = 1,0 × 1,41 = **1,41 V** (Faktor aus `docs/grbl-j2.md`; Messwiderstand 0,11 Ω nachprüfen) |
 | Tempo | $110 = 1200 °/min (20 °/s), $120 = 20 °/s² |
 | Bereich der Seite | ± 170° als Obergrenze |
@@ -54,7 +55,7 @@ Mit der Rolle im Ruhezustand ist der Schalter geschlossen (Fahne 1–2). In GRBL
 
 Treiber und Motor stecken im Steckplatz **Z**, der Endschalter an **Z−**. Beide Seiten (`j1_einfach.html`, `j1_steuerung.html`) fahren deshalb die Achse **Z** (Standard, die grosse Seite wählt die Achse über den Pin X/Y/Z):
 
-- Einstellungen: `$102=177.78`, `$112=1200`, `$122=20`, `$132=340` (statt `$100` usw.), `$3` Richtungsmaske **4**, `$5` Öffner-Maske **4**.
+- Einstellungen: `$102=88.889`, `$112=1200`, `$122=20`, `$132=340` (statt `$100` usw.), `$3` Richtungsmaske **4**, `$5` Öffner-Maske **4**.
 - Fahrbefehl: `$J=G90G21Z…`; Position aus der dritten Zahl von `MPos`; Endschalter als `Pn:Z`.
 - **Achtung Z-Endschalter:** Bei GRBL 1.1 auf dem Uno liegt der Z-Limit-Eingang am Pin **D12**. Bei vielen CNC-Shields (V3) führt der Anschluss «Z−» aber an **D11**. Ob das bei diesem Shield so ist, ist **nicht geprüft**. Reagiert die Lampe nicht, das Signal-Kabel auf den Stift **SpnEn** in der oberen Stiftreihe stecken (das ist D12). Test: Signal und GND mit einem Draht verbinden, die Lampe muss wechseln.
 - Starten der Seite: `software/j1-test-starten.cmd` (lokaler Mini-Server, kein `file://`).
