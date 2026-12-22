@@ -244,7 +244,7 @@ Tastenkürzel: `1` bis `5` wechseln den Schritt, `Strg+K` öffnet die Befehlspal
 - **Tempo-Regler:** wirkt über die Echtzeit-Overrides von grblHAL (`0x90` = 100 %, `0x91`/`0x92` = ±10 %), also ohne neue Planung.
 - **Start ab Schritt X:** Die App plant eine Anfahrt von der aktuellen Stellung zum Startpunkt von Schritt X, simuliert sie und zeigt sie an; erst dann startet der Lauf.
 - **Weiter nach Pause:** direkt mit `~`. **Weiter nach Not-Aus oder Abbruch:** nur nach neuer Referenzfahrt (Not-Aus) bzw. über «Start ab Schritt X».
-- Vor dem ersten Start pro Sitzung: kurze Bestätigung («Arbeitsbereich frei? Not-Aus in Reichweite?»), ähnlich den Sicherheits-Häkchen in `software/j2_steuerung.html`.
+- Vor dem Start: kurze Bestätigung mit Fahrbereich und Dauer. Keine Not-Aus-Hinweise in der Oberfläche (Entscheid Nutzer 22.12.2026).
 
 ### 5.6 Bildschirmskizzen
 
@@ -571,7 +571,7 @@ Alle Bausteine sind mit der Tastatur bedienbar und haben einen sichtbaren Fokusr
 ### 8.5 Sprache in der Oberfläche
 
 - Kurze, genaue Wörter: «Punkt speichern», nicht «Position erfolgreich hinzufügen».
-- **Symbol vor Text** (Wunsch Nutzer 22.12.2026): Eindeutige Aktionen (löschen, verdoppeln, drehen, abspielen, neu suchen) nur als Symbol, Name als Tooltip und `aria-label`. Keine Erklärsätze in den Panels; was erklärt werden muss, steht hinter ⓘ. Ausnahme: Sicherheitstexte beim echten Arm, kurz.
+- **Symbol vor Text** (Wunsch Nutzer 22.12.2026): Eindeutige Aktionen (löschen, verdoppeln, drehen, abspielen, neu suchen) nur als Symbol, Name als Tooltip und `aria-label`. Keine Erklärsätze in den Panels; was erklärt werden muss, steht hinter ⓘ. Ausnahme: Rückfragen, bei denen eine falsche Antwort J1 in den Anschlag fährt.
 - Keine Ausrufezeichen, kein «Ups», kein Werbeton.
 - Fachbegriffe beim ersten Auftreten mit Tooltip-Erklärung (TCP, Singularität, Überschleifen).
 - Sprachen: v0.1 nur Deutsch (Schweiz), aber alle Texte von Anfang an in Sprachdateien. Englisch kommt direkt nach v0.1, weitere über weitere Sprachdateien.
@@ -1028,7 +1028,7 @@ Er läuft beim ersten Start oder mit einem neuen Arm. Jeder Schritt hat ein Bild
 |---|---|---|---|
 | 1 | Willkommen | «Echter Arm oder nur Simulation?» | – |
 | 2 | Roboter wählen | Profil `kira6` (später Varianten mit Schiene) | nein |
-| 3 | Sicherheit | Not-Aus testen: «Drücke den Pilz.» Die App muss den Not-Aus-Eingang sehen | nein (bei echtem Arm) |
+| 3 | Sicherheit (entfällt, Entscheid Nutzer 22.12.2026) | Not-Aus testen: «Drücke den Pilz.» Die App muss den Not-Aus-Eingang sehen | nein (bei echtem Arm) |
 | 4 | Verbinden | Ports mit Gerätenamen («Octopus Pro, USB») statt COM7; Hinweis, wenn ein anderes Programm den Port belegt | nein |
 | 5 | Firmware | Version prüfen; bei Bedarf flashen (später, über den DFU-Modus des STM32) | ja |
 | 6 | Achsen prüfen | jede Achse 2° hin und zurück: «Hat sich J1 nach links gedreht?» Ja/Nein; bei Nein wird die Richtung umgestellt | nein |

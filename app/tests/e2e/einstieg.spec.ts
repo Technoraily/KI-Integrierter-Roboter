@@ -60,7 +60,6 @@ test('Tasten und Assistent', async ({ page }) => {
   const weiter = () => a.getByRole('button', { name: 'Weiter', exact: true }).click()
   await a.getByRole('button', { name: 'Nur Simulation' }).click()
   await weiter()
-  await weiter()
   await a.getByRole('button', { name: 'Verbinden', exact: true }).click()
   await weiter()
   await weiter()

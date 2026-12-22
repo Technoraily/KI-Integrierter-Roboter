@@ -68,7 +68,6 @@
       </select>
       <button class="ikon" onclick={() => arm.suche()} title="Neu suchen" aria-label="Neu suchen"><Symbol name="neuladen" /></button>
     </div>
-    {#if wahl !== SIMULATION}<p class="banner"><Symbol name="warnung" /> Not-Aus bereit?</p>{/if}
     <button class="haupt" onclick={() => arm.verbinden(wahl)}>Verbinden</button>
     <button onclick={onassistent}>Mit Assistent</button>
   {:else}
@@ -181,7 +180,6 @@
   section { padding: 12px; border-bottom: 1px solid var(--linie); }
   h2 { margin: 0 0 6px; font: 600 16px/1.2 var(--schrift-schmal); }
   p { margin: 0 0 8px; font-size: 13px; }
-  .banner { padding: 5px 8px; border-radius: var(--r-feld); background: var(--warnung); color: #1c1c1e; font: 600 13px var(--schrift-schmal); }
   .reihe { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .reihe h2, .reihe .wo { flex: 1; margin: 0; }
   .reihe :global(.feld) { flex: 1; min-width: 0; }

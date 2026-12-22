@@ -66,7 +66,6 @@
     {:else if frage}
       <div class="frage">
         <p><strong>{wer} fährt jetzt von selbst</strong> zwischen {zahlText(plan.min, 0)}° und {zahlText(plan.max, 0)}°, {zahlText(plan.dauer, 0)} s lang.</p>
-        <p>Bereich und Kabel frei? Not-Aus-Pilz in Reichweite?</p>
         <div class="reihe">
           <button class="haupt" onclick={() => { frage = false; onstart(messen) }}>Ja, starten</button>
           <button onclick={() => (frage = false)}>Abbrechen</button>

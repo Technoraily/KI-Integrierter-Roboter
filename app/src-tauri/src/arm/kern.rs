@@ -546,7 +546,7 @@ impl<L: Leitung> Kern<L> {
         self.stellung_unbekannt();
         self.status.winkel = None;
         self.sage(meldung("fehler", "Not-Halt: J1 steht, die Stellung ist unbekannt.",
-            "Bereich prüfen, dann «Quittieren» und neu referenzieren. Bei Gefahr immer den Not-Aus-Pilz drücken."));
+            "Bereich prüfen, dann «Quittieren» und neu referenzieren."));
         loop {
             match self.pumpe() {
                 // der Soft-Reset meldet sich selbst mit der Startzeile

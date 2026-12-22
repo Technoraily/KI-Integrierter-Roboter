@@ -1,6 +1,6 @@
 <script lang="ts">
   import Symbol from '../../ui/Symbol.svelte'
-  // Einrichtungs-Assistent (Planung 13, M8): zehn Schritte, einer nach dem andern. Er schickt nur dieselben
+  // Einrichtungs-Assistent (Planung 13, M8): neun Schritte, einer nach dem andern. Er schickt nur dieselben
   // Befehle wie das Einrichten-Feld; begrenzt und überwacht wird im Rust-Kern. Heute gibt es nur J1.
   import { SIMULATION, type ArmVerbindung } from './arm.svelte'
   import { profil } from '../../core/robot/profil'
@@ -10,7 +10,7 @@
   const s = $derived(arm.status)
   const frei = $derived(s.phase === 'bereit' && !arm.faehrt)
 
-  const TITEL = ['Willkommen', 'Roboter', 'Sicherheit', 'Verbinden', 'Firmware', 'Drehrichtung', 'Referenzfahrt', 'Werkzeug', 'Prüffahrt', 'Fertig']
+  const TITEL = ['Willkommen', 'Roboter', 'Verbinden', 'Firmware', 'Drehrichtung', 'Referenzfahrt', 'Werkzeug', 'Prüffahrt', 'Fertig']
   let nr = $state(0)
   let echt = $state(false)
   let wahl = $state('')
@@ -21,7 +21,7 @@
   })
   // Getrennt, keine Antwort oder Not-Halt: zurück zum Verbinden
   $effect(() => {
-    if (nr > 3 && nr < 9 && s.phase !== 'bereit') nr = 3
+    if (nr > 2 && nr < 8 && s.phase !== 'bereit') nr = 2
   })
 
   /** Ohne Referenz erlaubt der Kern nur die Richtung zur Mitte (Endschalter gedrückt = Seite des Halbmonds) */
@@ -54,18 +54,9 @@
     <p>Gebaut: J1. J2 bis J6 nur im 3D-Bild.</p>
     <button class="haupt" onclick={() => (nr = 2)}>Weiter</button>
   {:else if nr === 2}
-    {#if echt}
-      <p><strong>Not-Aus-Pilz drücken.</strong> Ist der Strom weg? Dann wieder entriegeln.</p>
-      <button class="haupt" onclick={() => (nr = 3)}>Strom war weg</button>
-      <p class="leise">⚠ Strom blieb an? 24 V ausstecken.</p>
-    {:else}
-      <p>Beim echten Arm wird hier der Not-Aus geprüft.</p>
-      <button class="haupt" onclick={() => (nr = 3)}>Weiter</button>
-    {/if}
-  {:else if nr === 3}
     {#if s.phase === 'bereit'}
       <p>Verbunden: <strong>{s.port}</strong></p>
-      <button class="haupt" onclick={() => (nr = 4)}>Weiter</button>
+      <button class="haupt" onclick={() => (nr = 3)}>Weiter</button>
     {:else if arm.verbunden}
       <p>{s.phase === 'nothalt' ? 'Not-Halt ist aktiv.' : 'Verbindet …'}</p>
       {#if s.phase === 'nothalt'}<button class="haupt" onclick={() => arm.befehl({ art: 'quittieren' })}>Quittieren</button>{/if}
@@ -81,24 +72,24 @@
     {:else}
       <button class="haupt" disabled={!arm.verfuegbar} onclick={() => arm.verbinden(SIMULATION)}>Verbinden</button>
     {/if}
-  {:else if nr === 4}
+  {:else if nr === 3}
     <p>✓ Arduino antwortet, Einstellungen geladen</p>
-    <button class="haupt" disabled={s.phase !== 'bereit'} onclick={() => (nr = 5)}>Weiter</button>
-  {:else if nr === 5}
+    <button class="haupt" disabled={s.phase !== 'bereit'} onclick={() => (nr = 4)}>Weiter</button>
+  {:else if nr === 4}
     {#if !gedreht}
       <p>{umgekehrt ? 'Richtung umgestellt, nochmals prüfen. ' : ''}J1 dreht 2° ({zahlText((2 * 300 * Math.PI) / 180)} mm, 300 mm neben der Achse). Von oben schauen.</p>
       <button class="haupt" disabled={!frei} onclick={probe}>2° drehen</button>
-      {#if s.referenziert}<button onclick={() => (nr = 6)}>Überspringen</button>{/if}
+      {#if s.referenziert}<button onclick={() => (nr = 5)}>Überspringen</button>{/if}
     {:else}
       <p>Drehte J1 <strong>{richtung > 0 ? 'gegen den Uhrzeigersinn' : 'im Uhrzeigersinn'}</strong>?</p>
-      <button class="haupt" disabled={!frei} onclick={() => (nr = 6)}>Ja</button>
+      <button class="haupt" disabled={!frei} onclick={() => (nr = 5)}>Ja</button>
       <button disabled={!frei} onclick={falsch}>Nein, falsch herum</button>
       <button disabled={!frei} onclick={() => (gedreht = false)}>Nochmals</button>
     {/if}
-  {:else if nr === 6}
+  {:else if nr === 5}
     {#if s.referenziert}
       <p>✓ J1 steht in der Mitte</p>
-      <button class="haupt" disabled={!frei} onclick={() => (nr = 7)}>Weiter</button>
+      <button class="haupt" disabled={!frei} onclick={() => (nr = 6)}>Weiter</button>
     {:else}
       <p>Endschalter <strong>{s.schalter ? 'gedrückt' : 'frei'}</strong>: Stimmt das mit der Rolle überein?</p>
       {#if s.halbmond === 0}<p>Nabe ungefähr in der <strong>Mitte</strong> (±30°)?</p>{/if}
@@ -106,29 +97,29 @@
       <button class="haupt" disabled={!frei} onclick={() => arm.befehl({ art: 'referenz' })}>Stimmt, starten</button>
       {#if arm.faehrt}<button onclick={() => arm.halt()}><Symbol name="pause" /> Anhalten</button>{/if}
     {/if}
-  {:else if nr === 7}
+  {:else if nr === 6}
     <p>Kein Werkzeug montiert</p>
-    <button class="haupt" onclick={() => (nr = 8)}>Weiter</button>
-  {:else if nr === 8}
+    <button class="haupt" onclick={() => (nr = 7)}>Weiter</button>
+  {:else if nr === 7}
     {#if geprueft && frei && abweichung !== null}
       <p data-testid="assistent-ergebnis"><strong>{Math.abs(abweichung) < 0.2 ? 'Keine Schritte verloren.' : 'Schritte verloren.'}</strong> Abweichung {zahlText(abweichung, 2)}° ({zahlText((Math.abs(abweichung) * 300 * Math.PI) / 180)} mm).</p>
       {#if Math.abs(abweichung) >= 0.2}<p>Mechanik und Motorstrom prüfen, dann nochmals.</p>{/if}
-      <button class="haupt" onclick={() => (nr = 9)}>Weiter</button>
+      <button class="haupt" onclick={() => (nr = 8)}>Weiter</button>
       <button onclick={() => (geprueft = false)}>Nochmals</button>
     {:else}
       <p>J1 fährt ±20° mit 6 °/s (±{zahlText((20 * 300 * Math.PI) / 180, 0)} mm, 300 mm neben der Achse).</p>
       {#if arm.faehrt}<button class="haupt" onclick={() => arm.halt()}>Anhalten</button>
       {:else}
         <button class="haupt" disabled={!frei || !s.referenziert} onclick={() => { geprueft = true; arm.befehl({ art: 'pruefung', grad: 20, runden: 1, tempo: 6 }) }}>Prüffahrt starten</button>
-        <button onclick={() => (nr = 9)}>Überspringen</button>
-        {#if !s.referenziert}<button onclick={() => (nr = 6)}>Zurück zur Referenzfahrt</button>{/if}
+        <button onclick={() => (nr = 8)}>Überspringen</button>
+        {#if !s.referenziert}<button onclick={() => (nr = 5)}>Zurück zur Referenzfahrt</button>{/if}
       {/if}
     {/if}
   {:else}
     <p>{s.simulation ? 'Der simulierte Arm' : 'J1'} ist bereit.</p>
     <button class="haupt" onclick={onfertig}>Weiter zu Aufbauen</button>
   {/if}
-  {#if nr > 0 && nr < 9 && !arm.faehrt}<button class="zurueck" onclick={() => (nr -= 1)}>Zurück</button>{/if}
+  {#if nr > 0 && nr < 8 && !arm.faehrt}<button class="zurueck" onclick={() => (nr -= 1)}>Zurück</button>{/if}
 </section>
 
 <style>
