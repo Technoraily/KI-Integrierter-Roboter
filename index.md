@@ -17,6 +17,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 22. Dezember 2026
 
+**Die App spricht jetzt mit dem Arm.** Roboter-Studio verbindet sich im Schritt «Einrichten» mit dem Arduino, dreht J1, macht die Referenzfahrt und prüft, ob der Motor Schritte verliert. Fällt die App oder das USB-Kabel aus, bleibt der Arm nach spätestens etwa 3° stehen (bei 6 °/s). Bisher nur gegen einen simulierten Arduino getestet, der Test am echten Gerät folgt ([Beschreibung](docs/grbl-j1.md)).
+
+![Roboter-Studio: Achstest J1 nach Referenzfahrt und Schrittprüfung (Simulation)](docs/bilder/app_achstest_j1.png)
+
 **Unterarm: Die ersten zwei Teile sind druckbereit** ([Druckeinstellungen](cad/export/stl/Unterarm_J4/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/unterarm.md)).
 
 - **Unterarm-Fuss** am Ellbogen (Zahnrad mit Kabeldose, Gelenkscheibe) und **zwei Seitenplatten** sind konstruiert, Gutachten nach 2 Runden 8/10. Der Fuss kann gedruckt werden, die Platten warten auf das Gehäuse J4.

@@ -1,5 +1,16 @@
 # J1 testen mit Arduino Uno, CNC-Shield und GRBL (Stand 13.12.2026)
 
+**Neu (22.12.2026): Achstest in der App «Roboter-Studio», Schritt «Einrichten».** `app/fenster-starten.cmd` starten, Anschluss wählen, «Verbinden». Gleiche Werte und gleicher Startblock `$N0` wie die Testseite `j1_einfach.html`; beide lassen sich abwechselnd benutzen, aber nie gleichzeitig. Unterschiede:
+
+- Grenzen, Referenzfahrt und Überwachung laufen im Rust-Kern (`app/src-tauri/src/arm/kern.rs`), nicht im Fenster. Fahrten gehen in kurzen Stücken hinaus: Nach einem Absturz oder abgezogenem Kabel läuft bei 6 °/s höchstens ca. 2,8° nach (ca. 15 mm in 300 mm Abstand zur Achse).
+- «Halten» stoppt nach 150 ms ohne Lebenszeichen. Fensterwechsel und Schrittwechsel halten J1 an.
+- Es werden nur abweichende GRBL-Einstellungen geschrieben.
+- Referenz grob 6 °/s, fein 0,5 °/s. Danach ±160° mit höchstens 12 °/s.
+- **Schrittprüfung:** fährt hin und her und misst die Flanke neu. Ab 0,2° Abweichung gelten Schritte als verloren (vier Vollschritte wären 0,36°, ca. 1,9 mm in 300 mm Abstand).
+- **Not-Halt** (Knopf, Esc, Leertaste) ist ein Soft-Reset; danach quittieren und neu referenzieren. Er ersetzt den Pilz nicht.
+- Protokoll jeder Sitzung: `%LOCALAPPDATA%\io.github.technoraily.roboterstudio\logs\arm_*.log`.
+- Geprüft nur gegen den simulierten Arduino, **noch nicht am echten Gerät**.
+
 Testseite: `software/j1_steuerung.html` (Doppelklick, öffnet im Browser; **Edge oder Chrome**, Firefox kann kein Web Serial). Kein Server nötig. Die Seite spricht direkt über USB mit GRBL 1.1. Vor dem Start andere Programme am COM-Port schliessen (Arduino-IDE, `j2_test.py`).
 
 Die Werte sind gerechnet und in der **Simulation** der Seite geprüft (Knopf «Simulation»), **nicht** am echten Arm.

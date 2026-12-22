@@ -18,6 +18,11 @@ Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusät
 - Gelenke von Hand stellen (Grenzbalken mit 2°-Reserve, gelb nahe an der Grenze, rot an der Grenze)
 - Lage des Flansches; stimmt mit `software/roboterarm/kinematik.py` überein (geprüft 06.12.2026)
 
+## Arm verbinden (Achstest J1)
+
+- Schritt «Einrichten»: Anschluss oder «Simulation (ohne Arduino)» wählen, verbinden, fahren, referenzieren, Schrittprüfung. Nur im App-Fenster. Einzelheiten: `../docs/grbl-j1.md`.
+- Kerntests: `cargo test arm::` in `src-tauri` (simulierter Arduino, virtuelle Zeit).
+
 ## Tests
 
 - `npm test`: Kinematik TypeScript gegen Python (`fixtures/kinematik.json`, 1004 Stellungen × 8 Lösungszweige) und Roboterprofil gegen `parameter.py`.
@@ -31,4 +36,4 @@ Voraussetzung: Node.js 20 oder neuer. Für das eigene App-Fenster (Tauri) zusät
 - In 3D an den Pfeilen am Flansch ziehen: der Arm folgt.
 - Oberflächentests: `npm run test:e2e` (nutzt Microsoft Edge).
 
-Noch **nicht**: Kollision, Programme, Simulation über die Zeit, Hardware.
+Noch **nicht**: Programme am echten Arm ausführen (M7), andere Achsen als J1.
