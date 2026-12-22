@@ -27,14 +27,14 @@
   const bereit = $derived(s.phase === 'bereit')
   const frei = $derived(bereit && !arm.faehrt)
   // Die Wahl bleibt gespeichert und gilt nach jedem Verbinden wieder
-  let schutz = $state(localStorage.getItem('arm-anschlagschutz') !== 'aus')
+  let schutz = $state(localStorage.getItem('arm-anschlagschutz-168') !== 'aus')
   const schutzFalsch = $derived(frei && s.schutz !== schutz)
   $effect(() => {
     if (schutzFalsch) arm.befehl({ art: 'schutz', an: schutz })
   })
   function schutzWahl(an: boolean) {
     schutz = an
-    localStorage.setItem('arm-anschlagschutz', an ? 'an' : 'aus')
+    localStorage.setItem('arm-anschlagschutz-168', an ? 'an' : 'aus')
   }
   /** Weg in mm bei 300 mm Abstand von der J1-Achse (Planung 13) */
   const weg = (g: number) => zahlText((Math.abs(g) * 300 * Math.PI) / 180)
@@ -96,8 +96,8 @@
       <span class="leise">Anschlagschutz</span>
       <Umschalter name="Anschlagschutz" werte={[true, false]} wert={schutz} onwahl={schutzWahl} beschriftung={(x) => (x ? 'an' : 'aus')} />
     </div>
-    {#if !s.schutz}<p class="leise">Schutz aus: J1 fährt bis in den Anschlag (gerechnet bei ca. ±173°), wenn du nicht loslässt. Davor höchstens 3 °/s wählen.</p>
-    {:else}<p class="leise">Erlaubt: ±{s.grenze}°{s.referenziert ? ' (fester Anschlag gerechnet bei ca. ±173°)' : s.halbmond === 0 ? ' ab der Stellung beim Verbinden. Die Anschläge sind noch unbekannt: Nabe von Hand in die Mitte stellen.' : `, nur nach ${(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}, bis der Endschalter wechselt. Alles Weitere nach der Referenzfahrt.`}</p>{/if}
+    {#if !s.schutz}<p class="leise">Schutz aus: J1 fährt bis in den Anschlag (bei ca. ±173°), wenn du nicht loslässt. Davor höchstens 3 °/s wählen.</p>
+    {:else}<p class="leise">Erlaubt: ±{s.grenze}°{s.referenziert ? ', das ist 5° vor dem Anschlag. Davor wird J1 langsamer.' : s.halbmond === 0 ? ' ab der Stellung beim Verbinden. Die Anschläge sind noch unbekannt: Nabe von Hand in die Mitte stellen.' : `, nur nach ${(s.schalter ? -s.halbmond : s.halbmond) > 0 ? 'Plus' : 'Minus'}, bis der Endschalter wechselt. Alles Weitere nach der Referenzfahrt.`}</p>{/if}
     <p class="schalter"><span class="lampe" class:an={s.schalter}></span>Endschalter {s.schalter ? 'gedrückt' : 'frei'}</p>
 
     <div class="optionen">
@@ -147,7 +147,7 @@
     <h2>Schrittprüfung</h2>
     <p class="leise">Fährt hin und her und misst danach die Flanke nochmals. So zeigt sich, ob der Motor Schritte verliert.</p>
     <div class="reihe">
-      <Zahlfeld wert={grad} einheit="°" beschriftung="±" min={1} onwert={(v) => (grad = Math.min(140, v))} />
+      <Zahlfeld wert={grad} einheit="°" beschriftung="±" min={1} onwert={(v) => (grad = Math.min(168, v))} />
       <Zahlfeld wert={runden} einheit="mal" beschriftung="Runden" min={1} stellen={0} onwert={(v) => (runden = Math.min(100, Math.round(v)))} />
       <button disabled={!frei || !s.referenziert} onclick={() => arm.befehl({ art: 'pruefung', grad, runden, tempo })}>Starten</button>
     </div>

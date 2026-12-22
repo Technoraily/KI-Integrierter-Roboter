@@ -98,8 +98,8 @@
 const $ = id => document.getElementById(id);
 const GRENZE_ROH = 10, TEMPO_ROH = 3, SCHRITTE_PRO_GRAD = 88.889;
 /* Nach der Referenzfahrt: 0 = Mitte des Bereichs (aus der Flanke gerechnet). Anschlag mechanisch ±173,1° (greift ab 171°, docs/basis-j1.md).
-   Die Flanke liegt bei 8,5° neben der Mitte (nur gerechnet, nicht gemessen). Software-Grenze deshalb ±160°: mind. 11° Abstand zum Anschlag. */
-const FLANKE_GRAD = 8.5, GRENZE_REF = 160, TEMPO_REF = 6;
+   Die Flanke liegt 3,5° neben der Mitte (am Gerät bestimmt 22.12.2026, gerechnet waren 8,5°). Software-Grenze ±160°. */
+const FLANKE_GRAD = 3.5, GRENZE_REF = 160, TEMPO_REF = 6;
 let referenziert = false;
 const grenze = () => referenziert ? GRENZE_REF : GRENZE_ROH, tempo = () => referenziert ? TEMPO_REF : TEMPO_ROH;
 function setRef(b) { referenziert = b; const e = $("bereichText"); if (e) e.innerHTML = b ? "Referenziert: Es geht höchstens <b>" + GRENZE_REF + "° nach links und rechts</b> von der Mitte (Anschlag erst bei ca. 173°), mit " + TEMPO_REF + "°/s." : "Nicht referenziert: Es geht höchstens <b>" + GRENZE_ROH + "° nach links und rechts</b>, langsam (" + TEMPO_ROH + "°/s). Für den ganzen Bereich zuerst die Referenzfahrt."; }

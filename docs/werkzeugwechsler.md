@@ -14,7 +14,7 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 | Mechanische Verriegelung mit kleinem Servo auf der Roboterseite, Endlage gemeldet | 26.11.2026 | Platz für Servo, Riegel und Schalter in der Hand |
 | Magnete nur zum Zentrieren (Ø 6 × 3 vorhanden, am 25.11.2026 ca. 120 Stück) | 25./26.11.2026 | bleiben auf r = 27 mm |
 | Werkzeugerkennung über Codierwiderstand; 5 V erst bei gültigem Werkzeug **und** geschlossenem Riegel | 26.11.2026 | 6 Federkontakte: 5 V, Masse, Signal, ID, 2 Reserve |
-| Waage für die Nutzlast fest im Arm, nicht im Greifer | 12.12.2026 | Wägezelle zwischen J6-Abtrieb und Wechsler einplanen (Bauart offen) |
+| Waage: **in der Werkzeugablage**, nicht mehr im Arm (Entscheid Nutzer, ersetzt 12.12.2026) | 22.12.2026 | Der Arm legt das Teil zum Wiegen kurz ab; Wägezelle zusammen mit der Ablage bei der Schiene J0 bauen |
 | Kamera mit eigenem Kabel, nicht über den Wechsler | 26.11.2026 | Befestigung und Kabelweg an der Hand |
 | Flansch: Lochkreis 31,5 mm, 4 × M5 | `parameter.md` | Schnittstelle bleibt |
 | Hand und Platz für den Greifer dürfen etwas grösser werden, solange die Form zum Arm passt | 22.12.2026 | Spielraum für Antrieb J6, Riegel und Waage |
@@ -34,11 +34,12 @@ Stand 04.11.2026 (nach Gutachten, Runde 2), **Entwurf («nur vorsehen», `docs/k
 | A2: gleich, Hand 60 mm | ca. 53° | 110° | 2,0 / 1,37 | klein | wie A |
 | B: NEMA 14 mit Planetengetriebe 5:1 in der Achse, Hand ca. 60 mm | 110° | 110° | noch zu rechnen | 1° und mehr laut Händler (Ziel 0,3°) | ca. 35 USD ohne Versand |
 
-**Verbessert nach der Alternativensuche (22.12.2026):** NEMA 14 mit nur 26 mm Länge (14 Ncm, z. B. 14HS10-0404S, ca. 9 USD) und Hand 75 mm. In Fusion geprüft (`cad/skripte/hand_j6_bauraum.py`): nach unten frei bis über 110°, nach oben frei bis **88°** mit Verkleidung (90° ohne), dort trifft der Motor J6 den Motor J5. Reserve bei 1 kg: J6 1,53, J5 1,51, J2 1,36, alles knapp; Drehmomentkurve des Motors vor dem Kauf ansehen. Volle 110° beidseits gibt es nur mit mehr Spiel (Planetengetriebe), mehr Teilen (Vorgelege) oder neuem Unterarm. Der Wechsler-Master wird Teil des drehenden Kopfs, die Kupplungsfläche liegt 84 mm vor J5.
+**Verbessert nach der Alternativensuche (22.12.2026):** NEMA 14 mit nur 26 mm Länge (14 Ncm, z. B. 14HS10-0404S, ca. 9 USD) und Hand 75 mm. In Fusion geprüft (`cad/skripte/hand_j6_bauraum.py`): nach unten frei bis über 110°, nach oben frei bis **88°** mit Verkleidung (90° ohne), dort trifft der Motor J6 den Motor J5. Reserve bei 1 kg: J6 1,53, J5 1,51, J2 1,36, alles knapp; Drehmomentkurve des Motors vor dem Kauf ansehen. Volle 110° beidseits gibt es nur mit mehr Spiel (Planetengetriebe), mehr Teilen (Vorgelege) oder neuem Unterarm. Der Wechsler-Master wird Teil des drehenden Kopfs, die Kupplungsfläche liegt 81 mm vor J5.
 
 **Entwurf Kopf (22.12.2026, `cad/skripte/hand_j6_kopf.py`, ersetzt den Vorschlag Riegel und `WF_Master`/`WF_Werkzeug`):** Teller Ø 80 mm. Am Werkzeug sitzt mittig eine M4-Stahlschraube, der Servo im drehenden Kopf schiebt eine Riegelplatte 5,5 mm unter ihren Kopf. Keil 4°, soll ohne Strom halten (nicht erprobt). 3 Kugeln und 3 Magnete auf r = 27 mm, 6 Kontakte auf r = 34,5 mm. In Fusion geprüft: sperrt zu, offen frei, Schwenk J5 −85° bis +110° frei, Anschläge bei −86,5° und +111,5°.
-- **Lastrechnung bei 1 kg** (Massen geschätzt aus CAD-Volumen, Last 64 mm vor der Werkzeugplatte): J2 1,38, J3 1,64, J4 1,76, **J5 1,46 (Ziel 1,5, knapp verfehlt)**, J6 1,53.
-- **Offen:** Endlagenschalter Riegel, Wägezelle (kein Platz gefunden), Referenz J6, Kamera, Kabelweg. Servomasse aus der Erinnerung, am Teil messen; inneres Servo-Ohr 4 mm kürzen. Wellenstummel Motor J6 auf 18 mm kürzen (sonst streift er den Kopf). Wand um einen Einsatz im Rad J6 nur 1,6 mm (Regel 3,5 mm). `WF_Kamerahalter` und Gabelgreifer am neuen Teller noch nicht geprüft.
+- **Lastrechnung bei 1 kg** (Massen geschätzt aus CAD-Volumen, Last 64 mm vor der Werkzeugplatte): J2 1,40, J3 1,67, J4 1,81, J5 1,51, J6 1,53 (Ziel 1,5; J2 1,35).
+- **Eingebaut:** Endlagenschalter Riegel (Bauform D2F), Nullpunkt J6 (KW11 mit Nocken am Kopf), Kamerahalter mit 20° Neigung, Motorblende, Riemenschutz.
+- **Offen, am Teil zu prüfen:** Masse von Servo, D2F und Kamera sind aus der Erinnerung. Servomasse aus der Erinnerung, am Teil messen; inneres Servo-Ohr 4 mm kürzen. Wellenstummel Motor J6 auf 15 mm kürzen (sonst streift er den Kopf). Wand um die Einsätze im Rad J6 2,3 bis 2,8 mm (Regel 3,5 mm). J6 hat keinen mechanischen Endanschlag: Die Steuerung muss ±180° einhalten, sonst verdreht das Kabel.
 
 Bei A erreicht der Arm dieselben Greiferlagen, indem J4 und J6 um 180° drehen und J5 auf die freie Seite schwenkt. Nachteil: Auf manchen Bahnen muss er dafür umschwenken.
 

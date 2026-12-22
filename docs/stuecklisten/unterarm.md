@@ -1,6 +1,6 @@
 # Stückliste: Unterarm (im Aufbau)
 
-Stand 22.12.2026, passend zu `cad/skripte/unterarm_fuss_j3.py`, `unterarm_platten.py`, `unterarm_gehaeuse_j4.py` und `unterarm_vorn_j5.py`. Stückzahlen gegen die Listen im Skript gezählt (`W_SCHR_UA` und `OBEN` je 4 pro Seite, `PFOSTEN` 4, `EX_P` 3 je Gehäuse, `BOCK_S` 3, `SW_LOCH` 2, `RAD_S` 6 Löcher, davon 5 benutzt (`FL_S`), `MS4` 2, `MS5` 3, `SL5` 4, `LF5` 2, `SW5_L` 2). **Unvollständig:** die Hand J6 fehlt noch.
+Stand 22.12.2026, passend zu `cad/skripte/unterarm_fuss_j3.py`, `unterarm_platten.py`, `unterarm_gehaeuse_j4.py` und `unterarm_vorn_j5.py`. Stückzahlen gegen die Listen im Skript gezählt (`W_SCHR_UA` und `OBEN` je 4 pro Seite, `PFOSTEN` 4, `EX_P` 3 je Gehäuse, `BOCK_S` 3, `SW_LOCH` 2, `RAD_S` 6 Löcher, davon 5 benutzt (`FL_S`), `MS4` 2, `MS5` 3, `SL5` 4, `LF5` 2, `SW5_L` 2). Die Hand J6 hat eine eigene Liste: [hand.md](hand.md).
 
 **Status:** *da* = vorhanden · *offen* = noch zu beschaffen · *klären* = bitte nachsehen.
 

@@ -46,8 +46,35 @@ S_M6 = [(-C_J6 - 13.0, b * 13.0) for b in (-1, 1)]     # nur die 2 äusseren: di
 for x, y in S_M6:
     WEG(lk, hp(kr((x + 1.2, y), 1.7, 24) + kr((x - 1.5, y), 1.7, 24), 47.0, 54.0), hp(kr((x + 1.2, y), 3.1, 24) + kr((x - 1.5, y), 3.1, 24), 51.0, 54.0))
 WEG(lk, zq(0, U5 + R_STIFT, -Y_H - 1, -14.6, 2.15))    # M5 x 25 schneidet sich ins PLA: Anschlag J5
+S_BL = [(-44.0, 20.5), (-44.0, -20.5)]                  # M3 x 16 durch Riemenschutz und Platte in die Motorblende
+for x, y in S_BL:
+    WEG(lk, hu(x, y, 47.0, 54.0, 1.7))
+S_KH = [(-5.0, 43.0), (5.5, 43.0)]                      # Halter für den Schalter J6 (2 Einsätze von der Seite)
+for x, w in S_KH:
+    WEG(lk, zq(x, U5 + w, Y_H - 6.0, Y_H + 1, 2.0))
+WEG(hk, tbm.createCylinderOrCone(P(XO - 1, 0, Z0 + U5 + 11.0), 4.0 * MM, P(-5.0, 0, Z0 + U5 + 11.0), 4.0 * MM))   # Motorkabel in den Kabelraum
+# Motorblende: Rahmen um den Motor, hinten offen (Wärme, Schwenk J5)
+mb = hq(-C_J6 - 21.2, XO - 0.6, -Y_H, Y_H, 27.0, W_MF - 0.1)
+WEG(mb, hq(-C_J6 - 19.4, XO + 1.0, -17.9, 17.9, 20.0, W_MF + 1))
+for s in (-1, 1):                                       # hinten schräg auslaufend
+    WEG(mb, pyz([(s * 23.5, U5 + 26.0), (s * 23.5, U5 + 35.0), (s * 19.6, U5 + 26.0)], -70.0, 0.0))
+for x, y in S_BL:
+    WEG(mb, hu(x, y, W_MF - 11.0, W_MF + 1, 1.3))      # M3 schneidet sich ins PLA
+# Riemenschutz: U-Wand vor dem Ritzel
+rs = hq(-C_J6 - 21.2, -38.5, -Y_H, Y_H, W_P[1], 63.4)
+WEG(rs, hq(-C_J6 - 19.2, -38.0, -Y_H + 2.0, Y_H - 2.0, W_P[1] + 2.0, 65.0), hq(-51.5, -38.0, -16.8, 16.8, 52.0, 65.0), hq(-48.5, -38.0, -24.0, 24.0, W_P[1] + 2.0, 65.0))
+for x, y in S_BL:
+    WEG(rs, hu(x, y, 52.0, 56.0, 1.7), hu(x, y, W_P[1] + 2.0, 65.0, 3.3))
+# Halter und Schalter KW11 für den Nullpunkt J6, Nocken sitzt hinten am Kopf
+hs = py([(x, U5 + w) for x, w in ((-20.5, 53.7), (9.0, 53.7), (9.0, 43.0), (6.0, 39.5), (-9.0, 39.5), (-20.5, 47.0))], Y_H, Y_H + 3.0)
+W_KS = 54.8                                             # Oberkante Schalter; Nocken drückt die Rolle 3,2 mm
+for x, w in S_KH:
+    WEG(hs, zq(x, U5 + w, 20.0, 30.0, 1.7))
+for x in (-4.5, -14.0):
+    WEG(hs, zq(x, U5 + W_KS - 3.1, 20.0, 30.0, 0.85))
+    WEG(lk, zq(x, U5 + W_KS - 3.1, Y_H - 1.8, Y_H + 1, 1.3))      # Platz für die Schraubenspitze
 # Rad J6 mit Hohlwelle
-W_R = (54.0, 65.0)
+W_R = (54.0, 62.0)
 _ra6 = 80 * 2.0 / math.pi / 2 - 0.254
 r80 = hu(0, 0, W_R[0], W_R[1] - 0.8, _ra6)
 for i in range(80):
@@ -55,7 +82,7 @@ for i in range(80):
     WEG(r80, hu((_ra6 - 0.15) * math.cos(a_), (_ra6 - 0.15) * math.sin(a_), W_R[0] - 1, W_R[1], 0.6))
 VER(r80, hu(0, 0, W_R[1] - 0.81, W_R[1] + 0.4, _ra6 + 1.5), hu(0, 0, 51.4, W_R[0] + 0.1, 10.0), hu(0, 0, 14.5, 52.0, 8.46))
 WEG(r80, hu(0, 0, 13.0, 66.0, 6.0))
-S_KO = [(6.0, 20.2), (-12.0, 15.0), (-18.5, 0.0), (-12.0, -15.0), (2.0, -18.5)]          # wie S_K6 im Kopf (rechts liegt der Servo)
+S_KO = [(4.0, 19.8), (-7.0, 18.5), (-16.5, 12.0), (-16.5, -12.0), (2.0, -18.5)]          # wie S_K6 im Kopf (rechts liegt der Servo)
 for x, y in S_KO:
     WEG(r80, hu(x, y, W_R[1] - 6.1, 66.0, 2.0))
 # Klemmring, Distanzhülse
@@ -70,7 +97,7 @@ VER(hr, hu(0, 0, 25.0, 26.05, 12.96))
 WEG(hr, hu(0, 0, 22.0, 27.0, 11.0))
 dh = hu(0, 0, 31.1, 46.4, 10.2)
 WEG(dh, hu(0, 0, 30.0, 47.0, 8.6))
-T6 = {"Handkoerper": (hk, 90), "Handzapfen_L": (zl, -90), "Lagerkopf_J6": (lk, 180), "Rad_J6_Z80": (r80, 180), "Klemmring_J6": (km, 0), "Distanzhuelse_J6": (dh, 0), "Haltering_J6": (hr, 0)}
+T6 = {"Handkoerper": (hk, 90), "Handzapfen_L": (zl, -90), "Lagerkopf_J6": (lk, 180), "Rad_J6_Z80": (r80, 180), "Klemmring_J6": (km, 0), "Distanzhuelse_J6": (dh, 0), "Haltering_J6": (hr, 0), "Motorblende_J6": (mb, 180), "Riemenschutz_J6": (rs, 0), "Halter_KW11_J6": (hs, 90)}
 
 
 def ring_w(w0, w1, ra, ri):
@@ -79,8 +106,9 @@ def ring_w(w0, w1, ra, ri):
     return k
 
 
-K6 = {"Motor_J6": tbm.copy(B6["Motor_J6"]), "Bund_J6": hu(-C_J6, 0, W_MF, W_MF + 2.0, 11.0), "Ritzel_J6": hu(-C_J6, 0, 53.3, 66.0, 5.9),
-      "Lager_6803_h": ring_w(26.1, 31.1, 13.0, 8.5), "Lager_6803_v": ring_w(46.4, 51.4, 13.0, 8.5), "Anschlag_M5": zq(0, U5 + R_STIFT, -39.0, -Y_H, 2.5)}
+K6 = {"Motor_J6": tbm.copy(B6["Motor_J6"]), "Bund_J6": hu(-C_J6, 0, W_MF, W_MF + 2.0, 11.0), "Ritzel_J6": hu(-C_J6, 0, 50.3, 63.3, 5.9),
+      "Lager_6803_h": ring_w(26.1, 31.1, 13.0, 8.5), "Lager_6803_v": ring_w(46.4, 51.4, 13.0, 8.5), "Anschlag_M5": zq(0, U5 + R_STIFT, -39.0, -Y_H, 2.5),
+      "Schalter_J6": hq(-19.3, 0.6, Y_H + 3.0, Y_H + 9.4, W_KS - 9.5, W_KS), "Rolle_J6": zq(0, U5 + W_KS + 6.8 - 2.35, 28.0, 31.2, 2.35)}
 SCHNITT_FEHLER.clear()
 alle6 = [(n, k) for n, (k, _r) in T6.items()] + list(K6.items())
 INNEN_H = {}
@@ -92,9 +120,9 @@ for i, (a, ka) in enumerate(alle6):
                 INNEN_H[a + " / " + b] = round(v, 1)
 fest6 = [(n, k) for n, (k, _r) in T5.items() if n not in ("Schluessel_J5", "Nase_J4", "Rad_J5_Z60", "Zapfen_J5")]      # die letzten zwei drehen mit + list(K5.items())
 SCHWENK_H = {}
-for n, k in {**{n: v[0] for n, v in T6.items() if n in ("Handkoerper", "Handzapfen_L", "Lagerkopf_J6", "Rad_J6_Z80")}, "Motor_J6": K6["Motor_J6"], "Ritzel_J6": K6["Ritzel_J6"], "Anschlag_M5": K6["Anschlag_M5"]}.items():
+for n, k in {**{n: v[0] for n, v in T6.items() if n in ("Handkoerper", "Handzapfen_L", "Lagerkopf_J6", "Rad_J6_Z80", "Motorblende_J6", "Riemenschutz_J6", "Halter_KW11_J6")}, "Motor_J6": K6["Motor_J6"], "Schalter_J6": K6["Schalter_J6"], "Ritzel_J6": K6["Ritzel_J6"], "Anschlag_M5": K6["Anschlag_M5"]}.items():
     for vz in (1, -1):
-        for g in (0, 30, 60, 80, 84, 85, 86, 87, 88, 89, 90, 100, 108, 110, 111, 112):
+        for g in (0, 30, 60, 80, 84, 85, 86, 87, 88, 89, 90, 100, 108, 110, 111, 111.4, 112):
             m = adsk.core.Matrix3D.create()
             m.setToRotation(math.radians(vz * g), V(0, 1, 0), P(0, 0, Z0 + U5))
             q = tbm.copy(k)
@@ -108,7 +136,7 @@ for i in range(OA.occurrences.count - 1, -1, -1):
         OA.occurrences.item(i).deleteMe()
 UH6 = komp_dreh(OA, "Hand_J6", 0.0, *J3C)
 for n, (k, _r) in T6.items():
-    ablegen(UH6, n, tbm.copy(k), "Weiss" if n in ("Handkoerper", "Lagerkopf_J6") else "Anthrazit")
+    ablegen(UH6, n, tbm.copy(k), "Weiss" if n in ("Handkoerper", "Lagerkopf_J6", "Motorblende_J6") else "Anthrazit")
 for n, k in K6.items():
     ablegen(UH6, n, tbm.copy(k), "Motor" if "Motor" in n else "Stahl")
 einfuegen()

@@ -27,18 +27,20 @@ const EINSTELLUNGEN: [(u32, f64); 9] = [
     (102, SCHRITTE_PRO_GRAD), (112, 1200.0), (122, BESCHLEUNIGUNG), (132, 340.0),
     (1, 255.0), (10, 1.0), (20, 0.0), (21, 0.0), (22, 0.0),
 ];
-/// Flanke des Halbmonds neben der Mitte (gerechnet, docs/basis-j1.md; noch nicht gemessen)
-const FLANKE: f64 = 8.5;
-/// Der feste Anschlag greift ab 171° (gerechnet). Vorläufig 140° statt 160°, bis der Abstand zum Anschlag
-/// auf beiden Seiten am Gerät gemessen ist.
-pub const GRENZE_REF: f64 = 140.0;
+/// Flanke des Halbmonds neben der Mitte. Am Gerät bestimmt (22.12.2026): Mit gerechneten 8,5° lagen die
+/// Anschläge bei +178° und −168°, die Mitte also 5° daneben.
+const FLANKE: f64 = 3.5;
+/// 5° vor dem festen Anschlag (gemessen ±173°), Wunsch des Nutzers 22.12.2026
+pub const GRENZE_REF: f64 = 168.0;
+/// Auf den letzten Grad vor der Grenze wird J1 stetig langsamer, bis auf V_GRENZE
+const BREMSZONE: f64 = 15.0;
+const V_GRENZE: f64 = 2.0;
 /// Ab dieser Abweichung wird die Stellung beim Überfahren der Flanke korrigiert (darunter: Schaltspiel, Messtakt)
 const KORREKTUR_AB: f64 = 3.0;
-/// Mehr darf die Stellung gegenüber der letzten Referenzfahrt nicht abweichen. Mit der Grenze 140° bleiben
-/// damit auch bei einem falschen Schaltersignal höchstens 155°, der Anschlag greift ab 171°.
-const KORREKTUR_MAX: f64 = 15.0;
+/// Mehr darf die Stellung gegenüber der letzten Referenzfahrt nicht abweichen, sonst hält J1 an
+const KORREKTUR_MAX: f64 = 10.0;
 /// Hier wird der Schalter beim Zurückfahren wieder frei (gerechnet)
-const FLANKE_FREI: f64 = 7.6;
+const FLANKE_FREI: f64 = 2.6;
 pub const GRENZE_ROH: f64 = 10.0;
 pub const TEMPO_REF: f64 = 12.0;
 pub const TEMPO_ROH: f64 = 3.0;
@@ -618,8 +620,6 @@ impl<L: Leitung> Kern<L> {
     /// Fährt in kurzen Stücken nach `ziel` (MPos). Mit `bis` endet die Fahrt, sobald der Schalter diesen
     /// Zustand meldet; dann kommt die Stellung dieser Meldung zurück.
     fn strecke(&mut self, ziel: f64, tempo: f64, bis: Option<bool>, halten: bool) -> Erg<Option<f64>> {
-        let stueck = (tempo * 0.05).max(0.02);
-        let vorrat = tempo * 0.25 + tempo * tempo / (2.0 * BESCHLEUNIGUNG);
         let mut gesendet = self.mpos;
         let beginn = self.status_nr;
         let mut nr = beginn;
@@ -656,6 +656,15 @@ impl<L: Leitung> Kern<L> {
                 continue;
             }
             let rest = ziel - gesendet;
+            // Nach aussen vor der Grenze langsamer werden
+            let bis_grenze = GRENZE_REF - (gesendet - self.null) * rest.signum();
+            let tempo = if self.wache && self.status.schutz && bis_grenze < BREMSZONE {
+                tempo.min(V_GRENZE + (TEMPO_REF - V_GRENZE) * (bis_grenze / BREMSZONE).max(0.0))
+            } else {
+                tempo
+            };
+            let stueck = (tempo * 0.05).max(0.02);
+            let vorrat = tempo * 0.25 + tempo * tempo / (2.0 * BESCHLEUNIGUNG);
             if rest.abs() > 1e-9 {
                 if (gesendet - self.mpos).abs() < vorrat {
                     gesendet = if rest.abs() < 1.5 * stueck { ziel } else { gesendet + rest.signum() * stueck };

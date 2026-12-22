@@ -3,9 +3,9 @@
 
 use std::collections::BTreeMap;
 
-/// Winkel, bei dem der Schalter auslöst (gerechnet, docs/basis-j1.md) und wieder frei wird.
-pub const FLANKE: f64 = 8.5;
-const FREI: f64 = 7.6;
+/// Winkel, bei dem der Schalter auslöst (am Gerät bestimmt, docs/grbl-j1.md) und wieder frei wird.
+pub const FLANKE: f64 = 3.5;
+const FREI: f64 = 2.6;
 const ANSCHLAG: f64 = 173.0;
 
 pub struct SimGrbl {

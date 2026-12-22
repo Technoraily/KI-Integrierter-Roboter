@@ -50,9 +50,9 @@ describe(`Vorwärtsrechnung, ${ref.faelle.length} Stellungen`, () => {
     expect(max.lage).toBeLessThan(TOL_MM)
     expect(max.dreh).toBeLessThan(TOL_ROT)
   })
-  it('Nullstellung zeigt senkrecht nach oben (715 mm, Unterarm 255)', () => {
+  it('Nullstellung zeigt senkrecht nach oben (727 mm, Unterarm 255, Hand 72)', () => {
     const t = vorwaerts([0, 0, 0, 0, 0, 0])
-    expect(t[2][3]).toBeCloseTo(715, 9)
+    expect(t[2][3]).toBeCloseTo(727, 9)
   })
 })
 

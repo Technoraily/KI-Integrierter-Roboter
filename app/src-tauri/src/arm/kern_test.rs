@@ -191,7 +191,7 @@ fn referenz_ab(start: f64, halbmond: f64, umgekehrt: bool, bekannt: bool) -> Lau
 #[test]
 fn referenz_aus_allen_lagen() {
     for halbmond in [1.0, -1.0] {
-        for (start, bekannt) in [(0.0, false), (-30.0, false), (25.0, false), (8.0, false), (8.6, false),
+        for (start, bekannt) in [(0.0, false), (-30.0, false), (25.0, false), (3.0, false), (3.6, false),
             (0.0, true), (170.0, true), (-170.0, true), (90.0, true), (-100.0, true)] {
             for umgekehrt in [false, true] {
                 if umgekehrt && !bekannt { continue }
@@ -302,10 +302,10 @@ fn pruefung_findet_verlorene_schritte() {
 
 #[test]
 fn umkehren_dreht_richtung_und_verwirft_referenz() {
-    let l = aufbau(0.0, 70_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Umkehren), (52_000, Befehl::FahreUm { grad: -5.0, tempo: 3.0 })]).los();
+    let l = aufbau(0.0, 70_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Umkehren), (52_000, Befehl::FahreUm { grad: -2.0, tempo: 3.0 })]).los();
     assert!(!l.status.referenziert && l.status.umgekehrt);
     assert_eq!(l.status.halbmond, -1);
-    nah(l.sim.nabe(), 5.0, 0.1);
+    nah(l.sim.nabe(), 2.0, 0.1);
 }
 
 #[test]
@@ -355,10 +355,10 @@ fn ohne_referenz_nie_in_den_anschlag() {
 
 #[test]
 fn ohne_referenz_haelt_an_der_flanke() {
-    let mut a = aufbau(4.0, 9000, vec![(1000, Befehl::FahreUm { grad: 10.0, tempo: 3.0 })]);
+    let mut a = aufbau(0.0, 9000, vec![(1000, Befehl::FahreUm { grad: 10.0, tempo: 3.0 })]);
     a.sim.n0 = codiere(1, false, 'X');
     let l = a.los();
-    assert!(l.sim.nabe() >= 8.5 && l.sim.nabe() < 9.5, "{}", l.sim.nabe());
+    assert!(l.sim.nabe() >= 3.5 && l.sim.nabe() < 4.5, "{}", l.sim.nabe());
 }
 
 /// Passt der Schalter nicht zum Winkel, stimmt die Stellung nicht mehr: anhalten statt weiterfahren.
@@ -384,7 +384,7 @@ fn widerspruch_zum_schalter_haelt_an() {
 #[test]
 fn verlorene_schritte_werden_an_der_flanke_korrigiert() {
     for halbmond in [1.0, -1.0] {
-        for versatz in [10.0, -10.0, 5.0, -5.0, 0.0] {
+        for versatz in [8.0, -8.0, 5.0, -5.0, 0.0] {
             for (hin, zurueck) in [(60.0, -40.0), (-60.0, 40.0)] {
                 let mut a = aufbau(0.0, 110_000, vec![(1000, Befehl::Referenz),
                     (50_000, Befehl::FahreZu { winkel: hin, tempo: 12.0 }), (70_000, Befehl::FahreZu { winkel: zurueck, tempo: 12.0 })]);
@@ -414,8 +414,8 @@ fn rolle_von_hand_verschiebt_die_stellung_nicht() {
 
 #[test]
 fn ohne_anschlagschutz_faehrt_der_nutzer_so_weit_er_will() {
-    // mit Referenz über 140° hinaus, die Schrittprüfung bleibt trotzdem begrenzt
-    for w in [165.0, -165.0] {
+    // mit Referenz über die Grenze hinaus, die Schrittprüfung bleibt trotzdem begrenzt
+    for w in [171.0, -171.0] {
         let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
             (51_000, Befehl::FahreZu { winkel: w, tempo: 12.0 })]).los();
         nah(l.sim.nabe(), w, 0.1);
@@ -441,4 +441,31 @@ fn ohne_anschlagschutz_faehrt_der_nutzer_so_weit_er_will() {
     let l = aufbau(0.0, 90_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::Schutz { an: false }),
         (50_500, Befehl::Schutz { an: true }), (51_000, Befehl::FahreZu { winkel: 170.0, tempo: 12.0 })]).los();
     nah(l.sim.nabe(), GRENZE_REF, 0.1);
+}
+
+/// Vor der Grenze wird J1 nach aussen langsamer, zurück zur Mitte fährt er normal los.
+#[test]
+fn vor_der_grenze_langsamer() {
+    let tempo_ab = |grad_ab: f64, winkel: f64| {
+        let mut a = aufbau(0.0, 120_000, vec![(1000, Befehl::Referenz), (50_000, Befehl::FahreZu { winkel, tempo: 12.0 }),
+            (80_000, Befehl::FahreZu { winkel: 0.0, tempo: 12.0 })]);
+        // ab dem Winkel `grad_ab` nach aussen das grösste Tempo neu messen
+        for t in (50_000..79_000).step_by(10) {
+            a.eingriffe.push((t, Box::new(move |s| if s.nabe().abs() < grad_ab { s.v_max = 0.0 })));
+        }
+        let hoechst = std::rc::Rc::new(std::cell::Cell::new(0.0));
+        let h = hoechst.clone();
+        a.eingriffe.push((79_500, Box::new(move |s| { h.set(s.v_max); s.v_max = 0.0 })));
+        let l = a.los();
+        assert!(!l.sim.am_anschlag);
+        nah(l.sim.nabe(), 0.0, 0.1);
+        nah(l.sim.v_max, 12.0, 0.1);
+        hoechst.get()
+    };
+    for w in [GRENZE_REF, -GRENZE_REF, 500.0] {
+        let v = tempo_ab(GRENZE_REF - 5.0, w);
+        assert!(v > 1.5 && v < 6.0, "{v}");
+        let v = tempo_ab(GRENZE_REF - 1.0, w);
+        assert!(v > 1.0 && v < 3.2, "{v}");
+    }
 }

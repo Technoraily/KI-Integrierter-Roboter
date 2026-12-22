@@ -6,14 +6,14 @@
 // Das Regal ist auf die Reichweite des Arms gebaut (geprüft 06.12. mit allen 9 Paletten, tests/regal.test.ts):
 // Reihen 88 mm auseinander, weil der Gabelträger bis 67 mm über den Palettenboden reicht (+8 mm Hub).
 const E = (n, d) => (typeof process !== 'undefined' && process.env?.[n] ? Number(process.env[n]) : d)
-export const FRONT = E('FRONT', 400) // Vorderkante der Regalböden (x); 10.12.2026: 360 -> 400 (Unterarm 240)
+export const FRONT = E('FRONT', 420) // Vorderkante der Regalböden (x); 10.12.2026: 360 -> 400 (Unterarm 240); 22.12.2026: 420 (Hand 72, J5 oben nur 85°)
 export const BASIS = E('BASIS', 80) // Oberkante des untersten Bodens
 export const TEILUNG = E('TEILUNG', 88) // Abstand der Reihen
 export const SPALTE = E('SPALTE', 70) // Abstand der Spalten (y)
 export const ANFAHRT = E('ANF', 100)
-export const GRUND = [E('GX', 260), 0, E('GZ', 260)]   // 10.12.2026: x 220 -> 260 (Unterarm 240: bei 220 bräuchte J3 135,4°)
+export const GRUND = [E('GX', 295), 0, E('GZ', 260)]   // 10.12.2026: x 220 -> 260 (Unterarm 240: bei 220 bräuchte J3 135,4°)
 export const GRUND_RY = E('GRY', 90)
-export const UEBERGABE = [E('UX', 200), E('UY', -220), E('UH', 120)] // Mitte x, y und Höhe des Sockels
+export const UEBERGABE = [E('UX', 200), E('UY', -310), E('UH', 120)] // Mitte x, y und Höhe des Sockels
 // Werkzeugständer: Säule mit zwei Taschen für die Zinken; der Gabelgreifer steht darin mit den Zinken nach unten,
 // die Platte liegt oben auf. Platz = Flanschlage angedockt: 22,4 mm über der Säule (Wechsler 16,4 + Platte 6).
 export const STAENDER = [E('SX', 230), E('SY', 180), E('SH', 197.6), E('SRZ', 38)]
