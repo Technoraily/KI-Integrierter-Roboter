@@ -1,6 +1,6 @@
 # Schiene J0 – Druckeinstellungen (22.12.2026)
 
-**Gutachten läuft, noch nicht drucken.** Skript `cad/skripte/schiene_j0.py`. Die STL liegen in **Drucklage**: im Slicer nicht drehen.
+**Gutachten offen, noch nicht drucken.** Skript `cad/skripte/schiene_j0.py`. Die STL liegen in **Drucklage**: im Slicer nicht drehen.
 
 Drucker BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», texturiertes PEI, **Stützen aus**. Material je Zeile. Bei `Motorhaube_J0` auf Wunsch zwei Filamentwechsel: rot ab 32,0 mm, wieder schwarz ab 35,0 mm (ergibt den roten Streifen).
 

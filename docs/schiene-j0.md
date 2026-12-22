@@ -1,6 +1,6 @@
 # Schiene J0 mit Werkzeugablage und Waage
 
-Stand 22.12.2026: Form, Holzbrett und Platz **vom Nutzer freigegeben**, alle Druckteile konstruiert, **Gutachten läuft, noch nichts gedruckt**. CAD: `cad/skripte/schiene_j0.py` (Form: `schiene_j0_bauraum.py`). [Stückliste](stuecklisten/schiene-j0.md) · [Druckeinstellungen](../cad/export/stl/Schiene_J0/Druckeinstellungen.md) · [Bohrplan](zeichnungen/Bohrplan_Schiene_J0.pdf)
+Stand 22.12.2026: Form, Holzbrett und Platz **vom Nutzer freigegeben**, alle Druckteile konstruiert, **Gutachten offen, noch nichts gedruckt**. CAD: `cad/skripte/schiene_j0.py` (Form: `schiene_j0_bauraum.py`). [Stückliste](stuecklisten/schiene-j0.md) · [Druckeinstellungen](../cad/export/stl/Schiene_J0/Druckeinstellungen.md) · [Bohrplan](zeichnungen/Bohrplan_Schiene_J0.pdf)
 
 ![Schiene mit Arm](../cad/renders/schiene_j0.png)
 
