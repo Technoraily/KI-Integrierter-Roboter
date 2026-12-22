@@ -29,6 +29,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 - **Hand mit J6 und Werkzeugwechsler** konstruiert ([Druckeinstellungen](cad/export/stl/Hand_J6/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/hand.md)): Ein Servo verriegelt das Werkzeug mechanisch. Gutachten nach 3 Runden 8/10 für die Testteile; der ganze Satz wartet auf Zugversuch und Masse der Kaufteile.
 - **Nutzlast bleibt 1 kg.** Mit den echten Massen des Unterarms hat die Schulter J2 dabei rechnerisch 1,40-fache Sicherheit, der Ellbogen J3 1,67-fache.
 
+![Ganzer Arm mit Verkleidung, Schalen an Oberarm und Unterarm als Formvorschau](cad/renders/arm_ansicht_links.png)
+
+So soll der ganze Arm aussehen. Die weissen Schalen an Oberarm und Unterarm sind noch eine Formvorschau, keine Druckteile.
+
 ![Hand mit Motor J6, Werkzeugteller und Kamerahalter](cad/renders/hand_j6.png)
 
 ![Vorderer Unterarm mit dem Antrieb J5](cad/renders/unterarm_vorn_j5_rechts.png)
