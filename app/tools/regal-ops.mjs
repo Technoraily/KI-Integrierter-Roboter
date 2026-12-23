@@ -16,7 +16,7 @@ export const GRUND_RY = E('GRY', 90)
 export const UEBERGABE = [E('UX', 200), E('UY', -310), E('UH', 120)] // Mitte x, y und Höhe des Sockels
 // Werkzeugständer: Säule mit zwei Taschen für die Zinken; der Gabelgreifer steht darin mit den Zinken nach unten,
 // die Platte liegt oben auf. Platz = Flanschlage angedockt: 22,4 mm über der Säule (Wechsler 16,4 + Platte 6).
-export const STAENDER = [E('SX', 230), E('SY', 180), E('SH', 197.6), E('SRZ', 38)]
+export const STAENDER = [E('SX', 260), E('SY', 200), E('SH', 197.6), E('SRZ', 38)] // 23.12.2026: 230/180 -> 260/200 (echte Unterarmschalen)
 export const REIHEN = [['A', 0], ['B', 1], ['C', 2]].map(([r, i]) => [r, BASIS + i * TEILUNG])
 export const SPALTEN = [['1', SPALTE], ['2', 0], ['3', -SPALTE]]
 const STEHER = '#2f5fa8' // blau wie im Palettenregal

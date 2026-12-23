@@ -59,7 +59,7 @@ PARK_R, PARK_T = 46.0, 6.5
 # Stapel auf der J2-Achse (y): Platte L -35 | Kern -35..-14 | 608 -14..-7 | Rohr -7..26 | 608 26..33 | Ring 33..35 | Platte R 35
 Y_LAGER_L, Y_LAGER_R = (-14.0, -7.0), (26.0, 33.0)
 D_608 = 22.2                                      # liegend gedruckt (Toleranztest 18.10.)
-R_ROHR = (4.1, 5.8)                               # Innenrohr / Distanzring 8,2 / 11,6 (nur Innenring)
+R_ROHR = (4.25, 5.8)                              # Innenrohr / Distanzring 8,5 / 11,6 (nur Innenring; STL: rohre_ringe_stl.py)
 R_BOHR = 6.4                                      # freie Bohrung um das Rohr
 Y_ZAHN = (-14.0, 14.0)                            # Z72 J2: Zahnbreite 28 (Riemen 25, ohne Bord wie Säule)
 Y_SCHEIBE = (14.0, 33.0)                          # Gelenkscheiben |y|, Fase aussen 31..33
@@ -393,12 +393,14 @@ def kabelkern(c, w):
         tbm.booleanOperation(k, zyl_y(*c, -(YP + TP) - 0.01, ya, R_KERN), UNION)              # Kern auch beim Bündel bis aussen
         for ws in w["schrauben"]:      # M3 x 12 von aussen, Kopf liegt auf dem Flansch
             tbm.booleanOperation(k, zyl_y(*armpunkt(c, ka["r_schr"], ws), -(YP + TP) + 1, ya - 1, 1.7), DIFF)
-        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, ya - 1, 4.1), DIFF)
+        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, ya - 1, 4.2), DIFF)        # 23.12.: 8,4 statt 8,2 (druckt zu eng)
         # D-Bohrung: Fläche bei w_flach im Abstand 3,6 (Achse 0,5 tief abgefeilt), im Zapfen und Flansch (y -35..-49)
-        tbm.booleanOperation(k, _block(c, ka["w_flach"], ka["flach"], 4.6, -4.6, 4.6, -YP, ya), UNION)
+        tbm.booleanOperation(k, _block(c, ka["w_flach"], ka["flach"] + 0.1, 4.6, -4.6, 4.6, -YP, ya), UNION)     # Fläche 3,7
+        tbm.booleanOperation(k, kegel_y(*c, ya - 0.01, 4.71, ya + 0.5, 4.2), DIFF)           # Fase 0,5 an der Druckbett-Seite
         tasche_y = (ya - 1.0, Y_DOSE[0])
     else:
-        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, -YP - 1, 4.1), DIFF)
+        tbm.booleanOperation(k, zyl_y(*c, Y_LAGER_L[0] + 1, -YP - 1, 4.25), DIFF)      # 23.12.: 8,5 wie die Innenrohre
+        tbm.booleanOperation(k, kegel_y(*c, -YP - 0.01, 4.77, -YP + 0.51, 4.25), DIFF)        # Fase 0,5 an der Druckbett-Seite
         for ws in w["schrauben"]:   # 2 x M3 x 20 von der Spitze in Einsätze der Platte L, Senkung Ø 6,5 x 6
             p = armpunkt(c, 10.0, ws)
             tbm.booleanOperation(k, zyl_y(*p, Y_LAGER_L[0], -YP - 1, 1.7), DIFF)
@@ -441,7 +443,8 @@ _joch = [L((a, d)) for a in (76.0, 100.0) for d in (-27.0, 37.0)]
 _motor = [(MOC[0] + su * 25.0 * U_MO3[0] + sn * 25.0 * N_MO3[0], MOC[1] + su * 25.0 * U_MO3[1] + sn * 25.0 * N_MO3[1])
           for su in (-1, 1) for sn in (-1, 1)]
 QUERJOCH = (78.0, 98.0, -25.0, 35.0)               # a0, a1, d0, d1
-QJ_SCHRAUBEN = [L((88.0, -16.0)), L((88.0, 8.0)), L((88.0, 27.0))]
+# 23.12.: erste Schraube -16 -> -8, der Spannbock stand über ihrem Kopf (nicht montierbar)
+QJ_SCHRAUBEN = [L((88.0, -8.0)), L((88.0, 8.0)), L((88.0, 27.0))]
 
 
 def ring8(cx, cz, r_in, n=8):
@@ -461,7 +464,14 @@ for s, s_ in ((1, "R"), (-1, "L")):
     y0, y1 = sorted((s * YP, s * (YP + TP)))
     # links: Umriss um das Schalterfenster J3 erweitert (ringsum >= 4 mm Material)
     _sch_pkt = [_rt(J3C, W_SCHALTER_J3, r, t) for r in (48.0, R_WAND[1] + 4.0) for t in (T_FENSTER[0] - 5.0, T_FENSTER[1] + 5.0)]
-    pts = _polster_pkt + _z3_pkt + _j3_pkt + _joch + (_motor if s > 0 else _sch_pkt)
+    # 23.12.: ohne innere Punkte lief die untere Hüllkante als Sehne durch die Fuss-Schraubenlöcher (Loch 45° fehlte
+    # ganz). Aussenecken als Kreise r 3 (spitze Ecken fielen in der Druckprüfung durch), >= 4 mm um die Senkungen;
+    # innen berühren die Kreise r 47,5 von aussen, dazwischen schneidet der Kreis unten den Bogen.
+    _rund = [p for r, w in ((50.5, 40.4), (58.0, 40.0), (50.5, 103.0), (58.0, 104.0))
+             for p in kreis(*armpunkt(J2C, r, w), 3.0, 24)]
+    _motor_rund = [p for su in (-1, 1) for sn in (-1, 1) for p in kreis(
+        MOC[0] + 22.0 * (su * U_MO3[0] + sn * N_MO3[0]), MOC[1] + 22.0 * (su * U_MO3[1] + sn * N_MO3[1]), 3.0, 24)]
+    pts = _polster_pkt[1:-1] + _rund + _z3_pkt + _j3_pkt + _joch + (_motor_rund if s > 0 else _sch_pkt)
     k = prisma_xz(pts, y0, y1)
     tbm.booleanOperation(k, zyl_y(*J2C, y0 - 1, y1 + 1, 47.5), DIFF)
     tbm.booleanOperation(k, prisma_xz(SAEULE_HINTEN, y0 - 1, y1 + 1), DIFF)
@@ -485,8 +495,8 @@ for s, s_ in ((1, "R"), (-1, "L")):
         tbm.booleanOperation(k, schalter_wand(J3C, W_SCHALTER_J3), UNION)
         tbm.booleanOperation(k, schalter_fenster(J3C, W_SCHALTER_J3), DIFF)
         # Gutachten R1 W2: Zugentlastung mit Kabelbinder am Bandaustritt J2 (r 70 über der Kerbe) und am Schlitz J3
-        tbm.booleanOperation(k, kabelbinder_oese(J2C, W_BAND_AUS, 70.0, (6.5, 11.5)), UNION)
-        tbm.booleanOperation(k, kabelbinder_oese(J3C, W_KERN_J3["tasche"], 24.0, (6.5, 11.5)), UNION)
+        tbm.booleanOperation(k, kabelbinder_oese(J2C, W_BAND_AUS, 70.0, (-13.0, -5.0)), UNION)
+        tbm.booleanOperation(k, kabelbinder_oese(J3C, W_KERN_J3["tasche"], 24.0, (6.5, 14.5)), UNION)
         # Gutachten R1 klein 8: Durchgang Motorkabel J3 (Ø 6, senkrecht gedruckt, keine Brücke), unter dem Querjoch
         tbm.booleanOperation(k, zyl_y(*LOCH_MOTORKABEL, y0 - 1, y1 + 1, 3.0), DIFF)
         # Bandkerbe am Fuss J2 (B_BAND_AUS breit, von r 46 bis 63)

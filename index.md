@@ -17,7 +17,9 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ## Stand: 23. Dezember 2026
 
-**Schulter wird gebaut.** Die Teile der Säule J2 und die Trommel sind gedruckt. Die Bauanleitung führt jetzt in einem Zug von der Säule über das Gelenkpaket bis zum Ellbogen, und die restlichen Teile für J2 und J3 liegen als [Druckprojekt](cad/export/stl/Oberarm_J3/Rest_J2_J3.3mf) bereit. Die beiden Oberarm-Platten müssen vor dem Druck noch bereinigt werden.
+**Schulter wird gebaut.** Die Teile der Säule J2 und die Trommel sind gedruckt. Die Bauanleitung führt jetzt in einem Zug von der Säule über das Gelenkpaket bis zum Ellbogen, und die restlichen Teile für J2 und J3 liegen als [Druckprojekt](cad/export/stl/Oberarm_J3/Rest_J2_J3.3mf) bereit. Die beiden Oberarm-Platten sind bereinigt: Ein Plattenrand lief quer durch Schraubenlöcher, und eine Schraube im Querjoch liess sich nicht einsetzen.
+
+**Die App zeigt den neuen Arm**, und die Werkzeugablage der Schiene ist nach dem [Gutachten](docs/reviews/2026-12-23-schiene-j0.md) (6/10) neu konstruiert; weitere Befunde an der Schiene sind noch offen.
 
 ### Stand: 22. Dezember 2026
 
@@ -34,7 +36,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 - **Nutzlast bleibt 1 kg.** Mit den echten Massen von Unterarm und Schalen hat die Schulter J2 dabei rechnerisch 1,36-fache Sicherheit, der Ellbogen J3 1,63-fache.
 
 - **Schalen für Oberarm und Unterarm:** als sechs Druckteile konstruiert, mit denselben Facetten wie die Schalen der Schulter ([Druckeinstellungen](cad/export/stl/Schalen_Arm/Druckeinstellungen.md), [Stückliste](docs/stuecklisten/schalen-arm.md)). Jede liegt beim Drucken auf einer kleinen flachen Aussenfläche, ohne Stützen. Sie halten mit Magneten und lassen sich zur Seite abziehen. Gutachten nach 2 Runden 8/10; zuerst wird eine kleine Schale zur Probe gedruckt.
-- **Schiene (7. Achse) mit Werkzeugablage und Waage:** Form freigegeben ([Beschreibung](docs/schiene-j0.md)), 22 Druckteile konstruiert ([Stückliste](docs/stuecklisten/schiene-j0.md), [Druckeinstellungen](cad/export/stl/Schiene_J0/Druckeinstellungen.md), [Bohrplan](docs/zeichnungen/Bohrplan_Schiene_J0.pdf)). Ziel: 1 Meter in etwa 1,5 Sekunden. Gutachten steht noch aus.
+- **Schiene (7. Achse) mit Werkzeugablage und Waage:** Form freigegeben ([Beschreibung](docs/schiene-j0.md)), 22 Druckteile konstruiert ([Stückliste](docs/stuecklisten/schiene-j0.md), [Druckeinstellungen](cad/export/stl/Schiene_J0/Druckeinstellungen.md), [Bohrplan](docs/zeichnungen/Bohrplan_Schiene_J0.pdf)). Ziel: 1 Meter in etwa 1,5 Sekunden. Gutachten: 6/10 am 23.12., in Überarbeitung.
 
 ![Ganzer Arm mit den Schalen an Oberarm und Unterarm](cad/renders/arm_ansicht_links.png)
 
@@ -214,7 +216,7 @@ Frühere Planung (4. November): Das Konzept steht und ist begutachtet. Als Erste
 | 3–4 | CAD und Bau Basis, Schulter, Oberarm | Basis J1 konstruiert (8/10), Teile angekommen; Säule/Schulter J2 konstruiert, STL + Stückliste, Gutachten nach 4 Runden 8/10 (Gerüst baubar; Kabel an J1 lose, kein Schleifring), Rücken und Fuss neu und druckbar (15.12., Gutachten 8/10); Oberarm J3: Gerüst mit Kabel-Uhrfeder und Endschaltern fertig, Gutachten 8/10, STL + Stückliste + Druckeinstellungen (10.12.); Uhrfeder-Test bestanden; Schalen als Druckteile konstruiert (22.12.) |
 | 5 | Hand, Flansch, Greifer (Vorbereitung: Greiferwechsler und Kamerahalter am Werkzeugflansch) | Hand J6 mit Servo-Riegel konstruiert, Testteile 8/10 – Kaufteile messen, Zugversuch, dann der ganze Satz |
 | 6–9 | Verkleidung, Elektronik, Software, Dokumentation | Steuer-App geplant ([Planung](docs/app/planung.md), Tauri + Svelte + three.js, Gutachten 8/10) – Prototyp M0 läuft im Browser (3D-Arm mit Gelenkreglern), M1 Kinematik fertig (gleich wie Python, geprüft), M2 Bewegen von Hand (Gelenke, gerade in x/y/z, 3D-Griff) fertig, M3 Projekt speichern/öffnen, Rückgängig, Punkte und Befehlspalette fertig, M4 Zelle aufbauen (Tisch, Kisten, Zylinder, eigene STL-Modelle, Schutzzonen, Griffe zum Verschieben) fertig, M5 Programmieren (Punkte, die mit Objekten mitwandern, Schrittliste mit Pick&Place und Wiederholen, geschätzte Dauer, Warnungen) fertig; M6 Simulieren (Programm abspielen, Prüfung auf Gelenkgrenzen, Reichweite, Tempo, Singularitäten und Kollision mit Kisten, Zonen und dem Arm selbst; «Ausführen» bleibt gesperrt, bis alles frei ist) fertig; KI-Schnittstelle (MCP) gebaut: KI-Programme bauen Zellen und Programme in der Simulation, den echten Arm nie; Lastprüfung (Moment je Gelenk) in der Simulation; Demo Palettenregal mit Gabelgreifer und Greiferständer; eigene Gestaltung «Typenschild» mit dem echten Arm aus Fusion als Prototyp ([Recherche](docs/app/gestaltung-recherche.md)); Achstest J1 am Gerät bestanden (Referenzfahrt, Stopp vor den Anschlägen, keine Schritte verloren); M7 Ausführen als Vorstufe gebaut: J1 fährt das Programm, J2 bis J6 laufen im Bild mit; erstes Programm am Gerät ohne Schrittverlust gefahren (126 s, J1 ±140°); Pause und Not-Halt am Gerät geprüft; M8 Einstieg gebaut (Einrichtungs-Assistent, Beispielprojekt, geführte erste Aufgabe, hell/dunkel, einfache Ansicht), Assistent und Beispielprogramm am Gerät bestanden; Rest offen |
-| 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Kettenklemme: Entwurf, Gutachten 7/10; Schiene mit Ablage und Waage: konstruiert (22.12.), Gutachten offen – Bau erst in Stufe C |
+| 10 | Schiene (7. Achse); Vorbereitung: Kettenklemme für die Schleppkette, Alternative Stromschiene (Idee) | Kettenklemme: Entwurf, Gutachten 7/10; Schiene mit Ablage und Waage: konstruiert (22.12.), Gutachten R1 6/10, in Überarbeitung – Bau erst in Stufe C |
 
 ## Motorprüfstand
 

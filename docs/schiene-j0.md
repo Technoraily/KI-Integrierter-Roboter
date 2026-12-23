@@ -1,6 +1,6 @@
 # Schiene J0 mit Werkzeugablage und Waage
 
-Stand 22.12.2026: Form, Holzbrett und Platz **vom Nutzer freigegeben**, alle Druckteile konstruiert, **Gutachten offen, noch nichts gedruckt**. CAD: `cad/skripte/schiene_j0.py` (Form: `schiene_j0_bauraum.py`). [Stückliste](stuecklisten/schiene-j0.md) · [Druckeinstellungen](../cad/export/stl/Schiene_J0/Druckeinstellungen.md) · [Bohrplan](zeichnungen/Bohrplan_Schiene_J0.pdf)
+Stand 22.12.2026: Form, Holzbrett und Platz **vom Nutzer freigegeben**, alle Druckteile konstruiert, **Gutachten R1 6/10** ([Bericht](reviews/2026-12-23-schiene-j0.md)), noch nichts gedruckt. CAD: `cad/skripte/schiene_j0.py` (Form: `schiene_j0_bauraum.py`). [Stückliste](stuecklisten/schiene-j0.md) · [Druckeinstellungen](../cad/export/stl/Schiene_J0/Druckeinstellungen.md) · [Bohrplan](zeichnungen/Bohrplan_Schiene_J0.pdf)
 
 ![Schiene mit Arm](../cad/renders/schiene_j0.png)
 
@@ -15,7 +15,7 @@ Stand 22.12.2026: Form, Holzbrett und Platz **vom Nutzer freigegeben**, alle Dru
 | Riemen | steckt an beiden Schlittenenden in einem gezahnten Schlitz. Gespannt wird rechts mit einer M4-Schraube, Spannweg 8 mm |
 | Enden | je ein Endschalter (Klick bei ±501 mm) und ein Gummipuffer (Berührung bei ±503 mm) |
 | Kabel | Schleppkette liegt auf der Seite in einer flachen Wanne hinter der hinteren Führung |
-| Ablage | 3 Plätze. Die Werkzeugplatte fährt waagrecht ein; zwei Zungen greifen in ihre Nuten und halten sie unten, wenn der Arm abhebt |
+| Ablage | 3 Plätze. Die Werkzeugplatte fährt waagrecht ein, **1,5 mm über der Auflage** (geht von 0 bis 2,9 mm, seitlich ±1 mm); zwei Zungen liegen über ihren schrägen Kanten und halten sie unten, wenn der Arm abhebt (23.12.) |
 | Waage | Wägezelle 5 kg im Sockel, Teller Ø 100 |
 
 ## Tempo
@@ -45,7 +45,8 @@ Ziel **1 m/s und 2 m/s²**: 1 Meter in ca. 1,5 s. Gerechnet mit typischen Motord
 
 ## Offen
 
-- Gutachten. Danach Probe drucken: Riemenhalter, Deckel, Umlenkrad.
+- Probe drucken geht jetzt (Gutachten R1): Riemenhalter, Deckel, Umlenkrad.
+- Aus Gutachten R1 behoben: K1 (Ablage und Werkzeugplatte, im CAD geprüft). **Noch offen:** W1 Holzschraube unter dem Zahnrad, W2 Pufferkraft ist 2400–4000 N statt «grob 1000 N», W3 Endschalter in Fahrtrichtung verstellbar machen, W4 Lagemasse im Bohrplan, W5 Luft am Kettenhalter, W6 Kettenteile erst nach Kauf der Kette, kleine Befunde. Dann Runde 2.
 - Am Kaufteil messen: Wägezelle, Kette mit Anschlussstücken, Motorwelle, Gummipuffer, Zahnrad.
 - Treiber: externer Treiber oder Steckplatz am Octopus Pro mit 48 V? Vor dem Kauf klären.
 - Preise und Lieferung der 1200-mm-Führungen in die Schweiz prüfen. Verzug des Bretts mit der Messuhr messen.

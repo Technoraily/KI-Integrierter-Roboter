@@ -302,7 +302,11 @@ plus(k, q(xp - 47, xp + 47, 777, 792, ZT - 1, ZT + 7))             # Anschlag hi
 for s in (-1, 1):
     X = lambda v: xp + s * v
     plus(k, prz([(X(42), 720), (X(45), 712), (X(47), 712), (X(47), 780), (X(42), 780)], ZT - 1, ZT + 7))
-    plus(k, h([(X(a_), y, ZT + b_) for y in (727, 749) for a_, b_ in ((43, 4.8), (38.7, 4.8), (38.7, 3.4), (43, -0.9))] + [(X(43), 721, ZT + 4.8), (X(42.2), 721, ZT + 4.8), (X(42.2), 721, ZT - 0.1), (X(43), 721, ZT - 0.9)]))
+    # Zunge (23.12., Gutachten K1): Unterseite 45°, 2,9 mm über der Schräge der Werkzeugplatte, Oberseite 6,5 (< 7: der
+    # Kopf der Hand liegt darüber). Vorn (y 721) als Einlauf zur Wand hin schmal.
+    plus(k, h([(X(a_), y, ZT + b_) for y in (727, 749) for a_, b_ in ((43, 6.5), (38.2, 6.5), (38.2, 5.3), (43, 0.5))] + [(X(43), 721, ZT + 6.5), (X(42.2), 721, ZT + 6.5), (X(42.2), 721, ZT + 1.3), (X(43), 721, ZT + 0.5)]))
+# Einlauf in der Höhe: Vorderkante 2 x 2 gefast, die Werkzeugplatte darf bis 1,5 mm zu tief ankommen
+minus(k, h([(x, y, z) for x in (xp - 48, xp + 48) for y, z in ((691.0, ZT + 0.5), (694.5, ZT + 0.5), (691.0, ZT - 3.0))]))
 for t in (-32, 32):
     loch(n, k, (xp + t, 817, ZT - 11), (xp + t, 817, ZT + 1), 2.25)
     minus(k, zz(xp + t, 817, ZT - 4.4, ZT + 1, 3.8))

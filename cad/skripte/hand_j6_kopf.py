@@ -74,6 +74,7 @@ for s in (-1, 1):                                       # Rampe hinten am linken
 # Werkzeugplatte
 W0, W1 = WK + 0.4, WK + 7.4
 wp = kp(ZWOELF, W0, W1)
+VER(wp, kq(-40.7, 40.7, -16.0, 16.0, W0, W1))           # 23.12. (Gutachten Schiene K1): an +-x gerade Flügel, 32 mm lang
 _vt = 3.0 / math.sin(math.radians(45)) - 0.4
 for g in KUG6:
     a_ = math.radians(g)
@@ -89,7 +90,9 @@ WEG(wp, ku(0, 0, W0 - 1, W1 + 1, 2.1), kp([(4.15 * math.cos(math.radians(60 * i)
 for g in (0, 90, 180, 270):
     WEG(wp, ku(*pol(16.0, g), W1 - 5.8, W1 + 1, 2.0))
 for s in (-1, 1):                                       # Nut fuer die Werkzeugablage (schiene_j0.py): haelt das Werkzeug beim Abheben unten
-    WEG(wp, py([(s * 38.2, UK + W0 + 1.8), (s * 42.7, UK + W0 + 1.8), (s * 42.7, UK + W0 + 8.3), (s * 38.2, UK + W0 + 3.8)], -25.0, 25.0))
+    # 23.12.: statt Nut (Lippe lief auf 0 aus, Höhenfenster < 1 mm) eine 45°-Schräge zur Kupplungsseite: z über der
+    # Werkzeugseite = 3,6 - (|x| - 37). Die Zungen der Ablage liegen parallel darüber (Luft 2,9 mm in der Höhe).
+    WEG(wp, py([(s * 37.0, UK + W1 - 3.6), (s * 42.0, UK + W1 + 1.4), (s * 42.0, UK + W0 - 1.0), (s * 37.0, UK + W0 - 1.0)], -25.0, 25.0))
 W_SK = 76.45                                            # Unterseite Schraubenkopf M4 (Zylinderkopf Ø 7 x 4)
 bolz = _eins(ku(0, 0, W_SK - 4.0, W_SK, 3.5), ku(0, 0, W_SK - 0.1, W1, 2.0))
 # Kamerahalter, gezeichnet bei 0 Grad, dann auf 105 Grad gedreht; Neigung 20 Grad zum Werkzeug hin

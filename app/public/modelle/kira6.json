@@ -1,79 +1,17 @@
 {
  "schema": 1,
- "quelle": "Fusion-Dokument «J2 Arm» (Arm_Gestaltung_V4, Basis_J1, Saeule_J2, Saeule_J2_Schalen), Export 06.12.2026",
+ "quelle": "Fusion, cad/skripte/arm_app_export.py (23.12.2026)",
  "einheit": "mm",
  "hinweis": "Koordinaten je Glied im Gelenkrahmen nach dem Gelenk (0 = Welt/fest, 1..6 = nach J1..J6), Kette wie kinematik.py",
  "stellung_fusion_grad": [
   0,
-  -25,
-  115,
   0,
-  -35,
+  0,
+  0,
+  0,
   0
  ],
  "teile": [
-  {
-   "glied": 0,
-   "farbe": [
-    20,
-    20,
-    20
-   ],
-   "pos": [
-    0,
-    3024
-   ],
-   "idx": [
-    12096,
-    2016
-   ],
-   "koerper": [
-    "Riemen_3M_318_15",
-    "Riemen_GT2_240_10"
-   ]
-  },
-  {
-   "glied": 0,
-   "farbe": [
-    38,
-    38,
-    40
-   ],
-   "pos": [
-    20160,
-    996
-   ],
-   "idx": [
-    24144,
-    876
-   ],
-   "koerper": [
-    "O_Ring_50x1_5",
-    "Motor_J1_17CS04A",
-    "Endschalter_J1_KW11"
-   ]
-  },
-  {
-   "glied": 0,
-   "farbe": [
-    72,
-    74,
-    78
-   ],
-   "pos": [
-    27648,
-    10890
-   ],
-   "idx": [
-    71208,
-    8094
-   ],
-   "koerper": [
-    "Motorkasten",
-    "Sockelgehaeuse_links",
-    "Sockelgehaeuse_rechts"
-   ]
-  },
   {
    "glied": 0,
    "farbe": [
@@ -82,12 +20,8 @@
     130
    ],
    "pos": [
-    103584,
-    18732
-   ],
-   "idx": [
-    178512,
-    16746
+    0,
+    18480
    ],
    "koerper": [
     "Grundplatte",
@@ -98,70 +32,10 @@
     "Scheibe_GT2_80Z",
     "Distanzring_oben",
     "Schalterhalter"
-   ]
-  },
-  {
-   "glied": 0,
-   "farbe": [
-    175,
-    178,
-    182
-   ],
-   "pos": [
-    245496,
-    2208
    ],
    "idx": [
-    254328,
-    2124
-   ],
-   "koerper": [
-    "Lager_6810_unten",
-    "Lager_6810_oben",
-    "Welle_8x72",
-    "Lager_608_unten",
-    "Lager_608_oben",
-    "Endschalter_Rolle"
-   ]
-  },
-  {
-   "glied": 0,
-   "farbe": [
-    196,
-    64,
-    60
-   ],
-   "pos": [
-    262824,
-    888
-   ],
-   "idx": [
-    266376,
-    792
-   ],
-   "koerper": [
-    "Farbring_J1_links",
-    "Farbring_J1_rechts"
-   ]
-  },
-  {
-   "glied": 0,
-   "farbe": [
-    200,
-    204,
-    210
-   ],
-   "pos": [
-    269544,
-    1590
-   ],
-   "idx": [
-    275904,
-    1524
-   ],
-   "koerper": [
-    "Ritzel_3M_16Z",
-    "Ritzel_GT2_20Z"
+    73920,
+    16386
    ]
   },
   {
@@ -172,15 +46,123 @@
     236
    ],
    "pos": [
-    282000,
+    139464,
     1188
-   ],
-   "idx": [
-    286752,
-    1056
    ],
    "koerper": [
     "Motorplatte"
+   ],
+   "idx": [
+    144216,
+    1056
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    148440,
+    14484
+   ],
+   "koerper": [
+    "Motorkasten",
+    "Riemen_3M_318_15",
+    "Riemen_GT2_240_10",
+    "Sockelgehaeuse_links",
+    "Sockelgehaeuse_rechts"
+   ],
+   "idx": [
+    206376,
+    10680
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    249096,
+    1644
+   ],
+   "koerper": [
+    "Lager_6810_unten",
+    "Lager_6810_oben",
+    "Welle_8x72",
+    "Lager_608_unten",
+    "Lager_608_oben",
+    "Endschalter_Rolle"
+   ],
+   "idx": [
+    255672,
+    1560
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    261912,
+    900
+   ],
+   "koerper": [
+    "O_Ring_50x1_5",
+    "Motor_J1_17CS04A",
+    "Endschalter_J1_KW11"
+   ],
+   "idx": [
+    265512,
+    780
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    200,
+    204,
+    210
+   ],
+   "pos": [
+    268632,
+    768
+   ],
+   "koerper": [
+    "Ritzel_3M_16Z",
+    "Ritzel_GT2_20Z"
+   ],
+   "idx": [
+    271704,
+    708
+   ]
+  },
+  {
+   "glied": 0,
+   "farbe": [
+    196,
+    64,
+    60
+   ],
+   "pos": [
+    274536,
+    1128
+   ],
+   "koerper": [
+    "Farbring_J1_links",
+    "Farbring_J1_rechts"
+   ],
+   "idx": [
+    279048,
+    1032
    ]
   },
   {
@@ -191,43 +173,46 @@
     228
    ],
    "pos": [
-    290976,
-    762
-   ],
-   "idx": [
-    294024,
-    558
+    283176,
+    870
    ],
    "koerper": [
     "Kastenkappe"
+   ],
+   "idx": [
+    286656,
+    666
    ]
   },
   {
-   "glied": 1,
+   "glied": 0,
    "farbe": [
-    72,
-    74,
-    78
+    90,
+    90,
+    95
    ],
    "pos": [
-    296256,
-    43878
-   ],
-   "idx": [
-    471768,
-    35226
+    289320,
+    1014
    ],
    "koerper": [
-    "Drehteller",
-    "Nabe_Drehteller",
-    "Platte_R",
-    "Lagerschieber_R",
-    "Platte_L",
-    "Lagerschieber_L",
-    "Riemenschutz",
-    "Querjoch",
-    "Boden",
-    "Zentrierring_D65"
+    "Kopf_Bock_0",
+    "Kopf_Bock_1",
+    "Kopf_Bock_2",
+    "Kopf_Bock_3",
+    "Kopf_Auflage_0",
+    "Kopf_Auflage_1",
+    "Kopf_Auflage_2",
+    "Kopf_Auflage_3",
+    "Kopf_Spannring_0",
+    "Kopf_Spannring_1",
+    "Kopf_Spannring_2",
+    "Kopf_Spannschraube",
+    "Kopf_Halterschraube"
+   ],
+   "idx": [
+    293376,
+    780
    ]
   },
   {
@@ -238,24 +223,77 @@
     130
    ],
    "pos": [
-    612672,
-    32820
-   ],
-   "idx": [
-    743952,
-    25998
+    296496,
+    22170
    ],
    "koerper": [
+    "Anschlagring_6810_oben",
     "Doppelrad_GT2Z72_3MZ16",
     "Scheibe_3M_Z80",
     "Bordscheibe_Z80",
     "Huelse_WZ_links",
     "Huelse_WZ_rechts",
-    "Uhrfeder_Kern_Basis",
     "Deckel_Rinne_Boden",
-    "Kabelkanal_Wange",
-    "Deckel_Kabelkanal_Wange",
     "Motorkeil_2_0"
+   ],
+   "idx": [
+    385176,
+    18582
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    459504,
+    40380
+   ],
+   "koerper": [
+    "Nabe_Drehteller",
+    "Platte_R",
+    "Lagerschieber_R",
+    "Platte_L",
+    "Lagerschieber_L",
+    "Riemenschutz",
+    "Querjoch",
+    "Boden",
+    "Zentrierring_D65",
+    "Wange_Kern_R",
+    "Wange_Kern_L",
+    "Riemenschutz_00",
+    "Riemenschutz_01",
+    "Riemenschutz_02",
+    "Riemenschutz_03",
+    "Riemenschutz_04",
+    "Riemenschutz_05",
+    "Riemenschutz_06",
+    "Riemenschutz_07",
+    "Riemenschutz_08",
+    "Riemenschutz_09",
+    "Riemenschutz_10",
+    "Riemenschutz_11",
+    "Riemenschutz_12",
+    "Riemenschutz_13",
+    "Riemenschutz_14",
+    "Riemenschutz_15",
+    "Riemenschutz_16",
+    "Riemenschutz_17",
+    "Riemenschutz_18",
+    "Riemenschutz_19",
+    "Riemenschutz_20",
+    "Riemenschutz_21",
+    "Riemenschutz_22",
+    "Riemenschutz_23",
+    "Riemenschutz_Halter_unten",
+    "Riemenschutz_Halter_oben"
+   ],
+   "idx": [
+    621024,
+    31476
    ]
   },
   {
@@ -266,12 +304,8 @@
     182
    ],
    "pos": [
-    847944,
-    4452
-   ],
-   "idx": [
-    865752,
-    4236
+    746928,
+    3318
    ],
    "koerper": [
     "Anschlagschraube_M5_R",
@@ -279,14 +313,24 @@
     "Gleitbuchse_SF1_0810",
     "Lager_688ZZ_1",
     "Lager_688ZZ_2",
-    "Achse_J2_8x133",
+    "Achse_J2_8x128",
     "Anlaufscheibe_8x14x0_5",
+    "Klemmscheibe_J2",
     "Blechschraube_2_2_Kopf_1",
     "Blechschraube_2_2_Kopf_2",
     "Blechschraube_2_2_Kopf_3",
     "Welle_Z_D8x124",
     "Klemmscheibe_WZ_links",
-    "Ritzel_5M_Z18_Kauf"
+    "Ritzel_5M_Z18_Kauf",
+    "Klemmscheibe_J2_L",
+    "Schraube_M3x12_Kern_J2_45",
+    "Schraube_M3x12_Kern_J2_115",
+    "Schraube_M3x12_Kern_J2_295",
+    "Endschalter_J2_Rolle"
+   ],
+   "idx": [
+    760200,
+    2940
    ]
   },
   {
@@ -297,16 +341,35 @@
     60
    ],
    "pos": [
-    882696,
-    516
-   ],
-   "idx": [
-    884760,
-    480
+    771960,
+    204
    ],
    "koerper": [
     "Gummiring_R",
     "Gummiring_L"
+   ],
+   "idx": [
+    772776,
+    168
+   ]
+  },
+  {
+   "glied": 1,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    773448,
+    72
+   ],
+   "koerper": [
+    "Endschalter_J2_KW11"
+   ],
+   "idx": [
+    773736,
+    36
    ]
   },
   {
@@ -317,18 +380,18 @@
     228
    ],
    "pos": [
-    886680,
-    15162
-   ],
-   "idx": [
-    947328,
-    11130
+    773880,
+    1830
    ],
    "koerper": [
-    "Schale_Wange_R",
-    "Schale_Wange_L",
-    "Schale_Fuss",
-    "Schale_Ruecken"
+    "Saeule_Ruecken",
+    "Saeule_Fuss",
+    "Wange_Schale_R",
+    "Wange_Schale_L"
+   ],
+   "idx": [
+    781200,
+    930
    ]
   },
   {
@@ -339,17 +402,23 @@
     78
    ],
    "pos": [
-    991848,
-    1248
-   ],
-   "idx": [
-    996840,
-    636
+    784920,
+    26556
    ],
    "koerper": [
-    "Gabel_Kern_L",
-    "Gabel_Kern_R",
-    "Oberarm_Joch"
+    "Oberarm_Fuss_Scheibe_R",
+    "Oberarm_Fuss_Scheibe_L",
+    "Gelenkscheibe_J2_R",
+    "Platte_R",
+    "Platte_L",
+    "Querjoch_Oberarm",
+    "Riemen_GT2_326_J3",
+    "Riemen_3M_318_J3",
+    "Riemen_5M_410_J3"
+   ],
+   "idx": [
+    891144,
+    19668
    ]
   },
   {
@@ -360,36 +429,121 @@
     182
    ],
    "pos": [
-    999384,
-    456
-   ],
-   "idx": [
-    1001208,
-    444
+    969816,
+    1464
    ],
    "koerper": [
-    "Klemmscheibe_J2"
+    "Lager_608_L_J2",
+    "Lager_608_R_J2",
+    "Achse_J3_8x133",
+    "Motorwelle_J3",
+    "Ritzel_GT2_Z20_J3",
+    "Anschlagschraube_M5_J3_R",
+    "Anschlagschraube_M5_J3_L",
+    "Endschalter_J3_Rolle"
+   ],
+   "idx": [
+    975672,
+    1320
    ]
   },
   {
    "glied": 2,
    "farbe": [
-    236,
-    234,
-    228
+    120,
+    124,
+    130
    ],
    "pos": [
-    1002984,
-    1134
-   ],
-   "idx": [
-    1007520,
-    600
+    980952,
+    864
    ],
    "koerper": [
-    "Oberarm_Fuss",
-    "Gabel_L",
-    "Gabel_R"
+    "Innenrohr_J2",
+    "Distanzring_J2",
+    "Innenrohr_J3",
+    "Distanzring_J3"
+   ],
+   "idx": [
+    984408,
+    816
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    255,
+    255,
+    255
+   ],
+   "pos": [
+    987672,
+    23274
+   ],
+   "koerper": [
+    "Lagerschieber_R",
+    "Lagerschieber_L",
+    "Scheibe_3M_Z80",
+    "Bordscheibe_Z80",
+    "Blechschraube_2_2_Kopf_1",
+    "Blechschraube_2_2_Kopf_2",
+    "Blechschraube_2_2_Kopf_3",
+    "Welle_Z3_D8x124",
+    "Klemmscheibe_WZ3_links",
+    "Ritzel_5M_Z18_Kauf",
+    "Huelse_WZ3_links",
+    "Huelse_WZ3_rechts",
+    "Doppelrad_GT2Z72_3MZ16",
+    "Gleitbuchse_SF1_0810",
+    "Lager_688ZZ_1",
+    "Lager_688ZZ_2",
+    "Anlaufscheibe_8x14x0_5",
+    "Klemmscheibe_J3",
+    "Motorkeil_2_0"
+   ],
+   "idx": [
+    1080768,
+    19896
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    1160352,
+    294
+   ],
+   "koerper": [
+    "Motor_J3_17CS04A",
+    "Endschalter_J3_KW11"
+   ],
+   "idx": [
+    1161528,
+    216
+   ]
+  },
+  {
+   "glied": 2,
+   "farbe": [
+    196,
+    64,
+    60
+   ],
+   "pos": [
+    1162392,
+    204
+   ],
+   "koerper": [
+    "Gummiring_J3_R",
+    "Gummiring_J3_L"
+   ],
+   "idx": [
+    1163208,
+    168
    ]
   },
   {
@@ -400,15 +554,18 @@
     78
    ],
    "pos": [
-    1009920,
-    270
-   ],
-   "idx": [
-    1011000,
-    252
+    1163880,
+    6000
    ],
    "koerper": [
-    "Ring_J4"
+    "Gelenkscheibe_J3_R",
+    "Exzenter_J4",
+    "Pendel_J4",
+    "Anschlagbock_J4"
+   ],
+   "idx": [
+    1187880,
+    5034
    ]
   },
   {
@@ -419,15 +576,81 @@
     228
    ],
    "pos": [
-    1012008,
-    606
-   ],
-   "idx": [
-    1014432,
-    270
+    1208016,
+    11550
    ],
    "koerper": [
-    "Unterarm_hinten"
+    "Seitenplatte_R",
+    "Seitenplatte_L",
+    "Body1",
+    "Gehaeuse_J4_oben"
+   ],
+   "idx": [
+    1254216,
+    10164
+   ]
+  },
+  {
+   "glied": 3,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    1294872,
+    1188
+   ],
+   "koerper": [
+    "Lager_6806_A",
+    "Lager_6808_B",
+    "Stange_J4",
+    "Endschalter_KW11",
+    "Kopf_M2_0",
+    "Kopf_M2_1",
+    "Rolle_KW11"
+   ],
+   "idx": [
+    1299624,
+    1056
+   ]
+  },
+  {
+   "glied": 3,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    1303848,
+    72
+   ],
+   "koerper": [
+    "Motor_J4"
+   ],
+   "idx": [
+    1304136,
+    36
+   ]
+  },
+  {
+   "glied": 3,
+   "farbe": [
+    255,
+    255,
+    255
+   ],
+   "pos": [
+    1304280,
+    8346
+   ],
+   "koerper": [
+    "Body18"
+   ],
+   "idx": [
+    1337664,
+    7248
    ]
   },
   {
@@ -438,16 +661,24 @@
     78
    ],
    "pos": [
-    1015512,
-    720
-   ],
-   "idx": [
-    1018392,
-    408
+    1366656,
+    24216
    ],
    "koerper": [
-    "Handgabel_Kern_L",
-    "Handgabel_Kern_R"
+    "Rad_J4_Z64",
+    "Zapfen_J4",
+    "Doppelrad_J5",
+    "Lasche_J5",
+    "Zapfen_J5",
+    "Buchse_J5_innen",
+    "Buchse_J5_aussen",
+    "Nase_J4",
+    "Riemen_J5_GT2",
+    "Riemen_J5_3M"
+   ],
+   "idx": [
+    1463520,
+    20544
    ]
   },
   {
@@ -458,17 +689,134 @@
     228
    ],
    "pos": [
-    1020024,
-    1224
-   ],
-   "idx": [
-    1024920,
-    588
+    1545696,
+    5958
    ],
    "koerper": [
-    "Unterarm_vorn",
-    "Handgabel_L",
-    "Handgabel_R"
+    "Gabel_J5_R",
+    "Gabel_J5_L"
+   ],
+   "idx": [
+    1569528,
+    5346
+   ]
+  },
+  {
+   "glied": 4,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    1590912,
+    222
+   ],
+   "koerper": [
+    "Motor_J5",
+    "Motorbund_J5"
+   ],
+   "idx": [
+    1591800,
+    168
+   ]
+  },
+  {
+   "glied": 4,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    1592472,
+    1722
+   ],
+   "koerper": [
+    "Ritzel_J5",
+    "Lager_6804_R",
+    "Lager_6804_Lasche",
+    "Lager_6806_L",
+    "Stange_J5",
+    "Anlaufscheibe_J5",
+    "Schalter_KW11_J5",
+    "Rolle_J5",
+    "Anschlagstift"
+   ],
+   "idx": [
+    1599360,
+    1560
+   ]
+  },
+  {
+   "glied": 5,
+   "farbe": [
+    72,
+    74,
+    78
+   ],
+   "pos": [
+    1605600,
+    8526
+   ],
+   "koerper": [
+    "Rad_J5_Z60",
+    "Handzapfen_L",
+    "Distanzhuelse_J6",
+    "Haltering_J6",
+    "Halter_KW11_J6"
+   ],
+   "idx": [
+    1639704,
+    7614
+   ]
+  },
+  {
+   "glied": 5,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    1670160,
+    1740
+   ],
+   "koerper": [
+    "Handzapfen_R",
+    "Handzapfen_L",
+    "Bund_J6",
+    "Ritzel_J6",
+    "Lager_6803_h",
+    "Lager_6803_v",
+    "Anschlag_M5",
+    "Schalter_J6",
+    "Rolle_J6"
+   ],
+   "idx": [
+    1677120,
+    1548
+   ]
+  },
+  {
+   "glied": 5,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1683312,
+    7422
+   ],
+   "koerper": [
+    "Handkoerper",
+    "Lagerkopf_J6",
+    "Motorblende_J6"
+   ],
+   "idx": [
+    1713000,
+    6108
    ]
   },
   {
@@ -479,34 +827,34 @@
     60
    ],
    "pos": [
-    1027272,
-    258
-   ],
-   "idx": [
-    1028304,
-    240
+    1737432,
+    384
    ],
    "koerper": [
-    "Ring_Flansch"
+    "Riemenschutz_J6"
+   ],
+   "idx": [
+    1738968,
+    300
    ]
   },
   {
    "glied": 5,
    "farbe": [
-    236,
-    234,
-    228
+    38,
+    38,
+    40
    ],
    "pos": [
-    1029264,
-    396
-   ],
-   "idx": [
-    1030848,
-    240
+    1740168,
+    72
    ],
    "koerper": [
-    "Hand"
+    "Motor_J6"
+   ],
+   "idx": [
+    1740456,
+    36
    ]
   },
   {
@@ -517,15 +865,75 @@
     78
    ],
    "pos": [
-    1031808,
-    246
-   ],
-   "idx": [
-    1032792,
-    228
+    1740600,
+    10644
    ],
    "koerper": [
-    "Flansch"
+    "Rad_J6_Z80",
+    "Klemmring_J6",
+    "Kopfdeckel_J6",
+    "Riegel_J6"
+   ],
+   "idx": [
+    1783176,
+    9234
+   ]
+  },
+  {
+   "glied": 6,
+   "farbe": [
+    236,
+    234,
+    228
+   ],
+   "pos": [
+    1820112,
+    4026
+   ],
+   "koerper": [
+    "Kopf_J6"
+   ],
+   "idx": [
+    1836216,
+    3552
+   ]
+  },
+  {
+   "glied": 6,
+   "farbe": [
+    38,
+    38,
+    40
+   ],
+   "pos": [
+    1850424,
+    408
+   ],
+   "koerper": [
+    "Servo_Riegel"
+   ],
+   "idx": [
+    1852056,
+    312
+   ]
+  },
+  {
+   "glied": 6,
+   "farbe": [
+    175,
+    178,
+    182
+   ],
+   "pos": [
+    1853304,
+    72
+   ],
+   "koerper": [
+    "Riegelschalter"
+   ],
+   "idx": [
+    1853592,
+    36
    ]
   }
  ]

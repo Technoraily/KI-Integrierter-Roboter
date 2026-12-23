@@ -23,6 +23,12 @@ Material (Entscheid Nutzer 10.12.): **Platte_R_Oberarm in PETG** (Motor J3 sitzt
 
 **Neu 22.12.2026, Magnettaschen für die Schalen** (Ø 6,2, 4 mm tief): `Platte_R_Oberarm` 4, `Platte_L_Oberarm` 3, offen nach oben. Schon gedruckte Teile mit Bohrer Ø 6,2 nachbohren, 4 mm tief am vollen Durchmesser (die Spitze darf tiefer), Plätze in `cad/skripte/schalen_magnete.py`. Einkleben: `Schalen_Arm/Druckeinstellungen.md`.
 
+**Geändert 23.12.2026, `Platte_R_Oberarm`, `Platte_L_Oberarm`, `Querjoch_Oberarm`** (nur diese Stände drucken):
+- Unterer Plattenrand neu: vorher lief er quer durch die Fuss-Schraubenlöcher.
+- Erste Querjoch-Schraube 8 mm verschoben: vorher stand der Spannbock über ihrem Kopf. Ein schon gedrucktes altes Querjoch braucht je Seite 1 neues Loch Ø 4, 6,5 tief, oder wird neu gedruckt.
+- Kabelbinder-Ösen der Platte L 8 statt 5 mm breit, die untere sitzt neu auf der anderen Seite des Kabelbündels.
+- Druckprüfung: Platte L und Querjoch OK. Platte R meldet bewusst den Anlaufbund am Lager J3 (0,95 mm breit, 0,8 hoch): breiter würde er die Lagerdichtung streifen.
+
 **Kopien aus der Säule** (STL und Einstellungen in `cad/export/stl/Saeule_J2/`, je 1 Stück mehr drucken): Lagerschieber_R und _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links und _rechts, Motorkeil (Satz).
 
 Filament ca. **PLA 460 g**, **PETG ca. 130 g** (Platte R 80, Z80 45, Motorkeile).

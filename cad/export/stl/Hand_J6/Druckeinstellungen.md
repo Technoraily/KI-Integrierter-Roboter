@@ -2,7 +2,7 @@
 
 **Gutachten R3 (22.12.2026): nur Testteile druckbar (8/10):** `Kopf_J6`, `Kopfdeckel_J6`, `Riegel_J6`, `Werkzeugplatte` (erst Servo und Riegelschalter messen) und das Sechskantpaar `Handkoerper` / `Rad_J5_Z60`. **Der Rest wartet** auf den Zugversuch und die Masse der Kaufteile.
 
-**Änderung nach dem Gutachten (22.12.2026):** `Werkzeugplatte` hat neu zwei seitliche Nuten für die Werkzeugablage der Schiene J0. Diese Nuten sind noch nicht begutachtet, `Werkzeugplatte` darum bis zum Gutachten der Schiene **nicht drucken**. Ältere Dateien nicht mehr verwenden.
+**Änderung nach dem Gutachten (22.12.2026):** `Werkzeugplatte` hat für die Werkzeugablage der Schiene J0 seit 23.12. statt der Nuten zwei 32 mm breite Flügel mit 45°-Kante (Gutachten Schiene R1, K1). Noch nicht neu begutachtet: **erst nach Runde 2 der Schiene drucken**. Ältere Dateien nicht mehr verwenden.
 
 Skripte `cad/skripte/hand_j6.py` und `hand_j6_kopf.py`. Die STL liegen in **Drucklage** (Bettseite unten): im Slicer nicht drehen.
 

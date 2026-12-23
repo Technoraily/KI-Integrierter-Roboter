@@ -1,5 +1,5 @@
 """STL-Export Oberarm J3 in DRUCKLAGE (10.12.2026, nach Gutachten R3 8/10): Lage aus oberarm_j3_ueberhang.py (BESTE),
-jedes Teil gedreht, auf z = 0 gesetzt, vorher Körper gezählt (genau 1). Distanzring J3 als Satz 1,8 / 2,0 / 2,2.
+jedes Teil gedreht, auf z = 0 gesetzt, vorher Körper gezählt (genau 1). Rohre und Ringe: rohre_ringe_stl.py.
 Kopien aus der Säule (Lagerschieber, Z80, Bordscheibe, Doppelrad, Hülsen, Motorkeil) nicht hier: STL im Säulen-Ordner.
 Im Fusion-Python nach saeule_j2.py und oberarm_j3.py ausführen (braucht _matrix aus saeule_j2_stl.py nicht: eigene Kopie).
 """
@@ -8,8 +8,8 @@ import math, os
 ZIEL = r"C:\Claude\KI-Integrierter Roboter\cad\export\stl\Oberarm_J3"
 os.makedirs(ZIEL, exist_ok=True)
 LAGE = {"Z72_J2_mit_Kabeldose": "+y", "Gelenkscheibe_J2_R": "-y", "Platte_R": "-y", "Platte_L": "+y",
-        "Querjoch_Oberarm": "-y", "Kabelkern_J3": "-y", "Kabelkern_J2": "-y", "Innenrohr_J2": "-y",
-        "Innenrohr_J3": "-y", "Distanzring_J2": "-y"}
+        "Querjoch_Oberarm": "-y", "Kabelkern_J3": "-y", "Kabelkern_J2": "-y"}
+# Innenrohre und Distanzringe (J2 / J3) kommen seit 23.12. aus rohre_ringe_stl.py (Loch 8,5 mit Fasen)
 NAMEN = {"Platte_R": "Platte_R_Oberarm", "Platte_L": "Platte_L_Oberarm"}   # nicht mit den Säulenplatten verwechseln
 _tbm = adsk.fusion.TemporaryBRepManager.get()
 _root = design.rootComponent
@@ -27,14 +27,6 @@ def _matrix(lage):
     return m
 
 
-def _ring(dicke):
-    k = _tbm.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 0), 0.58, adsk.core.Point3D.create(0, 0, dicke / 10), 0.58)
-    _tbm.booleanOperation(k, _tbm.createCylinderOrCone(adsk.core.Point3D.create(0, 0, -0.1), 0.41,
-                                                       adsk.core.Point3D.create(0, 0, dicke / 10 + 0.1), 0.41),
-                          adsk.fusion.BooleanTypes.DifferenceBooleanType)
-    return k
-
-
 for i in range(_root.occurrences.count - 1, -1, -1):
     if _root.occurrences.item(i).component.name == "_STL_Export_Oberarm":
         _root.occurrences.item(i).deleteMe()
@@ -48,8 +40,6 @@ for nm, lage in LAGE.items():
     k = _tbm.copy(q)
     _tbm.transform(k, _matrix(lage))
     teile.append((NAMEN.get(nm, nm), k))
-for d in (1.8, 2.0, 2.2):
-    teile.append(("Distanzring_J3_%.1f" % d, _ring(d)))
 STL_BERICHT = {}
 for nm, k in teile:
     bb = k.boundingBox

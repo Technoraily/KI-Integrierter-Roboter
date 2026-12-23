@@ -46,7 +46,7 @@ Zwei Druckteile, beide drehen mit dem Arm:
 
 Armlager und Achse:
 - Zwei Armlager 608: links in der Nabe der Z72 (y −14…−7), rechts in der Gelenkscheibe (y 26…33).
-- **Stapel auf der festen J2-Achse** (ohne Vorspannung, kein Zuganker; Achse mit Klemmscheiben gegen Wandern): Kern-Kassette (in der Platte L) | 608 | Innenrohr 8,2/11,6 | 608 | Distanzring 1,8 | Platte R. Spiel mit Passscheiben 8 × 12 × 0,1/0,2 auf der Kernspitze.
+- **Stapel auf der festen J2-Achse** (ohne Vorspannung, kein Zuganker; Achse mit Klemmscheiben gegen Wandern): Kern-Kassette (in der Platte L) | 608 | Innenrohr 8,5/11,6 (23.12.: 8,2 gedruckt zu eng) | 608 | Distanzring 1,8 | Platte R. Spiel mit Passscheiben 8 × 12 × 0,1/0,2 auf der Kernspitze.
 
 Bogennut für den Parkanschlag:
 - Auf beiden Aussenseiten, r 46, Anschläge bei J2 −52° und +92° (Software −50…+90).

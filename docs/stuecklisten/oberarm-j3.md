@@ -23,6 +23,8 @@ Stand 10.12.2026 (Gutachten R1 6/10 eingearbeitet, siehe `docs/reviews/2026-12-1
 
 ## 1 Druckteile
 
+**23.12.2026:** Platte R, Platte L und Querjoch geändert (Plattenrand, erste Querjoch-Schraube, Kabelösen). Nur die neuen STL drucken, Einzelheiten in `Druckeinstellungen.md`.
+
 Allgemein: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI, **Stützen aus**, kein Brim (ausser Motorkeil). Alle Teile ohne Stützen geprüft (`oberarm_j3_ueberhang.py`, 10.12.): nur kurze Brücken (Zahnlücken 3 mm, Lochdecken Ø 4, Tasche im Kern ca. 8 mm) und Tropfenlöcher mit 45°-Spitze. Gramm geschätzt aus dem CAD-Volumen. **STL in Drucklage** in `cad/export/stl/Oberarm_J3/` (10.12., `oberarm_j3_stl.py`, je 1 Körper), Einstellungen dort in `Druckeinstellungen.md`. Säulenplatten und Oberarm-Platten heissen dort `Platte_R_Oberarm` / `Platte_L_Oberarm`.
 
 **Entscheid Nutzer 10.12. (Gutachten R1 W5):** PETG nur für die Platte R (Motor J3 sitzt darauf, Wärme bis ca. 50 °C) und die Kopien aus der Säule (Z80, Motorkeile). Z72, Gelenkscheibe R und Platte L in **PLA** (Lochleibung 9,3 MPa, PLA hält ca. 50 MPa).
@@ -38,7 +40,7 @@ Alle Teile 3 Wände, 4/4, 15 % Gyroid (Entscheid Nutzer 20.12.).
 | 1.5 | Querjoch_Oberarm | 1 | PLA weiss | 35 | 3 | 4 / 4 | 15 % Gyroid | keine | **stehend** (Stirnseite y −35 unten), 60 × 20 auf dem Bett, 70 hoch; die 60-mm-Seite in Fahrrichtung des Betts (y), **Brim 5 mm** | 6 M3-Einsätze (3 je Seite) |
 | 1.6 | Kabelkern_J2 (**Kassette**: Kern, Zapfen, Flansch aussen, D-Bohrung) | 1 | PLA weiss | 14 | 3 | 4 / 4 | 15 % Gyroid | keine | **Flansch aussen unten** (Tasche durchgehend, nur die Taschendecke ca. 8 mm als Brücke) | keine Einsätze; 3 × M3 × 12 von aussen in die Säulenplatte L |
 | 1.7 | Kabelkern_J3 | 1 | PLA weiss | 8 | 3 | 4 / 4 | 15 % Gyroid | keine | Plattenseite unten | – |
-| 1.8 | Innenrohr_J2 / _J3 (8,2 / 11,6 × 33) | je 1 | PLA weiss | 2 | 3 | – | 15 % Gyroid | keine | stehend | – |
+| 1.8 | Innenrohr_J2 / _J3 (8,5 / 11,6 × 33, Fase 0,5; `rohre_ringe_stl.py`) | je 1 | PLA weiss | 2 | 3 | – | 15 % Gyroid | keine | stehend | – |
 | 1.9 | Distanzring_J2 (8,2 / 11,6 × **1,8**) und _J3 (× 1,8 / 2,0 / 2,2) | J2 1, J3 3 | PLA weiss | 0,2 | 3 | – | 15 % Gyroid | keine | flach | J2: mit Fett ans Lager kleben, Spiel mit Passscheiben (3.6b); J3: den mit Spiel ≈ 0 nehmen |
 | 1.11 | **Testteil Uhrfeder, zuerst drucken** (`cad/export/stl/Testteil_Uhrfeder/`): Grundplatte_Kern, Dose_J2, Dose_J3 | je 1 | PLA (beliebige Farbe) | ca. 30 + 22 + 25 | 3 | 4 / 4 | 15 % Gyroid | keine | Grundplatte flach unten; Dosen **umgedreht** (Boden oben im Modell auf dem Bett) | 1 × 608 auf den Zapfen; Band, 2 Kabelbinder. Ablauf in `cad/export/stl/Testteil_Uhrfeder/Druckeinstellungen.md` |
 | 1.10 | **Kopien aus der Säule** (gleiche STL in `cad/export/stl/Saeule_J2/`, Druckeinstellungen dort): Lagerschieber_R + _L, Scheibe_3M_Z80, Bordscheibe_Z80, Doppelrad_GT2Z72_3MZ16, Huelse_WZ_links + _rechts, Motorkeil (Satz, einer wird gebraucht) | je 1 | wie Säule | ca. 90 | – | – | – | keine | wie Säule | wie Säule |
