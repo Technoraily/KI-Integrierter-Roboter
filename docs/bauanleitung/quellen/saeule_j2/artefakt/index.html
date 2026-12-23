@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bauanleitung Säule J2</title>
+<title>Bauanleitung Säule J2 und Oberarm</title>
 <meta name="claude:search" content="Schritt-für-Schritt-Bauanleitung für die Säule mit der Schulterachse J2 eines Roboterarms mit drei Riemenstufen. Man klickt sich durch die Montageschritte, jeder mit CAD-Bild, abhakbarer Teileliste mit genauen Schraubengrössen, Werkzeug, Handgriffen und Warnhinweisen, dazu Schraubentabelle und Druckeinstellungen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,8 +83,8 @@ code{font-size:14px;overflow-wrap:anywhere}
 <body>
 <div class="app">
   <nav aria-label="Schritte">
-    <h1>Säule J2</h1>
-    <p class="sub">Bauanleitung, Stand 19.12.2026</p>
+    <h1>Säule J2 und Oberarm</h1>
+    <p class="sub">Bauanleitung, Stand 23.12.2026</p>
     <ol id="liste"></ol>
   </nav>
   <main id="haupt" tabindex="-1"></main>
@@ -196,16 +196,24 @@ const S = [
    "Spannschrauben von unten <b>nur ansetzen</b>.",
    "Schieber <b>ganz nach oben</b> schieben."]},
 
- {id:"8", nr:"8", titel:"Oberarm-Paket von oben einsetzen", bild:"08_paket",
-  text:"Orange = das ausserhalb vormontierte Paket des Oberarms (150 mm angehoben), dazu Parkanschlag-Schrauben und Endschalter. Das Paket kommt gerade von oben zwischen die Platten.",
-  teile:["Z72 mit Kabeldose, Gelenkscheibe R, Innenrohr, Distanzring J2 (1,8), aus der Oberarm-Stückliste","2 × 608ZZ","5M-Riemen 410 × 25 und Riemenschutz","6 × Zylinderschraube M3 × 20","2 × M5 × 16 mit je 2 O-Ringen 5 × 2 (Parkanschlag)","Endschalter KW11, 2 × M2 × 12, 2 × Mutter M2"],
-  wz:"Inbus <b>2,5</b>, <b>4</b> und <b>1,5</b>, Ø-8-Stab",
-  griffe:["Am Tisch: 608 in die Nabe der Z72, 5M-Riemen und Riemenschutz auf den Zahnkranz.",
-   "Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen. Die 6 × M3 × 20 erst handfest, Ø-8-Stab durch beide Lager, dann über Kreuz anziehen.",
-   "Kabelband in die Dose legen, Distanzring mit etwas Fett an den rechten Innenring kleben.",
-   "Arm auf <b>+20°</b> stellen (Marke Z72 auf Marke Platte L) und das Paket <b>gerade von oben</b> absenken.",
-   "Erst jetzt: Parkanschlag-Schrauben M5 mit O-Ringen und den Endschalter J2 (von aussen durch das Fenster, 2 × M2 × 12) montieren."],
+ {id:"8a", nr:"8a", titel:"Oberarm-Paket: Teile vorbereiten", bild:"oa_1_teile",
+  text:"Die Druckteile des Oberarms. Für das Paket brauchst du zuerst nur die Zahnscheibe Z72 und die Gelenkscheibe R.",
+  teile:["Z72 mit Kabeldose, Gelenkscheibe R","13 Einschmelzgewinde M3 (Z72 9, Gelenkscheibe R 4)","Für später: Querjoch_Oberarm 6, Platte L 3 Einsätze M3, Platte R und L je 1 × M5"],
+  wz:"Lötkolben mit Einsatzspitze M3 und M5, Feile",
+  griffe:["Einsätze in Z72 und Gelenkscheibe R einschmelzen.","Schlitzkanten am Kabelaustritt der Z72 entgraten."]},
+
+ {id:"8b", nr:"8b", titel:"Oberarm-Paket auf dem Tisch zusammenstecken", bild:"oa_2_paket",
+  text:"Von links nach rechts: Lager, Z72, Innenrohr, Gelenkscheibe R, Lager, Distanzring. In dieser Reihenfolge wird zusammengeschoben.",
+  teile:["Z72 und Gelenkscheibe R aus Schritt 8a","2 × 608ZZ","Innenrohr J2, Distanzring J2 (1,8)","5M-Riemen 410 × 25 und Riemenschutz (nicht gezeichnet)","6 × Zylinderschraube M3 × 20","Stab Ø 8, etwas Fett, Kabelband"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["608 in die Nabe der Z72 drücken.","5M-Riemen und Riemenschutz auf den Zahnkranz legen.","Innenrohr einlegen, Gelenkscheibe R mit dem zweiten 608 aufsetzen.","6 × M3 × 20 erst handfest, Stab Ø 8 durch beide Lager, dann über Kreuz anziehen.","Distanzring mit etwas Fett an den rechten Innenring kleben.","Kabelband in die Dose legen, aussen durch den Austritt, innen lose."],
   warn:"Die 6 Schrauben der Gelenkscheibe sind später nicht mehr erreichbar. Vorher prüfen, dass sie fest sind."},
+
+ {id:"8", nr:"8c", titel:"Oberarm-Paket von oben einsetzen", bild:"08_paket",
+  text:"Orange = das Paket aus Schritt 8b (150 mm angehoben), dazu Parkanschlag-Schrauben und Endschalter. Das Paket kommt gerade von oben zwischen die Platten.",
+  teile:["Paket aus Schritt 8b","2 × M5 × 16 mit je 2 O-Ringen 5 × 2 (Parkanschlag)","Endschalter KW11, 2 × M2 × 12, 2 × Mutter M2"],
+  wz:"Inbus <b>4</b> und <b>1,5</b>",
+  griffe:["Arm auf <b>+20°</b> stellen (Marke Z72 auf Marke Platte L) und das Paket <b>gerade von oben</b> absenken.","Parkanschlag und Endschalter erst <b>nach der Achse</b> (Schritt 9) montieren: M5 mit O-Ringen, Endschalter von aussen durch das Fenster mit 2 × M2 × 12."]},
 
  {id:"9", nr:"9", titel:"J2-Achse von links einschieben", bild:"09_achse",
   text:"Orange = J2-Achse, hier noch links vor der Säule. Die flache Stelle bleibt links.",
@@ -275,7 +283,26 @@ const S = [
    "Kabelkanal mit <b>2 × M3 × 10</b> an Platte L schrauben.",
    "Kabel in Rinne und Kanal legen, Deckel aufklipsen, an der Öse mit dem Kabelbinder sichern."]},
 
- {id:"16", nr:"16", titel:"Schalen aufsetzen", bild:"16_schalen",
+ {id:"oa5", nr:"16", titel:"Antrieb J3 auf der Oberarm-Platte R", bild:"oa_5_antrieb_j3",
+  text:"Orange = was auf die Platte R des Oberarms kommt. Auf dem Tisch vormontieren.",
+  teile:["Platte R (Oberarm), Motor J3, Ritzel GT2 Z20, Motorkeil","4 × Zylinderschraube M3 × 10 mit Scheibe","Lagerschieber, Welle Z3, Scheibe Z80 mit Bordscheibe, Ritzel 5M 18 Z, Hülsen","J3-Achse Ø 8 × 133, Doppelrad mit Gleitbuchse und 2 × 688ZZ, Anlaufscheibe, Klemmscheiben","Riemen GT2 326 und 3M 318"],
+  griffe:["Motor innen ansetzen, Schrauben in den Langlöchern noch locker.","Welle Z3 mit Lagerschiebern, Z80 und Ritzel montieren.","J3-Achse, Doppelrad und Lager aufsetzen.","Beide Riemen auflegen, spannen, Motorkeil einsetzen."],
+  warn:"Den Platz unter der Z80 erreicht man nur jetzt."},
+
+ {id:"oa6", nr:"17", titel:"Querjoch und Platte R an den Oberarm", bild:"oa_6_platte_r",
+  text:"Orange = Querjoch und Platte R. Sie kommen an die Gelenkscheibe R.",
+  teile:["Querjoch_Oberarm","3 × M3 × 10 (Querjoch)","4 × M3 × 10 (Polster der Gelenkscheibe R)"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Querjoch mit 3 × M3 × 10 an die Platte R.","Platte R auf die Polster der Gelenkscheibe R, 4 × M3 × 10.","Hier kommt später der Unterarm-Fuss auf die Achse J3, <b>vor</b> der Platte L. Dafür gibt es noch keine Anleitung."]},
+
+ {id:"oa7", nr:"18", titel:"Oberarm-Platte L zuletzt", bild:"oa_7_platte_l",
+  text:"Orange = Platte L mit dem Kabelkern J3.",
+  teile:["Platte L (Oberarm), Kern J3, Endschalter KW11 (2 × M2 × 12 mit Mutter)","5M-Riemen Ellbogen","2 × M3 × 20 (Kern J3), 1 × Gewindestift M3 × 6","3 × M3 × 10 (Polster), 3 × M3 × 10 (Querjoch)","Kabelbinder"],
+  wz:"Inbus <b>2,5</b> und <b>1,5</b>",
+  griffe:["Zuerst den Kern J3 mit 2 × M3 × 20 an die Platte schrauben.","Litzen J3 durch den Schlitz, inneres Bandende in die Tasche.","Platte mit Kern gerade auf die Achse in die Dose schieben.","3 × M3 × 10 ins Polster, 3 × M3 × 10 ins Querjoch.","Motorkabel durch das Loch Ø 6 unter dem Querjoch ziehen, erst danach den Stecker ancrimpen.","Kabelbündel an den 2 Ösen festbinden."],
+  warn:"Die Schrauben des Kerns sind danach nicht mehr erreichbar."},
+
+ {id:"16", nr:"19", titel:"Schalen der Säule aufsetzen", bild:"16_schalen",
   text:"Orange = die vier Schalen. Sie halten nur mit Magneten.",
   teile:["Schale_Fuss, Schale_Ruecken, Schale_Wange_R und _L (PLA weiss)"],
   griffe:["<b>Fuss</b> von vorn nach hinten aufschieben.",
@@ -290,24 +317,31 @@ const S = [
 
 const SCHRAUBEN = [
  ["Zylinderschraube M5 × 20, ISO 4762","4","Säule auf den Teller","6","Inbus 4"],
- ["Zylinderschraube M5 × 16, ISO 4762","2","Parkanschlag (mit je 2 O-Ringen 5 × 2)","8","Inbus 4"],
+ ["Zylinderschraube M5 × 16, ISO 4762","2","Parkanschlag (mit je 2 O-Ringen 5 × 2)","8c","Inbus 4"],
  ["Sechskantschraube M3 × 20, ISO 4017","2","Spannschrauben Lagerschieber","7, 14","Gabel 5,5"],
- ["Zylinderschraube M3 × 20, ISO 4762","6","Gelenkscheibe R am Oberarm-Paket","8","Inbus 2,5"],
+ ["Zylinderschraube M3 × 20, ISO 4762","6","Gelenkscheibe R am Oberarm-Paket","8b","Inbus 2,5"],
  ["Zylinderschraube M3 × 12, ISO 4762","3","Kabel-Kassette","9a","Inbus 2,5"],
  ["Zylinderschraube M3 × 10, ISO 4762","8","Füsse 4, Querjoch 2, Kabelkanal 2","3, 4, 5, 15","Inbus 2,5"],
  ["Zylinderschraube M3 × 8, ISO 4762","3","Motor 2, Riemenschutz 1","3, 15","Inbus 2,5"],
  ["Gewindestift M3 × 8, ISO 4026 + Mutter M3","1","Z80 auf der Welle Z","12","Inbus 1,5"],
- ["Zylinderschraube M2 × 12 + Mutter M2","2","Endschalter J2","8","Inbus 1,5"],
+ ["Zylinderschraube M2 × 12 + Mutter M2","2","Endschalter J2","8c","Inbus 1,5"],
  ["Blechschraube 2,2 × 6,5, Linsenkopf","3","Bordscheibe an die Z80","13","Kreuz klein"],
  ["Scheibe M3, DIN 125","6","Motor 2, Füsse 4","3, 4","–"],
  ["Klemmscheibe 8 mm","3 (+2)","J2-Achse rechts und links, Welle Z links","9, 9a, 12, 13","–"],
  ["Einschmelzgewinde M3 × 5","14","Schritte 1a und 1b","1a, 1b","Lötkolben"],
  ["Einschmelzgewinde M5 × 8","2","Parkanschlag","1a","Lötkolben"]
+ ,
+ ["Zylinderschraube M3 × 10, ISO 4762 (Oberarm)","17","Motor J3 4, Platten 7, Querjoch 6","16–18","Inbus 2,5"],
+ ["Zylinderschraube M3 × 20, ISO 4762 (Oberarm)","2","Kabelkern J3","18","Inbus 2,5"],
+ ["Sechskantschraube M3 × 20 (Oberarm)","2","Spannschrauben J3","16","Gabel 5,5"],
+ ["Gewindestift M3 × 8 + Mutter, Gewindestift M3 × 6 (Oberarm)","je 1","Z80, J3-Achse","16, 18","Inbus 1,5"],
+ ["Einschmelzgewinde M3 × 5 und M5 (Oberarm)","24 und 2","Z72, Scheibe R, Querjoch, Schieber, Platte L, Anschlag J3","8a","Lötkolben"]
 ];
 
 const UEBERSICHT = `
+ <div class="neu"><b>Reihenfolge</b>1–7 Säule · 8a–8c Oberarm-Paket · 9–15 Achse und Antrieb J2 · 16–18 Oberarm bis Ellbogen · 19 Schalen. Unterarm und Hand haben noch keine Anleitung.</div>
  <div class="warn"><b>Bevor du anfängst</b>Die Riemen sind geschlossen (ohne Ende). Sie lassen sich nur in dieser Reihenfolge einlegen. Die Einschiebewege sind im CAD geprüft, gebaut wurde die Säule noch nie.</div>
- <div class="neu"><b>Noch offen (Stand 19.12.2026)</b>Toleranzstreifen PETG prüfen · Wellen bearbeiten lassen · 5M-Ritzel nach Lieferung messen (Hülsen evtl. neu) · Motor ist vorläufig und ohne Bremse · Schritt 8 braucht die Druckteile aus der Oberarm-Stückliste.</div>
+ <div class="neu"><b>Noch offen (Stand 19.12.2026)</b>Toleranzstreifen PETG prüfen · Wellen bearbeiten lassen · 5M-Ritzel nach Lieferung messen (Hülsen evtl. neu) · Motor ist vorläufig und ohne Bremse · Oberarm-Platten R und L noch nicht drucken (werden bereinigt).</div>
  <h3>Alle Schrauben, Muttern und Scheiben</h3>
  <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th><th>Werkzeug</th></tr></thead><tbody>
  ${SCHRAUBEN.map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td><td class="nw">${r[4]}</td></tr>`).join("")}
@@ -322,7 +356,8 @@ const UEBERSICHT = `
  </tbody></table></div>
  <h3>Druckeinstellungen aller Teile</h3>
  <p>Für alle gleich: BambuLab A1, Düse 0,4 mm, Basis «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, texturiertes PEI. Stützen aus und kein Brim, ausser es steht da. Die STL liegen schon in Drucklage (<code>cad/export/stl/Saeule_J2/</code>), im Slicer nicht drehen.</p>
- <div class="tab"><table class="stack druck"><thead><tr><th>Datei</th><th>Menge</th><th>Material</th><th>Wände</th><th>oben / unten</th><th>Infill</th><th>Stützen</th><th>Lage</th></tr></thead><tbody><tr><td><code>Platte_R</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Platte_L</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Lagerschieber_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite unten, Lagersitz unten offen</td></tr><tr><td><code>Doppelrad_GT2Z72_3MZ16</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>GT2-Seite unten</td></tr><tr><td><code>Scheibe_3M_Z80</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Seite zur Platte unten</td></tr><tr><td><code>Bordscheibe_Z80</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Aussenseite unten, Distanzring 0,6 mm oben</td></tr><tr><td><code>Motorkeil_1_0 bis _4_0</code></td><td class="z">Satz 7</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 3 mm</td><td>Kragen unten</td></tr><tr><td><code>Huelse_WZ_links, _rechts</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">–</td><td>15 % Gyroid</td><td>keine</td><td>stehend</td></tr><tr><td><code>Boden</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>nur unter den 4 Leisten hinten: Baum (auto), «nur auf Druckbett», 30°</td><td>Unterseite unten</td></tr><tr><td><code>Zentrierring_D65</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach</td></tr><tr><td><code>Querjoch</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Oberseite unten</td></tr><tr><td><code>Riemenschutz</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach (Seite unten)</td></tr><tr><td><code>Deckel_Rinne_Boden</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>geschlossene Seite unten</td></tr><tr><td><code>Deckel_Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Schale_Wange_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>ja, nur innen: Baum (auto), «nur auf Druckbett» AUS</td><td>offene Innenseite unten, nicht umdrehen</td></tr><tr><td><code>Schale_Fuss</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, kein Brim</td><td>flach auf der Oberseite</td></tr><tr><td><code>Schale_Ruecken</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 5 mm</td><td>auf der Seite zur Wange R (69 mm hoch)</td></tr></tbody></table></div>
+ <div class="tab"><table class="stack druck"><thead><tr><th>Datei</th><th>Menge</th><th>Material</th><th>Wände</th><th>oben / unten</th><th>Infill</th><th>Stützen</th><th>Lage</th></tr></thead><tbody><tr><td><code>Platte_R</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Platte_L</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite (Kragen) unten</td></tr><tr><td><code>Lagerschieber_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite unten, Lagersitz unten offen</td></tr><tr><td><code>Doppelrad_GT2Z72_3MZ16</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>GT2-Seite unten</td></tr><tr><td><code>Scheibe_3M_Z80</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Seite zur Platte unten</td></tr><tr><td><code>Bordscheibe_Z80</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Aussenseite unten, Distanzring 0,6 mm oben</td></tr><tr><td><code>Motorkeil_1_0 bis _4_0</code></td><td class="z">Satz 7</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 3 mm</td><td>Kragen unten</td></tr><tr><td><code>Huelse_WZ_links, _rechts</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">–</td><td>15 % Gyroid</td><td>keine</td><td>stehend</td></tr><tr><td><code>Boden</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>nur unter den 4 Leisten hinten: Baum (auto), «nur auf Druckbett», 30°</td><td>Unterseite unten</td></tr><tr><td><code>Zentrierring_D65</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach</td></tr><tr><td><code>Querjoch</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Oberseite unten</td></tr><tr><td><code>Riemenschutz</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach (Seite unten)</td></tr><tr><td><code>Deckel_Rinne_Boden</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>geschlossene Seite unten</td></tr><tr><td><code>Deckel_Kabelkanal_Wange</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Deckelfläche unten</td></tr><tr><td><code>Schale_Wange_R, _L</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>ja, nur innen: Baum (auto), «nur auf Druckbett» AUS</td><td>offene Innenseite unten, nicht umdrehen</td></tr><tr><td><code>Schale_Fuss</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, kein Brim</td><td>flach auf der Oberseite</td></tr><tr><td><code>Schale_Ruecken</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 5 mm</td><td>auf der Seite zur Wange R (69 mm hoch)</td></tr><tr><td><code>Z72_J2_mit_Kabeldose</code></td><td class="z">1</td><td>PLA schwarz</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Zahnfläche unten, Elefantenfuss 0,15</td></tr><tr><td><code>Gelenkscheibe_J2_R</code></td><td class="z">1</td><td>PLA schwarz</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite unten</td></tr><tr><td><code>Platte_R_Oberarm</code></td><td class="z">1</td><td>PETG weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite unten</td></tr><tr><td><code>Platte_L_Oberarm</code></td><td class="z">1</td><td>PLA schwarz</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Innenseite unten</td></tr><tr><td><code>Querjoch_Oberarm</code></td><td class="z">1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine, Brim 5 mm</td><td>stehend</td></tr><tr><td><code>Kabelkern_J2, _J3</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>Flansch bzw. Plattenseite unten</td></tr><tr><td><code>Innenrohr_J2, _J3</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>stehend</td></tr><tr><td><code>Distanzring_J2, J3_1.8 / 2.0 / 2.2</code></td><td class="z">je 1</td><td>PLA weiss</td><td class="z">3</td><td class="nw">4 / 4</td><td>15 % Gyroid</td><td>keine</td><td>flach</td></tr></tbody></table></div>
+ <p>Oberarm-Teile: <code>cad/export/stl/Oberarm_J3/</code>. Dazu je 1 Kopie aus der Säule: Lagerschieber, Z80, Bordscheibe, Doppelrad, Hülsen, Motorkeil.</p>
  <p><b>Werkzeug:</b> Lötkolben mit Einsatzspitze (M3 und M5), Inbus 1,5 / 2,5 / 4, kleiner Kreuzschlitz, Gabelschlüssel 5,5, Messschieber, Trennscheibe, Feile, Seitenschneider, Handy mit App zum Messen der Riemenspannung.</p>`;
 
 const $ = q => document.querySelector(q);
@@ -337,7 +372,7 @@ function liste() {
 function zeige(k, fokus) {
   i = Math.max(0, Math.min(S.length - 1, k));
   const s = S[i];
-  const stufe = s.intro ? "Bevor du anfängst" : s.nr ? `Schritt ${s.nr} von 16` : "Nach dem Bau";
+  const stufe = s.intro ? "Bevor du anfängst" : s.nr ? `Schritt ${s.nr} von 19` : "Nach dem Bau";
   const teile = s.teile ? `<div class="box"><h3>Du brauchst</h3><ul class="teile">${s.teile.map((t, n) => { const key = s.id + "-" + n; return `<li><input type="checkbox" id="t-${key}" data-t="${key}" ${abgehakt[key] ? "checked" : ""}><label for="t-${key}">${t}</label></li>`; }).join("")}</ul>${s.wz ? `<p class="wz"><b>Werkzeug:</b> ${s.wz}</p>` : ""}</div>` : "";
   const griffe = s.griffe ? `<h3>So geht es</h3><ol class="griffe">${s.griffe.map(g => `<li><span>${g}</span></li>`).join("")}</ol>` : "";
   const warn = s.warn ? `<div class="warn"><b>Achtung</b>${s.warn}</div>` : "";

@@ -15,7 +15,11 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 ![Aufbau und Antriebe](docs/bilder/uebersicht.png)
 
-## Stand: 22. Dezember 2026
+## Stand: 23. Dezember 2026
+
+**Schulter wird gebaut.** Die Teile der Säule J2 und die Trommel sind gedruckt. Die Bauanleitung führt jetzt in einem Zug von der Säule über das Gelenkpaket bis zum Ellbogen, und die restlichen Teile für J2 und J3 liegen als [Druckprojekt](cad/export/stl/Oberarm_J3/Rest_J2_J3.3mf) bereit. Die beiden Oberarm-Platten müssen vor dem Druck noch bereinigt werden.
+
+### Stand: 22. Dezember 2026
 
 **Die App spricht jetzt mit dem Arm.** Roboter-Studio verbindet sich im Schritt «Einrichten» mit dem Arduino, dreht J1, macht die Referenzfahrt und prüft, ob der Motor Schritte verliert. Fällt die App oder das USB-Kabel aus, bleibt der Arm nach spätestens etwa 3° stehen (bei 6 °/s). Bisher nur gegen einen simulierten Arduino getestet, der Test am echten Gerät folgt ([Beschreibung](docs/grbl-j1.md)).
 

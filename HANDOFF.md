@@ -1,14 +1,14 @@
-# HANDOFF – KI-Integrierter Roboterarm (Stand 22.12.2026; Details: README.md, docs/konzept.md, index.md)
+# HANDOFF – KI-Integrierter Roboterarm (Stand 23.12.2026; Details: README.md, docs/konzept.md, index.md)
 ## Ziel
 6-Achs-Desktop-Roboterarm (3D-Druck, NEMA 17), später auf 1000-mm-Schiene. Hobbyarm, Nachbau ohne Fummelei.
 ## Stand
-- **Säule J2:** Nutzer baut sie gerade. Zentrierring gehört in die Nut unten am Säulenboden, nie lose in den Teller (`docs/bauanleitung/zentrierring.md`). Kabelrinnen-Wand am gedruckten Boden ca. 1 cm abgebrochen: weiterverwenden, Kante schleifen.
+- **Druck (23.12.):** Nutzer meldet alle Teile aus Säulen- und Trommel-Projekt gedruckt. Restteile J2/J3: `Oberarm_J3/Rest_J2_J3.3mf` (`rest_j2_j3_3mf.py`, 5 Platten, in Bambu noch nicht geöffnet). Platte 5 (Kabelkanal) nur, falls der gedruckte 20,6 statt 23,6 mm hoch ist. `Kabelkern_J2`: Prüfung meldet 2 spitze Ecken am Flanschausschnitt, angesehen, mit Feile brechen.
+- **Säule J2:** Nutzer baut sie, will probeweise zusammenstecken. Zentrierring gehört in die Nut unten am Säulenboden, nie lose in den Teller (`docs/bauanleitung/zentrierring.md`). Kabelrinnen-Wand am gedruckten Boden ca. 1 cm abgebrochen: weiterverwenden, Kante schleifen.
 - **Z72 J2 (Trommel):** druckbereit, Gutachten 8/10. Projekt `Oberarm_J3/Trommel_J2_mit_Uhrfedertest.3mf` (nicht `Trommel_J2.3mf`, dort alter Stand).
 - **Uhrfeder-Test** J2 und J3 mit Ersatzkabel bestanden. Beim Einbau J3 das Band auf die Gelenkmitte ausrichten.
 - **Bedienpult:** konstruiert, Gutachten 8/10, nichts gedruckt. `cad/export/stl/Pult/Pult.3mf` (8 Platten, Pausen zum Filamentwechsel, ca. 14,5 h / 453 g).
-- **Rückenschale J2:** zurückgestellt, Entwurf v2 nicht drucken. Passt nur, wenn Wangen und Rücken gemeinsam neu entstehen (Motorecke ragt über die Wangenlinie).
-- Wellen-Zeichnungen fertig (`docs/zeichnungen/`), Wellen noch nicht gekürzt. AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
-- Bauanleitungen (privat): J2 https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY, Oberarm https://claude.ai/artifact/EiDfMxCzk39rWihHccMMhD, Uhrfeder https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm
+- **Rückenschale J2:** zurückgestellt, Entwurf v2 nicht drucken. Passt nur, wenn Wangen und Rücken gemeinsam neu entstehen (Motorecke ragt über die Wangenlinie). Wellen-Zeichnungen fertig (`docs/zeichnungen/`), Wellen noch nicht gekürzt. AliExpress-Warenkorb komplett (`docs/stuecklisten/pult.md`), Nutzer bestellt selbst.
+- Bauanleitungen (privat): **Säule J2 und Oberarm in einem** (23.12., 1–19 bis Ellbogen) https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY, Uhrfeder https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm. Unterarm, Hand, Arm-Schalen, Pult, Schiene: keine.
 - **Unterarm (22.12.):** Fuss J3 (`unterarm_fuss_j3.py`) und Seitenplatten (`unterarm_platten.py`) konstruiert, Gutachten R2 8/10. **Fuss (Z72 J3 + Gelenkscheibe J3 R) druckbereit, Platten warten aufs Gehäuse J4.** Stückliste `unterarm.md`. Getriebe J4 (`unterarm_gehaeuse_j4.py`): 2 Gehäuse, Rad Z64, Zapfen, 2 Exzenter sowie Pendelanschlag ±184° mit KW11 (Klick +180,75°) konstruiert, kollisionsfrei, druckgeprüft; **Gutachten R2 8/10, mit den Platten druckbar**. Auftrag: `docs/arbeitsauftrag-unterarm.md`.
 - **Vorderer Unterarm J5 (22.12.):** `unterarm_vorn_j5.py`, 10 STL in `Unterarm_J5/`, Gutachten R2 8/10. Bereich mit neuer Hand −85°/+110°. Schnittstelle Hand: Sechskantkegel SW 16, M5 × 40 mit 1 Nm.
 - **Hand J6 mit Werkzeugwechsler (22.12.):** `hand_j6.py`, `hand_j6_kopf.py`, 15 Druckteile, Reserven bei 1 kg erfüllt (J5 1,51). Gutachten R3: Testteile 8/10, ganzer Satz 7/10 bis Kaufteile gemessen und Zugversuch gemacht (`docs/reviews/2026-12-22-hand-j6.md`).
@@ -25,7 +25,8 @@
 - Nach dem ersten Lasttest Einsätze und Lagerspiel prüfen (wegen 3 Wände / 15 %).
 - Wellen J3: Blatt RA-J2-002 braucht 2 Stück. Greifer-Knopf am Pult: Frage offen.
 - Nach Lieferung: Knopf MF-B01, Ritzel messen, OLED-Lochmass, C14 mit Sicherung?, Aderendhülsen 0,5 mm², JST-XH-Belegung prüfen.
-- `druckpruefung.py` findet auf 0 auslaufende Keile nicht. Säulenplatten R/L **und Oberarm-Platten R/L** fallen durch (spitze Ecken, am unteren Rand Reste bis 0,05 mm neben Schraublöchern, Ring 0,95 mm in R): vor dem Druck bereinigen. `Kabelkanal_Wange` im Bambu-Projekt neu laden (Lage anders).
+- **Angeboten, Antwort offen:** Oberarm-Platten R/L jetzt bereinigen (dann mit Oberarm-Schalen druckbar, Arm bis Ellbogen sichtbar).
+- `druckpruefung.py` findet auf 0 auslaufende Keile nicht. Säulenplatten R/L **und Oberarm-Platten R/L** fallen durch (spitze Ecken, am unteren Rand Reste bis 0,05 mm neben Schraublöchern, Ring 0,95 mm in R): vor dem Druck bereinigen. `Kabelkanal_Wange` im Säulen-Projekt ist veraltet (im Rest-Projekt aktuell).
 - Ungeprüft: Uhrfeder mit echtem 37-adrigem Band (Reibung, Tasche), Toleranzstreifen PETG, Kabelkanal-Rastung, Not-Aus Block 2.
 ## Nächster Schritt
 - **App:** neues 3D-Modell, **noch nicht begonnen, Fusion ist dafür frei**. Vor langen Exporten der CAD-Sitzung Bescheid geben, in Fusion nur lesen: Netze aus «Arm_Ansicht» (`Ansicht_fest`, `Ansicht_J1` bis `_J6`; Stellung J2 12 / J3 78 / J4 0 / J5 25 / J6 0°, vor dem Export zurückrechnen; `Schiene_J0` noch nicht übernehmen) → `app/public/modelle/kira6.*`, `gen_kollision.mjs`. Danach Kollisionskarten J2 × J3 (auch J2 80–90) und J5 × J6 (auch J6 135–165) rechnen und sperren, alle Tests. Am Gerät offen: Schrittprüfung mit Säule, Mikroschritt vor der ersten J2-Fahrt. MCP-Brücke `roboter-studio` wird von Windows blockiert (Smart App Control, nicht umgehen), Ersatz: `app/tools/mcp-aufruf.mjs`. Testprogramm: `app/tools/testlauf-ganzer-arm.mjs` (App offen, Arm getrennt, Projekt leer).
