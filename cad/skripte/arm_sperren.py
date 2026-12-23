@@ -14,11 +14,11 @@ SP = globals().get("SP", {"j23": [], "j56": []})
 SP.setdefault("j1", {})
 
 
-def _teile(glieder, kamera=False):
+def _teile(glieder, kamera=False, nur_schalen=False):
     schalen_eintragen()                                            # sonst rechnet die Karte ohne Schalen
     l = []
     for g in glieder:
-        l += [(g, b.name, tbm.copy(b)) for b in GLIED[g] if kamera or "Kamera" not in b.name]
+        l += [(g, b.name, tbm.copy(b)) for b in GLIED[g] if not nur_schalen and (kamera or "Kamera" not in b.name)]
         l += [(g, n, tbm.copy(k)) for n, k in SCHALEN.get(g, {}).items()]
     return l
 
@@ -104,12 +104,13 @@ def karte_j23(j2_werte=None, j4_werte=(0, 90, 180, 270)):
     return SP["j23"]
 
 
-def karte_j1(j2_werte, j1_schritt=5, j3_von=60.0, j3_schritt=2.5, j4_werte=(0, 90, 180, 270)):
+def karte_j1(j2_werte, j1_schritt=5, j3_von=60.0, j3_schritt=2.5, j4_werte=(0, 90, 180, 270), nur_schalen=False):
     """Hoechstes freies J3 je J2 und J1. Sockelgehaeuse, Grundplatte und Motorkasten drehen nicht mit, hinten beim
     Motorkasten ist es viel enger als vorn. Statt den Arm um J1 zu drehen, werden die festen Teile um -J1 gedreht
-    (gleiches Ergebnis, viel schneller). Unter j3_von ist alles frei (schlechtester Wert ueber J1: 68,5 bei J2 90)."""
+    (gleiches Ergebnis, viel schneller). Unter j3_von ist alles frei (schlechtester Wert ueber J1: 68,5 bei J2 90).
+    nur_schalen=True rechnet nur die Schalen nach und behaelt sonst den kleineren vorhandenen Wert."""
     j1_werte = list(range(-170, 171, j1_schritt))
-    bewegt, feste = _teile(["J3", "J4"]), {}
+    bewegt, feste = _teile(["J3", "J4"], nur_schalen=nur_schalen), {}
     for j1 in j1_werte:
         m, l = _dreh(-j1, (0, 0, 1), 0.0), []
         for g, n, k in _teile(["fest"]):
@@ -127,7 +128,8 @@ def karte_j1(j2_werte, j1_schritt=5, j3_von=60.0, j3_schritt=2.5, j4_werte=(0, 9
                         hi[j1] = j3 - j3_schritt
                         offen.discard(j1)
             j3 += j3_schritt
-        SP["j1"][j2] = [hi.get(j1, 135.0) for j1 in j1_werte]
+        neu = [hi.get(j1, 135.0) for j1 in j1_werte]
+        SP["j1"][j2] = [min(a, b) for a, b in zip(neu, SP["j1"][j2])] if nur_schalen else neu
     return {j2: SP["j1"][j2] for j2 in j2_werte}
 
 
@@ -157,9 +159,13 @@ def karte_j56(j5_werte, schritt=5, kamera=False, j4_werte=(0,), merken=True):
 
 
 def schreiben():
-    j23 = sorted(([a, b, c] for a, b, c, _ in SP["j23"]), key=lambda x: x[0])
-    j56 = sorted(([a, b] for a, b, _ in SP["j56"]), key=lambda x: x[0])
+    """Karte fuer die App: hoechstes freies J3 je J2 (Zeile) und J1 (Spalte). J5 x J6 ist frei und braucht keine Karte."""
+    j2 = sorted(SP["j1"])
+    n = len(SP["j1"][j2[0]])
+    assert all(len(SP["j1"][w]) == n for w in j2) and all(v == 135.0 for v in SP["j1"][j2[0]]), "kleinstes J2 muss ganz frei sein"
+    schritt = 340 // (n - 1)
+    zeilen = ",\n  ".join(json.dumps(SP["j1"][w]) for w in j2)
     with open(_ZIEL_SP, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"quelle": "cad/skripte/arm_sperren.py (Fusion, echte Koerper und Schalen)",
-                   "j23": j23, "j56_schritt_grad": 5, "j56": j56}, f, separators=(",", ":"))
-    return len(j23), len(j56)
+        f.write('{\n "quelle": "cad/skripte/arm_sperren.py (Fusion, echte Koerper mit Schalen, ohne Reserve)",\n "j1": %s,\n "j2": %s,\n "j3_max": [\n  %s\n ]\n}\n'
+                % (json.dumps(list(range(-170, 171, schritt))), json.dumps(j2), zeilen))
+    return len(j2), n
