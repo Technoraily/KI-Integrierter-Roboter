@@ -21,6 +21,10 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 **Die App zeigt den neuen Arm**, und die Werkzeugablage der Schiene ist nach dem [Gutachten](docs/reviews/2026-12-23-schiene-j0.md) (6/10) neu konstruiert; weitere Befunde an der Schiene sind noch offen.
 
+**Bauanleitung für den Unterarm:** 26 Schritte vom Einschmelzgewinde bis zu den Schalen, mit Bildern aus den Druckdateien (gebaut wurde er noch nie). Dabei fiel auf, dass eine Anschlagschraube am Ellbogen später hinter dem grossen Zahnrad verschwindet; sie wird jetzt früher eingesetzt.
+
+![Bauanleitung Unterarm, Schritt 16: Der Unterarm kommt auf die Achse J3](docs/bauanleitung/quellen/unterarm/jpg/16_auf_achse.jpg)
+
 ### Stand: 22. Dezember 2026
 
 **Die App spricht jetzt mit dem Arm.** Roboter-Studio verbindet sich im Schritt «Einrichten» mit dem Arduino, dreht J1, macht die Referenzfahrt und prüft, ob der Motor Schritte verliert. Fällt die App oder das USB-Kabel aus, bleibt der Arm nach spätestens etwa 3° stehen (bei 6 °/s). Bisher nur gegen einen simulierten Arduino getestet, der Test am echten Gerät folgt ([Beschreibung](docs/grbl-j1.md)).

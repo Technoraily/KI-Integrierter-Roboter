@@ -40,3 +40,19 @@ Pro Reihe das Mass notieren, bei dem das Gegenstück **von Hand ohne Hammer saug
 | D | Passzapfen Ø 10 mm; M3-Schraube | `tol_passung` = Lochmass − 10,00 |
 
 Liegend und stehend vergleichen: Ist das Stehend-Loch merklich kleiner oder oval, gilt für waagrechte Lagersitze im Arm ein Zuschlag.
+
+## Achsloch-Test (23.12.2026)
+
+`Achsloch_Test.stl`, Projekt `Achsloch_Test.3mf` (Platte 1 PLA weiss, Platte 2 PETG weiss), Skript `cad/skripte/achsloch_test.py`. Anlass: Innenrohr J2 mit Loch 8,2 ging nicht auf die 8-mm-Achse.
+
+| STL | Stück | Material | Schicht | Wände | oben/unten | Infill | Stützen | Brim | Lage | Nachbearbeitung |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `Achsloch_Test.stl` (88 × 37 × 10) | 1 PLA, 1 PETG | PLA weiss / PETG weiss | 0,20 | 3 | 4 / 4 | 15 % Gyroid | keine | nein | flach, Zahlen oben | keine, Löcher nicht aufbohren |
+
+Druckprüfung: 1 Körper, Netz dicht; sie meldet nur die Zahlen (0,6 mm hoch, 1 mm breit), das ist gewollt.
+
+| Reihe | Gegenstück | Teile, die davon abhängen | PLA | PETG |
+|---|---|---|---|---|
+| vorn, rund 8,1 bis 8,6 | Achse Ø 8, **stramm** von Hand | Oberarm-Platten R (PETG) und L (PLA), Exzenter J4 | offen | offen |
+| vorn, rund 8,1 bis 8,6 | Achse Ø 8, **leicht laufend** | Hülsen Welle Z | offen | – |
+| hinten, D 8,1 bis 8,6 | D-Welle Ø 8, ohne Verdrehspiel | Buchsen J5 (PLA), Scheibe Z80 (PETG) | offen | offen |

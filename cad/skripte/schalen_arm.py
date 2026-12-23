@@ -208,13 +208,19 @@ def stl_schalen():
     ZIEL_UF = alt
 
 
-def ansicht_schalen(pose):
+def schalen_eintragen():
+    """Fuellt SCHALEN je Glied. Auch vor app_export() und den Karten in arm_sperren.py noetig, sonst fehlen die Schalen dort."""
     for g in SCHALEN:
         SCHALEN[g].clear()
     for n, k in SCH.items():
         SCHALEN[HALTER[n][0]][n] = k
         if n in RAND_S:
             SCHALEN[HALTER[n][0]][n.replace("Schale", "Rand")] = RAND_S[n]
+    return {g: sorted(v) for g, v in SCHALEN.items()}
+
+
+def ansicht_schalen(pose):
+    schalen_eintragen()
     return ansicht_bauen(pose)
 
 

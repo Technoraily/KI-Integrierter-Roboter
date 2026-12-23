@@ -10,7 +10,7 @@ import json
 
 _ZIEL = r"C:\Claude\KI-Integrierter Roboter\app\public\modelle\kira6"
 _URSPRUNG = {"fest": 0.0, "J1": 0.0, "J2": 200.0, "J3": 400.0, "J4": 400.0, "J5": 655.0, "J6": 727.0}
-_WEG = ("Werkzeugplatte", "Bolzen_M4", "Kamera", "Kabel", "Schluessel", "Pruef", "_Kontrolle")
+_WEG = ("Werkzeugplatte", "Bolzen_M4", "Kamera", "Kabelweg_Platzhalter", "Kabelbuendel_Platzhalter", "Schluessel", "Pruef", "_Kontrolle")
 _TOL = 0.04                                                        # Netzabweichung 0,4 mm (in cm)
 
 
@@ -28,6 +28,8 @@ def _netz(b):
 
 
 def app_export():
+    schalen_eintragen()
+    assert sum(len(v) for v in SCHALEN.values()) >= len(SCH), "Schalen fehlen"
     teile, daten, ohne = [], bytearray(), []
     for g, name in enumerate(("fest", "J1", "J2", "J3", "J4", "J5", "J6")):
         nach_farbe = {}

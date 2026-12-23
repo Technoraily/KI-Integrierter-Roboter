@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bauanleitung Unterarm</title>
+<meta name="claude:search" content="Schritt-für-Schritt-Bauanleitung für den Unterarm eines 3D-gedruckten Roboterarms: Ellbogengelenk J3, Drehgetriebe J4 und Handgelenk J5. Man klickt sich durch 26 Montageschritte, jeder mit nummeriertem CAD-Bild, abhakbarer Teileliste mit genauen Schraubengrössen, Werkzeug, Handgriffen und Warnhinweisen, dazu Schraubentabelle und Druckeinstellungen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: Werkstatt-Anleitung, ruhig und genau
+   IDEA eine Montagekarte wie aus einem guten Bausatz: grosses Bild, Schrittnummer, Teile zum Abhaken, jede Schraube mit Mass
+   PICTURE das CAD-Bild des Schritts (grau = verbaut, orange = neu), gross auf dunklem Zeichengrund
+   COLOUR weisser Grund, Tinte #14181f, Zeichengrund #2e3442, Orange #ff7000 wie im Bild, Warnung #fff1e0
+   TYPE Inter Tight 700 + Inter; LAYOUT Laptop: Schrittleiste links, Bild 58 %, Text rechts; Telefon: Leiste oben, Bild, Text, Knöpfe unten fest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#14181f,#e8ebf0);--mute:light-dark(#5b6472,#9aa3b2);--line:light-dark(#dde2e9,#2a303b);--panel:light-dark(#f2f4f7,#1a1e26);--zeich:#2e3442;--or:#ff7000;--or-ink:light-dark(#b34e00,#ff9a4d);--warn:light-dark(#fff1e0,#3a2a17);--warn-rand:light-dark(#e0a050,#8a5a20);--neu:light-dark(#e8f3ff,#16263a);--neu-rand:light-dark(#7aa7d8,#3a5f8a);--ok:light-dark(#1f7a3e,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+nav{border-right:1px solid var(--line);padding:20px 0 20px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;height:100vh;overflow-y:auto}
+nav h1{font:700 20px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 16px 4px 4px}
+nav .sub{color:var(--mute);font-size:13px;margin:0 16px 14px 4px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr 16px;gap:6px;align-items:baseline;width:100%;padding:7px 12px 7px 4px;cursor:pointer;font-size:14px;line-height:1.3;border-radius:6px 0 0 6px}
+nav button:hover{background:var(--panel)}
+nav button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+nav button[aria-current=step]{background:var(--panel);font-weight:600;box-shadow:inset 3px 0 0 var(--or)}
+nav .nr{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+nav .hk{color:var(--ok);font-weight:700}
+main{padding:24px max(4vw,16px,env(safe-area-inset-right,0px)) 104px 32px}
+.kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.kopf .stufe{color:var(--or-ink);font-weight:600;font-size:15px;white-space:nowrap}
+.kopf h2{font:700 clamp(26px,3.2vw,38px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;flex:1 1 320px;text-wrap:balance}
+.inhalt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+figure{margin:0;position:sticky;top:20px}
+.bild{background:var(--zeich);border-radius:8px;overflow:hidden}
+.bild img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.nummern{list-style:none;counter-reset:n;display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;font-size:15px;line-height:1.4}
+.nummern li{counter-increment:n;display:flex;gap:8px;align-items:center}
+.nummern li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px/24px "Inter Tight",Inter,sans-serif;text-align:center}
+.neu ul{margin:4px 0 0;padding-left:20px}.neu li{margin:3px 0}
+a{color:var(--or-ink);text-underline-offset:2px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.box h3,.text h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 8px}
+.teile{list-style:none;margin:0;padding:0}
+.teile li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.teile li:first-child{border-top:0}
+.teile input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--or);flex:none}
+.teile label{cursor:pointer}
+.teile input:checked+label{color:var(--mute);text-decoration:line-through}
+.wz{font-size:14px;color:var(--mute);margin:8px 0 0}
+.wz b{color:var(--ink);font-weight:600}
+.griffe{margin:0 0 16px;padding:0;list-style:none;counter-reset:g}
+.griffe li{counter-increment:g;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.griffe li::before{content:counter(g);font:700 15px/1.55 "Inter Tight",sans-serif;color:var(--or-ink);text-align:right}
+.warn,.neu{border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.warn{background:var(--warn);border:1px solid var(--warn-rand)}
+.neu{background:var(--neu);border:1px solid var(--neu-rand)}
+.warn>b:first-child,.neu>b:first-child{display:block;margin-bottom:2px}
+.fertig{display:flex;align-items:center;gap:10px;font-weight:600;padding:10px 0}
+.fertig input{width:22px;height:22px;accent-color:var(--ok)}
+.tab{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600}
+td.z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+[hidden]{display:none!important}
+.leiste{position:fixed;left:250px;right:0;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 32px;background:var(--bg);border-top:1px solid var(--line)}
+.leiste .pos{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.knopf{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.knopf.vor{background:var(--or);border-color:var(--or);color:#1a0d00}
+.knopf:hover{filter:brightness(.96)}
+.knopf:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.knopf:disabled{opacity:.35;cursor:default}
+code{font-size:14px;overflow-wrap:anywhere}
+.druck td{font-size:13px}.druck code{font-size:12px}
+.text:has(.druck){grid-column:1/-1}
+@media(max-width:1000px){.inhalt{grid-template-columns:minmax(0,1fr)}figure{position:static}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px max(5vw,16px) 10px}nav ol{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}nav li{flex:none}nav button{grid-template-columns:auto;padding:6px 10px;border-radius:6px;font-size:14px}nav button .tt,nav button .hk{display:none}nav button[aria-current=step]{box-shadow:inset 0 -3px 0 var(--or)}nav .nr{text-align:center}main{padding:16px max(5vw,16px) 104px}.leiste{left:0;padding-left:max(5vw,16px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}td.z{text-align:start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Schritte">
+    <h1>Unterarm</h1>
+    <p class="sub">Bauanleitung, Stand 23.12.2026</p>
+    <ol id="liste"></ol>
+  </nav>
+  <main id="haupt" tabindex="-1"></main>
+</div>
+<div class="leiste">
+  <button class="knopf" id="zurueck" type="button">Zurück</button>
+  <span class="pos" id="pos"></span>
+  <button class="knopf vor" id="weiter" type="button">Weiter</button>
+</div>
+
+<script>
+{
+/* Schlüssel: Zylinderschraube M3 (ISO 4762) = Inbus 2,5 · M5 = Inbus 4 · M2 = Inbus 1,5 ·
+   Senkschraube M3 (ISO 10642) = Inbus 2 · Gewindestift M3 (ISO 4026) = Inbus 1,5 */
+const SAEULE = "https://claude.ai/artifact/1gxuNck1goMiMSZqbHDBpY", UHRFEDER = "https://claude.ai/artifact/HQG5rFQrvuuWedmPT5Kzmm";
+const S = [
+ {id:"start", nr:"", titel:"Übersicht", bild:"00_fertig", intro:true,
+  text:"Der fertige Unterarm ohne Schalen, links von rechts vorn gesehen, rechts von links hinten. Unten das Ellbogengelenk J3, in der Mitte das Getriebe J4 (dreht den Unterarm um seine Längsachse), oben das Handgelenk J5 (kippt die Hand). Die Hand selbst ist vereinfacht gezeichnet."},
+
+ {id:"1", nr:"1", titel:"Einschmelzgewinde in Zahnrad und Gelenkscheibe", bild:"01_einsaetze_fuss",
+  text:"Links die Gelenkscheibe R von aussen. In der Mitte das Zahnrad Z72 von rechts, ganz rechts dasselbe Zahnrad von der Seite mit der Kabeldose. Orange = hier kommt ein Einschmelzgewinde hinein.",
+  teile:["Z72_J3_mit_Kabeldose (PLA schwarz)","Gelenkscheibe_J3_R (PLA schwarz)","14 Einschmelzgewinde M3, 5 mm lang (Zahnrad 10, Scheibe 4)"],
+  wz:"Lötkolben mit Einsatzspitze M3, feine Feile oder Messer",
+  griffe:["<b>Zahnrad, glatte Seite:</b> 6 Einsätze im Kreis um die Mitte (Bild Mitte).",
+   "<b>Zahnrad, Seite mit der Kabeldose:</b> 4 Einsätze oben, je 2 links und rechts vom Kabelaustritt (Bild rechts).",
+   "<b>Gelenkscheibe, Aussenseite:</b> 4 Einsätze oben in der flachen Tasche (Bild links).",
+   "Kanten am <b>Kabelaustritt</b> der Dose brechen. Probe: Mit dem Fingernagel darüberfahren, es darf nichts kratzen."],
+  warn:"Einsätze gerade halten und ohne Druck einsinken lassen, bis sie bündig sind. Steht einer vor, liegt die Seitenplatte später schief."},
+
+ {id:"2", nr:"2", titel:"Einschmelzgewinde in das Getriebe J4", bild:"02_einsaetze_j4",
+  text:"Links das untere Gehäuse, in der Mitte das obere: jeweils oben in Einbaulage, darunter auf den Kopf gedreht. Rechts das Rad J4. Orange = Einsatz.",
+  teile:["Gehaeuse_J4_unten und Gehaeuse_J4_oben (PLA weiss)","Rad_J4_Z64 (PLA schwarz)","26 Einschmelzgewinde M3, 5 mm lang (unten 11, oben 10, Rad 5)"],
+  wz:"Lötkolben mit Einsatzspitze M3",
+  griffe:["<b>Unteres Gehäuse, Seiten:</b> 4 rechts und 4 links in die Blöcke (dort halten später die Seitenplatten).",
+   "<b>Unteres Gehäuse, Unterseite:</b> 3 neben dem Loch für die Spannscheibe (Exzenter).",
+   "<b>Oberes Gehäuse, Oberseite:</b> 3 neben dem Loch für die Spannscheibe und 3 für den Anschlagbock.",
+   "<b>Oberes Gehäuse, Innenseite:</b> 4 in die Pfosten.",
+   "<b>Rad J4:</b> 5 Einsätze. <b>Ein Loch bleibt leer</b>, egal welches: Dort läuft später das Kabel vorbei."],
+  warn:"Im oberen Gehäuse bleiben die 2 kleinen Löcher (1,7 mm) leer. Dort schneiden sich die M2-Schrauben des Schalters selbst ein Gewinde."},
+
+ {id:"3", nr:"3", titel:"Lager in das Ellbogengelenk", bild:"03_lager_fuss",
+  text:"Orange = die zwei Kugellager 608, neben ihrem Sitz gezeichnet. Links die Gelenkscheibe von aussen, rechts das Zahnrad von der Dosenseite.",
+  teile:["2 Kugellager 608ZZ (8 × 22 × 7)"],
+  wz:"Schraubstock mit zwei Holzbrettchen oder eine Stecknuss mit etwa 21 mm Aussendurchmesser",
+  griffe:["<b>Zahnrad:</b> Lager von der Seite mit der Kabeldose in die Nabe drücken, bis es ansteht.",
+   "<b>Gelenkscheibe:</b> Lager von aussen hineindrücken, bis es ansteht."],
+  warn:"Nur auf den Aussenring drücken, nie auf den Innenring. Sonst läuft das Lager nachher rau."},
+
+ {id:"4", nr:"4", titel:"Ellbogengelenk zusammenstecken", bild:"04_fuss",
+  nummern:["Zahnrad Z72","Zahnriemen 5M","Innenrohr J3","Gelenkscheibe R","6 × M3 × 20"],
+  text:"Auseinandergezogen gezeichnet. Alles wird von rechts auf das Zahnrad geschoben.",
+  teile:["Zahnrad und Gelenkscheibe aus Schritt 3","Zahnriemen HTD-5M 410 × 25 mm (steht in der Liste des Oberarms)","Innenrohr_J3 (PLA weiss, neue Ausführung mit 8,5 mm Loch)","6 × Zylinderschraube M3 × 20 (ISO 4762), ohne Scheibe","Zum Ausrichten: gerader Stab Ø 8 mm, z. B. die J3-Achse"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Den <b>5M-Riemen</b> über den Zahnkranz legen.",
+   "<b>Innenrohr</b> in die Mitte stecken. Es hält die zwei Lager auf Abstand und darf lose sitzen.",
+   "Gelenkscheibe aufsetzen: Die flache Tasche mit den 4 Einsätzen zeigt <b>nach oben</b>, gleich wie der Kabelaustritt am Zahnrad.",
+   "6 × M3 × 20 nur <b>handfest</b> eindrehen.",
+   "Den Stab Ø 8 durch beide Lager stecken. Dreht er leicht, sitzen die Lager genau hintereinander.",
+   "Jetzt die Schrauben <b>über Kreuz</b> festziehen, Stab wieder herausziehen."],
+  warn:"Der Riemen ist geschlossen. Er muss jetzt drauf, nach der Gelenkscheibe geht es nicht mehr."},
+
+ {id:"5", nr:"5", titel:"Motor J4 ins untere Gehäuse", bild:"05_motor_j4",
+  nummern:["Kugellager 6806","Ritzel GT2, 20 Zähne","Motor J4","2 × M3 × 8"],
+  text:"Blick von hinten links oben. Der Motor kommt von unten an das Gehäuse, die Schrauben kommen von oben.",
+  teile:["Gehaeuse_J4_unten aus Schritt 2","1 Kugellager 6806 (30 × 42 × 7)","Motor NEMA 17, 17CS04A-170E","GT2-Ritzel 20 Zähne, Bohrung 5, für 10-mm-Riemen, mit Madenschrauben","2 × Zylinderschraube M3 × 8 (ISO 4762), ohne Scheibe"],
+  wz:"Inbus <b>2,5</b>, Inbus passend zum Ritzel, Messschieber",
+  griffe:["Ritzel <b>mit der Nabe zum Motor</b> auf die Welle stecken. Die Mitte der Zähne muss <b>15,7 mm</b> über der Motorfläche liegen. Beispiel: Ist der Zahnkranz 10 mm breit, reicht er von 10,7 bis 20,7 mm.",
+   "Madenschrauben des Ritzels fest anziehen.",
+   "Lager 6806 <b>von oben</b> in das grosse Loch legen, bis es auf dem Rand aufliegt.",
+   "Motor von unten ansetzen, 2 × M3 × 8 von oben eindrehen und <b>noch locker</b> lassen.",
+   "Motor so weit wie möglich zu den Rädern hin schieben. Dann geht der Riemen später leicht darüber."],
+  warn:"Es sind mit Absicht nur 2 Schrauben. An die anderen zwei Motorlöcher käme man später nicht mehr heran."},
+
+ {id:"6", nr:"6", titel:"Untere Spannscheibe (Exzenter)", bild:"06_exzenter_unten",
+  nummern:["Exzenter","1 × M3 × 8"],
+  text:"Blick von unten. Ein Exzenter ist eine runde Scheibe, deren Loch nicht genau in der Mitte sitzt (hier 1,2 mm daneben). Dreht man sie, wandert die Achse zur Seite und spannt so den Riemen.",
+  teile:["Exzenter_J4 (PLA schwarz)","1 × Zylinderschraube M3 × 8 (ISO 4762)"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Exzenter von unten in das Loch stecken.",
+   "So drehen, dass das Achsloch <b>am nächsten beim grossen Lager</b> liegt. Das ist die lockerste Stellung.",
+   "Mit 1 × M3 × 8 festschrauben, vorerst nur leicht."],
+  warn:"In jeder Stellung passt genau <b>eine</b> Schraube. Das ist richtig so, die anderen Löcher bleiben leer. <br><br>Die Exzenter noch nicht drucken: Das Achsloch wird nach dem Achsloch-Test angepasst (8,1 mm ist zu eng)."},
+
+ {id:"7", nr:"7", titel:"Doppelrad mit GT2-Riemen", bild:"07_doppelrad",
+  nummern:["Achse Ø 8 × 51 mm","Doppelrad","Gleitbuchse","Anlaufscheibe","Riemen GT2 200"],
+  text:"Auseinandergezogen gezeichnet. Das Doppelrad ist das gleiche wie an der Säule: unten der grosse Zahnkranz für GT2, oben der kleine für 3M.",
+  teile:["Doppelrad_GT2Z72_3MZ16 (PLA weiss)","2 Kugellager 688ZZ (8 × 16 × 5)","1 Gleitbuchse SF-1 0810","1 Anlaufscheibe 8 × 14 × 0,5","Silberstahl Ø 8 × 51 mm","Zahnriemen GT2 200 × 10 mm, geschlossen","Sekundenkleber"],
+  wz:"Säge und Feile für die Achse, Messschieber",
+  griffe:["Doppelrad vorbereiten: <b>2 × 688</b> von der grossen Seite hineindrücken (nur am Aussenring), <b>Gleitbuchse</b> am anderen Ende einkleben. Kein Kleber auf die Lauffläche.",
+   "<b>Vor dem Sägen messen:</b> Beide Gehäuse und Exzenter einmal leer zusammenstecken. Zwischen den Böden der zwei Achslöcher sind gerechnet 52 mm. Die Achse wird 1 mm kürzer, also <b>51 mm</b>. Enden entgraten.",
+   "Achse unten in den Exzenter stecken.",
+   "GT2-Riemen um das Motorritzel legen und zusammen mit dem Doppelrad auf die Achse absenken.",
+   "Anlaufscheibe oben auf das Doppelrad legen."]},
+
+ {id:"8", nr:"8", titel:"Rad J4 mit 3M-Riemen", bild:"08_rad_j4",
+  nummern:["Zapfen","Rad J4, 64 Zähne","Kugellager 6808","Riemen 3M 219"],
+  text:"Auseinandergezogen gezeichnet. Durch die Mitte von Rad und Zapfen laufen später die Kabel zur Hand.",
+  teile:["Zapfen_J4 und Rad_J4_Z64 (PLA schwarz)","1 Kugellager 6808 (40 × 52 × 7)","Zahnriemen HTD-3M 219 × 15 mm (73 Zähne)"],
+  griffe:["Lager 6808 <b>von oben</b> auf das Rad schieben, bis es auf dem Bund aufliegt. Es muss von Hand gehen, ohne Hammer.",
+   "Zapfen mit dem <b>kurzen Ende nach unten</b> in das Lager 6806 stecken. Das lange Ende gehört ins Rad.",
+   "3M-Riemen um Rad und kleinen Zahnkranz des Doppelrads legen, dann das Rad <b>gerade</b> auf den Zapfen stecken."],
+  warn:"Noch nicht kleben. Zuerst muss die Probe in Schritt 13 gut sein. Klemmt das Lager auf dem Rad, den Sitz mit feinem Schleifpapier etwas abnehmen."},
+
+ {id:"9", nr:"9", titel:"Oberes Gehäuse aufsetzen", bild:"09_gehaeuse_oben",
+  nummern:["Oberes Gehäuse","4 × M3 × 20"],
+  text:"Blick schräg von unten. Das obere Gehäuse kommt gerade von oben, die Schrauben kommen von unten.",
+  teile:["Gehaeuse_J4_oben aus Schritt 2","4 × Zylinderschraube M3 × 20 (ISO 4762), ohne Scheibe"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Gehäuse <b>gerade</b> absenken. Das Lager 6808 rutscht dabei in seinen Sitz, die Achse des Doppelrads zeigt in das leere Loch.",
+   "Schauen, dass kein Riemen eingeklemmt ist.",
+   "4 × M3 × 20 von unten eindrehen und <b>über Kreuz</b> anziehen. Eine davon sitzt dicht neben dem Motor."],
+  warn:"Bleibt ein Spalt zwischen den Gehäusen, nicht mit den Schrauben zuziehen. Zuerst nachsehen, was klemmt."},
+
+ {id:"10", nr:"10", titel:"Obere Spannscheibe und Riemen spannen", bild:"10_spannen_j4",
+  nummern:["Oberer Exzenter","1 × M3 × 8","Riemen 3M","Unterer Exzenter","Riemen GT2","Motorschrauben"],
+  text:"Die Gehäuse sind durchsichtig gezeichnet, damit man die beiden Riemen sieht.",
+  teile:["Exzenter_J4, zweites Stück","1 × Zylinderschraube M3 × 8 (ISO 4762)"],
+  wz:"Zwei Inbus <b>2,5</b> (einer davon zum Drehen)",
+  griffe:["Oberen Exzenter aufsetzen, die Achse muss in sein Loch rutschen. Er steht gleich wie der untere: Achsloch zum grossen Lager.",
+   "<b>Zuerst der 3M-Riemen (3):</b> Beide Exzenter, von oben gesehen, <b>in die gleiche Richtung und gleich weit</b> drehen. Als Hebel einen Inbus in eines der leeren Löcher stecken.",
+   "Es gibt 24 Stellungen. Von ganz locker bis ganz straff wandert die Achse 2,4 mm.",
+   "Ist der Riemen straff: oben und unten je 1 × M3 × 8 festziehen.",
+   "<b>Danach der GT2-Riemen (5):</b> Motor vom Doppelrad weg drücken und die 2 Motorschrauben (6) festziehen. Man erreicht sie von oben neben dem Gehäuse."],
+  warn:"Die Reihenfolge ist wichtig: Wer die Exzenter dreht, ändert auch den GT2-Riemen. Zahlen für die richtige Spannung gibt es noch keine, sie kommen beim ersten Aufbau."},
+
+ {id:"11", nr:"11", titel:"Anschlag J4", bild:"11_anschlag_j4",
+  nummern:["Pendel (rot)","Anschlagbock","3 × M3 × 12 Senkkopf"],
+  text:"Das Pendel kippt nach links oder rechts. Dadurch kann J4 auf beide Seiten etwas mehr als eine halbe Drehung machen.",
+  teile:["Pendel_J4 (PLA rot)","Anschlagbock_J4 (PLA schwarz)","3 × Senkschraube M3 × 12 (ISO 10642)"],
+  wz:"Inbus <b>2</b>, feine Feile",
+  griffe:["Zapfen unten am Bock entgraten. Das Pendel muss sich darauf <b>leicht</b> drehen.",
+   "Pendel auf den Zapfen stecken, Spitze Richtung Rad, und den Bock auf das Gehäuse setzen.",
+   "3 × M3 × 12 Senkkopf eindrehen.",
+   "Pendel hin und her kippen: Es darf nicht klemmen."],
+  warn:"Die Schraubenköpfe müssen <b>bündig</b> sein. Direkt darüber dreht sich später die Gabel. Probe: Lineal darüberlegen, es darf nicht wackeln."},
+
+ {id:"12", nr:"12", titel:"Endschalter J4", bild:"12_schalter_j4",
+  nummern:["Schalter KW11 mit Rolle","2 × M2 × 12"],
+  text:"Der Schalter sitzt neben dem Pendel. Der Hebel mit der Rolle ist vereinfacht gezeichnet.",
+  teile:["Mikroschalter KW11-3Z mit Rolle","2 × Zylinderschraube M2 × 12 (ISO 4762), ohne Mutter","1 Kabelbinder 2,5 × 100"],
+  wz:"Inbus <b>1,5</b>, Multimeter",
+  griffe:["Kabel zuerst an den Schalter löten.",
+   "Schalter auflegen und mit 2 × M2 × 12 <b>langsam</b> festschrauben. Sie schneiden sich 5,6 mm tief ins PLA.",
+   "Kabel mit dem Kabelbinder durch die zwei Schlitze im Gehäuse sichern.",
+   "Probe mit dem Multimeter im Ohmbereich: Pendel zur Rolle hin kippen, der Wert muss umspringen."],
+  warn:"M2 im PLA nur einmal und mit Gefühl anziehen. Überdreht hält die Schraube nicht mehr."},
+
+ {id:"13", nr:"13", titel:"Getriebe prüfen, dann kleben", bild:"13_kleben",
+  nummern:["Zapfen: langes Ende mit Kleber","Rad J4","Kugellager 6808"],
+  text:"Blick schräg von unten. Orange = die zwei Teile, die verklebt werden. Das Lager bleibt dabei auf dem Rad.",
+  teile:["2K-Epoxidkleber","Schleifpapier, etwas Alkohol zum Entfetten"],
+  griffe:["Rad J4 von Hand <b>mehrere Umdrehungen</b> in beide Richtungen drehen. Es muss gleichmässig gehen, ohne Ruckeln. Der Motor dreht dabei 14,4-mal so oft.",
+   "Alles gut? Dann beide Exzenter wieder auf locker drehen, die 4 Schrauben von unten lösen, das obere Gehäuse abheben und das Rad mit dem Zapfen herausnehmen.",
+   "Langes Ende des Zapfens und Loch im Rad leicht anschleifen und entfetten.",
+   "Wenig Kleber auf das <b>lange Ende</b> geben, in das Rad stecken bis zum Anschlag, austretenden Kleber abwischen.",
+   "Aushärten lassen, so lange wie auf der Packung steht. Danach Schritte 8 bis 10 wiederholen."],
+  warn:"Kein Kleber in die Lager. Anschlag und Schalter bleiben am oberen Gehäuse montiert."},
+
+ {id:"14", nr:"14", titel:"Rechte Seitenplatte", bild:"14_platte_r",
+  nummern:["Seitenplatte R","8 × M3 × 10"],
+  text:"Die Seitenplatte verbindet das Ellbogengelenk (unten) mit dem Getriebe J4 (oben).",
+  teile:["Seitenplatte_R (PLA weiss)","Ellbogengelenk aus Schritt 4, Getriebe aus Schritt 13","8 × Zylinderschraube M3 × 10 (ISO 4762), ohne Scheibe"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Getriebe neben das Gelenk legen und mit Büchern auf gleiche Höhe bringen.",
+   "Platte unten in die flache Tasche der <b>Gelenkscheibe R</b> legen, oben an den Block des Gehäuses.",
+   "Zuerst alle 8 Schrauben <b>nur ansetzen</b>: 4 unten, 4 oben.",
+   "Dann alle festziehen, unten zuerst."]},
+
+ {id:"15", nr:"15", titel:"Linke Seitenplatte und Kabelband", bild:"15_platte_l",
+  nummern:["Seitenplatte L","8 × M3 × 10"],
+  text:"Blick von links hinten. Die Kerbe unten in der Platte liegt über dem Kabelaustritt der Dose. Das Kabelband ist nicht gezeichnet.",
+  teile:["Seitenplatte_L (PLA weiss)","8 × Zylinderschraube M3 × 10 (ISO 4762), ohne Scheibe","Kabelband J3: 29 Litzen 0,25 mm², <b>586 mm</b> in der Dose plus beide Enden","1 Kabelbinder 2,5 × 100"],
+  wz:"Inbus <b>2,5</b>, Seitenschneider, feine Feile",
+  griffe:["Kanten der Kerbe entgraten.",
+   `Kabelband als Spirale in die Dose legen (<a href="${UHRFEDER}">Anleitung Uhrfeder</a>). Das äussere Ende kommt oben aus dem Austritt.`,
+   "Platte aufsetzen, das Kabel läuft durch die Kerbe. 8 × M3 × 10 zuerst ansetzen, dann festziehen.",
+   "Kabelbinder durch die zwei Schlitze über der Kerbe. Er hält das Kabel fest, damit beim Schwenken nichts zieht.",
+   "Kabel oberhalb der Platte nach innen zur Mitte des Getriebes führen."],
+  warn:"Der <b>Kopf des Kabelbinders gehört nach innen</b>. Aussen sind nur 2 mm Platz bis zur Platte des Oberarms. Mit echten Litzen ist die Dose noch nicht erprobt, nur mit Ersatzkabel."},
+
+ {id:"16", nr:"16", titel:"Unterarm auf die Achse J3", bild:"16_auf_achse",
+  nummern:["Unterarm","Distanzring J3","Riemen 5M","5M-Ritzel, 18 Zähne","Linke Hülse"],
+  text:"Grau = der Oberarm mit der rechten Platte und dem Antrieb J3. Unterarm, Riemen und Ritzel kommen zusammen gerade von links.",
+  teile:[`Oberarm bis Schritt 17 der <a href="${SAEULE}#schritt-oa6">Anleitung Säule und Oberarm</a>`,"Distanzring_J3 in 1,8 / 2,0 / 2,2 mm","5M-Ritzel und Huelse_WZ_links vom Antrieb J3 (noch lose)","Aus der Liste des Oberarms: 2 × Zylinderschraube M5 × 16 (ISO 4762), 4 O-Ringe 5 × 2 (Anschlag J3)"],
+  wz:"Inbus <b>4</b>, Inbus passend zum Ritzel",
+  griffe:["<b>Zuerst nachsehen:</b> In der Platte R <b>und</b> in der Platte L steckt schon je eine M5 × 16 von aussen, innen mit 2 O-Ringen auf der Spitze. Nachher geht es nicht mehr: Rechts verdeckt die Scheibe Z80 die Schraube, und die O-Ringe passen nicht durch das Gewinde.",
+   "Distanzring auf die Achse stecken, zuerst den mit 2,0 mm.",
+   "Das 5M-Ritzel unten in den 5M-Riemen legen.",
+   "Unterarm <b>leicht nach vorn</b> halten, J3 = +15°. Beispiel: Die Oberkante des Getriebes steht dann 44 mm weiter vorn als der Ellbogen. Das ist die Mitte des Bereichs, dort soll das Kabelband entspannt sein.",
+   "Unterarm gerade auf die Achse J3 schieben und <b>gleichzeitig</b> das Ritzel auf die Welle darunter. So muss der Riemen nicht über den Rand des Ritzels.",
+   "Linke Hülse nachschieben, dann die Madenschrauben des Ritzels auf der flachen Stelle der Welle anziehen.",
+   `Jetzt die <b>Platte L</b> des Oberarms montieren: <a href="${SAEULE}#schritt-oa7">Säule und Oberarm, Schritt 18</a>.`,
+   "Spiel prüfen: Wackelt der Unterarm seitlich, den dickeren Ring nehmen (2,2). Klemmt er, den dünneren (1,8).",
+   "Unterarm langsam von Hand schwenken, von 105° nach hinten bis 135° nach vorn. Nichts darf streifen."],
+  warn:"Beim Schwenken das Kabelband beobachten. Es darf am Ende nicht spannen."},
+
+ {id:"17", nr:"17", titel:"Vorderer Unterarm: Einsätze und Lager", bild:"17_einsaetze_j5",
+  text:"Links die Gabel R von aussen, in der Mitte von innen, rechts die Lasche. Orange = Einschmelzgewinde und Kugellager 6804.",
+  teile:["Gabel_J5_R (PLA weiss), Lasche_J5 (PLA schwarz)","7 Einschmelzgewinde M3, 5 mm lang (Gabel 6, Lasche 1)","2 Kugellager 6804 (20 × 32 × 7)","Für Schritt 21: Doppelrad_J5, 2 Kugellager 688ZZ, 1 Gleitbuchse SF-1 0810"],
+  wz:"Lötkolben mit Einsatzspitze M3",
+  griffe:["<b>Gabel R:</b> 2 Einsätze von aussen unten, 4 in die Enden der zwei waagrechten Säulen.",
+   "<b>Lasche:</b> 1 Einsatz seitlich in das kleine Loch.",
+   "Je ein <b>6804</b> von innen in Gabel R und Lasche drücken, nur am Aussenring.",
+   "<b>Doppelrad J5:</b> 2 × 688 in die grosse Seite drücken, Gleitbuchse ins andere Ende kleben."],
+  warn:"<b>Teile für Schritt 17 bis 25 noch nicht drucken.</b> Sie warten auf die Hand. Das Rad J5 kommt erst nach einem kurzen Testpaar dran (Sechskant-Kegel)."},
+
+ {id:"18", nr:"18", titel:"Gabel R auf das Rad J4", bild:"18_gabel_r",
+  nummern:["Nase J4 (rot)","Gabel R","1 × M3 × 6 Senkkopf","5 × M3 × 10 Senkkopf"],
+  text:"Ellbogen und Seitenplatten sind hier weggelassen. Blick von links vorn.",
+  teile:["Nase_J4 (PLA rot)","1 × Senkschraube M3 × 6 (ISO 10642)","5 × Senkschraube M3 × 10 (ISO 10642)"],
+  wz:"Inbus <b>2</b>",
+  griffe:["Nase <b>von unten</b> in die Gabel stecken und von oben mit M3 × 6 festschrauben. Die Schraube schneidet sich ins PLA.",
+   "Gabel probeweise auflegen, die Nase genau <b>gegenüber dem Pendel</b>: Das ist J4 = 0. Das Rad darunter drehen, bis alle 5 Löcher passen. Das leere Loch liegt dort, wo die Gabel kein Schraubenloch hat.",
+   "Gabel anheben und alle Kabel für Handgelenk und Hand <b>unverdreht</b> durch die Mitte ziehen.",
+   "Gabel aufsetzen, 5 × M3 × 10 Senkkopf über Kreuz anziehen.",
+   "J4 von Hand drehen: Die Nase nimmt das Pendel mit, der Schalter klickt bei etwa 181°, bei etwa 184° ist Schluss. Dazwischen liegt nur gut 1 mm Weg an der Nase."],
+  warn:"Die Kabel nur bei J4 = 0 durchziehen. Sonst verdrehen sie sich auf einer Seite bis zu doppelt so stark."},
+
+ {id:"19", nr:"19", titel:"Motor J5", bild:"19_motor_j5",
+  nummern:["Motor J5","Ritzel GT2, 16 Zähne","3 × M3 × 8"],
+  text:"Rechts: Der Motor kommt von links zwischen die Säulen. Links: dieselbe Gabel von rechts, dort sitzen die Schrauben.",
+  teile:["Motor NEMA 17, 34 mm lang","GT2-Ritzel 16 Zähne, Bohrung 5, für 10-mm-Riemen","3 × Zylinderschraube M3 × 8 (ISO 4762), ohne Scheibe"],
+  wz:"Inbus <b>2,5</b>, Messschieber",
+  griffe:["Ritzel mit der Nabe zum Motor aufsetzen. Die Mitte der Zähne liegt <b>18 mm</b> über der Motorfläche. Beispiel: 10 mm breiter Zahnkranz = von 13 bis 23 mm. Madenschrauben fest anziehen.",
+   "Motor <b>von links</b> gerade einschieben, bis er an der Gabel R anliegt.",
+   "3 × M3 × 8 von rechts eindrehen, noch <b>locker</b>."],
+  warn:"Das vierte Motorloch bleibt leer. Es liegt hinter dem Doppelrad."},
+
+ {id:"20", nr:"20", titel:"Hand und Gabel L", bild:"20_hand",
+  nummern:["Hand mit Zapfen","Kugellager 6806","Gabel L","4 × M3 × 10"],
+  text:"Blick von links. Zuerst die Hand in die Gabel R, dann die Gabel L darüber.",
+  teile:["Hand, fertig zusammengebaut bis zur Motorblende (dafür gibt es noch keine Anleitung)","Gabel_J5_L (PLA weiss)","1 Kugellager 6806 (30 × 42 × 7)","4 × Zylinderschraube M3 × 10 (ISO 4762), ohne Scheibe"],
+  wz:"Inbus <b>2,5</b>",
+  griffe:["Lager 6806 <b>von innen</b> in die Gabel L drücken.",
+   "Hand mit dem <b>Sechskant-Kegel</b> gerade in das Lager der Gabel R stecken.",
+   "Kabel der Hand durch die Mitte des Lagers 6806 ziehen.",
+   "Gabel L über den anderen Zapfen der Hand schieben und mit 4 × M3 × 10 von aussen festschrauben.",
+   "Hand kippen: Sie muss leicht gehen."]},
+
+ {id:"21", nr:"21", titel:"Zwischenwelle J5 mit GT2-Riemen", bild:"21_zwischenwelle",
+  nummern:["Innere Buchse","D-Welle Ø 8 × 54 mm","Doppelrad J5","Riemen GT2 180"],
+  text:"Blick von rechts vorn. Das Loch in der Buchse sitzt 0,6 mm neben der Mitte. Dreht man die Welle, spannt sich der 3M-Riemen.",
+  teile:["Buchse_J5_innen (PLA schwarz)","D-Welle Ø 8 × 54 mm (eine Seite 0,5 mm abgeflacht, auf der ganzen Länge)","Doppelrad_J5 aus Schritt 17","Zahnriemen GT2 180 × 10 mm (90 Zähne)","Sekundenkleber, Filzstift"],
+  griffe:["Innere Buchse auf die Welle kleben. Das Wellenende bleibt <b>0,8 mm</b> innerhalb der Buchse.",
+   "Trocknen lassen, dann von rechts in die Gabel stecken. Sie muss sich von Hand drehen lassen.",
+   "Welle in die <b>lockerste Stellung</b> drehen: Dort ist sie am nächsten bei der Achse J5.",
+   "Mit dem Filzstift anzeichnen, in welche Richtung es straff wird.",
+   "GT2-Riemen um das Motorritzel legen und mit dem Doppelrad aufschieben."],
+  warn:"Die zwei Buchsen noch nicht drucken: Das Loch (8,1 mm) wird nach dem Achsloch-Test angepasst."},
+
+ {id:"22", nr:"22", titel:"Rad J5 mit 3M-Riemen", bild:"22_rad_j5",
+  nummern:["Rad J5, 60 Zähne","Riemen 3M 207"],
+  text:"Die Nabe des Rads geht durch das Lager der Gabel R und sitzt auf dem Sechskant-Kegel der Hand.",
+  teile:["Rad_J5_Z60 (PLA schwarz)","Zahnriemen HTD-3M 207 × 15 mm (69 Zähne)","Nur bei Spiel: Passscheibe 20 × 28 × 0,3 (DIN 988)"],
+  griffe:["Riemen um das Rad und den kleinen Zahnkranz des Doppelrads legen.",
+   "Rad <b>gerade</b> auf den Sechskant schieben, Riemen gleichzeitig mitnehmen.",
+   "Wackelt die Hand seitlich, die Passscheibe zwischen Rad und Lager legen. Nie zwischen Hand und Lager."]},
+
+ {id:"23", nr:"23", titel:"Lasche und J5-Achse", bild:"23_lasche",
+  nummern:["Anlaufscheibe","Äussere Buchse","Lasche","2 × M3 × 10 Senkkopf","Zapfen J5","M5 × 40"],
+  text:"Die Lasche stützt Rad und Zwischenwelle von aussen. Die 2 Senkschrauben gehen durch die langen Löcher unten.",
+  teile:["Lasche_J5 mit Lager 6804 aus Schritt 17","Buchse_J5_aussen und Zapfen_J5 (PLA schwarz)","1 Anlaufscheibe 8 × 14 × 0,5","2 × Senkschraube M3 × 10 (ISO 10642)","1 × Zylinderschraube M5 × 40 (ISO 4762)"],
+  wz:"Inbus <b>2</b> (lang) und Inbus <b>4</b>",
+  griffe:["Anlaufscheibe auf die Welle legen.",
+   "Äussere Buchse in die Lasche stecken. Sie muss sich von Hand drehen lassen.",
+   "Lasche aufsetzen, die abgeflachte Seite der Welle passt nur in einer Stellung in die Buchse.",
+   "2 × M3 × 10 Senkkopf eindrehen, noch <b>locker</b>.",
+   "Zapfen J5 von aussen durch das Lager ins Rad stecken, dann die <b>M5 × 40</b> eindrehen.",
+   "M5 nur mit etwa <b>1 Nm</b> anziehen: kurzer Inbus, zwei Finger. Beispiel: 1 kg an einem 10 cm langen Hebel.",
+   "Jetzt die 2 Senkschrauben festziehen."],
+  warn:"Die M5 nie stark anziehen. Der Kegel würde die Nabe des Rads aufsprengen."},
+
+ {id:"24", nr:"24", titel:"Riemen J5 spannen", bild:"24_spannen_j5",
+  nummern:["Spannschlüssel (rot)","Riemen 3M","Gewindestift M3 × 6","Riemen GT2"],
+  text:"Orange = der gedruckte Spannschlüssel und der Gewindestift vorn in der Lasche.",
+  teile:["Schluessel_J5 (PLA rot)","1 × Gewindestift M3 × 6 (ISO 4026)"],
+  wz:"Inbus <b>1,5</b> und <b>2,5</b>",
+  griffe:["Kontrolle: Der GT2-Riemen ist noch <b>locker</b>, die 3 Motorschrauben auch.",
+   "<b>Zuerst der 3M-Riemen (2):</b> Schlüssel auf das Wellenende stecken und in die angezeichnete Richtung drehen, bis der Riemen straff ist.",
+   "Schlüssel halten und den Gewindestift (3) <b>nur leicht</b> anziehen.",
+   "<b>Danach der GT2-Riemen (4):</b> Motor vom Doppelrad weg drücken, die 3 Motorschrauben festziehen."],
+  warn:"Nie mit gespanntem GT2-Riemen am Schlüssel drehen, sonst wird er überdehnt. Zahlen für die Spannung gibt es noch keine."},
+
+ {id:"25", nr:"25", titel:"Endschalter J5 und Kabel", bild:"25_schalter_j5",
+  nummern:["Schalter KW11 mit Rolle","2 × M2 × 12"],
+  text:"Blick von links hinten. Der Schalter sitzt aussen auf der Gabel L. Ein Stift an der Hand drückt auf die Rolle.",
+  teile:["Mikroschalter KW11-3Z mit Rolle","2 × Zylinderschraube M2 × 12 (ISO 4762), ohne Mutter","1 Kabelbinder 2,5 × 100"],
+  wz:"Inbus <b>1,5</b>, Multimeter, Seitenschneider",
+  griffe:["Kabel an den Schalter löten.",
+   "Schalter mit 2 × M2 × 12 langsam festschrauben (schneiden sich ins PLA).",
+   "Kabel mit dem Kabelbinder durch die zwei Schlitze der Gabel L sichern.",
+   "Hand von Hand kippen: nach unten bis 110°, nach oben bis 85°. Der Schalter klickt kurz vor dem unteren Anschlag, etwa 0,8 mm Weg am Stift.",
+   "J4 dabei auf beide Seiten drehen: Kein Kabel darf spannen oder streifen."]},
+
+ {id:"26", nr:"26", titel:"Magnete und Schalen", bild:"26_magnete",
+  text:"Links von rechts gesehen, rechts von links. Orange = die 12 Magnete im Gerüst. Die Schalen selbst sind nicht gezeichnet.",
+  teile:["24 Neodym-Magnete 6 × 3 mm (12 im Gerüst, 12 in den Schalen)","Sekundenkleber, Filzstift","Schale_Unterarm_R und _L, Schale_Handgabel_R und _L (PLA weiss)"],
+  griffe:["Alle Magnete im Gerüst mit <b>derselben Seite nach aussen</b> kleben, ganz auf den Grund der 4 mm tiefen Tasche. Seitenplatten je 3, Gabel R 2, Lasche 1, Gabel L 3.",
+   "Trocknen lassen. Dann je einen Schalenmagneten daraufsetzen, so wie er von selbst haftet, und seine Aussenseite markieren.",
+   "Diese Seite kommt in den Zapfen der Schale. Der Magnet steht dort <b>1 mm</b> vor.",
+   "Schalen erst nach dem Trocknen aufsetzen.",
+   "Alle Gelenke nochmals von Hand bewegen: Nichts darf streifen."],
+  warn:"Zuerst nur die Schale_Handgabel_L drucken und probieren. Ob die Magnete bei schnellen Bewegungen halten, ist noch nicht getestet."},
+
+ {id:"wartung", nr:"", titel:"Nachspannen und Wartung", bild:"10_spannen_j4", text:"Das Getriebe J4 wie in Schritt 10: 3 = Riemen 3M, 5 = Riemen GT2, 6 = Motorschrauben.",
+  griffe:["<b>Nach den ersten Betriebsstunden:</b> Motorschrauben J4 und J5 nachziehen. PLA gibt anfangs etwas nach.",
+   "<b>J4 nachspannen:</b> Motorschrauben lösen, dann Schritt 10. Die Reihenfolge ist immer 3M zuerst.",
+   "<b>J5 nachspannen:</b> Motorschrauben und Gewindestift lösen, dann Schritt 24.",
+   "<b>Spiel am Flansch:</b> Hand festhalten und den Unterarm drehen. Wird es mehr, zuerst die Schrauben der Seitenplatten (Schritte 14 und 15) prüfen, dann die 5 Senkschrauben aus Schritt 18."]}
+];
+
+const SCHRAUBEN = [
+ ["Zylinderschraube M5 × 40, ISO 4762","1","J5-Achse, nur 1 Nm","23","Inbus 4"],
+ ["Zylinderschraube M3 × 20, ISO 4762","10","Gelenkscheibe R 6, Gehäuse J4 4","4, 9","Inbus 2,5"],
+ ["Zylinderschraube M3 × 10, ISO 4762","20","Seitenplatten 16, Gabel L 4","14, 15, 20","Inbus 2,5"],
+ ["Zylinderschraube M3 × 8, ISO 4762","7","Motor J4 2, Exzenter 2, Motor J5 3","5, 6, 10, 19","Inbus 2,5"],
+ ["Senkschraube M3 × 12, ISO 10642","3","Anschlagbock J4","11","Inbus 2"],
+ ["Senkschraube M3 × 10, ISO 10642","7","Gabel R 5, Lasche 2","18, 23","Inbus 2"],
+ ["Senkschraube M3 × 6, ISO 10642","1","Nase J4","18","Inbus 2"],
+ ["Gewindestift M3 × 6, ISO 4026","1","hält die Spannung J5","24","Inbus 1,5"],
+ ["Zylinderschraube M2 × 12, ISO 4762","4","Schalter J4 2, Schalter J5 2","12, 25","Inbus 1,5"],
+ ["Einschmelzgewinde M3 × 5","47","Ellbogen 14, Getriebe J4 26, Gabel und Lasche 7","1, 2, 17","Lötkolben"],
+ ["Kabelbinder 2,5 × 100","3","Schalter J4, Kabelband J3, Schalter J5","12, 15, 25","–"],
+ ["Scheiben und Muttern","keine","","–","–"]
+];
+
+const DRUCK = [
+ ["Z72_J3_mit_Kabeldose","1","PLA schwarz","keine","Zahnfläche unten, Elefantenfuss-Ausgleich 0,15","ja"],
+ ["Gelenkscheibe_J3_R","1","PLA schwarz","keine","Innenseite unten","ja"],
+ ["Seitenplatte_R, _L","je 1","PLA weiss","keine","Innenseite unten","ja"],
+ ["Doppelrad_GT2Z72_3MZ16 (Ordner Saeule_J2)","1","PLA weiss","keine","GT2-Seite unten","ja"],
+ ["Gehaeuse_J4_unten","1","PLA weiss","keine","Boden (Motorseite) unten","ja"],
+ ["Gehaeuse_J4_oben","1","PLA weiss","keine","offene Seite oben","ja"],
+ ["Rad_J4_Z64","1","PLA schwarz","keine","Zahnkranz unten, Elefantenfuss-Ausgleich 0,15","ja"],
+ ["Zapfen_J4","1","PLA schwarz","keine","langes dünnes Ende unten","ja"],
+ ["Exzenter_J4","2","PLA schwarz","keine","Scheibe unten","erst nach dem Achsloch-Test"],
+ ["Pendel_J4","1","PLA rot","keine","flach","ja"],
+ ["Anschlagbock_J4","1","PLA schwarz","keine","Deckplatte unten","ja"],
+ ["Gabel_J5_R","1","PLA weiss","keine","Aussenseite unten, Flansch steht","wartet auf die Hand"],
+ ["Gabel_J5_L","1","PLA weiss","keine","Aussenseite unten","wartet auf die Hand"],
+ ["Rad_J5_Z60","1","PLA schwarz","keine","Zahnkranz unten, Elefantenfuss-Ausgleich 0,15","erst nach dem Testpaar"],
+ ["Doppelrad_J5","1","PLA schwarz","keine","GT2-Seite unten, Elefantenfuss-Ausgleich 0,15","wartet auf die Hand"],
+ ["Lasche_J5","1","PLA schwarz","keine","Aussenseite unten, Fuss steht","wartet auf die Hand"],
+ ["Zapfen_J5","1","PLA schwarz","keine","Bund unten","wartet auf die Hand"],
+ ["Buchse_J5_innen","1","PLA schwarz","Brim 3 mm","Nase unten","erst nach dem Achsloch-Test"],
+ ["Buchse_J5_aussen","1","PLA schwarz","Brim 3 mm","Bund unten","erst nach dem Achsloch-Test"],
+ ["Schluessel_J5","1","PLA rot","keine","Griff unten","wartet auf die Hand"],
+ ["Nase_J4","1","PLA rot","Brim 3 mm","liegend, Rückseite unten","wartet auf die Hand"]
+];
+
+const UEBERSICHT = `
+ <div class="neu"><b>Reihenfolge</b>1–2 Einschmelzgewinde · 3–4 Ellbogengelenk · 5–13 Getriebe J4 · 14–16 Seitenplatten und Einbau am Oberarm · 17–25 Handgelenk J5 · 26 Schalen. Schritt 1 bis 15 gehen auf dem Tisch, ohne Säule und Oberarm.</div>
+ <div class="warn"><b>Bevor du anfängst</b>Der Unterarm ist im CAD geprüft, aber <b>noch nie gebaut</b> worden. Die Riemen sind geschlossen und lassen sich nur in dieser Reihenfolge einlegen.</div>
+ <div class="neu"><b>Noch offen (Stand 23.12.2026)</b><ul>
+  <li><b>Achsloch-Test:</b> Exzenter J4 und die zwei Buchsen J5 erst danach drucken, ihr 8-mm-Loch ist noch zu eng.</li>
+  <li><b>Handgelenk J5</b> (Schritte 17–25): Teile warten auf die Hand. Für die Hand gibt es noch keine Anleitung.</li>
+  <li><b>Kaufteile:</b> Die meisten sind noch nicht bestellt. Die Lager und Riemen für J4 erst kaufen, wenn das Gehäuse J4 gedruckt ist und passt.</li>
+  <li><b>Kabelband J3:</b> nur mit Ersatzkabel getestet.</li>
+  <li><b>Riemenspannung:</b> Es gibt noch keine Zielwerte.</li></ul></div>
+ <h3>Alle Schrauben und Einsätze</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th><th>Werkzeug</th></tr></thead><tbody>
+ ${SCHRAUBEN.map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td><td class="nw">${r[4]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <p>Aus der Liste des Oberarms kommen dazu: 2 × M5 × 16 mit 4 O-Ringen 5 × 2 (Anschlag J3), Riemen 5M 410 × 25, Innenrohr und Distanzringe J3.</p>
+ <h3>Lager, Riemen, Antrieb</h3>
+ <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th></tr></thead><tbody>
+ ${[["Kugellager 608ZZ (8 × 22 × 7)","2","Ellbogen J3","3"],["Kugellager 6806 (30 × 42 × 7)","2","J4 unten, Gabel L","5, 20"],["Kugellager 6808 (40 × 52 × 7)","1","J4 oben","8"],["Kugellager 6804 (20 × 32 × 7)","2","Gabel R, Lasche","17"],["Kugellager 688ZZ (8 × 16 × 5)","4","Doppelräder J4 und J5","7, 17"],["Gleitbuchse SF-1 0810","2","Doppelräder J4 und J5","7, 17"],["Anlaufscheibe 8 × 14 × 0,5","2","Doppelräder J4 und J5","7, 23"],["Passscheibe 20 × 28 × 0,3, DIN 988","1","nur bei Spiel an J5","22"],["Silberstahl Ø 8 × 51 mm","1","Achse Doppelrad J4","7"],["D-Welle Ø 8 × 54 mm","1","Zwischenwelle J5","21"],["Zahnriemen GT2 200 × 10","1","J4, Stufe 1","7"],["Zahnriemen HTD-3M 219 × 15","1","J4, Stufe 2","8"],["Zahnriemen GT2 180 × 10","1","J5, Stufe 1","21"],["Zahnriemen HTD-3M 207 × 15","1","J5, Stufe 2","22"],["Motor NEMA 17, 17CS04A-170E","1","J4","5"],["Motor NEMA 17, 34 mm lang","1","J5","19"],["Ritzel GT2 20 Zähne, Bohrung 5","1","Motor J4","5"],["Ritzel GT2 16 Zähne, Bohrung 5","1","Motor J5","19"],["Mikroschalter KW11-3Z mit Rolle","2","J4 und J5","12, 25"],["Magnet 6 × 3 mm","24","Schalen","26"]].map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <h3>Druckeinstellungen aller Teile</h3>
+ <p>Für alle gleich: BambuLab A1, Düse 0,4 mm, «0.20mm Standard @BBL A1», Schichthöhe 0,20 mm, <b>3 Wände, 4 obere und 4 untere Schichten, 15 % Gyroid</b>, texturiertes PEI, Stützen aus. Die Dateien liegen schon in Drucklage, im Slicer nicht drehen. Ordner <code>cad/export/stl/Unterarm_J4/</code> und <code>Unterarm_J5/</code>.</p>
+ <div class="tab"><table class="stack druck"><thead><tr><th>Datei</th><th>Menge</th><th>Material</th><th>Brim</th><th>Lage auf dem Bett</th><th>Jetzt drucken?</th></tr></thead><tbody>
+ ${DRUCK.map(r => `<tr><td><code>${r[0]}</code></td><td class="z">${r[1]}</td><td>${r[2]}</td><td>${r[3].replace("Brim ", "")}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <p>Die Schalen haben eigene Einstellungen: <code>cad/export/stl/Schalen_Arm/Druckeinstellungen.md</code>.</p>
+ <p><b>Werkzeug:</b> Lötkolben mit Einsatzspitze M3, Inbus 1,5 / 2 / 2,5 / 4, Messschieber, Multimeter, Säge, feine Feile, Seitenschneider, Schraubstock, Schleifpapier, 2K-Epoxid, Sekundenkleber.</p>`;
+
+const $ = q => document.querySelector(q);
+let erledigt = {}, abgehakt = {};
+try { erledigt = JSON.parse(localStorage.getItem("ua-fertig") || "{}"); abgehakt = JSON.parse(localStorage.getItem("ua-teile") || "{}"); } catch (e) {}
+const speichern = () => { try { localStorage.setItem("ua-fertig", JSON.stringify(erledigt)); localStorage.setItem("ua-teile", JSON.stringify(abgehakt)); } catch (e) {} };
+let i = 0;
+
+function liste() {
+  $("#liste").innerHTML = S.map((s, k) => `<li><button type="button" data-k="${k}" ${k === i ? 'aria-current="step"' : ""}><span class="nr">${s.nr || (k ? "W" : "0")}</span><span class="tt">${s.titel}</span><span class="hk">${erledigt[s.id] ? "✓" : ""}</span></button></li>`).join("");
+}
+function zeige(k, fokus) {
+  i = Math.max(0, Math.min(S.length - 1, k));
+  const s = S[i];
+  const stufe = s.intro ? "Bevor du anfängst" : s.nr ? `Schritt ${s.nr} von 26` : "Nach dem Bau";
+  const teile = s.teile ? `<div class="box"><h3>Du brauchst</h3><ul class="teile">${s.teile.map((t, n) => { const key = s.id + "-" + n; return `<li><input type="checkbox" id="t-${key}" data-t="${key}" ${abgehakt[key] ? "checked" : ""}><label for="t-${key}">${t}</label></li>`; }).join("")}</ul>${s.wz ? `<p class="wz"><b>Werkzeug:</b> ${s.wz}</p>` : ""}</div>` : "";
+  const griffe = s.griffe ? `<h3>So geht es</h3><ol class="griffe">${s.griffe.map(g => `<li><span>${g}</span></li>`).join("")}</ol>` : "";
+  const warn = s.warn ? `<div class="warn"><b>Achtung</b>${s.warn}</div>` : "";
+  const fertig = s.intro ? "" : `<label class="fertig"><input type="checkbox" id="fertig" ${erledigt[s.id] ? "checked" : ""}> Schritt erledigt</label>`;
+  $("#haupt").innerHTML = `
+    <div class="kopf"><span class="stufe">${stufe}</span><h2>${s.titel}</h2></div>
+    <div class="inhalt">
+      <figure><div class="bild"><img src="bilder/${s.bild}.jpg" alt="${s.nr ? "Schritt " + s.nr + ": " : ""}${s.titel}"></div>
+        ${s.nummern ? `<ol class="nummern">${s.nummern.map(n => `<li>${n}</li>`).join("")}</ol>` : ""}
+        <figcaption>${s.text}</figcaption>
+        <div class="legende"${s.intro ? " hidden" : ""}><span><i style="background:#b2b8c2"></i>schon verbaut</span><span><i style="background:var(--or)"></i>neu in diesem Schritt</span><span><i style="background:#2d2d32;border:1px solid #888"></i>Riemen, verbaut</span><span><i style="background:#96421a"></i>Riemen, neu</span></div></figure>
+      <div class="text">${s.intro ? UEBERSICHT : teile + griffe + (s.extra || "") + warn + fertig}</div>
+    </div>`;
+  $("#zurueck").disabled = i === 0;
+  $("#weiter").textContent = i === S.length - 1 ? "Zum Anfang" : i === 0 ? "Los geht's" : "Weiter";
+  $("#pos").textContent = `${i + 1} / ${S.length}`;
+  liste();
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let n = 0, p = c; while ((p = p.previousElementSibling)) n += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[n]?.textContent || ""; }
+  if (location.hash.slice(1) !== "schritt-" + s.id) history.replaceState(null, "", "#schritt-" + s.id);
+  window.scrollTo(0, 0);
+  if (fokus) $("#haupt").focus({ preventScroll: true });
+}
+const ausHash = () => { const h = location.hash.replace("#schritt-", ""); const k = S.findIndex(s => s.id === h); return k < 0 ? 0 : k; };
+
+$("#liste").addEventListener("click", e => { const b = e.target.closest("button"); if (b) zeige(+b.dataset.k, true); });
+$("#zurueck").addEventListener("click", () => zeige(i - 1, true));
+$("#weiter").addEventListener("click", () => zeige(i === S.length - 1 ? 0 : i + 1, true));
+$("#haupt").addEventListener("change", e => {
+  if (e.target.id === "fertig") { erledigt[S[i].id] = e.target.checked; speichern(); liste(); }
+  else if (e.target.dataset.t) { abgehakt[e.target.dataset.t] = e.target.checked; speichern(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowRight") zeige(i + 1, true);
+  if (e.key === "ArrowLeft") zeige(i - 1, true);
+});
+window.addEventListener("hashchange", () => { const k = ausHash(); if (k !== i) zeige(k); });
+zeige(ausHash());
+}
+</script>
+</body>
+</html>

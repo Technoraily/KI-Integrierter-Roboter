@@ -38,6 +38,7 @@ figure{margin:0;position:sticky;top:20px}
 .bild{background:var(--zeich);border-radius:8px;overflow:hidden}
 .bild img{display:block;width:100%;height:auto}
 figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+a{color:var(--or-ink);text-underline-offset:2px}
 .legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
 .legende i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
@@ -213,7 +214,7 @@ const S = [
   text:"Orange = das Paket aus Schritt 8b (150 mm angehoben), dazu Parkanschlag-Schrauben und Endschalter. Das Paket kommt gerade von oben zwischen die Platten.",
   teile:["Paket aus Schritt 8b","2 × M5 × 16 mit je 2 O-Ringen 5 × 2 (Parkanschlag)","Endschalter KW11, 2 × M2 × 12, 2 × Mutter M2"],
   wz:"Inbus <b>4</b> und <b>1,5</b>",
-  griffe:["Arm auf <b>+20°</b> stellen (Marke Z72 auf Marke Platte L) und das Paket <b>gerade von oben</b> absenken.","Parkanschlag und Endschalter erst <b>nach der Achse</b> (Schritt 9) montieren: M5 mit O-Ringen, Endschalter von aussen durch das Fenster mit 2 × M2 × 12."]},
+  griffe:["Arm auf <b>+20°</b> stellen (Marke Z72 auf Marke Platte L) und das Paket <b>gerade von oben</b> absenken.","<b>O-Ringe:</b> Sie passen nicht durch das Gewinde in der Platte. Darum vor dem Absenken je 2 mit etwas Fett in die Nut der Armscheibe kleben, dort wo die Schraube ankommt (Vorschlag, noch nicht erprobt).","Parkanschlag und Endschalter erst <b>nach der Achse</b> (Schritt 9) montieren: M5 mit O-Ringen, Endschalter von aussen durch das Fenster mit 2 × M2 × 12."]},
 
  {id:"9", nr:"9", titel:"J2-Achse von links einschieben", bild:"09_achse",
   text:"Orange = J2-Achse, hier noch links vor der Säule. Die flache Stelle bleibt links.",
@@ -284,23 +285,24 @@ const S = [
    "Kabel in Rinne und Kanal legen, Deckel aufklipsen, an der Öse mit dem Kabelbinder sichern."]},
 
  {id:"oa5", nr:"16", titel:"Antrieb J3 auf der Oberarm-Platte R", bild:"oa_5_antrieb_j3",
-  text:"Orange = was auf die Platte R des Oberarms kommt. Auf dem Tisch vormontieren.",
-  teile:["Platte R (Oberarm), Motor J3, Ritzel GT2 Z20, Motorkeil","4 × Zylinderschraube M3 × 10 mit Scheibe","Lagerschieber, Welle Z3, Scheibe Z80 mit Bordscheibe, Ritzel 5M 18 Z, Hülsen","J3-Achse Ø 8 × 133, Doppelrad mit Gleitbuchse und 2 × 688ZZ, Anlaufscheibe, Klemmscheiben","Riemen GT2 326 und 3M 318"],
-  griffe:["Motor innen ansetzen, Schrauben in den Langlöchern noch locker.","Welle Z3 mit Lagerschiebern, Z80 und Ritzel montieren.","J3-Achse, Doppelrad und Lager aufsetzen.","Beide Riemen auflegen, spannen, Motorkeil einsetzen."],
-  warn:"Den Platz unter der Z80 erreicht man nur jetzt."},
+  text:"Orange = was auf die Platte R des Oberarms kommt. Auf dem Tisch vormontieren. Das 5M-Ritzel und die linke Hülse sind schon gezeichnet, sie kommen aber erst mit dem Unterarm dazu.",
+  teile:["1 × Zylinderschraube M5 × 16 (ISO 4762), 2 O-Ringe 5 × 2 (Anschlag J3)","Platte R (Oberarm), Motor J3, Ritzel GT2 Z20, Motorkeil","4 × Zylinderschraube M3 × 10 mit Scheibe","Lagerschieber R, Welle Z3, Scheibe Z80 mit Bordscheibe, rechte Hülse","Für den Unterarm bereitlegen: Ritzel 5M 18 Zähne, linke Hülse","J3-Achse Ø 8 × 133, Doppelrad mit Gleitbuchse und 2 × 688ZZ, Anlaufscheibe, Klemmscheiben","Riemen GT2 326 und 3M 318"],
+  wz:"Inbus <b>4</b>, <b>2,5</b> und <b>1,5</b>, Gabelschlüssel <b>5,5</b>",
+  griffe:["<b>Zuerst der Anschlag J3:</b> M5 × 16 von aussen in die Platte R drehen, innen 2 O-Ringe auf die Spitze stecken.","Motor innen ansetzen, Schrauben in den Langlöchern noch locker.","Welle Z3 mit Lagerschieber R, rechter Hülse und Z80 montieren. Ritzel und linke Hülse noch weglassen.","J3-Achse, Doppelrad und Lager aufsetzen.","Beide Riemen auflegen, spannen, Motorkeil einsetzen."],
+  warn:"Den Platz unter der Z80 erreicht man nur jetzt. Auch die Anschlagschraube M5 liegt nachher verdeckt hinter der Z80."},
 
  {id:"oa6", nr:"17", titel:"Querjoch und Platte R an den Oberarm", bild:"oa_6_platte_r",
   text:"Orange = Querjoch und Platte R. Sie kommen an die Gelenkscheibe R.",
   teile:["Querjoch_Oberarm","3 × M3 × 10 (Querjoch)","4 × M3 × 10 (Polster der Gelenkscheibe R)"],
   wz:"Inbus <b>2,5</b>",
-  griffe:["Querjoch mit 3 × M3 × 10 an die Platte R.","Platte R auf die Polster der Gelenkscheibe R, 4 × M3 × 10.","Hier kommt später der Unterarm-Fuss auf die Achse J3, <b>vor</b> der Platte L. Dafür gibt es noch keine Anleitung."]},
+  griffe:["Querjoch mit 3 × M3 × 10 an die Platte R.","Platte R auf die Polster der Gelenkscheibe R, 4 × M3 × 10.","Jetzt kommt der Unterarm auf die Achse J3, <b>vor</b> der Platte L: <a href=\"https://claude.ai/artifact/VJFFmL8EGLCffwmNa8M1G6#schritt-16\">Anleitung Unterarm, Schritt 16</a>."]},
 
  {id:"oa7", nr:"18", titel:"Oberarm-Platte L zuletzt", bild:"oa_7_platte_l",
-  text:"Orange = Platte L mit dem Kabelkern J3.",
-  teile:["Platte L (Oberarm), Kern J3, Endschalter KW11 (2 × M2 × 12 mit Mutter)","5M-Riemen Ellbogen","2 × M3 × 20 (Kern J3), 1 × Gewindestift M3 × 6","3 × M3 × 10 (Polster), 3 × M3 × 10 (Querjoch)","Kabelbinder"],
-  wz:"Inbus <b>2,5</b> und <b>1,5</b>",
-  griffe:["Zuerst den Kern J3 mit 2 × M3 × 20 an die Platte schrauben.","Litzen J3 durch den Schlitz, inneres Bandende in die Tasche.","Platte mit Kern gerade auf die Achse in die Dose schieben.","3 × M3 × 10 ins Polster, 3 × M3 × 10 ins Querjoch.","Motorkabel durch das Loch Ø 6 unter dem Querjoch ziehen, erst danach den Stecker ancrimpen.","Kabelbündel an den 2 Ösen festbinden."],
-  warn:"Die Schrauben des Kerns sind danach nicht mehr erreichbar."},
+  text:"Orange = Platte L mit dem Kabelkern J3. Der Unterarm ist weggelassen; er sitzt jetzt schon auf der Achse, mit dem 5M-Riemen.",
+  teile:["Platte L (Oberarm), Kern J3, Endschalter KW11 (2 × M2 × 12 mit Mutter)","1 × Zylinderschraube M5 × 16 (ISO 4762), 2 O-Ringe 5 × 2 (Anschlag J3)","1 Klemmscheibe 8 mm (Welle Z3 links)","2 × M3 × 20 (Kern J3), 1 × Gewindestift M3 × 6","3 × M3 × 10 (Polster), 3 × M3 × 10 (Querjoch)","Kabelbinder"],
+  wz:"Inbus <b>4</b>, <b>2,5</b> und <b>1,5</b>",
+  griffe:["<b>Zuerst der Anschlag J3:</b> M5 × 16 von aussen in die Platte L drehen, innen 2 O-Ringe auf die Spitze stecken.","Dann den Kern J3 mit 2 × M3 × 20 an die Platte schrauben.","Litzen J3 durch den Schlitz, inneres Bandende in die Tasche.","Platte mit Kern gerade auf die Achse in die Dose schieben.","3 × M3 × 10 ins Polster, 3 × M3 × 10 ins Querjoch.","Motorkabel durch das Loch Ø 6 unter dem Querjoch ziehen, erst danach den Stecker ancrimpen.","Kabelbündel an den 2 Ösen festbinden."],
+  warn:"Die Schrauben des Kerns und die O-Ringe sind danach nicht mehr erreichbar."},
 
  {id:"16", nr:"19", titel:"Schalen der Säule aufsetzen", bild:"16_schalen",
   text:"Orange = die vier Schalen. Sie halten nur mit Magneten.",
@@ -332,6 +334,7 @@ const SCHRAUBEN = [
  ["Einschmelzgewinde M5 × 8","2","Parkanschlag","1a","Lötkolben"]
  ,
  ["Zylinderschraube M3 × 10, ISO 4762 (Oberarm)","17","Motor J3 4, Platten 7, Querjoch 6","16–18","Inbus 2,5"],
+ ["Zylinderschraube M5 × 16, ISO 4762 (Oberarm)","2","Anschlag J3 (mit je 2 O-Ringen 5 × 2)","16, 18","Inbus 4"],
  ["Zylinderschraube M3 × 20, ISO 4762 (Oberarm)","2","Kabelkern J3","18","Inbus 2,5"],
  ["Sechskantschraube M3 × 20 (Oberarm)","2","Spannschrauben J3","16","Gabel 5,5"],
  ["Gewindestift M3 × 8 + Mutter, Gewindestift M3 × 6 (Oberarm)","je 1","Z80, J3-Achse","16, 18","Inbus 1,5"],
@@ -339,9 +342,9 @@ const SCHRAUBEN = [
 ];
 
 const UEBERSICHT = `
- <div class="neu"><b>Reihenfolge</b>1–7 Säule · 8a–8c Oberarm-Paket · 9–15 Achse und Antrieb J2 · 16–18 Oberarm bis Ellbogen · 19 Schalen. Unterarm und Hand haben noch keine Anleitung.</div>
+ <div class="neu"><b>Reihenfolge</b>1–7 Säule · 8a–8c Oberarm-Paket · 9–15 Achse und Antrieb J2 · 16–18 Oberarm bis Ellbogen · 19 Schalen. Zwischen Schritt 17 und 18 kommt der Unterarm dazu: <a href="https://claude.ai/artifact/VJFFmL8EGLCffwmNa8M1G6">Anleitung Unterarm</a>. Die Hand hat noch keine Anleitung.</div>
  <div class="warn"><b>Bevor du anfängst</b>Die Riemen sind geschlossen (ohne Ende). Sie lassen sich nur in dieser Reihenfolge einlegen. Die Einschiebewege sind im CAD geprüft, gebaut wurde die Säule noch nie.</div>
- <div class="neu"><b>Noch offen (Stand 19.12.2026)</b>Toleranzstreifen PETG prüfen · Wellen bearbeiten lassen · 5M-Ritzel nach Lieferung messen (Hülsen evtl. neu) · Motor ist vorläufig und ohne Bremse · Oberarm-Platten R und L noch nicht drucken (werden bereinigt).</div>
+ <div class="neu"><b>Noch offen (Stand 23.12.2026)</b>Toleranzstreifen PETG prüfen · Wellen bearbeiten lassen · 5M-Ritzel nach Lieferung messen (Hülsen evtl. neu) · Motor ist vorläufig und ohne Bremse · Oberarm-Platten R und L, Hülsen und Z80 des Oberarms erst nach dem Achsloch-Test drucken (8-mm-Löcher noch zu eng).</div>
  <h3>Alle Schrauben, Muttern und Scheiben</h3>
  <div class="tab"><table class="stack"><thead><tr><th>Teil</th><th>Menge</th><th>Wofür</th><th>Schritt</th><th>Werkzeug</th></tr></thead><tbody>
  ${SCHRAUBEN.map(r => `<tr><td>${r[0]}</td><td class="z">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td><td class="nw">${r[4]}</td></tr>`).join("")}
