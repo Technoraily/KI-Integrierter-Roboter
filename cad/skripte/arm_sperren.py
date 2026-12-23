@@ -133,9 +133,9 @@ def karte_j1(j2_werte, j1_schritt=5, j3_von=60.0, j3_schritt=2.5, j4_werte=(0, 9
     return {j2: SP["j1"][j2] for j2 in j2_werte}
 
 
-def karte_j56(j5_werte, schritt=5, kamera=False, j4_werte=(0,), merken=True):
+def karte_j56(j5_werte, schritt=5, kamera=False, j4_werte=(0,), merken=True, nur_schalen=False):
     """Je J5 die gesperrten J6-Bereiche [von, bis] (inklusive Rasterwerte)."""
-    bewegt, fest, out = _teile(["J6"], kamera), _teile(["J3", "J4"]), []
+    bewegt, fest, out = _teile(["J6"], kamera), _teile(["J3", "J4"], nur_schalen=nur_schalen), []
     null = {(a[0], b[0]) for a in _gelegt(bewegt, {}) for b in _gelegt(fest, {}) if _trifft(a, b)}
     for j5 in j5_werte:
         treffer = {}
