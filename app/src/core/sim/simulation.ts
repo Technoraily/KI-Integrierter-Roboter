@@ -11,6 +11,7 @@
  */
 import { gliedlagenRad, mal, rueckwaerts, vorwaerts, zuRad, type Mat4 } from '../kinematics/kinematik'
 import { appGrenze, gelenkHoechst, profil } from '../robot/profil'
+import { sperrgrund } from '../robot/sperren'
 import { matrixAusLage, objektMatrix, zweigVon, zweigZahl } from '../project/punkte'
 import type { ProjektT } from '../project/schema'
 import { berechneAblauf, type Bewegung } from '../programm/ablauf'
@@ -372,6 +373,8 @@ export function simuliere(p: ProjektT, start: number[], masse: MasseVon = () => 
       if (w < lo - 1e-6 || w > hi + 1e-6)
         fehler(`grenze${i}`, `Gelenk ${i + 1} käme auf ${fmt(w)}° (erlaubt ${fmt(lo, 0)}…${fmt(hi, 0)}°).`, 'Punkt anders anfahren (andere Armhaltung) oder Zwischenpunkt einfügen.')
     })
+    const sperre = sperrgrund(qn)
+    if (sperre) fehler('sperre', sperre, 'Punkt höher oder weiter vom Arm weg legen, oder Zwischenpunkt einfügen.')
     // Gelenktempo und Sprünge
     if (dt > 0) {
       qn.forEach((w, i) => {

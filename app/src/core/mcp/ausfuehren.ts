@@ -6,6 +6,7 @@
 import server from './server.json'
 import { loesungenRad, vorwaerts, zuGrad } from '../kinematics/kinematik'
 import { appGrenze, inAppGrenze, profil } from '../robot/profil'
+import { sperrgrund } from '../robot/sperren'
 import { alleSchritte, lageAufFlaeche, lageAusMatrix, lageIm, matrixAusLage, neueId, neuerPunktName, stellungVonPunkt, weltLage, zweigFuer, zweigName } from '../project/punkte'
 import type { LageT, ObjektT, ProjektT, SchrittT, Tempo } from '../project/schema'
 import { berechneAblauf } from '../programm/ablauf'
@@ -439,7 +440,8 @@ export function kiAufruf(werkzeug: string, eingabeRoh: unknown, k: KiKontext): K
         const zweige = alle.map((l) => {
           const q = zuGrad(l.q)
           const i = q.findIndex((w, j) => !inAppGrenze(profil.gelenke[j], w))
-          return { zweig: zweigName(l.zweig), q_grad: q.map(r1), ok: i < 0, ...(i >= 0 ? { grund: `${profil.gelenke[i].name} bräuchte ${r1(q[i])}°` } : {}) }
+          const grund = i >= 0 ? `${profil.gelenke[i].name} bräuchte ${r1(q[i])}°` : sperrgrund(q)
+          return { zweig: zweigName(l.zweig), q_grad: q.map(r1), ok: !grund, ...(grund ? { grund } : {}) }
         })
         const ok = zweige.filter((z) => z.ok)
         return antwort({
@@ -501,6 +503,8 @@ export function kiAufruf(werkzeug: string, eingabeRoh: unknown, k: KiKontext): K
           const [lo, hi] = appGrenze(profil.gelenke[i])
           fehler(`${profil.gelenke[i].name} = ${q[i]}° liegt ausserhalb ${r1(lo)}° … ${r1(hi)}°.`)
         }
+        const sperre = sperrgrund(q)
+        if (sperre) fehler(sperre)
         k.armSetzen(q)
         return antwort({ ...stellungInfo(q), hinweis: 'nur der simulierte Arm' })
       }

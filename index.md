@@ -19,7 +19,7 @@ Ein selbst konstruierter 6-Achs-Desktop-Roboterarm: 3D-gedruckt (PLA/PETG, Bambu
 
 **Schulter wird gebaut.** Die Teile der Säule J2 und die Trommel sind gedruckt. Die Bauanleitung führt jetzt in einem Zug von der Säule über das Gelenkpaket bis zum Ellbogen, und die restlichen Teile für J2 und J3 liegen als [Druckprojekt](cad/export/stl/Oberarm_J3/Rest_J2_J3.3mf) bereit. Die beiden Oberarm-Platten sind bereinigt: Ein Plattenrand lief quer durch Schraubenlöcher, und eine Schraube im Querjoch liess sich nicht einsetzen.
 
-**Die App zeigt den neuen Arm**, und die Werkzeugablage der Schiene ist nach dem [Gutachten](docs/reviews/2026-12-23-schiene-j0.md) (6/10) neu konstruiert; weitere Befunde an der Schiene sind noch offen.
+**Die App zeigt den neuen Arm** mit Schalen und hält an, bevor der Unterarm auf den Sockel fährt (117 Tests bestanden, noch nicht am Gerät). Zudem ist die Werkzeugablage der Schiene nach dem [Gutachten](docs/reviews/2026-12-23-schiene-j0.md) (6/10) neu konstruiert; weitere Befunde an der Schiene sind noch offen.
 
 **Bauanleitung für den Unterarm:** 26 Schritte vom Einschmelzgewinde bis zu den Schalen, mit Bildern aus den Druckdateien (gebaut wurde er noch nie). Dabei fiel auf, dass eine Anschlagschraube am Ellbogen später hinter dem grossen Zahnrad verschwindet; sie wird jetzt früher eingesetzt.
 

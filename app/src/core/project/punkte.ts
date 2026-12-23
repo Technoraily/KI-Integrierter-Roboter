@@ -4,6 +4,7 @@
  */
 import { loesungenRad, mal, rueckwaerts, vorwaerts, zuGrad, zuRad, type Mat4, type Zweig } from '../kinematics/kinematik'
 import { inAppGrenze, profil } from '../robot/profil'
+import { sperrgrund } from '../robot/sperren'
 import type { LageT, ProjektT, PunktT, SchrittT, ZweigT } from './schema'
 
 const GRAD = 180 / Math.PI
@@ -58,7 +59,8 @@ export function stellungFuer(lage: LageT, zweig: ZweigT): { q: number[] } | { gr
   }
   const i = q.findIndex((w, k) => !inAppGrenze(profil.gelenke[k], w))
   if (i >= 0) return { grund: `${profil.gelenke[i].name} bräuchte ${q[i].toFixed(1).replace('.', ',')}°, das liegt ausserhalb der Grenzen.` }
-  return { q }
+  const sperre = sperrgrund(q)
+  return sperre ? { grund: sperre } : { q }
 }
 
 /** Kurze, stabile ID (Planung 11.2), z. B. p_a7; eindeutig im Projekt. */
@@ -158,7 +160,7 @@ export function lageAufFlaeche(punkt: number[], normale: number[]): LageT {
 export function zweigFuer(welt: LageT, q: number[]): { zweig: ZweigT; q: number[] } | null {
   const jetzt = zuRad(q)
   const weg = (x: number[]) => Math.max(...x.map((w, i) => Math.abs(w - jetzt[i])))
-  const k = loesungenRad(matrixAusLage(welt)).filter((l) => zuGrad(l.q).every((w, i) => inAppGrenze(profil.gelenke[i], w)))
+  const k = loesungenRad(matrixAusLage(welt)).filter((l) => zuGrad(l.q).every((w, i) => inAppGrenze(profil.gelenke[i], w)) && !sperrgrund(zuGrad(l.q)))
   if (!k.length) return null
   const best = k.reduce((a, b) => (weg(b.q) < weg(a.q) ? b : a))
   return { zweig: zweigName(best.zweig), q: zuGrad(best.q) }

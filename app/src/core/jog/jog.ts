@@ -12,6 +12,7 @@
  * Vorerst ist der TCP der Flansch (Werkzeuge folgen mit den Werkzeugprofilen).
  */
 import { profil, appGrenze, gelenkTempoMax, inAppGrenze } from '../robot/profil'
+import { sperrgrund, sperrTiefe } from '../robot/sperren'
 import {
   AusserReichweite,
   gliedlagenRad,
@@ -197,10 +198,20 @@ export class Jog {
     } else if (this.modus === 'gelenk') this.taktGelenk(dt)
     else this.taktKartesisch(dt)
     this.schrittBeenden()
+    this.sperrePruefen(vorher)
 
     const bewegt = this.q.some((w, i) => w !== vorher[i])
     this.warInRuhe = !bewegt && !this.aktiv()
     return bewegt
+  }
+
+  /** Unterarm gegen Sockel: hält davor an. Aus einer gesperrten Stellung heraus darf man fahren, nur nicht tiefer hinein. */
+  private sperrePruefen(vorher: number[]) {
+    if (sperrTiefe(this.q) <= sperrTiefe(vorher) + 1e-6) return
+    const was = sperrgrund(this.q)
+    if (!was) return
+    this.q = vorher
+    this.stopp({ art: 'warnung', was, tun: 'J3 zurückfahren oder J2 weiter aufrichten.' })
   }
 
   // ---------- Schrittweise ----------
